@@ -946,6 +946,7 @@ Cierre de los 4 huecos de documentación aprobados por Arturo ("sí, a fondo"). 
   recorta al tramo del mejor beat. Duraciones medidas de la biblioteca: `hook01` 2.60 · `hook04` 2.60 ·
   `hook03` 3.25 · `hook02` 3.27 · `hook08` 4.50 · `hook06` 5.85 · `hook11` 6.85 · `hook12` 17.4 s.
 - Hooks ya usados: `hook05`, `hook07`, `hook09`, `hook10`, `hook12` (descartado), `hook01`. Archivos locales; **no publicado**.
+- **Reenvío (2026-11-28, a pedido):** las **dos variaciones de shaver** entregadas otra vez por la Bot API — variación 1 (`shaver18_v3_prod_c6ftp5t_hook05_preview.mp4`, 31.45 MB en vez del máster de 70.26 MB que no pasa por Telegram) `message_id` **6032**; variación 2 (`shaver_new_overlay_hook01.mp4`, 12.27 MB) `message_id` **6033**. Se descartó `shaver_new_overlay_hook12.mp4` (hook12, fuera de la regla ≤3 s).
 
 ## [2026-11-26] create | Sexto collage (`prod_0skgwd3`, teclado AJAZZ AK820) + overlays + hook recortado
 - **Producto:** AJAZZ AK820 (teclado mecánico gaming 75%, hot-swap, perilla, gasket) — región jp, sesión `sess_ozjfvbw` (6 clips).
