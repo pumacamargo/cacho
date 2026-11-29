@@ -114,6 +114,10 @@ Mismo formato que el estudio (ver [[estudio-creadores-fuentes-datos]] y el works
    `Subtitles`, `Headlines`, `Placement`, `Graphics/Images`, `Transitions`.
 5. Si no es medible, se marca `NOT_ASSESSABLE`/`UNKNOWN` (velocidad y zoom digital casi siempre
    lo son). Muestrear 2 fps basta para clasificar y deja evidencia (frame + tiempo).
+6. **Entrega del desmenuzado (regla de Arturo, 2026-11-29): la pieza se PUBLICA y se le manda el LINK.**
+   No termina en el chat: se sube la lista de shots a `creators-research/<caso>/` por FTPS (con sus GIF),
+   se regenera el dashboard de desmenuzados y **se le manda el link directo** en el mensaje de entrega.
+   Sin el link, la entrega está incompleta.
 
 ## 3. Escribir la variación del guion
 
@@ -161,9 +165,17 @@ real del caso `02_blanket`).
 5. **HTML**: `build_shotlist_html.py <dir_shots> <salida.html> <caso>` → tarjetas pequeñas con
    `duración · encuadre` + una línea de acción, **número rojo = su lugar en la edición**, selector
    **Agrupado / Por orden**, y el GIF animado con una miniatura embebida como respaldo.
-6. **Publicar** (vps-tools): `publish_ftp.py put` (HTML) y `putmany` (los GIFs a `shots/`) en
+6. **Publicar** (vps-tools): `publish_ftp.py put` (HTML) y `putmany` (los GIFs) en
    `/public_html/uploads/vps2/creators-research/<caso>/`, con lectura de vuelta; después verificar la
-   URL por HTTP (200 + tamaño) y abrirla.
+   URL por HTTP (200 + tamaño) y abrirla. **Tres detalles que cuestan una ronda:**
+   - **Los GIF van JUNTO al HTML**, no en `shots/`, cuando el builder los sirve como `sNN.gif`
+     (leer la línea de resumen: `se sirven como sNN.gif (subirlos junto al HTML)`); si se suben a otra
+     carpeta la página cae en silencio a la miniatura embebida y **no anima**.
+   - Subir además una copia del HTML como **`index.html`** en la carpeta del caso: el escaneo del
+     dashboard busca ese nombre. Cuidado con `put`: si se pasa `…/<caso>/index.html` como **carpeta**,
+     crea un directorio `index.html/` dentro del caso — hay que subir el archivo a la carpeta del caso.
+   - **Regenerar el dashboard** de desmenuzados (`/root/desmenuzados/build_dashboard.py`) tras publicar; y
+     **mandarle el link directo** en el chat (misma regla que §2.6).
 7. **Guardar copia en el NAS**: `input/<caso>_shots.html` + `input/shots/`.
 
 Ejemplo publicado:
