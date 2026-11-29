@@ -1258,3 +1258,9 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 - **Salida:** `C11_polytelium/final/00..15.png`, entregados (mensajes **5987-6002**) con **título y descripción larga en el mismo mensaje**. **Sin publicar.**
 - **Nota de costo:** es el caso más caro hasta ahora (**80 créditos** = 16 fotos × 5).
 - **v2 (pedido de Arturo: «no lo cambies, deja el mismo al original y la letra más grande»):** se transcribieron **las 15 lecciones de la referencia una por una a tamaño real** (su texto exacto, puntuación incluida) y se subió el cuerpo de ≈24 px a **48 px** (interlineado 64, ancho máx. 950). Fotos: las nuestras. Salida `C11_polytelium/final_v2/00..15.png`, entregados (mensajes **6009-6024**). Queda anotado que el texto se copia **literal** del post ajeno (decisión de Arturo).
+
+## [2026-11-29] create | Carrusel C12 «人生の心得» (Hamaca Azul) — molde Motto / 田中角栄
+- Arturo mandó `Motto_photos (2).zip`: **11 imágenes 3:4** (10 a 960×1280 + 1 a 1080×1440) con **retrato B/N del ex primer ministro 田中角栄** (foto real con crédito a un artículo) + frase en blanco mincho centrada ≈45 px + atribución en 2 líneas + crédito de fuente al pie, y como último slide el **anuncio de la app Motto**. 10 frases sobre 悪口 / 恩 / お世辞 / 時間 / お金 / グレー / 行動 / 失敗 / ノー / 自分の言葉 (transcritas en la ficha del caso).
+- **Recreación propia:** retrato **propio y anónimo** generado con IA (2 fotos, **10 créditos**), **sin atribución a ninguna persona real**, sin crédito ajeno, sin el CTA de la app (sustituido por un **cierre propio») y **10 frases reescritas** (misma temática y arco). Rótulo fijo 「人生の心得」 y firma 「Hamaca Azul」.
+- **Maqueta:** 1080×1440, foto ×0,72, **Noto Serif CJK 52 px** centrado (ancho máx. 900, interlineado 82), bloque a **0,44** de alto, rótulo 30 px, firma 26 px al pie derecho.
+- **Salida:** `C12_motto/final/01..11.png`, entregados (mensajes **6070-6080**) con **título y descripción larga**. **Sin publicar.**
