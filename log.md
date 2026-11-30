@@ -1322,3 +1322,10 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 - **CORRECCIÓN DE POSICIÓN (regla nueva, Arturo):** la primera versión tenía el bloque **pegado arriba** (Y=0.13) y **lo tapan los overlays de TikTok Shop** ⇒ *«las letras nunca tienen que estar hasta arriba»*. Corregido a **bloque centrado a media altura** (Y1..Y4 = 0.40/0.37/0.35/0.37) y **guardado en memoria + en `references/carousel-image-workflow.md`** para todos los formatos.
 - **Fondos**: A) amanecer sobre montañas (reusado del C04, 0 créditos) **recomendado**; B) campo de trigo al atardecer (5 créditos, metáfora literal) — se lee peor, el trigo claro compite con el texto. Se añadió el flag **`--velo=N`** al compositor para poder oscurecer la franja de arriba.
 - **Entrega**: 4 slides (mensajes 6313-6316, rehechos 6328-6331), comparativa de fondos 6317/6318, gancho 6323. **Costo 5 créditos**. Compositor `build_c16.py` (copia en `_tools/`). Título y descripción larga entregados. **Sin publicar.**
+
+### C16 — ajuste final de sombra (pedido de Arturo: «ponle una sombra más fuerte a las letras»)
+- La sombra pasa de 2 capas (20 px/55 % + 6 px/45 %) a **3 capas** siempre **desplazadas hacia abajo**:
+  difusa **26 px al 92 %** (+6 px), media **10 px al 82 %** (+3 px) y **halo cercano 3 px al 62 %** (+1 px).
+- Efecto: el bloque se separa del fondo y cada letra queda recortada por el halo, sin emborronarse.
+  Verificado con visión (letras nítidas, bloque a media altura). Entregado (mensajes 6335-6338) y **aprobado**.
+- Receta guardada en la ficha del caso y en la guía de carruseles; `build_c16.py` copiado a `_tools/`.
