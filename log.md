@@ -1356,3 +1356,8 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 - **Corrección de diseño**: en las frases cortas la atribución chocaba con la firma → la atribución se ancla por su **borde inferior** (y=1350) y la firma baja al borde (y=H−30).
 - Entregado: `final/01..08.png` (portada + 6 frases + **cierre propio**; el anuncio ajeno no se copia, igual que en C12) + título, hashtags y **descripción larga**. Sin publicar (Arturo publica a mano).
 - **Pendiente de decisión de Arturo**: dos atribuciones son dudosas — **ジャック・スパロウ es un personaje de ficción** (no Johnny Depp) y la de DiCaprio no tiene fuente clara; quedaron como en el molde por su «cópialo al 95 %».
+
+## [2026-12-01] deliver | Carrusel C18 «4 hábitos japoneses que te devolverán la paz»
+- Recreación en español del segundo ZIP de Rafael Flores: **7 PNG de 1080×1440**, en el orden de la referencia. Arturo pidió corregir solo errores y conservar el gancho («4 hábitos japoneses que te devolverán la paz.») y el CTA («Sígueme para más tips y consejos!!!»). La versión final restaura ambos y conserva las correcciones de puntuación, la grafía **Shikata ga nai** y la explicación de **Hara hachi bu** (saciedad aproximada del 80 %).
+- Fondos distintos a las fotos de la referencia, reutilizados de material ya disponible; **0 créditos adicionales**. Versión final en vps-tools: `/root/desmenuzados-carrusel/C18_ideas-japonesas/final_es_hook_cta_original/`, con `manifest_hook_cta_original.json` en la carpeta del caso. Método en [[desmenuzado-carrusel]].
+- Reenvío completo por Telegram como documentos sin compresión, mensajes **6571–6577**, verificados por SHA-256. Se entregó también la descripción en español con hashtags. **Sin publicación en TikTok.**
