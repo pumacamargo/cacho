@@ -1,7 +1,7 @@
 ---
 title: Recrear un video de creador (tiktok/hamaca/edits)
 created: 2026-11-01
-updated: 2026-11-23
+updated: 2026-11-30
 type: runbook
 tags: [runbook, almacen, red, tailscale, pipeline]
 status: active
@@ -121,21 +121,25 @@ Mismo formato que el estudio (ver [[estudio-creadores-fuentes-datos]] y el works
 
 ## 3. Escribir la variación del guion
 
-### 3a. ¿Clonar o variar? Depende del idioma del original
+### 3a. Idioma de salida y tratamiento de la referencia
 
-Regla de Arturo (2026-11-18), aplicada al escribir el guion:
+**Idioma predeterminado de salida para todos los videos: japonés.** Solo usa otro
+idioma si Arturo lo pide explícitamente. El idioma hablado en la referencia, el
+país aparente del creador y el idioma de las grabaciones propias **no cambian**
+este valor predeterminado. Primero transcribe la referencia en su idioma real;
+después escribe el guion final en japonés y añade traducción al español para
+revisión. Si Arturo especifica otro idioma, todo el guion/voz y los textos
+visibles siguen ese idioma, salvo que pida una combinación distinta.
 
-- **El original viene en español** (México, mercado mexicano): **se puede clonar**. Misma
-  estructura, mismos beats y mismo orden, en español y sobre el producto propio. No hay que
-  hacerlo más único.
-- **El original viene en japonés**: **hay que variarlo** para que quede un poco más único. No es
-  un clon palabra por palabra; se conserva la estructura pero se cambia la redacción y se ajusta
-  el orden cuando haga falta.
+- **Referencia en español:** se puede conservar/clonar su estructura, beats y orden, pero el
+  guion de salida se traduce/adapta al japonés; no se conserva el español salvo petición expresa.
+- **Referencia en japonés:** se varía la redacción para que el resultado sea propio, conservando
+  la estructura y ajustando el orden cuando haga falta.
 
-El idioma de la referencia no es el idioma del video. Cuando el original es japonés, el guion
-sigue en japonés con una variación propia; cuando la referencia es mexicana, se clona tal cual
-en español. Si el producto se vende en Japón y la referencia es mexicana, se traduce el clon
-en vez de variarlo.
+El idioma de la referencia determina el idioma de la transcripción, **no** el de la salida. Casos
+`18_shaver`, `19_dualshaver` y `20_dualshaver` confirman el precedente: referencias con audio en
+español (en 19/20) terminaron en japonés. La regla anterior que mandaba clonar referencias mexicanas
+en español era incorrecta y queda reemplazada por esta.
 
 - Una línea por idea, en japonés, con traducción al español para revisión.
 - Sustituir lo que no se puede sostener: quitar testimonios personales no verificados

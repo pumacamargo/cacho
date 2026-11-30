@@ -1,7 +1,7 @@
 ---
 title: Generación de videos en TTChop2
 created: 2026-10-19
-updated: 2026-11-18
+updated: 2026-11-30
 type: runbook
 tags: [sistema, runbook, pipeline]
 status: active
@@ -90,8 +90,11 @@ Los IDs de plantillas y proyectos son propios de cada Firebase project:
   ese render, no un ID universal.
 - Envía explícitamente `projectId=ttchop2` para este flujo TTChop2: si omites el
   campo, `ttchop-server` usa `ttchop` como proyecto predeterminado.
-- Defaults orientativos del Producer: voz PumaVoice01, ID
-  `ve7BOdejheJbgrBriBx4`; idioma `ja` para `region=jp` y `es` en otros casos;
+- Defaults automáticos actuales del Producer: voz PumaVoice01, ID
+  `ve7BOdejheJbgrBriBx4`; idioma `ja` para `region=jp` y `es` en otros casos.
+  **Ese default del código no cambia aquí.** Para un video solicitado por Arturo,
+  envía explícitamente `language=ja`, salvo que él pida otro idioma (ver
+  [[ttchop-video-paths]]).
   overlay apagado (`needsOverlay:false`) salvo pedido explícito.
 
 “25 sec” es el nombre de una plantilla; **no fuerza** un video de 25 segundos.

@@ -1329,3 +1329,10 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 - Efecto: el bloque se separa del fondo y cada letra queda recortada por el halo, sin emborronarse.
   Verificado con visión (letras nítidas, bloque a media altura). Entregado (mensajes 6335-6338) y **aprobado**.
 - Receta guardada en la ficha del caso y en la guía de carruseles; `build_c16.py` copiado a `_tools/`.
+
+## [2026-11-30] docs | idioma predeterminado de salida para videos
+- Arturo pidió corregir la documentación de Cacho: **los videos van en japonés salvo que él indique otro idioma** («por lo menos los videos»). La práctica verificada en `18_shaver`, `19_dualshaver` y `20_dualshaver` ya era producir en japonés, incluso con referencias en español.
+- Corregido [[recrear-video-creadores-edits]] §3a: japonés por defecto; la referencia solo determina el idioma de transcripción; las referencias españolas pueden conservar estructura/orden, pero no fuerzan salida en español. Eliminada la regla contradictoria de clonar en español.
+- Añadida la regla común a todas las vías en [[ttchop-video-paths]], con instrucción de enviar explícitamente `language=ja` en videos pedidos por Arturo. Se distingue de los defaults automáticos del pipeline para no afirmar que cambió su comportamiento de código.
+- Alineado [[planes-de-video-nuevos]]: ya no pregunta el idioma por defecto y el animatic sale en japonés, salvo petición expresa. Actualizado el índice de ambas páginas.
+- Aclarado [[ttchop-video-generation]]: el default regional que aplica el código del Producer no se altera; para encargos directos de Arturo se pasa `language=ja` explícitamente (o el idioma que solicite). La regla queda en el índice.

@@ -1,7 +1,7 @@
 ---
 title: Vías para hacer un video (punto de entrada)
 created: 2026-11-05
-updated: 2026-11-19
+updated: 2026-11-30
 type: runbook
 tags: [sistema, runbook, video, indice]
 status: active
@@ -112,6 +112,13 @@ Para un comercial ilustrado, en lugar de montar clips: **[[ttchop-popup-book-com
 
 ## Reglas que aplican a todas las vías
 
+- **Idioma de salida predeterminado de cualquier video: japonés.** Usa otro solo si Arturo lo pide
+  explícitamente. No infieras el idioma final del idioma de la referencia, del audio de las
+  grabaciones ni de la región del producto/cuenta. En la vía de recreación, transcribe en el idioma
+  original y redacta/adapta la salida en japonés; el detalle está en
+  [[recrear-video-creadores-edits]] §3a. En la UI/Producer, selecciona y envía `language=ja` para
+  los videos pedidos por Arturo, sin confundirlo con el default automático que el código pueda
+  aplicar a trabajos del pipeline.
 - **Decide el agente, no se pregunta (regla de Arturo, 2026-11-27).** Al hacer un video, ttchop_robot elige
   **por su cuenta** guion, voz, velocidad, overlays, hook y título, con su mejor recomendación, y los aplica
   **sin abrir el wizard de preguntas**. El wizard (`clarify`) se usa **solo si Arturo lo pide** («hazme las

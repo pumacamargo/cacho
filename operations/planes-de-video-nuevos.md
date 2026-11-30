@@ -1,7 +1,7 @@
 ---
 title: Planes de video nuevo (shot list HTML + animatic) para productos futuros
 created: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-30
 type: runbook
 tags: [runbook, pipeline, automatizacion, producto]
 status: active
@@ -106,9 +106,13 @@ Todo vive en una carpeta de trabajo bajo `/root/`; en el caso 27 fue
 `/root/nanoglass-shotlist/`.
 
 ### Paso 0 — Confirmar antes de generar
-En **una sola** llamada de `clarify`: idioma de la voz, duración (o "igual que las
-referencias"), si el material es nuevo o reutilizado, y formato del storyboard.
-Preguntarlo antes evita rehacer el entregable completo.
+El idioma predeterminado de la voz y del guion de cualquier video es **japonés**;
+no se pregunta ni se infiere de la referencia. Solo usa otro idioma si Arturo lo
+pide explícitamente. Si pide que se use wizard, aclara ahí únicamente lo que siga
+sin especificar; consulta [[ttchop-video-paths]] para la regla de preguntas.
+Decide las demás opciones con tu recomendación, salvo que Arturo solicite
+explícitamente definir duración (o «igual que las referencias»), uso de material
+nuevo/reutilizado o formato del storyboard.
 
 ### Paso 0b — Inventario de props: solo lo que existe
 **Regla dura, aprendida en el caso `nanoglass-plan27`:** no se inventan props. El plan
@@ -206,7 +210,9 @@ Y donde la imagen no coincide con la acción, se marca un **aviso rojo** en la t
 (`MISMATCH` en el builder): "en el rodaje manda la acción, no la imagen".
 
 ### Paso 7 — Animatic (cuando Arturo quiere "confirmar si entiende")
-MP4 con las imágenes en el orden del shot list, el guion en español y voz TTS.
+MP4 con las imágenes en el orden del shot list, el guion y la voz en japonés por
+defecto. Se puede usar español u otro idioma si Arturo lo pide expresamente; la
+traducción al español para revisión no cambia el idioma de la voz final.
 Receta, cadena de filtros y pitfalls: skill `ttchop-shotlist-storyboard`,
 `references/animatic-desde-imagenes.md`. Se entrega como archivo por Telegram (no como
 página) y se dice la duración real y qué líneas se tocaron.
