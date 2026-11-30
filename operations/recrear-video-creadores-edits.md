@@ -380,6 +380,18 @@ versionado.
 - Fuente CJK disponible en vps-tools: `Noto Sans CJK JP`
   (`/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc`).
 
+### Fotos superpuestas: sincronizar con la voz final
+
+Al recrear en otro idioma, usa los tiempos de la referencia como punto de partida,
+no como tiempos definitivos. Si cambia el fraseo, alinea cada foto con la frase
+o gesto correspondiente del montaje final. En `22_shavers` el escalado de la
+referencia a 1.25× dejó tarde las dos primeras fotos: las entradas aprobadas
+fueron **1.10, 2.73 y 5.43 s**. Para un montaje a FPS constante, fija la ventana
+con `enable='between(n,inicio,fin)'`, usando índices de cuadro desde cero e
+inclusivos. Comprueba el cuadro anterior, primero, último y posterior a cada
+ventana; si solo cambia el overlay, copia y compara el hash de la pista de audio.
+Véase `references/photo-overlays.md` del skill `ttchop-content-ops`.
+
 ## 8. Hacer una VARIACIÓN de un video ya entregado
 
 Un caso entregado se puede volver a editar (mismo material propio, guion/voz/edición nuevos) porque
