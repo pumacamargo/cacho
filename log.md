@@ -1394,3 +1394,8 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 - Rehechas y republicadas las listas HTML con el nombre nuevo; **borradas** las carpetas viejas del hosting (11+9+7 archivos) y del NAS (10+8+6 archivos), con verificación: **nuevas HTTP 200, viejas HTTP 404**.
 - Herramientas nuevas en el toolkit: **`_rm_remote.py`** (borrado recursivo por FTPS, restringido a `uploads/vps2`) y **`_rm_nas.py`** (borrado recursivo por SMB, restringido a `Tiktok/hamaca/edits/`), ambas con lectura de vuelta.
 - Copia en el NAS con readback OK: 10, 8 y 6 archivos por caso. Dashboard regenerado.
+
+## [2026-12-01] deliver | C21 · «8 frases para recordar antes de competir»
+- Carrusel para Hamaca Azul basado en `Motto_photos (5).zip`: **10 PNG de 1080×1440** — portada, ocho frases propias en japonés vertical sin atribuciones a terceros y cierre de guardado en lugar del anuncio de Motto.
+- Arturo pidió un retrato distinto del usado antes. Se generó un nuevo retrato editorial en blanco y negro de un señor japonés ficticio con **Seedream v4 (5 créditos en total)**. La portada aprobada en Telegram (**6722**) se conservó sin cambios; las diez láminas usan el mismo retrato y recorte.
+- Entrega verificada por SHA-256 en Telegram (**6725–6734**), con título, descripción y hashtags. Archivos y manifiestos locales: `/root/desmenuzados-carrusel/C21_motto-competencia/`. Método: [[desmenuzado-carrusel]]. **Sin publicación en TikTok.**
