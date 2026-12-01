@@ -1376,3 +1376,15 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 - **A — `prod_hli50yi`:** el 30 de noviembre se entregó la versión japonesa completa con overlays y portada, posterior a la aprobación del ajuste de fotos anotada arriba. Archivo en `media/` del perfil `ttchop_robot`: `shavers22_productA_ja_pumavoice_1p25x_complete.mp4` (**24.681 s · 1080×1920 · 739 cuadros**).
 - **B — `prod_c6ftp5t`:** el 30 de noviembre se entregó la edición japonesa y se corrigió la toma 4 (**6.83–10.40 s**) para mostrar de cerca la cuchilla de la maquinilla manual y el gesto de señalarla. Se conservaron la voz, los demás overlays y la portada. Archivo final en `media/`: `shavers22_productB_ja_shot4_fix_chat.mp4` (**22.467 s · 1080×1920 · 674 cuadros**).
 - Son dos videos distintos de `22_shavers`. El **1 de diciembre** se entregó el **producto C de `23_shavers`**, registrado en la entrada anterior y documentado en [[recrear-video-creadores-edits]] §7. No se publicó ninguno en TikTok.
+
+## [2026-12-01] create | Desmenuzado de 3 videos nuevos (creador MX con máscara) — casos 23, 24 y 25
+- Arturo mandó **3 videos** del mismo creador mexicano (presentador con **máscara de Spiderman**, cortina gris, captions quemados de **una palabra a la vez** y **B-roll insertado** en el hook). Todos 576×1024 · 30 fps · audio **español**:
+  - **`23_gomitas_mx`** (25.68 s) — gomitas de melatonina para dormir.
+  - **`24_creatine-coffee_mx`** (32.51 s) — café con creatina (30 sobres).
+  - **`25_gel-ducha_mx`** (26.80 s) — gel perfumado para la ducha (gancho de **falso regaño**).
+- **Método**: transcripción con **faster-whisper small** (auto-idioma; salió español con 0.997) **en vps-tools**, porque el video ya estaba local. Cortes candidatos con `analyze_ref_shots.py` a **umbral 0.10**: con el 0.27 de la receta solo salían 3 cortes en v1/v2 y **ninguno** en v3 — el fondo fijo hace que el detector de escena no vea los saltos. Verificado con una medición extra de diferencia de píxeles a 10 fps.
+- **Cortes falsos**: 0.03 s en 23 y 24 (fusionados por el toolkit); quedaron 9, 7 y 5 tomas. Los tramos de **0.27 s** son **transiciones cortas**, no tomas.
+- **Publicado** (lectura de vuelta + SHA-256 + HTTP 200 verificado): `creators-research/23_gomitas_mx/`, `24_creatine-coffee_mx/` y `25_gel-ducha_mx/` (HTML + `index.html` + GIFs en `shots/`). Dashboard regenerado (10 desmenuzados).
+- **Copia al NAS** en `Tiktok/hamaca/edits/<caso>/input/` (HTML + GIFs), verificada por readback.
+- **Ojo (aviso a Arturo)**: el NAS ya tiene **`23_shavers` y `24_shavers`**, así que mis números **23/24 se solapan** con esa familia (los nombres no chocan, el número sí). Pendiente que él decida si se renumeran.
+- Fichas `breakdown_es.md` en cada carpeta del caso (script por línea, recordings, editing, captions con tiempos aproximados a 1 fps y límites). Sin recreación todavía.
