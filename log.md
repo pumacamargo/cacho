@@ -1367,3 +1367,7 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 - **7 fondos nuevos** con `seedream-v4` = **35 créditos** (portada + 6 b-roll, con `no people, no faces` en los 6). Esta vez **ninguna rotación y ningún texto quemado** (se revisó con visión).
 - Decisiones: portada **en color** (no en B/N como el molde) para que pegue con el b-roll; el **cierre reutiliza el retrato del señor mayor** (bookend).
 - Salida en `final_v2/01..08.png`; la v1 con los retratos queda **intacta** en `final/`. Manifiesto `ai/manifest_v2.json`, generador `ai/gen_backgrounds_v2.py`; el renderizador ahora acepta **`--ai`** y **`--out`** para no pisar entregas. Entregado por Telegram. Sin publicar.
+
+## [2026-12-01] docs | Una edición, varios productos — `23_shavers` C
+- Incorporada la checklist a [[recrear-video-creadores-edits]] §7: inventario A/B/C, guion de revisión vs. voz japonesa, aprobación de audio, gancho sin texto en las fotos, clip de reseñas como único overlay y verificación del último cuadro del MP4 entregado.
+- Caso de referencia `prod_5k79pno`: **43 s · 1080×1920 · 1290 cuadros**, PumaVoice01 en japonés a **1.25×**. Video final **6654** y PNG del último cuadro **6657** verificados en Telegram; sin publicación en TikTok ni nueva escritura al NAS. El manifiesto de versión vigente no sustituye el timeline del primer render.
