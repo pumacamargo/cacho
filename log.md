@@ -1371,3 +1371,8 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 ## [2026-12-01] docs | Una edición, varios productos — `23_shavers` C
 - Incorporada la checklist a [[recrear-video-creadores-edits]] §7: inventario A/B/C, guion de revisión vs. voz japonesa, aprobación de audio, gancho sin texto en las fotos, clip de reseñas como único overlay y verificación del último cuadro del MP4 entregado.
 - Caso de referencia `prod_5k79pno`: **43 s · 1080×1920 · 1290 cuadros**, PumaVoice01 en japonés a **1.25×**. Video final **6654** y PNG del último cuadro **6657** verificados en Telegram; sin publicación en TikTok ni nueva escritura al NAS. El manifiesto de versión vigente no sustituye el timeline del primer render.
+
+## [2026-12-01] record | Entregas del 30 de noviembre — `22_shavers` A y B
+- **A — `prod_hli50yi`:** el 30 de noviembre se entregó la versión japonesa completa con overlays y portada, posterior a la aprobación del ajuste de fotos anotada arriba. Archivo en `media/` del perfil `ttchop_robot`: `shavers22_productA_ja_pumavoice_1p25x_complete.mp4` (**24.681 s · 1080×1920 · 739 cuadros**).
+- **B — `prod_c6ftp5t`:** el 30 de noviembre se entregó la edición japonesa y se corrigió la toma 4 (**6.83–10.40 s**) para mostrar de cerca la cuchilla de la maquinilla manual y el gesto de señalarla. Se conservaron la voz, los demás overlays y la portada. Archivo final en `media/`: `shavers22_productB_ja_shot4_fix_chat.mp4` (**22.467 s · 1080×1920 · 674 cuadros**).
+- Son dos videos distintos de `22_shavers`. El **1 de diciembre** se entregó el **producto C de `23_shavers`**, registrado en la entrada anterior y documentado en [[recrear-video-creadores-edits]] §7. No se publicó ninguno en TikTok.
