@@ -1377,14 +1377,20 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 - **B — `prod_c6ftp5t`:** el 30 de noviembre se entregó la edición japonesa y se corrigió la toma 4 (**6.83–10.40 s**) para mostrar de cerca la cuchilla de la maquinilla manual y el gesto de señalarla. Se conservaron la voz, los demás overlays y la portada. Archivo final en `media/`: `shavers22_productB_ja_shot4_fix_chat.mp4` (**22.467 s · 1080×1920 · 674 cuadros**).
 - Son dos videos distintos de `22_shavers`. El **1 de diciembre** se entregó el **producto C de `23_shavers`**, registrado en la entrada anterior y documentado en [[recrear-video-creadores-edits]] §7. No se publicó ninguno en TikTok.
 
-## [2026-12-01] create | Desmenuzado de 3 videos nuevos (creador MX con máscara) — casos 23, 24 y 25
+## [2026-12-01] create | Desmenuzado de 3 videos nuevos (creador MX con máscara) — casos 26, 27 y 28
 - Arturo mandó **3 videos** del mismo creador mexicano (presentador con **máscara de Spiderman**, cortina gris, captions quemados de **una palabra a la vez** y **B-roll insertado** en el hook). Todos 576×1024 · 30 fps · audio **español**:
-  - **`23_gomitas_mx`** (25.68 s) — gomitas de melatonina para dormir.
-  - **`24_creatine-coffee_mx`** (32.51 s) — café con creatina (30 sobres).
-  - **`25_gel-ducha_mx`** (26.80 s) — gel perfumado para la ducha (gancho de **falso regaño**).
+  - **`26_gomitas_mx`** (25.68 s) — gomitas de melatonina para dormir.
+  - **`27_creatine-coffee_mx`** (32.51 s) — café con creatina (30 sobres).
+  - **`28_gel-ducha_mx`** (26.80 s) — gel perfumado para la ducha (gancho de **falso regaño**).
 - **Método**: transcripción con **faster-whisper small** (auto-idioma; salió español con 0.997) **en vps-tools**, porque el video ya estaba local. Cortes candidatos con `analyze_ref_shots.py` a **umbral 0.10**: con el 0.27 de la receta solo salían 3 cortes en v1/v2 y **ninguno** en v3 — el fondo fijo hace que el detector de escena no vea los saltos. Verificado con una medición extra de diferencia de píxeles a 10 fps.
 - **Cortes falsos**: 0.03 s en 23 y 24 (fusionados por el toolkit); quedaron 9, 7 y 5 tomas. Los tramos de **0.27 s** son **transiciones cortas**, no tomas.
 - **Publicado** (lectura de vuelta + SHA-256 + HTTP 200 verificado): `creators-research/23_gomitas_mx/`, `24_creatine-coffee_mx/` y `25_gel-ducha_mx/` (HTML + `index.html` + GIFs en `shots/`). Dashboard regenerado (10 desmenuzados).
 - **Copia al NAS** en `Tiktok/hamaca/edits/<caso>/input/` (HTML + GIFs), verificada por readback.
-- **Ojo (aviso a Arturo)**: el NAS ya tiene **`23_shavers` y `24_shavers`**, así que mis números **23/24 se solapan** con esa familia (los nombres no chocan, el número sí). Pendiente que él decida si se renumeran.
+- **Numeración corregida**: el NAS ya tenía `23_shavers` y `24_shavers`, así que los casos se renumeraron a **26/27/28** (los siguientes libres). Se publicaron las páginas nuevas, se borraron las carpetas viejas (23/24/25) del hosting **y** del NAS, y se verificó: las nuevas dan HTTP 200, las viejas HTTP 404.
 - Fichas `breakdown_es.md` en cada carpeta del caso (script por línea, recordings, editing, captions con tiempos aproximados a 1 fps y límites). Sin recreación todavía.
+
+## [2026-12-01] close | Casos 26/27/28 cerrados: numeración corregida y entrega verificada
+- **Renumerados** de 23/24/25 a **26/27/28** para no solaparse con `23_shavers`/`24_shavers` del NAS.
+- Rehechas y republicadas las listas HTML con el nombre nuevo; **borradas** las carpetas viejas del hosting (11+9+7 archivos) y del NAS (10+8+6 archivos), con verificación: **nuevas HTTP 200, viejas HTTP 404**.
+- Herramientas nuevas en el toolkit: **`_rm_remote.py`** (borrado recursivo por FTPS, restringido a `uploads/vps2`) y **`_rm_nas.py`** (borrado recursivo por SMB, restringido a `Tiktok/hamaca/edits/`), ambas con lectura de vuelta.
+- Copia en el NAS con readback OK: 10, 8 y 6 archivos por caso. Dashboard regenerado.
