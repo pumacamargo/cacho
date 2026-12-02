@@ -9,6 +9,9 @@ confidence: high
 related: [kalodata-acceso, keywords-tiktok-shop-jp-hamaca-shop]
 ---
 
+> **Antes de tocar Kalodata, lee [[kalodata-acceso]]** — ahí están las reglas (no cerrar la ventana
+> de Chromium, no leer ni teclear contraseñas) y los caminos ya descartados que no hay que repetir.
+
 # Kalodata — paneles de Product y Creator
 
 Parámetros leídos **en vivo** de la interfaz (no de memoria), con sesión activa en el Chromium del Pi.

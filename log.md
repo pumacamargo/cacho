@@ -1454,3 +1454,8 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 - Tercera sección documentada: **Video & Ad** (`/video`). Filtros: Dates, Category, Revenue Filters (Revenue, Revenue Trend), **Ads Filters** (Ad View Ratio, Ad Spend, Ad ROAS) y **Advanced** (Is AI video, Views, Creator Followers, Duration, Creator Debut Time, Publish Date).
 - Columnas: Video Content, Creator Info, Revenue, Product, Item Sold, Revenue Trend, Views, Views Trend, GPM, Ad CPA, Ad View Ratio, Action. Arriba: buscador por hashtag/keyword/frase.
 - Dato clave para afiliado: **GPM** (rentabilidad del video) y la columna **Product**, que enlaza cada video con el producto que vende.
+
+## [2026-12-02] docs | Runbook de Kalodata reescrito para otros agentes
+- Arturo pidió documentarlo "por si hay otro agente necio". Se reescribió [[kalodata-acceso]] con un bloque de aviso arriba: **el navegador del VPS está descartado y no hay que reintentarlo** (las tres vías probadas y por qué fallan: Cloudflare detecta la automatización, no solo la IP).
+- Añadido: rutina copiable de 3 pasos, las **reglas que no se negocian** (no cerrar la ventana de Chromium — ahí vive la sesión; el agente nunca lee ni teclea contraseñas, con el patrón correcto si algún día se automatiza), **cómo saber si hay sesión** (la portada miente: el indicador real es `/product`), tabla de **si algo falla → causa → arreglo**, y el apartado de VNC (wayvnc usa RSA-AES, TightVNC no lo soporta).
+- [[kalodata-paneles]] ahora apunta al runbook al inicio.
