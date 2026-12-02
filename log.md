@@ -1425,3 +1425,7 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 - **Hallazgo**: los números grandes son de **contenido**, no de producto (掃除 2.77M «viral home cleaning video ideas», 便利グッズ 771K «家事がラクになる便利グッズ活用», 美容 1.29M «おうちでできる美容ケア方法»). Regla resultante: **el video se hace para el término de contenido y la oferta se titula con el término de Shop**.
 - Entregado como **página HTML publicada** por FTPS en https://lemonsushi.com/uploads/vps2/tiktok-shop-keywords/ (HTTP 200, SHA verificado) **con traducción al español término por término**, y copiada al NAS en `Tiktok/hamaca/creators_research/`.
 - Escritos [[keywords-tiktok-shop-jp-hamaca-shop]] (cruce + glosario) y los crudos en `raw/tiktok-shop-jp-keywords-hamaca-shop-2026-12-02.md` y `raw/creator-search-insights-hamaca-shop-volumenes-2026-12-02.md`.
+
+## [2026-12-02] docs | Referencia original y cambios mínimos de guion
+- En [[recrear-video-creadores-edits]] se precisó que el guion se conserva línea por línea; solo se ajustan las palabras imprescindibles cuando cambia una función del producto. Antes de recrear, se localiza o recupera el MP4 del desmenuzado y se verifica su copia en `input/` del NAS.
+- Original del caso 23 recuperado desde el insumo del desmenuzado: `P:\Tiktok\hamaca\edits\23_shavers\input\video_07d268451356.mp4`, 42.004 s, 2 085 836 bytes. Lectura desde el NAS con SHA-256 `1351672c5248144427000e59bda64aaade452aedf6033532780b8407a704015c`, idéntico al insumo. No se modificó el montaje.

@@ -1,7 +1,7 @@
 ---
 title: Recrear un video de creador (tiktok/hamaca/edits)
 created: 2026-11-01
-updated: 2026-11-30
+updated: 2026-12-02
 type: runbook
 tags: [runbook, almacen, red, tailscale, pipeline]
 status: active
@@ -29,6 +29,7 @@ Caso verificado de punta a punta: `01_squishy01` (2026-11-01). Ver también
 - `input/` — el video de referencia (p. ej. `snaptik_<id>_v3.mp4`) **y** los entregables del
   análisis (transcript + desgloses), más la lista de shots (`<NN_nombre>_shots.html` + `shots/` con
   los GIFs) cuando se preparó la grabación.
+- **Original del desmenuzado:** antes de recrear, busca el MP4 exacto en `input/`, fuera de `recordings/`. Si falta, recupéralo desde el insumo del desmenuzado (workspace/manifiesto o adjunto original), no desde GIFs ni desde un montaje. Copia el MP4 sin transcodificar ni sobrescribir, y verifica tamaño y SHA-256 por lectura de vuelta desde el NAS. No confundir este respaldo de la referencia con subir los montajes finales.
 - `assets/audio/` — los audios generados (TTS), por línea y unidos.
 - `assets/video/` — el material propio (clips grabados por Arturo).
 - Raíz de la carpeta — el montaje final (`<NN_nombre>_edit*.mp4`), la portada
@@ -395,7 +396,7 @@ Véase `references/photo-overlays.md` del skill `ttchop-content-ops`.
 ### Checklist: una edición, varios productos (A/B/C)
 
 1. **Fija caso, letra, referencia y ficha.** Inventaría `input/recordings` del NAS en solo lectura y cruza número + sufijo con el shotlist. Una toma de otra letra solo se reutiliza si, al verla, confirma la acción común y no muestra otro producto. Si la copia paralela falla con `SMB credits ... available`, verifica las copias completas y reintenta solo el archivo faltante en serie, comprobando tamaño y decodificación.
-2. **Guion → voz → montaje.** Conserva gancho, orden y cierre; adapta solo lo que no sostengan la ficha y las tomas reales. Entrega el texto de revisión primero. Aprobar ese texto en español no cambia el idioma del audio: el máster sale en japonés salvo petición explícita. Genera una toma continua con la voz acordada; si Arturo pide `1.25×`, aplica `atempo=1.25` a esa toma sin volver a sintetizar ni cambiar el tono. Manda el audio y espera el OK antes de montar. Ancla cortes y rótulos al audio aprobado y a los gestos reales.
+2. **Guion → voz → montaje.** Transcribe y coteja el MP4 original. Conserva el guion línea por línea: gancho, frases, orden y cierre. Cambia únicamente las palabras imprescindibles cuando una función del producto sea distinta y la ficha y las tomas respalden el cambio. No parafrasees por estilo, no reescribas bloques completos ni uses el guion de otra variante como original. Si una afirmación no se puede sostener, márcala y consulta antes de modificarla. Entrega original y adaptación en español, línea por línea, con los cambios puntuales señalados; al traducir conserva el sentido y el orden sin sumar ideas. El máster sale en japonés salvo petición explícita. Genera una toma continua con la voz acordada; si Arturo pide `1.25×`, aplica `atempo=1.25` a esa toma sin volver a sintetizar ni cambiar el tono. Manda el audio y espera el OK antes de montar. Ancla cortes y rótulos al audio aprobado y a los gestos reales.
 3. **Gancho de comparación.** Si la referencia es fotográfica, usa fotos fotorrealistas distintas por evento, no dibujos. En este formato Arturo pidió insertos grandes, más abajo, con vello bien visible y **sin texto sobre las imágenes**. Conserva los subtítulos de narración separados y no presentes las ilustraciones como resultados reales del producto. Verifica cara, dedos y rótulos a resolución final; reutiliza las fotos para cambios de tamaño, posición o texto, sin regenerar.
 4. **Reseñas.** Cuando Arturo entrega el clip, úsalo como **único overlay** de ese bloque: no añadas otra tarjeta. Conserva el scroll sin audio de la captura, recorta la interfaz innecesaria y sincroniza con la mención de la ficha. Ajusta tamaño y posición mirando el plano real; revisa entrada, salida y avance del scroll. Con FFmpeg, normaliza PTS y, si un desplazamiento de PTS deja el inserto sin cubrir el intervalo, alinea con `tpad` y habilita por ventana.
 5. **Parche y entrega.** Parte del montaje limpio, recompón solo el tramo afectado y, si sus fronteras coinciden con keyframes, concatena el resto por copia. Verifica conteo de cuadros, hashes decodificados fuera del parche y paquetes de audio (PTS/DTS, duración y hash). Extrae el último cuadro del **MP4 que realmente se envía** y adjúntalo también como PNG; no alargues la portada de un solo cuadro. Conserva máster y manifiesto de versión vigente con fuentes, coordenadas, ventanas, hashes y mensajes de Telegram. El recibo de `sendVideo` no demuestra coincidencia de bytes: si `getFile` rechaza el tamaño, distingue ese límite de un fallo de envío. Cuando el archivo permita lectura de vuelta, coteja SHA-256. Entrega manual por Telegram; no subas el video al NAS ni publiques en TikTok.
