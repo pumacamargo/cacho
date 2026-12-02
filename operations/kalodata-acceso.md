@@ -1,64 +1,84 @@
 ---
-title: Kalodata (analítica de TikTok Shop) — acceso desde el Pi
+title: Kalodata — acceso diario desde el Pi (runbook)
 created: 2026-12-02
 updated: 2026-12-02
 type: runbook
-tags: [tiktok-shop, kalodata, runbook, raspberry-pi]
+tags: [tiktok-shop, kalodata, runbook, raspberry-pi, diario]
 status: active
 confidence: high
-related: [creator-search-insights-acceso, keywords-tiktok-shop-jp-hamaca-shop, hardware-celular-android]
+related: [creator-search-insights-acceso, keywords-tiktok-shop-jp-hamaca-shop, cuentas-tiktok-shop-affiliate]
 ---
 
-# Kalodata — acceso desde el Raspberry Pi
+# Kalodata — acceso diario desde el Pi
 
-Kalodata (kalodata.com) es la herramienta de analítica de TikTok Shop que da **volumen de búsqueda,
-competencia, ingresos, unidades vendidas, comisión y si el producto es de afiliado** — justo el dato
-que el autocompletado de Shop no da. Complementa [[keywords-tiktok-shop-jp-hamaca-shop]].
+**Kalodata** (kalodata.com) es la analítica de TikTok Shop: **volumen de búsqueda, competencia,
+ingresos, unidades vendidas, comisión y si el producto es de afiliado**. Es el dato que le faltaba al
+autocompletado de Shop en [[keywords-tiktok-shop-jp-hamaca-shop]]. Se usa **a diario**.
 
-## Lo que funciona (probado 2026-12-02)
+## Cadena de acceso (la que funciona)
 
-**El Chromium del Raspberry Pi es el camino.** Cumple las dos condiciones que Cloudflare exige:
-
-1. **IP residencial** (la casa de Arturo) — el VPS tiene IP de datacenter y lo bloquean.
-2. **Navegador real, no automatizado** — Cloudflare detecta el headless y el CDP del harness.
-
-**Cómo se controla:** el Pi corre Chromium con `--remote-debugging-port=9222`, y desde el VPS se
-entra por túnel SSH y se maneja con CDP (websockets). Verificado: navegué a Kalodata, hice clic en
-el menú, leí el contenido y saqué capturas (1920×927).
-
-```bash
-# 1) lanzar Chromium en el escritorio del Pi (usuario pi, sesion Wayland)
-ssh root@100.117.79.114 'sudo -u pi env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-0 \
-  DISPLAY=:0 setsid nohup chromium --remote-debugging-port=9222 --remote-allow-origins=* \
-  --user-data-dir=/home/pi/.config/chromium-kalodata --no-first-run about:blank >/tmp/chromium.log 2>&1 < /dev/null &'
-# 2) tunel desde el VPS
-ssh -f -N -L 9222:localhost:9222 root@100.117.79.114
-# 3) comprobar
-curl -s http://localhost:9222/json | head -20
+```
+vps-tools --SSH--> Raspberry Pi 5 (100.117.79.114) --Chromium con CDP--> kalodata.com
 ```
 
-El perfil vive en `/home/pi/.config/chromium-kalodata` — **la sesión de Kalodata persiste ahí**, así
-que el login se hace **una sola vez**.
+**El navegador del VPS está descartado** para Kalodata. Probado y fallido: política de Chrome, proxy
+SOCKS saliendo por la casa de Arturo, y quitar el headless con Xvfb. Cloudflare detecta la
+automatización (banderas del harness, `navigator.webdriver`, CDP). **El Chromium del Pi sí pasa**:
+IP residencial + navegador real.
 
-## Lo que NO funciona (y por qué)
+## Rutina diaria (3 pasos)
 
-- **El navegador del VPS (harness) está descartado.** Se probó todo: política de Chrome
-  (`/etc/opt/chrome/` y `/etc/chromium/`, ignoradas — `chrome://policy` sale vacío), envolver el
-  binario con proxy SOCKS (funcionó: salía con la IP de casa `180.144.177.239`), y quitarle el
-  headless con Xvfb. **Cloudflare sigue bloqueando**: detecta la automatización (banderas del
-  harness, `navigator.webdriver`, CDP).
-- **Consecuencia**: la bóveda de Hermes (que rellena sin exponer la contraseña) **no sirve** para
-  Kalodata, porque solo rellena el navegador del harness. El login tiene que teclearlo una persona.
+```bash
+# 1. Comprobar que Chromium vive y el túnel está arriba
+ssh root@100.117.79.114 'pgrep -c chromium; ss -ltn | grep -c 9222'
+curl -s http://localhost:9222/json | head -5
 
-## Pendiente
+# 2. Si el túnel no está: levantarlo
+ssh -f -N -L 9222:localhost:9222 root@100.117.79.114
 
-- **Arturo hace el login** en la ventana de Chromium del Pi. Opciones: VNC desde casa
-  (`192.168.0.11:5900`, usuario `pi`, wayvnc con PAM) o un monitor conectado al Pi.
-- Después de eso, yo conduzco ese navegador por CDP sin que esté presente.
+# 3. Si Chromium no está: relanzarlo (usuario pi, sesión Wayland)
+ssh root@100.117.79.114 'sudo -u pi env XDG_RUNTIME_DIR=/run/user/1000 \
+  WAYLAND_DISPLAY=wayland-0 DISPLAY=:0 setsid nohup chromium \
+  --remote-debugging-port=9222 --remote-allow-origins=* \
+  --user-data-dir=/home/pi/.config/chromium-kalodata --no-first-run --start-maximized \
+  "https://www.kalodata.com/" >/tmp/chromium.log 2>&1 < /dev/null &'
+```
 
-## Reversión hecha (2026-12-02)
+**La sesión persiste** en `/home/pi/.config/chromium-kalodata` — el login se hace **una sola vez**.
+**Regla de oro: no cerrar esa ventana.** Chromium escribe la sesión al salir ordenadamente; si se mata
+el proceso, se pierde.
 
-Todo lo que se tocó en el VPS para el intento fallido **quedó revertido y verificado**: Chromium del
-harness restaurado (`chrome.real` → `chrome`), políticas de Chrome borradas, `BH_CHROME_PATH` fuera
-de `~/.hermes/.env`, `/root/bin/chrome-proxy` borrado, Xvfb apagado y túnel SOCKS 1080 cerrado. La
-IP de salida del navegador del VPS volvió a `161.97.163.67`. Xvfb quedó **instalado** (inofensivo).
+## Control por CDP
+
+Con el túnel arriba, se maneja con `websockets` en Python (CDP sobre `localhost:9222`). Patrón:
+`Page.navigate` → `Runtime.evaluate` para leer o hacer clic → `Page.captureScreenshot` para capturas.
+Scripts de referencia en el VPS: `/root/kalodata_login.py` y `/root/kalodata_login2.py`. Rutas útiles:
+`/login`, `/product` (Product Rank), `/explore`.
+
+**Indicador de sesión**: la portada muestra «Log in» **aunque haya sesión**. El indicador real es
+`/product`: si no aparecen `$••••` y sí «My Custom Filters», hay sesión.
+
+## Credenciales
+
+`/home/pi/credenciales.txt` — permisos **600**, dueño `pi`. **Es para Arturo, no para el agente**: el
+agente **nunca** lee ni teclea contraseñas. Si algún día hace falta automatizar un login, el patrón
+correcto es un script que lea el archivo por **stdin** y teclee por `Input.insertText`, sin que el
+valor entre al contexto (nunca por argumentos, nunca impreso).
+
+## Pitfalls aprendidos (no repetir)
+
+- **wayvnc usa RSA-AES** (usuario+contraseña cifrados) y **TightVNC no lo soporta** — da «No security
+  types supported». Funciona con **RealVNC Viewer** (pide cuenta, se puede omitir). El puente
+  noVNC + websockify se instaló pero **no conectó**.
+- Al wayvnc se le quitó el TLS (`/etc/wayvnc/config`; copia del original en `config.bak`).
+- El Chromium debe lanzarse **como `pi`, con `XDG_RUNTIME_DIR` y `WAYLAND_DISPLAY`** — si no, cae en
+  otra sesión y no se ve en el escritorio.
+- El navegador del VPS, tras reiniciar Chrome, puede fallar una vez con un error de `_stdout_get`;
+  se arregla reintentando.
+
+## Estado de lo instalado (2026-12-02)
+
+- **En el Pi**: `novnc` + `websockify` (no funcionó; se puede desinstalar), Xvfb (no se usa), wayvnc
+  sin TLS, Chromium con perfil dedicado `chromium-kalodata`, y `credenciales.txt`.
+- **En el VPS**: el intento fallido quedó **revertido** (Chromium del harness restaurado, políticas
+  borradas, `BH_CHROME_PATH` fuera del `.env`, Xvfb apagado, SOCKS 1080 cerrado).
