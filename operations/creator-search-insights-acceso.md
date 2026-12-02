@@ -1,0 +1,101 @@
+---
+title: Acceso a Creator Search Insights (TikTok en el celular)
+created: 2026-12-02
+updated: 2026-12-02
+type: runbook
+tags: [tiktok, celular, adb, research, runbook]
+status: active
+confidence: high
+related: [hardware-celular-android, chromecast-gtv-debloat, nicho-cabello-tiktok, nicho-totocha]
+---
+
+# Acceso a Creator Search Insights (TikTok en el celular)
+
+Runbook para **abrir Creator Search Insights en el teléfono de Arturo** y para cualquier
+otra cosa que haya que hacer en TikTok desde aquí (capturas, listas de temas, navegar).
+Arturo lo pide seguido: **seguir esta ruta, no improvisar**.
+
+## Cadena de acceso (de este VPS al teléfono)
+
+```
+vps-tools  --SSH/Tailscale-->  Pi 5 (pi5puma01, 100.117.79.114)  --USB-->  celular Samsung SC-53F
+```
+
+- **Al Pi se entra por Tailscale**, no por su IP de la red local: **cambia con cada
+  reinicio** (el 2026-12-02 amaneció en `192.168.0.11`, antes era `.15`). Usar siempre
+  `ssh root@100.117.79.114`.
+- El teléfono va **conectado por cable USB al Pi**. Serial de adb: **`RFGL42NBSHB`**
+  (modelo `SC-53F`, un Galaxy japonés).
+- Comprobar que está listo:
+  ```bash
+  ssh root@100.117.79.114 'lsusb | grep -i samsung; adb devices'
+  # debe salir:  RFGL42NBSHB   device
+  ```
+- **Requisitos en el teléfono**: cable **de datos** (uno de solo carga no aparece ni en
+  `lsusb`), **Depuración por USB** activada, y **desbloqueado** (el PIN no se maneja desde
+  aquí; con el teléfono bloqueado solo se captura la pantalla de bloqueo).
+
+## Ruta dentro de TikTok (la oficial, verificada en la ayuda de TikTok)
+
+1. En el feed, tocar la **lupa de búsqueda** (arriba a la derecha).
+2. Escribir **`Creator Search Insights`** y **enviar** la búsqueda.
+3. En los resultados sale una **tarjeta con un botón rosa «View»** → **ese botón la abre**.
+   - Alternativa: **☰ (menú del perfil) → TikTok Studio → Creation inspirations →
+     Recommended → Searched for**.
+   - Japón está en la lista de países donde la herramienta funciona.
+
+## Comandos (pantalla de 720×1600)
+
+```bash
+D=RFGL42NBSHB
+# capturar y traer la pantalla
+adb -s $D exec-out screencap -p > /tmp/pantalla.png
+
+# LEER la interfaz y sacar las coordenadas de un botón por su texto (siempre preferible a adivinar)
+adb -s $D shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+adb -s $D shell cat /sdcard/ui.xml | tr '>' '\n' | grep -i "not now" | \
+  grep -oE 'bounds="\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]"'
+#   con esos bounds: tocar el centro
+adb -s $D shell input tap <cx> <cy>
+
+# escribir en un campo (los espacios van como %s) y enviar
+adb -s $D shell input text "Creator%sSearch%sInsights"
+adb -s $D shell input keyevent 66          # ENTER
+
+# abrir la app
+adb -s $D shell monkey -p com.zhiliaoapp.musically -c android.intent.category.LAUNCHER 1
+```
+
+Coordenadas usadas el 2026-12-02 (sirven de referencia; **verificar con captura**, la
+interfaz se mueve): lupa de búsqueda `(650,120)` · botón **View** de la tarjeta `(630,370)`
+· chip **Content gap** `(320,670)` · pestaña **Profile** `(650,1490)` · pestaña **Home**
+`(75,1490)`.
+
+## Pitfalls (costaron tiempo)
+
+- **La herramienta NO se expone a `uiautomator`.** Creator Search Insights se sirve en una
+  **vista híbrida** (`com.bytedance.hybrid.spark.page.SparkActivity`): al hacer `dump` salen
+  **cero nodos de texto**. Para esa pantalla: **captura + visión + toque por coordenadas**.
+  (Es la razón de que los datos de esta herramienta se sacaran antes grabando video en vez de
+  automatizándolo.)
+- **El diálogo «Save login for next time?» reaparece** cada vez que se reabre el perfil o la
+  app. Hay que cerrarlo con **«Not now»** (bounds por `uiautomator`) **antes** de navegar:
+  mientras está abierto, el dump solo muestra sus 4 nodos y la pantalla de abajo queda
+  invisible. **No tocar «Save login»**: guardar la sesión es decisión de Arturo.
+- **Un cable de solo carga no aparece ni en `lsusb`.** Si el Pi no ve el teléfono, es el cable
+  o el modo USB, no el software. Poner el teléfono en **«Transferencia de archivos»**.
+- **El teléfono tiene que estar desbloqueado** para navegar; el PIN no se maneja desde aquí.
+- Las herramientas viejas (`tap_text.py`, `tap_install.py`) **vivían en la caché del gateway y
+  se autolimpiaron a las 24 h**. Si se vuelven a necesitar, **guardarlas en el repo**, no en la
+  caché.
+
+## Enlaces de la documentación oficial
+
+- `https://support.tiktok.com/en/using-tiktok/creator-tools/creator-search-insights`
+- `https://www.tiktok.com/creator-academy/article/finding-creator-search-insights`
+  (incluye la ruta por TikTok Studio y la lista de países)
+
+## Relacionado
+
+- [[hardware-celular-android]] — la ficha del teléfono (modelo y cómo se alcanza).
+- [[nicho-cabello-tiktok]] y [[nicho-totocha]] — los research ya extraídos con esta herramienta.
