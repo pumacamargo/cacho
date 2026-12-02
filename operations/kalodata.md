@@ -104,7 +104,7 @@ Vía alternativa (más lenta): `group/video` → detalle → **`View on TikTok`*
 - **Publicar:** `python3 /root/desmenuzados-video/_tools/publish_ftp.py put <local> <destino>` (verifica por lectura de vuelta + SHA-256). Comandos: `list`, `put`, `putmany`. Credenciales en `/root/.config/ftp/ftpAccess.txt`, nunca se imprimen.
 - Regenerar el central después de publicar.
 
-**Cuidado con las rutas de los videos:** la ficha del día vive en la subcarpeta de fecha, así que sus `src` deben ser **`<fecha>/videoN.mp4`**, no relativos a la raíz de la categoría.
+**Cuidado con las rutas de los assets:** la ficha del día se **incrusta** en la página de la categoría, que vive un nivel arriba (`kalodata/`). Por eso **todo** asset (videos, imágenes) debe llevar el prefijo de la fecha en su ruta: `2026-12-02/video1_336.mp4`, `2026-12-02/tabla-2026-12-02.jpg`. Sin el prefijo la ruta resuelve a `kalodata/…` y da 404 — pasó dos veces (videos y luego el screenshot). **Verificar siempre con `curl` la URL final de cada asset publicado, no solo la de la página.**
 
 **Regla de Arturo:** cada día que se suben los videos hay que subir **también el screenshot de la tabla de Kalodata** y embeberlo arriba en la ficha del día (`<fecha>/tabla-<fecha>.jpg`, enlazado para ampliar). El screenshot es la evidencia del reporte.
 
