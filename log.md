@@ -1459,3 +1459,7 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 - Arturo pidió documentarlo "por si hay otro agente necio". Se reescribió [[kalodata-acceso]] con un bloque de aviso arriba: **el navegador del VPS está descartado y no hay que reintentarlo** (las tres vías probadas y por qué fallan: Cloudflare detecta la automatización, no solo la IP).
 - Añadido: rutina copiable de 3 pasos, las **reglas que no se negocian** (no cerrar la ventana de Chromium — ahí vive la sesión; el agente nunca lee ni teclea contraseñas, con el patrón correcto si algún día se automatiza), **cómo saber si hay sesión** (la portada miente: el indicador real es `/product`), tabla de **si algo falla → causa → arreglo**, y el apartado de VNC (wayvnc usa RSA-AES, TightVNC no lo soporta).
 - [[kalodata-paneles]] ahora apunta al runbook al inicio.
+
+## [2026-12-02] docs | Correcciones y preferencias de Arturo, documentadas
+- Arturo pidió documentar "todo con lo que corregí". Se escribió [[correcciones-arturo]] con sus correcciones **literales** agrupadas por tema: idioma (traducción al español obligatoria en todo lo japonés), cuentas (research separado por cuenta y con su nombre), publicación (solo si la pide), créditos (nunca gastar sin un sí), automatización (automatizar de verdad, pero sin que el agente maneje credenciales), método (revisar la doc existente, verificar rutas, no preguntar de más, probar en vivo, documentar para otros agentes) y recomendaciones (dependen de dónde está él).
+- Queda enlazado desde el índice como lectura previa al trabajo.
