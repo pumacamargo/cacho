@@ -11,6 +11,9 @@ related: [creator-search-insights-acceso, cuentas-tiktok-shop-affiliate]
 
 # Keywords de TikTok Shop JP — el cruce que sí sirve
 
+> **Publicado:** https://lemonsushi.com/uploads/vps2/tiktok-shop-keywords/ (con traducción al español
+> término por término; copia en el NAS en `Tiktok/hamaca/creators_research/`).
+>
 > **Cuenta: hamaca shop (afiliado).** Cruce de dos fuentes medidas el 2026-12-02, las dos desde el
 > teléfono (Samsung SC-53F vía Pi 5 + adb):
 > - **Shop autocompletado** (fraseo real de compra) → `raw/tiktok-shop-jp-keywords-hamaca-shop-2026-12-02.md`
@@ -59,6 +62,46 @@ la **oferta** se titula con el **término de Shop** (el fraseo de compra). Ejemp
 iherb ヘアケア **▲404%** · jkダイエット **▲202%** · 細毛 ヘアケア ▲166.7% · 賃貸キッチン ▲110% ·
 家電 便利グッズ ▲100.5% · 畳 掃除 ▲100.2% · 46キッチン ▲100.3% · ミリプログッズ **▲1,000%+** ·
 美容品 ▲85.7% · エコで使いやすい台所グッズ ▲82.8% · 納豆 ダイエット ▲60.7%
+
+## Glosario (el vocabulario que se repite)
+
+Traducir los términos cambia cómo se leen. Este es el vocabulario que aparece una y otra vez:
+
+| Japonés | Español | Por qué importa |
+|---|---|---|
+| 方法 | método | piden el **cómo**, no el producto |
+| 術 | técnica | igual que 方法, muy frecuente |
+| アイデア | ideas | formato lista |
+| 活用 | aprovecharlo / sacarle uso | implica que ya tienen algo y quieren exprimirlo |
+| ルーティン | rutina | formato serie |
+| 時短 | ahorro de tiempo | beneficio explícito |
+| 家事 | labores del hogar | el gran paraguas de 掃除 y 便利グッズ |
+| ラク | fácil / cómodo | «que me quite trabajo» |
+| グッズ | gadgets / artículos | sufijo omnipresente |
+| 用品 | artículos | más formal que グッズ |
+| 収納 | almacenaje | categoría entera |
+| 水切り | escurrir / secar | problema concreto de cocina |
+| 大容量 | gran capacidad | filtro de decisión |
+| 人気 | popular | filtro de decisión |
+| おすすめ | recomendado | filtro de decisión |
+| 公式 | oficial | señal de confianza anti-falsificación |
+| 安い | barato | precio como motivo |
+| おしゃれ | estético / con estilo | motivo estético (cocina) |
+| 毛穴 | poros | el problema nº1 en belleza |
+| 効く / 効くやつ | que sirve / «el que sí funciona» | desconfianza explícita del comprador |
+| 激やせ | adelgazamiento extremo | promesa fuerte |
+| 痩せる / 体重 | adelgazar / peso corporal | resultado buscado |
+| サプリ / 器具 | suplemento / aparato | forma del producto en dieta |
+| 掃除 / 道具 | limpieza / herramienta | categoría y objeto |
+| 賃貸 | rentado | contexto de vida (departamento rentado) |
+| 畳 | tatami | contexto muy japonés |
+| メンズ / 男 | para hombres / hombre | segmento con demanda explícita |
+| 中学生 | estudiante de secundaria | segmento de edad |
+| 仕事 | trabajo | segmento de uso |
+| プレゼント | regalo | intención de compra distinta |
+| ヘアケア | cuidado del cabello | categoría |
+| 美容液 | sérum | producto estrella de belleza |
+| 節約 | ahorro | valor transversal |
 
 ## Límites
 
