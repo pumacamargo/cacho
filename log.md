@@ -1442,3 +1442,10 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 - **Se usa a diario**, así que se reescribió [[kalodata-acceso]] como runbook: la cadena VPS→Pi→Chromium(CDP 9222), la **rutina de 3 pasos** (comprobar, levantar túnel, relanzar Chromium), el perfil `chromium-kalodata` que **conserva la sesión** (regla: no cerrar la ventana), el control por CDP y las rutas (`/login`, `/product`, `/explore`).
 - **Pitfalls documentados**: wayvnc usa RSA-AES y TightVNC no lo soporta (RealVNC sí); el Chromium debe lanzarse como `pi` con el entorno de Wayland; la portada muestra "Log in" aunque haya sesión (el indicador real es `/product`).
 - `credenciales.txt` (600, dueño pi) queda como almacén **para Arturo**, con la nota de que el agente no lee ni teclea contraseñas, y el patrón correcto si algún día se automatiza (leer por stdin, teclear por `Input.insertText`, sin pasar por el contexto).
+
+## [2026-12-02] reference | Paneles de Kalodata (Product y Creator) documentados
+- Primera tarea de uso diario: entrar a **Product** y listar los parámetros. Se hizo por CDP sobre el Chromium del Pi (con sesión activa) y se leyeron **del DOM**, no de capturas.
+- **Product** (`/product`): filtros Dates, Category, Revenue Filters (Revenue, Item Sold, Revenue Source Content/Channel, Revenue Growth Rate) y Advanced (Avg. Unit Price, **Is Affiliate Product**, Creator Number, Creator Conversion Ratio, Launch Date, **Commission Rate**, Product Rating).
+- **Creator** (`/creator`): filtros Dates, Category, Revenue Filters (Revenue, Revenue Source, Revenue Trend) y Advanced (**Account Type**, Followers, Engagement Rate, Avg. Unit Price, **Creator Contact**, MCN Status, Creator Debut Time, Age, Gender, Languages).
+- Para cuenta de afiliado los filtros clave son `Is Affiliate Product`, `Commission Rate` y `Revenue Growth Rate`; `Creator Number` mide saturación.
+- Escrito [[kalodata-paneles]].
