@@ -1,7 +1,7 @@
 ---
 title: Dashboards publicados en el hosting Lemon Sushi
 created: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-02
 type: runbook
 tags: [runbook, almacen, red, integracion, proceso]
 status: active
@@ -28,11 +28,10 @@ related: [acceso-ftps-lemon-sushi, estudio-creadores-fuentes-datos, ttchop-webap
 - Vive en el **grupo «Tareas»** del dashboard central (primer botón), en su propia subcarpeta `/tareas/` (la raíz de `vps2` no admite archivos sueltos).
 - **Generador:** `/root/central/build_ttjapan.py` (vps-tools): publica la página por FTPS y verifica por lectura de vuelta + SHA-256. El central lo excluye de «Otros» y lo pone en su propio grupo.
 
-## Dashboard de desmenuzados
+## Desmenuzados de video
 
-- **URL:** https://lemonsushi.com/uploads/vps2/creators-research/ (también `/desmenuzados.html`)
-- Reúne **todos los desmenuzados** (listas de tomas con GIFs): agrupa por fecha o idioma, con buscador; cada tarjeta enlaza a su HTML y páginas auxiliares. Incluye una sección colapsada "Estudios de creadores".
-- **Generador:** `/root/desmenuzados/build_dashboard.py` (vps-tools); datos en `/root/desmenuzados/dashboard_data.json`. Toma de cada página publicada el número de tomas y la duración reales (bloque `const SHOTS`).
+- El **Dashboard Central** es el único índice público de desmenuzados, en su grupo «Desmenuzados de video». No publicar ni regenerar un tablero independiente.
+- Las páginas de cada caso y sus GIF siguen en `creators-research/<caso>/`. Tras agregar un caso, verifica que el enlace directo figure en el grupo correcto del Central.
 
 ## Dashboard integrado del estudio de creadores (los 3 creadores)
 

@@ -117,7 +117,7 @@ Mismo formato que el estudio (ver [[estudio-creadores-fuentes-datos]] y el works
    lo son). Muestrear 2 fps basta para clasificar y deja evidencia (frame + tiempo).
 6. **Entrega del desmenuzado (regla de Arturo, 2026-11-29): la pieza se PUBLICA y se le manda el LINK.**
    No termina en el chat: se sube la lista de shots a `creators-research/<caso>/` por FTPS (con sus GIF),
-   se regenera el dashboard de desmenuzados y **se le manda el link directo** en el mensaje de entrega.
+   se refresca el Dashboard Central y **se le manda el link directo** del caso en el mensaje de entrega.
    Sin el link, la entrega está incompleta.
 
 ## 3. Escribir la variación del guion
@@ -179,7 +179,7 @@ real del caso `02_blanket`).
    - Subir además una copia del HTML como **`index.html`** en la carpeta del caso: el escaneo del
      dashboard busca ese nombre. Cuidado con `put`: si se pasa `…/<caso>/index.html` como **carpeta**,
      crea un directorio `index.html/` dentro del caso — hay que subir el archivo a la carpeta del caso.
-   - **Regenerar el dashboard** de desmenuzados (`/root/desmenuzados/build_dashboard.py`) tras publicar; y
+   - **Refrescar el Dashboard Central** (`/root/central/build_central.py`) tras publicar y verificar el grupo «Desmenuzados de video»; y
      **mandarle el link directo** en el chat (misma regla que §2.6).
 7. **Guardar copia en el NAS**: `input/<caso>_shots.html` + `input/shots/`.
 

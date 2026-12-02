@@ -74,10 +74,8 @@ modelo editorial, no un storyboard cronometrado. Los tiempos salen del molde.
 
 ### 2.2 Desmenuzados pasados (molde estructural)
 
-- **Dashboard publicado:** `https://lemonsushi.com/uploads/vps2/creators-research/`
-  (pestañas *Por fecha*, *Por idioma* y *Planes*).
-- **Copias locales + generador:** `/root/desmenuzados/` (`build_dashboard.py`,
-  `dashboard_data.json`, `creators-research__*__index.html`).
+- **Dashboard publicado:** [Dashboard Central](https://lemonsushi.com/uploads/vps2/central/), grupos «Desmenuzados de video» y «Planes de video nuevo». Véase [[dashboards-hosting]].
+- **Copias locales de consulta:** `/root/desmenuzados/` (`creators-research__*__index.html`).
 - Cada HTML trae `const SHOTS = [...]` con `n`, `fr`, `dur`, `enc`, `act` e `img` en
   base64. **Filtrar `img` antes de imprimir** o el output se llena de base64.
 
@@ -221,8 +219,9 @@ página) y se dice la duración real y qué líneas se tocaron.
 Subir a `uploads/vps2/creators-research/<carpeta>/index.html` con
 `/root/publish_ftp.py put <local> <remoto>`, y **verificar en vivo**: código 200,
 tamaño y **MD5 idéntico** entre el archivo servido y el local. Después, si el plan
-debe aparecer en el dashboard, agregar su carpeta al diccionario `PLANES` de
-`/root/desmenuzados/build_dashboard.py` y volver a correr el generador.
+debe aparecer en el dashboard, agregar su carpeta al diccionario `PLANES` del
+catálogo compartido (`/root/desmenuzados/build_dashboard.py`) y ejecutar
+`/root/central/build_central.py`. Verificar el grupo «Planes de video nuevo» en el Central.
 
 ## 4. Artefactos y dónde quedan
 
