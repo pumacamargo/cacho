@@ -106,6 +106,10 @@ Vía alternativa (más lenta): `group/video` → detalle → **`View on TikTok`*
 
 **Cuidado con las rutas de los videos:** la ficha del día vive en la subcarpeta de fecha, así que sus `src` deben ser **`<fecha>/videoN.mp4`**, no relativos a la raíz de la categoría.
 
+**Regla de Arturo:** cada día que se suben los videos hay que subir **también el screenshot de la tabla de Kalodata** y embeberlo arriba en la ficha del día (`<fecha>/tabla-<fecha>.jpg`, enlazado para ampliar). El screenshot es la evidencia del reporte.
+
+**Verificar los datos contra el screenshot, no de memoria:** los handles y el GPM se leen de la tabla (el `Creator Info` es el handle real; el GPM es su propia columna, no confundir con `Ad CPM`). En el reporte del 2026-12-02 los handles #1 y #2 y el GPM del #2 estaban mal y se corrigieron contra la captura.
+
 ## Pitfalls
 
 - **`pkill -f` se mata a sí mismo** → usar `pkill -x`.
