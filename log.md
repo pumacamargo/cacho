@@ -1469,3 +1469,8 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 - Con esa clase se listan las opciones (Yesterday 12/01 · Last 7 Days · Last 30 Days · Customize) y se clickean con un **clic real** (`Input.dispatchMouseEvent`), no con `element.click()`. Luego **Submit**.
 - **Verificado**: el panel quedó en *Yesterday (12/01)* y la tabla mostró los datos de ayer. La rutina diaria ya no necesita que Arturo toque nada.
 - Anotado en [[kalodata-acceso]] con el porqué de los intentos fallidos (buscar por texto no sirve; el clic por JavaScript tampoco).
+
+## [2026-12-02] runbook | Reporte diario de videos más vendidos (Kalodata) documentado
+- Arturo lo va a pedir seguido, así que quedó como runbook propio: [[kalodata-reporte-videos]].
+- Contiene la secuencia de 5 pasos, el código exacto del filtro de fechas (clave: buscar por la clase `hover:bg-filterOptionBgHover` y usar clic real, no `element.click()`), cómo ordenar por Item Sold verificando la dirección, y el **formato de entrega que espera**: imagen + títulos traducidos al español + números clave (vendidos, ingresos, vistas, GPM) + una lectura corta.
+- Con pitfalls (el filtro se resetea al recargar, el popup de anuncios tapa la tabla, la cabecera Item Sold está duplicada en el DOM) y un ejemplo de salida.
