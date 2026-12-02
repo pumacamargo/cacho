@@ -1,0 +1,115 @@
+---
+title: Kalodata — acceso, reporte diario, descarga de videos y publicación
+created: 2026-12-02
+updated: 2026-12-02
+type: runbook
+tags: [runbook, kalodata, tiktok, research, automatizacion, proceso]
+status: active
+confidence: high
+related: [acceso-ftps-lemon-sushi, dashboards-hosting, cuentas-tiktok-shop-affiliate, hardware-celular-android]
+---
+
+# Kalodata — runbook completo
+
+Todo lo necesario para sacar datos de **Kalodata** (TikTok Shop Japón) sin intervención manual repetida: entrar, filtrar, sacar el reporte diario, **descargar los videos** y **publicarlos** en el dashboard central.
+
+Kalodata se automatiza **desde el Chromium del Raspberry Pi**, nunca desde el VPS ni desde la PC de Arturo: la IP de casa pasa Cloudflare, la del VPS recibe 403.
+
+## Cadena de acceso
+
+```
+vps-tools --SSH/Tailscale--> Pi 5 (100.117.79.114) --Chromium (perfil kalodata)--> kalodata.com
+```
+
+- El Pi **siempre por Tailscale** (su IP local cambia: era `.15`, luego `.11`).
+- Chromium del Pi: perfil `/home/pi/.config/chromium-kalodata`, lanzado **como `pi`** (si el perfil es de `root` no persiste la sesión), puerto de depuración **9222**.
+- Túnel desde el VPS: `ssh -L 9222:localhost:9222 root@100.117.79.114` (o `-D 1080` para SOCKS).
+- La sesión de Kalodata la deja iniciada **Arturo**. El asistente **no teclea ni lee contraseñas**: existe `/root/kalodata_login.py`, que lee de **STDIN** y nunca imprime el valor. El archivo `/home/pi/credenciales.txt` (600) es **de Arturo**, no del asistente.
+
+## Control del navegador (CDP)
+
+Todo se maneja por **CDP sobre websockets** (`http://localhost:9222/json` para listar pestañas). Dos reglas que costaron tiempo:
+
+1. **Clic real, no `element.click()`** → `Input.dispatchMouseEvent` con `mousePressed` + `mouseReleased`.
+2. **Buscar por CLASE CSS, no por texto** → los componentes usan clases estables (`hover:bg-filterOptionBgHover`, `Layout-VideoCover`, `group/video`); el texto cambia con el idioma.
+
+## Filtro de fechas (la clave: `hover:bg-filterOptionBgHover`)
+
+1. Abrir el selector de fechas (clic real).
+2. Las opciones se localizan por la clase **`hover:bg-filterOptionBgHover`** (no por texto).
+3. Clic real sobre **`Yesterday (12/01)`** y luego **`Submit`**.
+4. **El filtro se resetea al recargar** — reaplicarlo siempre.
+
+Opciones del popup: `Yesterday` · `Last 7 Days` · `Last 30 Days` · `Customize`.
+
+## Reporte diario (videos con más productos vendidos)
+
+1. Ir a `/video`.
+2. Aplicar el filtro de fechas (arriba) → `Yesterday`.
+3. Ordenar por **Item Sold** descendente. **La cabecera alterna el orden en cada clic** → verificar los valores (no asumir); el primero debe ser el mayor.
+4. Capturar la tabla (JPEG 88–90).
+5. Entregar: **imagen + traducción de los títulos al español + números clave** (vendidos, ingresos 円, vistas, **GPM**).
+
+## Descargar un video
+
+El thumbnail **no es un `<img>`**: es un `<div class="Component-Image Layout-VideoCover …">` con `background-image`. Por eso buscar `<img>` no encuentra nada.
+
+**Para abrir el detalle hay que dar clic al contenedor del título, no al texto.** El HTML del título trae `group-hover/video:text-kds-accent`: eso significa que el elemento clickeable es el **ancestro con `group/video`**. El `<span>` del texto no tiene handler; clicar el texto (o su ancestro `<div>` inmediato) no abre nada.
+
+Pasos:
+
+1. **Cerrar cualquier popup** (Escape ×2). Si queda un popup encima, el clic cae sobre él.
+2. Localizar el ancestro con **`group/video`** del título de la fila y **clic real** en su centro.
+3. Se abre una **pestaña nueva**: `kalodata.com/video/detail?id=<ID>&language=en-US`.
+4. En esa pestaña, botón **`Download`** (arriba a la derecha del modal) → se despliega un submenú con **`Download`** y **`No Watermark`**.
+5. Elegir **`No Watermark`** (sin marca de agua, mejor para reutilizar).
+6. El archivo cae en el Pi. Fijar el destino antes con `Browser.setDownloadBehavior` → `downloadPath` (se usa `/tmp/kalo_dl`); el nombre es **`<ID>.mp4`**.
+7. Traerlo al VPS con `scp` y verificar con `ffprobe` (720×1280, ~19–33 s, H.264 + AAC).
+
+**Esperas que funcionan:** 14 s tras abrir el detalle y 20 s tras lanzar la descarga. Con menos, el modal no termina de cargar y el botón `Download` no aparece.
+
+**No se puede descargar:** los **carruseles** y los videos con pauta (**AD**). En esos el modal no trae `Download`.
+
+## Carruseles (no hay descarga → se manda el enlace)
+
+Un carrusel abre un modal **sin botón `Download`**, pero **con `View on TikTok`**. El enlace se puede **construir sin abrir nada**:
+
+1. El **ID** está en la URL de la portada: `https://img.kalocdn.com/tiktok.video/<ID>/cover.png`.
+2. El **usuario** está en la tabla (ojo: puede venir recortado; el real se confirma en el detalle).
+3. El enlace es **`https://www.tiktok.com/@<usuario>/photo/<ID>`** (para carrusel) o `/video/<ID>` si fuera video.
+
+**Verificado** contra el botón real: Kalodata abre `…/photo/<ID>?image_index=3`, o sea la misma URL con el índice de imagen.
+
+Vía alternativa (más lenta): `group/video` → detalle → **`View on TikTok`** → abre la pestaña real de TikTok → leer esa URL.
+
+## Publicación: estructura y generadores
+
+**Un archivo por categoría, un contenedor por día.**
+
+```
+/public_html/uploads/vps2/kalodata/
+├── videosmasproductos.html          ← la categoría (contenedores colapsables por día)
+└── 2026-12-02/                      ← los medios del día
+    ├── index.html                   ← la ficha del día (tabla + videos embebidos)
+    ├── video1_336.mp4               ← 336 vendidos
+    ├── video2_293.mp4
+    └── video4_272.mp4
+```
+
+- **Generador de categorías:** `/root/central/build_kalodata.py`
+  - Origen: `/root/central/kalodata/<categoria>/<fecha>.html`
+  - Salida: `vps2/kalodata/<categoria>.html` (plantilla: `/root/central/kalodata_plantilla.html`)
+  - **Agregar categoría** = crear la carpeta y re-ejecutar. **Agregar día** = dejar `<fecha>.html` y re-ejecutar.
+- **Grupo «Kalodata» en el dashboard central:** `/root/central/build_central.py` (respaldo `build_central.py.bak-1510`). Una tarjeta por categoría; título desde `KALO_TITULOS`.
+- **Publicar:** `python3 /root/desmenuzados-video/_tools/publish_ftp.py put <local> <destino>` (verifica por lectura de vuelta + SHA-256). Comandos: `list`, `put`, `putmany`. Credenciales en `/root/.config/ftp/ftpAccess.txt`, nunca se imprimen.
+- Regenerar el central después de publicar.
+
+**Cuidado con las rutas de los videos:** la ficha del día vive en la subcarpeta de fecha, así que sus `src` deben ser **`<fecha>/videoN.mp4`**, no relativos a la raíz de la categoría.
+
+## Pitfalls
+
+- **`pkill -f` se mata a sí mismo** → usar `pkill -x`.
+- **La tabla virtualiza las miniaturas**: el índice del arreglo **no** corresponde al número de fila. Localizar por el contenido de la fila, no por posición.
+- **El filtro de fechas y la sesión se pierden al recargar** → reaplicar.
+- **Verificar siempre por lectura de vuelta + HTTP** antes de decir que algo quedó publicado (el hosting da 404 intermitentes).
+- **Antes de borrar artefactos**: mostrar la lista de candidatos y esperar autorización.
