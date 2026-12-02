@@ -80,6 +80,32 @@ en el escritorio del Pi y el control por CDP queda inútil.
 - ❌ Sin sesión: los valores salen enmascarados (`$••••`) y hay botón «Log in».
 - ✅ Con sesión: **cero** `$••••`, sin «Log in», y aparece **«My Custom Filters»** en la barra.
 
+## El filtro de fechas SÍ se automatiza (clave: la clase del elemento)
+
+**El 2026-12-02 se logró automatizar por completo**, incluido el calendario. La clave la dio Arturo
+al copiar el HTML del botón:
+
+```html
+<div class="h-[22px] hover:bg-filterOptionBgHover rounded-[4px] ...">Last 30 Days (11/02 ~ 12/01)</div>
+```
+
+**La clase `hover:bg-filterOptionBgHover` marca los elementos clickeables** (el botón de fecha y cada
+opción del desplegable). Buscando por esa clase en vez de por texto se resuelve todo:
+
+```python
+# abrir y leer las opciones del calendario
+[...document.querySelectorAll('div')].filter(e => /hover:bg-filterOptionBgHover/.test(e.className||''))
+# -> Yesterday (12/01) · Last 7 Days · Last 30 Days · Customize, cada una con su getBoundingClientRect()
+```
+
+Después: **clic real** con `Input.dispatchMouseEvent` sobre el centro de la opción, y **Submit**.
+Secuencia completa verificada: botón de fecha → opción `Yesterday (12/01)` → `Submit` → el panel
+queda en *Yesterday (12/01)*.
+
+**Por qué fallaban los intentos anteriores** (no repetirlos): buscar por texto no encuentra esas
+opciones porque el nodo con el texto no es el que recibe el clic; hay que buscar por la clase. Y el
+clic por JavaScript (`element.click()`) no funciona en estos componentes: hace falta el clic real.
+
 ## Control por CDP
 
 Python con `websockets` sobre `localhost:9222`. Patrón: `Page.enable` → `Page.navigate` →

@@ -1463,3 +1463,9 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 ## [2026-12-02] docs | Correcciones y preferencias de Arturo, documentadas
 - Arturo pidió documentar "todo con lo que corregí". Se escribió [[correcciones-arturo]] con sus correcciones **literales** agrupadas por tema: idioma (traducción al español obligatoria en todo lo japonés), cuentas (research separado por cuenta y con su nombre), publicación (solo si la pide), créditos (nunca gastar sin un sí), automatización (automatizar de verdad, pero sin que el agente maneje credenciales), método (revisar la doc existente, verificar rutas, no preguntar de más, probar en vivo, documentar para otros agentes) y recomendaciones (dependen de dónde está él).
 - Queda enlazado desde el índice como lectura previa al trabajo.
+
+## [2026-12-02] logro | Kalodata queda 100% automatizado, incluido el filtro de fechas
+- El único paso manual que quedaba era elegir "Yesterday" en el calendario. Arturo copió el **HTML del botón** y ahí estaba la clave: la clase **`hover:bg-filterOptionBgHover`** identifica los elementos clickeables.
+- Con esa clase se listan las opciones (Yesterday 12/01 · Last 7 Days · Last 30 Days · Customize) y se clickean con un **clic real** (`Input.dispatchMouseEvent`), no con `element.click()`. Luego **Submit**.
+- **Verificado**: el panel quedó en *Yesterday (12/01)* y la tabla mostró los datos de ayer. La rutina diaria ya no necesita que Arturo toque nada.
+- Anotado en [[kalodata-acceso]] con el porqué de los intentos fallidos (buscar por texto no sirve; el clic por JavaScript tampoco).
