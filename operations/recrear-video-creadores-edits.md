@@ -403,6 +403,9 @@ Véase `references/photo-overlays.md` del skill `ttchop-content-ops`.
 
 **Primer caso verificado: `23_shavers` C.** [Enchenal Lab 2 en 1](https://ttchop2.web.app/p/prod_5k79pno); orden `01A → 02A → 03C → 04C → 05A → 06C`. PumaVoice01 en japonés, una toma a `1.25×`; video de **43 s, 1080×1920, 30 fps, 1290 cuadros**. Cuatro fotos del gancho de **500×376**, `y=220`, sin texto; único overlay de reseñas en la toma 5 de **410×580**, `x=24`, `y=240`, aprox. **32.2–35.5 s**. Estas medidas son del caso, no valores universales. Entrega final **6654** y PNG extraído del cuadro **1289** en **6657**, ambos cotejados con Telegram. Manifiesto vigente local: `workspace/23_shavers_C/manifest_vigente.json` del perfil `ttchop_robot`.
 
+
+**Verificación (2026-12-02; entregas 23A/24B):** 23A, producto `prod_hli50yi`, se entregó como Telegram 7040 con seis rótulos; las reseñas C de `prod_5k79pno` son de otro producto y aparecen rotuladas como referencia en shot 5 (0:24–0:26.93). 24B, producto `prod_c6ftp5t`, se entregó como 7070 más portada 7071; reseñas C del mismo otro producto, autorizadas y rotuladas como referencia en shot 8 (0:17.67–0:20.37). Las fichas de reseñas no son afirmaciones de reseñas del producto editado. Manifiestos: `workspace/23_shavers_A/revision_rotulos_convencion_8u63ejwy/manifest.json` y `workspace/24_shavers_B/revision_7063_reviews_C/manifest.json` del perfil `ttchop_robot`.
+
 ## 8. Hacer una VARIACIÓN de un video ya entregado
 
 Un caso entregado se puede volver a editar (mismo material propio, guion/voz/edición nuevos) porque
