@@ -11,6 +11,10 @@ related: [creator-search-insights-acceso, cuentas-tiktok-shop-affiliate]
 
 # Nicho de frases/reflexiones — hamaca azul
 
+> **Cuenta destino: hamaca azul (@hamaca.azul).** Estos datos son **solo de esta cuenta**.
+> No mezclar con **hamaca shop** (principal) ni con **totocha** (de su mamá) — ver
+> [[cuentas-tiktok-shop-affiliate]]. El research de cada cuenta vive aparte y con su nombre.
+
 Datos crudos: `raw/creator-search-insights-hamaca-azul-semillas-2026-12-02.md` (6 semillas japonesas
 buscadas dentro de Creator Search Insights el 2026-12-02).
 
@@ -29,6 +33,26 @@ buscadas dentro de Creator Search Insights el 2026-12-02).
    **biggest life lessons — 212K ▲1,000%+** (bajo `人生の教訓`). El ángulo **consejo de vida**,
    formulado como alivio («no te esfuerces de más»), mueve mucho más que «教訓» a secas.
 6. **人生 心に響く言葉 — 5.7K ▲50%**, **名言 心に刺さる言葉 — 4.3K ▲38.7%** (bajo `心に残る言葉`).
+
+## Top 3 (los términos a atacar)
+
+**1. 無理しすぎない生き方のヒント — 599K** · «Consejos para vivir sin exigirte de más».
+無理 = forzar/exigirse demás · しすぎない = no hacerlo en exceso · 生き方 = forma de vivir ·
+ヒント = pistas. La clave es *no te esfuerces **de más***: ángulo de alivio, no de superación.
+Es el término **japonés** más grande del nicho y calza con lo que la bio ya promete (guardar y releer).
+
+**2. 彼氏ポエム — 81.2K** · «Poemas para el novio». 彼氏 = novio · ポエム = poema.
+Es un **género** con destinatario explícito: mismo molde, gancho emocional más específico.
+La serie completa: 友達ポエム (amigos) 54.3K · 未練ポエム (desamor) 25.7K · 親ポエム (papás) 7.4K ▲42.3%.
+
+**3. 四字熟語 深い言葉 — 29.4K** · «Expresiones de cuatro caracteres: palabras profundas».
+四字熟語 = los *yojijukugo* (idiomas de 4 kanji) · 深い = profundo · 言葉 = palabra.
+La gente busca **lo profundo**, no el significado del idioma: eso explica por qué ya funcionó el
+carrusel de 四字熟語, y dice cómo titularlo.
+
+**Descartado**: *motivational success slogans and quotes* (2.17M ▲214.8%) es el más grande de todos
+pero está **en inglés** → otro mercado, otra cuenta. **Listo para subir sin producir**: 心に刺さる名言
+(21K), el molde del C19 que ya está generado.
 
 ## Lectura para el contenido
 

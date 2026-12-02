@@ -1,5 +1,8 @@
 # Creator Search Insights — hamaca azul — búsquedas por semilla japonesa (2026-12-02)
 
+> **Cuenta: hamaca azul (@hamaca.azul)** — datos **solo de esta cuenta**; no mezclar con hamaca shop
+> ni totocha. Lectura y conclusiones en [[nicho-frases-hamaca-azul]].
+
 Fuente: Creator Search Insights (teléfono Samsung SC-53F vía Pi 5 + adb). Pestaña **Suggested**.
 Semillas escritas con el teclado helper por `am broadcast` (ver [[creator-search-insights-acceso]]).
 Los valores son los que muestra la herramienta (vistas · variación).
