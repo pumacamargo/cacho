@@ -1449,3 +1449,8 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 - **Creator** (`/creator`): filtros Dates, Category, Revenue Filters (Revenue, Revenue Source, Revenue Trend) y Advanced (**Account Type**, Followers, Engagement Rate, Avg. Unit Price, **Creator Contact**, MCN Status, Creator Debut Time, Age, Gender, Languages).
 - Para cuenta de afiliado los filtros clave son `Is Affiliate Product`, `Commission Rate` y `Revenue Growth Rate`; `Creator Number` mide saturación.
 - Escrito [[kalodata-paneles]].
+
+## [2026-12-02] reference | Panel de Video & Ad de Kalodata documentado
+- Tercera sección documentada: **Video & Ad** (`/video`). Filtros: Dates, Category, Revenue Filters (Revenue, Revenue Trend), **Ads Filters** (Ad View Ratio, Ad Spend, Ad ROAS) y **Advanced** (Is AI video, Views, Creator Followers, Duration, Creator Debut Time, Publish Date).
+- Columnas: Video Content, Creator Info, Revenue, Product, Item Sold, Revenue Trend, Views, Views Trend, GPM, Ad CPA, Ad View Ratio, Action. Arriba: buscador por hashtag/keyword/frase.
+- Dato clave para afiliado: **GPM** (rentabilidad del video) y la columna **Product**, que enlaza cada video con el producto que vende.

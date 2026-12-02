@@ -48,6 +48,28 @@ Avg. Unit Price · Engagement Rate · Action
 (para colaboraciones); `Account Type` separa cuentas de afiliado de vendedores; `Follower Change` y
 `Views Trend` distinguen al que está creciendo del que ya está estancado.
 
+## `/video` — Video & Ad (ranking de videos)
+
+**Filtros (panel izquierdo)**
+
+- **Dates** — Last 30 Days (11/02 ~ 12/01)
+- **Category**
+- **Revenue Filters**: Revenue(円) · Revenue Trend
+- **Ads Filters**: Ad View Ratio · Ad Spend · Ad ROAS
+- **Advanced**: **Is AI video** · Views · Creator Followers · Duration (s) · Creator Debut Time · Publish Date
+
+**Columnas de la tabla**: Video Content · Creator Info · Revenue · Product · Item Sold ·
+Revenue Trend · Views · Views Trend · GPM · Ad CPA · Ad View Ratio · Action
+
+**Arriba**: buscador por *hashtag, keyword o frase* (sirve para ver qué videos mueven un término
+concreto), botón *One-click Video Creation*, *Batch Actions* y *Export*.
+
+**Lo útil aquí**: `Is AI video` separa el contenido generado por IA del grabado — sirve para ver qué
+está funcionando en cada formato. `Duration (s)` permite filtrar por duración (los cortos suelen
+dominar). `GPM` (ingresos por mil vistas) es la métrica de rentabilidad del video, y `Ad ROAS`/
+`Ad Spend` revelan si el video va con pauta pagada. `Product` enlaza cada video con el producto que
+vende: el puente directo entre contenido y venta.
+
 ## Notas de método
 
 - La portada muestra «Log in» **aunque haya sesión**: el indicador real es `/product` (sin `$••••` y
