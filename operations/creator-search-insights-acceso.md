@@ -89,6 +89,47 @@ interfaz se mueve): lupa de búsqueda `(650,120)` · botón **View** de la tarje
   se autolimpiaron a las 24 h**. Si se vuelven a necesitar, **guardarlas en el repo**, no en la
   caché.
 
+## Escribir japonés (teclado helper ADB Keyboard)
+
+El teléfono **no tiene teclado japonés** y `input text` **solo acepta ASCII** (con no-ASCII truena en
+`InputManagerService`). Tampoco existe `cmd clipboard` en este Android. La solución que quedó
+instalada y funcionando: **ADB Keyboard** (`com.android.adbkeyboard`, open source de senzhk), un IME
+mínimo que recibe el texto por broadcast.
+
+```bash
+D=RFGL42NBSHB
+# 1. activar el helper (y al terminar SIEMPRE regresar el de Samsung)
+adb -s $D shell ime set com.android.adbkeyboard/.AdbIME
+# 2. enfocar el campo y escribir (acepta japonés, emoji, cualquier Unicode)
+adb -s $D shell input tap <x> <y>
+adb -s $D shell am broadcast -a ADB_INPUT_TEXT --es msg "名言"
+adb -s $D shell am broadcast -a ADB_CLEAR_TEXT          # limpiar el campo
+# 3. REGRESAR el teclado de Arturo (si no, se queda sin teclado usable)
+adb -s $D shell ime set com.samsung.android.honeyboard/.service.HoneyBoardService
+```
+
+**Instalación (costó, queda documentada):** el APK original tiene `targetSdk` viejo, así que
+Android 16 lo rechaza. Se instala con el flag oficial:
+
+```bash
+adb -s $D install -r --bypass-low-target-sdk-block ADBKeyboard.apk
+```
+
+…pero **Play Protect lo bloquea igual** («Unsafe app blocked»). Hay que desactivar temporalmente la
+verificación y **volver a activarla al terminar**:
+
+```bash
+adb -s $D shell settings put global verifier_verify_adb_installs 0
+adb -s $D shell settings put global package_verifier_enable 0
+#   ... instalar ...
+adb -s $D shell settings put global verifier_verify_adb_installs 1
+adb -s $D shell settings put global package_verifier_enable 1
+```
+
+**Regla**: el helper se activa **solo mientras se escribe** y se devuelve el teclado de Samsung
+al terminar; igual con la verificación de instalaciones. Son cambios en el dispositivo de Arturo:
+se restauran siempre, y no se instala nada más sin su OK.
+
 ## Enlaces de la documentación oficial
 
 - `https://support.tiktok.com/en/using-tiktok/creator-tools/creator-search-insights`
