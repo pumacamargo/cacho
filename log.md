@@ -1514,3 +1514,7 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 ## [2026-12-03] docs | Runbook de Kalodata y skills actualizados
 - [[kalodata]]: runbook completo (acceso, CDP, filtro de fechas, reporte diario, descarga de videos, carruseles, publicación y pitfalls) + la regla del screenshot de la tabla en cada día.
 - Skills actualizadas: `kalodata-tiktok-shop-jp` (causa raíz de la pestaña, horario de EE.UU., filtro de dos clics, botones falsos) y `carousel-recreation` (sin cambios de fondo, la receta ya estaba).
+
+## [2026-12-03] docs | Neon Tubes de Lemo-Opuscar: render original y subtítulos reutilizables
+- [[ttchop-neon-tubes-webgl]]: tratamiento, corrección de la prueba Canvas2D, WebGL2 original verificado, cuatro momentos sincronizados con Saori JP a 1.25× (7250), render reanudable en los dos VPS y receta de subtítulos ASS/SRT con AAC intacto.
+- Entregas: prueba WebGL **7231**, máster limpio **7256** y versión vigente con 31 entradas de subtítulo japonés **7261**. Recibos cotejados con hashes locales; la API de Telegram no permitió releer los dos MP4 completos por tamaño. Fuentes, guiones, código, QA y medios ubicados en el workspace del VPS; Cacho no contiene los medios. Sin uso de la PC, publicación en TikTok ni cambios de producción.

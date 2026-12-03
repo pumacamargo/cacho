@@ -2,7 +2,7 @@
 
 > Catálogo de contenido. Toda página listada bajo su tipo con un resumen de una línea.
 > Léeme primero para encontrar páginas relevantes para cualquier consulta.
-> Last updated: 2026-11-30 | Total pages: 65
+> Last updated: 2026-12-03 | Total pages: 74
 
 ## Persona
 - [[arturo]] — perfil: biografía, carrera (rigger), ubicación, gustos y preferencias
@@ -76,6 +76,7 @@
 - [[ttchop-carousel-creation]] — runbook: Kie.ai local, composición de carruseles, créditos, autenticación y QA
 - [[ttchop-popup-book-commercial]] — comercial Enchenal con Lemo-Opuscar/Three.js: cuento continuo, poses Kie en una generación, voz japonesa a 1.5×, storyboard, cámara sutil y reconstrucción de la entrega final `v3_fixed`
 - [[ttchop-vox-collage-commercial]] — build VOX Enchenal separado del Book: HyperFrames, ocho escenas, Announcer JP, variación de imágenes Kie aprobadas y reproducción offline de `vox_shaver_full_announcer_images_v2.mp4`
+- [[ttchop-neon-tubes-webgl]] — Neon Tubes original WebGL2: prueba, render reanudable en dos VPS, Saori JP a 1.25×, subtítulos sin cambiar el audio y archivos verificados para retomar.
 - [[ttchop-video-paths]] — **punto de entrada**: las vías para hacer un video y sus reglas compartidas, incluido **japonés como idioma de salida predeterminado**; incluye herramientas, cuándo usar cada flujo y dónde montar (VPS por CIFS o PC ~20× más rápida).
 - [[planes-de-video-nuevos]] — runbook para planear un video aún no filmado: shot list HTML, imágenes IA y animatic; **japonés por defecto** para voz/guion, salvo que Arturo pida otro idioma; estructura/tiempos de desmenuzados y guion propio basado en Asu.
 - [[hooks-para-inicio-de-video]] — runbook: **cómo usar un clip de hook al inicio** (visual + texto + VO apuntando a la misma idea), las ventanas y umbrales de retención, el dato de 43 videos de Shop (los ganadores abren con una persona/momento/resultado, no con el producto), las dos trampas (promesa que el producto no paga y **derechos de clips de terceros**), la plantilla de tiempos 0–3 s, el mapeo de los **12 hooks de referencia** de la biblioteca (no publicables), el **shot list de 12 estilos propios** para grabar en una sesión y la **matriz de 3 variantes** (dolor / curiosidad / resultado) para A/B; **§10 el empalme (prepend)** con la receta y las trampas medidas (audio en una sola pasada de filtro con `adelay` exacto, y el offset medido por **mínimo del RMS de la diferencia**)

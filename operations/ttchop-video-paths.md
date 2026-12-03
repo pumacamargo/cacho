@@ -1,7 +1,7 @@
 ---
 title: Vías para hacer un video (punto de entrada)
 created: 2026-11-05
-updated: 2026-11-30
+updated: 2026-12-03
 type: runbook
 tags: [sistema, runbook, video, indice]
 status: active
@@ -102,6 +102,10 @@ Para un comercial ilustrado, en lugar de montar clips: **[[ttchop-popup-book-com
 ## Collage editorial VOX (flujo manual adicional)
 
 **[[ttchop-vox-collage-commercial]]** documenta la otra recreación de `14_shaverAfter`: ocho escenas sobre negro, HyperFrames/GSAP y el kit Vox Collage, narración Announcer JP e integración de imágenes distintas aprobadas. No usa el libro ni EffectCraft y no está conectado al Producer. Su entrega final es `vox_shaver_full_announcer_images_v2.mp4`; el runbook identifica fuentes, NAS, coste de la generación única y reconstrucción offline. No intercambiar su voz completa de 47.4 s con el Book recortado de 34.5 s.
+
+## Neon Tubes con WebGL (flujo manual adicional)
+
+**[[ttchop-neon-tubes-webgl]]** documenta cómo pasar de una prueba de Lemo-Opuscar a una pieza narrativa completa: letreros que reaccionan a la voz, render reanudable, Saori JP a 1.25× y subtítulos sincronizados añadidos sin volver a renderizar WebGL ni recodificar el audio. Es un flujo distinto de Book y VOX; no está integrado al Producer.
 
 ## Pasos de apoyo (se usan dentro de las vías)
 
