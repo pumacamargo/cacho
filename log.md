@@ -1482,3 +1482,7 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 
 ## [2026-12-02] corrección | Desmenuzados solo en el Dashboard Central
 - Los casos 26, 27 y 28 aparecen en «Desmenuzados de video» del [Dashboard Central](https://lemonsushi.com/uploads/vps2/central/), verificado en navegador. Se retiraron únicamente los dos HTML del índice duplicado, con respaldo local. Las páginas de cada caso se conservaron y sus hashes coinciden. Se actualizó [[dashboards-hosting]] y los flujos que apuntaban al índice retirado.
+
+## [2026-12-03] entrega | 22C corregido: toma 4 con 04A
+- **22C**, Enchenal Lab 2 en 1 (`prod_5k79pno`): versión vigente `22_shavers_C/revision_04A/22C_04A_final.mp4` en el workspace de `ttchop_robot`, Telegram **7158**. Toma 4: `04A.mp4`, de 0:09.07 a 0:12.53 en pantalla. El parche conserva los otros 796 cuadros, los 1,291 paquetes AAC de voz JP a 1.25× y la portada **7151**. Máster de 30 s, 900 cuadros, 1080×1920 a 30 fps.
+- SHA-256 local `54ab6ca6cf6faf88a99de5e1eefc24fe77a8ed098389bd41907eb3990136a1e1`. Telegram aceptó el envío y confirmó el tamaño; su límite de descarga impidió cotejar remotamente los bytes del MP4. No publicado en TikTok ni copiado al NAS. Receta y pruebas en `revision_04A/`. Véase [[recrear-video-creadores-edits]] §7.

@@ -406,6 +406,8 @@ Véase `references/photo-overlays.md` del skill `ttchop-content-ops`.
 
 **Verificación (2026-12-02; entregas 23A/24B):** 23A, producto `prod_hli50yi`, se entregó como Telegram 7040 con seis rótulos; las reseñas C de `prod_5k79pno` son de otro producto y aparecen rotuladas como referencia en shot 5 (0:24–0:26.93). 24B, producto `prod_c6ftp5t`, se entregó como 7070 más portada 7071; reseñas C del mismo otro producto, autorizadas y rotuladas como referencia en shot 8 (0:17.67–0:20.37). Las fichas de reseñas no son afirmaciones de reseñas del producto editado. Manifiestos: `workspace/23_shavers_A/revision_rotulos_convencion_8u63ejwy/manifest.json` y `workspace/24_shavers_B/revision_7063_reviews_C/manifest.json` del perfil `ttchop_robot`.
 
+**Verificación (2026-12-03; 22C):** la entrega vigente es Telegram **7158**. Según la corrección explícita de Arturo, la toma 4 usa `04A.mp4` en 0:09.07–0:12.53, no otro rango de `02A.mp4`. El parche aprovechó fronteras de keyframe y conservó todos los cuadros fuera de la toma, la portada existente y los paquetes AAC. Receta: `workspace/22_shavers_C/revision_04A/recipe.json`. Si una toma de la receta plantea dudas de identidad, señálalas antes del render en lugar de sustituir la toma por tu cuenta.
+
 ## 8. Hacer una VARIACIÓN de un video ya entregado
 
 Un caso entregado se puede volver a editar (mismo material propio, guion/voz/edición nuevos) porque
