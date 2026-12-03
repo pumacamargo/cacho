@@ -66,6 +66,16 @@ Nada de script/recordings/video-editing: eso es del video.
 4. **Arco narrativo:** cómo encadenan (a veces las frases continúan de un slide al
    siguiente) y dónde está el gancho y el cierre.
 
+## Regla del CTA (todo carrusel lo lleva) — 2026-12-03
+
+**Todo carrusel recreado termina con un slide de CTA propio.** Palabras de Arturo: *"algo importante: todos carruseles tienen que tener CTA"*.
+
+- El último slide **nunca** queda mudo, y **nunca** se copia el de la cuenta molde (su app es suya ✗).
+- El cierre lleva las dos acciones:
+  - **Suscríbete para más contenido como este** (en japonés: チャンネル登録をお願いします / こんな内容をもっと見たい方はフォロー)
+  - **Deja tu like si te gusta este contenido** (en japonés: いいねで応援してください)
+- Entregar un carrusel **sin** ese slide es una **entrega incompleta**.
+
 ## Fase 2 — recrear con variación
 
 - Misma **estructura, ritmo y arco**; **contenido propio**: frases **reescritas** y
