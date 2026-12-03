@@ -66,6 +66,15 @@ Nada de script/recordings/video-editing: eso es del video.
 4. **Arco narrativo:** cómo encadenan (a veces las frases continúan de un slide al
    siguiente) y dónde está el gancho y el cierre.
 
+## Regla del fondo propio (nunca reutilizar imagen) — 2026-12-04
+
+**Cada carrusel estrena su propia imagen de fondo.** Palabras de Arturo: *"Ese viejito ya lo habíamos usado, nunca uses la misma imagen, genera una nueva"*.
+
+- Aunque el **estilo** se repita (retrato B/N con viñeta, duotono rosa, etc.), la **foto se genera nueva** en cada caso.
+- Reutilizar el archivo de un caso anterior es un **error**, no un ahorro: se detecta a simple vista y el material pierde originalidad.
+- El prompt debe **variar** (edad, rostro, pose, iluminación, escenario) para que el resultado sea claramente distinto del anterior.
+- Costo: cada caso paga su propio fondo (Seedream 5 créditos · GPT-image 6 créditos por imagen).
+
 ## Regla del CTA (todo carrusel lo lleva) — 2026-12-03
 
 **Todo carrusel recreado termina con un slide de CTA propio.** Palabras de Arturo: *"algo importante: todos carruseles tienen que tener CTA"*.
