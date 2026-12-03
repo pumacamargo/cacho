@@ -1518,3 +1518,7 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 ## [2026-12-03] docs | Neon Tubes de Lemo-Opuscar: render original y subtítulos reutilizables
 - [[ttchop-neon-tubes-webgl]]: tratamiento, corrección de la prueba Canvas2D, WebGL2 original verificado, cuatro momentos sincronizados con Saori JP a 1.25× (7250), render reanudable en los dos VPS y receta de subtítulos ASS/SRT con AAC intacto.
 - Entregas: prueba WebGL **7231**, máster limpio **7256** y versión vigente con 31 entradas de subtítulo japonés **7261**. Recibos cotejados con hashes locales; la API de Telegram no permitió releer los dos MP4 completos por tamaño. Fuentes, guiones, código, QA y medios ubicados en el workspace del VPS; Cacho no contiene los medios. Sin uso de la PC, publicación en TikTok ni cambios de producción.
+
+## [2026-12-04] update | Totocha deja el contenido religioso
+- Arturo indicó «ya no hacemos contenido religioso». Actualizadas [[nicho-totocha]], [[cuentas-tiktok-shop-affiliate]], [[desmenuzado-carrusel]] y [[correcciones-arturo]]. El C04 queda como antecedente; no continuar el borrador C25 de Lamentaciones.
+- Se distinguieron los casos de producción registrados de las publicaciones en TikTok. La revisión de los últimos cinco posts queda pendiente de una fuente que confirme cuenta y publicaciones; no se modificó TikTok.

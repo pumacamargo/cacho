@@ -1,7 +1,7 @@
 ---
 title: Research de nicho — cuenta totocha
 created: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-04
 type: runbook
 tags: [tiktok, nicho, research, totocha, affiliate]
 status: draft
@@ -12,6 +12,12 @@ related: [cuentas-tiktok-shop-affiliate, nicho-cabello-tiktok]
 # Research de nicho — **totocha** (cuenta nueva de la mamá de Arturo)
 
 Datos propios de esta cuenta. **No se mezclan** con los de hamaca azul (ver [[cuentas-tiktok-shop-affiliate]]).
+
+## Línea editorial vigente
+
+- **2026-12-04 — decisión de Arturo:** «ya no hacemos contenido religioso». Totocha sigue en español de México, sin nuevos versículos, devocionales ni reflexiones religiosas. La receta bíblica del C04 en [[desmenuzado-carrusel]] queda como antecedente. La propuesta C25 de Lamentaciones queda descartada, sin render ni publicación.
+- **Lo que sí consta en producción:** C09 y C13 (hábitos y ánimo), C11 (lecciones de vida), C14 (disciplina) y C16 (reflexión «lo que siembras, cosechas», sin cita bíblica), identificados como Totocha en la bitácora. Son antecedentes de trabajo, **no** los cinco últimos posts verificados en TikTok; ni una ficha ni un envío por Telegram prueban una publicación.
+- **Auditoría de publicaciones pendiente:** no se pudo identificar inequívocamente el perfil ni verificar sus últimos cinco posts. Con el perfil confirmado o los enlaces individuales, registrar fecha y orden de publicación (no el orden de los fijados), enlace o ID, formato, idioma y tema de cada post. El research de abajo es de búsquedas, no de publicaciones.
 
 ## De dónde salen los datos
 

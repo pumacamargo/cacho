@@ -1,7 +1,7 @@
 ---
 title: Correcciones y preferencias de Arturo (leer antes de trabajar)
 created: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-04
 type: reference
 tags: [preferencias, correcciones, para-agentes]
 status: active
@@ -27,7 +27,7 @@ Reglas que Arturo corrigió **en vivo**. No son sugerencias: son la forma en que
    literal: *«estos datos no son de hamaca.azul sino de la nueva cuenta de mi mamá, a esa cuenta
    guárdala como cuenta totocha»*, y después *«es importante definir que es para hamaca azul»*.
    Cuentas: **hamaca shop** (afiliado, tienda), **hamaca azul** (frases/reflexiones), **totocha**
-   (de su mamá). Nunca mezclar.
+   (de su mamá). Nunca mezclar. **Totocha: español de México, sin contenido religioso** por decisión de Arturo del 2026-12-04 (ver [[nicho-totocha]]). Registrar la cuenta de destino explícitamente; el idioma no basta.
 4. **Leer la interfaz en vivo, no de memoria.** Cuando pidió los parámetros de Kalodata, se leyeron
    del DOM en el momento. Los números y etiquetas se leen, no se recuerdan.
 

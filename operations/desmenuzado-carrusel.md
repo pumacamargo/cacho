@@ -1,7 +1,7 @@
 ---
 title: Carruseles de frases para hamaca azul (desmenuzar + recrear)
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-04
 type: runbook
 tags: [runbook, proceso, negocio]
 status: active
@@ -200,9 +200,11 @@ sobre fondo crema. Es el formato de los casos 02 y 03 (ver `desmenuzado.md` de c
   frases propias, fondo de papel propio, pie «Hamaca Azul», etiqueta 「自分を守る言葉» →
   `final_foto/01..10.png`, scripts `build_tategaki.py` + `build_c03.py` (copia en `_tools/`).
 
-## Tercer formato: carrusel en ESPAÑOL con fondo IA — C04 (cuenta Totocha)
+## Formato histórico: carrusel en español con fondo IA — C04 (Totocha)
 
-Cuenta nueva **Totocha** (en español, contenido cristiano/bíblico), a partir del molde «Davi».
+**No usar su tema para nuevos posts.** Desde el 2026-12-04, Totocha hace contenido en español de México **sin temática religiosa** (ver [[nicho-totocha]]). Se conserva C04 para rastrear el trabajo anterior. Su composición visual es separable del tema.
+
+Caso de la primera etapa de Totocha, a partir del molde «Davi».
 Molde: **2 slides** (collage B/N + «La biblia dice:» y una foto de Biblia con cita + mensaje).
 
 Lo que quedó como formato propio:
@@ -214,11 +216,10 @@ Lo que quedó como formato propio:
 | Tipografía | **profesional (fuentes variables OFL)**: `Playfair Display` (referencia y gancho), `Lora` (versículo y reflexión), `Inter` (rótulo). **Sombra suave en capas**, nunca contorno duro (`stroke_width`) |
 | Texto | blanco cálido, alineado a la izquierda (salvo el gancho, centrado); `Lora` a 0.2 pt de interletrado natural; márgenes x=96 |
 | Slides | **3**: gancho (“Es solo un verso de la biblia…”) → **cita bíblica real** (texto RVR1960; el C04 terminó con **Isaías 41:10**) → **reflexión propia** (el C04 la llevó **sin rótulo**, por pedido de Arturo) |
-| Cuenta | **totocha** = cuenta **cristiana en español (México)**, de la mamá de Arturo ⇒ versículos en **RVR1960** (versión cristiana/evangélica usada en México) |
+| Cuenta en ese caso | **Totocha** (ES-MX); el C04 usó **RVR1960**. No es una instrucción editorial vigente. |
 | Marca | **sin marca** en los slides (el nombre de la cuenta va en el perfil) |
 
-- **Contenido religioso:** la cita debe ser **bíblica y real**; si se añade una reflexión, **rotularla**
-  como reflexión y no atribuirle frases inventadas a la Biblia.
+- **Lección histórica de atribución:** C04 distinguió la cita verificada de la reflexión propia. No atribuir una paráfrasis o reflexión a su fuente como cita literal.
 - **Idioma español** ⇒ tipografías latinas (las JP de los otros formatos no aplican).
 - Coste: **5 créditos por imagen IA**. Ojo: ofrecer **varias opciones de fondo** es lo que Arturo
   espera (pidió «otras imágenes como opciones» y luego descartar la cruz de una); el C04 gastó
@@ -228,10 +229,7 @@ Lo que quedó como formato propio:
 ## Pitfalls
 
 - **No mezclar** con el desmenuzado de video ni con su índice (`creators-research`).
-- **Bajo «Libro capítulo:versículo» va el TEXTO REAL del versículo**, no una paráfrasis
-  inspiracional. El molde de Davi ponía «Lo que Dios tiene para ti no necesitará que lo persigas
-  desesperadamente» bajo **Romanos 8:28**, que **no es** ese versículo: se detectó y se sustituyó por
-  el texto real (RVR1960). Verificar el versículo antes de montarlo.
+- **No copiar atribuciones del molde sin verificarlas.** En el C04, el molde atribuía a Romanos 8:28 una frase que no era una cita literal.
 - **Copiar los slides fuera de la caché** antes de 24 h: los adjuntos entrantes se
   autolimpian y con ellos se pierde la fuente.
 - El nombre de carpeta que da el gateway a cada adjunto es su **SHA-256**: no contiene el
@@ -276,7 +274,7 @@ carrusel se entrega con descripción larga**, no solo con el título:
   el lector diría de sí mismo) → una línea por bloque/slide del carrusel (ídem si son frases o giros) →
   una frase que baje el tono («no son palabras difíciles…») → **cierre que pida guardado y comentario**
   (las dos señales que empujan alcance) → **hashtags**.
-- **Idioma:** el de la cuenta (japonés para hamaca azul / hamaca shop; español para totocha).
+- **Idioma:** el de la cuenta de destino confirmada (japonés para Hamaca Azul / Hamaca Shop; español de México para Totocha). No deducir la cuenta a partir del idioma de la revisión o del archivo.
 - **Nunca** el CTA de la app ajena ni hashtags de afiliado en un post de contenido.
 
 ## Sacar las imágenes de una referencia guardada como `.mht`

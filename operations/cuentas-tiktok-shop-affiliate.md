@@ -1,7 +1,7 @@
 ---
-title: Cuentas de TikTok Shop affiliate (hamaca shop / hamaca azul)
+title: Cuentas de TikTok (Hamaca Shop, Hamaca Azul y Totocha)
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-04
 type: runbook
 tags: [tiktok, affiliate, cuentas, estrategia]
 status: active
@@ -17,7 +17,9 @@ related: [nicho-cabello-tiktok, categoria-tts, ttchop, proyecto-lemon-sushi]
 | --- | --- | --- | --- |
 | **hamaca shop** | **Principal** | Activa, en producción | **Todo el contenido producido hasta el 2026-11-26 es exclusivo de esta cuenta** |
 | **hamaca azul** | **Secundaria** | **Nueva** (2026-11-26) | Se arranca desde cero, con contenido propio |
-| **totocha** | **Cuenta nueva de su mamá** | **Nueva** (2026-11-26) | Contenido propio, **cristiano y en español (México)**; versículos en versión **RVR1960**. Su research de nicho va **aparte** del de hamaca azul |
+| **Totocha** | **Cuenta de su mamá** | Registrada el 2026-11-26 | Contenido propio en **español (México), sin temática religiosa**. Ver [[nicho-totocha]]; su research va aparte del de Hamaca Azul. |
+
+**Línea editorial de Totocha (2026-12-04):** Arturo indicó «ya no hacemos contenido religioso». No proponer ni producir nuevos posts de versículos, devocionales o reflexiones religiosas. Esto reemplaza la definición inicial de cuenta cristiana; no modifica ni borra el historial. El idioma por sí solo no confirma la cuenta de destino: anotarla explícitamente en la ficha de cada caso.
 
 ## hamaca shop (principal)
 

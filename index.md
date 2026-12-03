@@ -2,7 +2,7 @@
 
 > Catálogo de contenido. Toda página listada bajo su tipo con un resumen de una línea.
 > Léeme primero para encontrar páginas relevantes para cualquier consulta.
-> Last updated: 2026-12-03 | Total pages: 74
+> Last updated: 2026-12-04 | Total pages: 74
 
 ## Persona
 - [[arturo]] — perfil: biografía, carrera (rigger), ubicación, gustos y preferencias
@@ -58,7 +58,7 @@
 - [[kalodata-acceso]] — **Kalodata (analítica de TikTok Shop) — RUNBOOK DE USO DIARIO**: cadena VPS→Pi→Chromium(CDP), rutina de 3 pasos, el perfil que conserva la sesión, y los pitfalls (Cloudflare bloquea el VPS; wayvnc usa RSA-AES y TightVNC no lo soporta): el Chromium del Raspberry Pi sí pasa Cloudflare (IP de casa + navegador real); el navegador del VPS no, ni con proxy ni con pantalla virtual. Falta el login de Arturo
 - [[keywords-tiktok-shop-jp-hamaca-shop]] — **keywords de TikTok Shop JP (hamaca shop)**: cruce del autocompletado de Shop con los volúmenes de Creator Insights, la regla de uso (video = término de contenido, oferta = término de Shop) y un glosario de traducciones. Publicado en `lemonsushi.com/uploads/vps2/tiktok-shop-keywords/`
 - [[nicho-frases-hamaca-azul]] — **research del nicho de frases/reflexiones (hamaca azul)**: 6 semillas japonesas buscadas en Creator Search Insights; los términos más grandes y qué ángulo usar (poemas de relación, 四字熟語 «palabras profundas», «刺さる»)
-- [[nicho-totocha]] — research de **totocha**: dos videos del 2026-11-27 (pestaña *Sugerencia*), **20 + 22 búsquedas** con vistas; dos grupos — **cómo viralizar con fotos** (PT/ES: *mas vistas en tiktok* 244K, *Fotos lindas* 486K) y **reflexiones/emociones** (ES: *Percepción de la propia imagen* 510K ▲834.8 %, *cosas que han cambiado en mi* 299K, con etiqueta **Popular en MX**)
+- [[nicho-totocha]] — **Totocha: español de México, sin contenido religioso** desde el 2026-12-04. Antecedentes de producción, estado de la auditoría de publicaciones y research histórico (42 búsquedas del 2026-11-27).
 - [[desmenuzado-carrusel]] — **runbook reutilizable** para los carruseles de **hamaca azul**: desmenuzar un carrusel ajeno (ficha técnica medida, slide por slide con rol + JP + ES, arco) y **recrearlo con texto y fondo propios** (pipeline paso a paso, especificación de diseño, fondos B/N generados con IA y guardados para reusar, costo y pitfalls); **separado** del desmenuzado de video. Primer caso: frases de Adler (10 slides).
 - [[tareas-diarias-ttchop]] — rutina diaria del proyecto TikTok Shop: Request Samples de Asu/Sora/Taku, grabar 3 videos, editar 3 videos, 1 video para cuenta nueva; checklist publicado en el hosting
 - [[acceso-ftps-lemon-sushi]] — FTPS verificado al hosting; raíz /public_html/uploads/vps2, subcarpetas obligatorias, URL base y límites de privacidad pública
