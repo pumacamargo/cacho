@@ -16,8 +16,21 @@ Datos propios de esta cuenta. **No se mezclan** con los de hamaca azul (ver [[cu
 ## Línea editorial vigente
 
 - **2026-12-04 — decisión de Arturo:** «ya no hacemos contenido religioso». Totocha sigue en español de México, sin nuevos versículos, devocionales ni reflexiones religiosas. La receta bíblica del C04 en [[desmenuzado-carrusel]] queda como antecedente. La propuesta C25 de Lamentaciones queda descartada, sin render ni publicación.
-- **Lo que sí consta en producción:** C09 y C13 (hábitos y ánimo), C11 (lecciones de vida), C14 (disciplina) y C16 (reflexión «lo que siembras, cosechas», sin cita bíblica), identificados como Totocha en la bitácora. Son antecedentes de trabajo, **no** los cinco últimos posts verificados en TikTok; ni una ficha ni un envío por Telegram prueban una publicación.
-- **Auditoría de publicaciones pendiente:** no se pudo identificar inequívocamente el perfil ni verificar sus últimos cinco posts. Con el perfil confirmado o los enlaces individuales, registrar fecha y orden de publicación (no el orden de los fijados), enlace o ID, formato, idioma y tema de cada post. El research de abajo es de búsquedas, no de publicaciones.
+- **Antecedentes de noviembre:** C09 y C13 (hábitos y ánimo), C11 (lecciones de vida), C14 (disciplina) y C16 (reflexión «lo que siembras, cosechas», sin cita bíblica), identificados como Totocha en la bitácora.
+- **Auditoría de publicaciones pendiente:** el destino de producción no confirma publicación. Con el perfil confirmado o los enlaces individuales, registrar fecha y orden de publicación (no el orden de los fijados), enlace o ID, formato, idioma y tema de cada post. El research de abajo es de búsquedas, no de publicaciones.
+
+## Carruseles de diciembre confirmados para Totocha
+
+Arturo confirmó el 2026-12-04 el destino de las cuatro versiones **en español**. Las fechas son de producción o entrega, no de publicación. Rutas relativas a `/root/desmenuzados-carrusel/`.
+
+| Fecha | Caso y tema | Archivos y entrega |
+| --- | --- | --- |
+| 2026-12-01 | **C18** — «4 hábitos japoneses que te devolverán la paz» (hábitos) | `C18_ideas-japonesas/final_es_hook_cta_original/`; 7 PNG, Telegram **6571–6577** verificado. |
+| 2026-12-01 | **C20** — «Snacks para cuando necesitas concentrarte» (estudio y alimentación) | `C20_snacks-estudio/final_es/`; 5 PNG, Telegram **6704–6708** verificado. |
+| 2026-12-03 | **C22** — «¿Por qué no debo contarle todo a la gente?» (confianza) | `C22_confianza/ai_dos_mitades/`; dos láminas en español enviadas; usar `02_mitad_corregida.png` para la segunda. La versión japonesa es aparte y no queda asignada aquí. |
+| 2026-12-03 | **C24** — «Cuando entiendes esto, ellos empiezan a rogarte» (atracción y relaciones) | `C24_atraccion-1950/final/`; dos PNG locales, sin recibo de entrega localizado. |
+
+El guion de Adler quedó en pausa sin montar y el borrador C25 fue descartado; ninguno forma parte de este lote.
 
 ## De dónde salen los datos
 

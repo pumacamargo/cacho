@@ -1522,3 +1522,6 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 ## [2026-12-04] update | Totocha deja el contenido religioso
 - Arturo indicó «ya no hacemos contenido religioso». Actualizadas [[nicho-totocha]], [[cuentas-tiktok-shop-affiliate]], [[desmenuzado-carrusel]] y [[correcciones-arturo]]. El C04 queda como antecedente; no continuar el borrador C25 de Lamentaciones.
 - Se distinguieron los casos de producción registrados de las publicaciones en TikTok. La revisión de los últimos cinco posts queda pendiente de una fuente que confirme cuenta y publicaciones; no se modificó TikTok.
+
+## [2026-12-04] docs | Cuatro carruseles de diciembre confirmados para Totocha
+- Arturo confirmó que las versiones en español de **C18** (hábitos japoneses), **C20** (snacks para estudiar), **C22** (confianza) y **C24** (atracción y relaciones) son para **Totocha**. Rutas y estados de entrega en [[nicho-totocha]]. No se atribuye la versión japonesa de C22 ni se registra publicación en TikTok.
