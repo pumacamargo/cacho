@@ -82,6 +82,18 @@ Un carrusel abre un modal **sin botón `Download`**, pero **con `View on TikTok`
 
 Vía alternativa (más lenta): `group/video` → detalle → **`View on TikTok`** → abre la pestaña real de TikTok → leer esa URL.
 
+## Descargar las imágenes de un carrusel (SnapTik)
+
+Kalodata **no** descarga carruseles, pero las imágenes se bajan con **SnapTik**, desde el mismo Chromium del Pi:
+
+1. Abrir `https://snaptik.fi/en/download-tiktok-photo-slideshow` — carga **limpia** desde el Pi, sin captcha ni Cloudflare.
+2. Pegar la URL del carrusel (`https://www.tiktok.com/@<usuario>/photo/<ID>`) en el campo *"Paste TikTok photo slideshow or carousel URL here"* (usar `Input.insertText` por CDP).
+3. Clic en **Extract Photos** → aparecen las imágenes del CDN (`p16-common-sign.tiktokcdn-eu.com/...~tplv-photomode-image.jpeg`), más los botones *Download* y *Download All Photos (ZIP)*.
+4. Tomar los `img.src` que contengan `/photomode-image/` y bajarlos **al momento**: `curl -sL -A "Mozilla/5.0" -o carousel_NN.jpg <url>`. Las URLs llevan **firma que expira** (`x-expires`), así que **no sirven guardadas** para después.
+5. El número de imágenes sale del resultado — **no asumir 6**. Verificar cada una con `ffprobe` (el carrusel de ejemplo dio 6 imágenes de 960×960).
+
+Sirve para cualquier carrusel, no solo los del reporte diario: si Arturo pasa una URL de TikTok con `/photo/`, este es el camino.
+
 ## Publicación: estructura y generadores
 
 **Un archivo por categoría, un contenedor por día.**
