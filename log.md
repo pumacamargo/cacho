@@ -1486,3 +1486,31 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 ## [2026-12-03] entrega | 22C corregido: toma 4 con 04A
 - **22C**, Enchenal Lab 2 en 1 (`prod_5k79pno`): versión vigente `22_shavers_C/revision_04A/22C_04A_final.mp4` en el workspace de `ttchop_robot`, Telegram **7158**. Toma 4: `04A.mp4`, de 0:09.07 a 0:12.53 en pantalla. El parche conserva los otros 796 cuadros, los 1,291 paquetes AAC de voz JP a 1.25× y la portada **7151**. Máster de 30 s, 900 cuadros, 1080×1920 a 30 fps.
 - SHA-256 local `54ab6ca6cf6faf88a99de5e1eefc24fe77a8ed098389bd41907eb3990136a1e1`. Telegram aceptó el envío y confirmó el tamaño; su límite de descarga impidió cotejar remotamente los bytes del MP4. No publicado en TikTok ni copiado al NAS. Receta y pruebas en `revision_04A/`. Véase [[recrear-video-creadores-edits]] §7.
+
+## [2026-12-03] logro | Kalodata: causa raíz de las descargas descuadradas y automatización total
+- Los videos del reporte salían **corridos dos filas** y no era la virtualización de la tabla como se supuso primero: los scripts elegían la pestaña **equivocada** — tomaban la primera que contuviera "kalodata", que resultaba ser `/video/detail?id=...`. La página de detalle tiene **sus propias** miniaturas `Layout-VideoCover` (videos relacionados) y esos eran los índices que se leían.
+- Arreglo: seleccionar la pestaña por **URL exacta** (`url.rstrip('/').endswith('/video')`). El índice de miniatura **sí** corresponde a la fila cuando se lee de la tabla correcta.
+- Segundo hallazgo: el botón `Download` **se renderiza sobre la misma tabla**, no en una pestaña de detalle. Buscarlo solo en pestañas `/video/detail` hacía que la descarga no hiciera nada, en silencio.
+- **El día de Kalodata corre en horario de EE.UU.**: a las 01:12 CET del 12/03 su "Yesterday" seguía siendo **12/01** (su medianoche cae entre las **14:00 y 17:00 de Osaka**, según la zona: Pacific→17:00, Eastern→14:00). Leer siempre la **etiqueta** de la opción, no asumir la fecha local.
+- **El Chromium del Pi se reinicia por comando** (`pkill -x chromium` + relanzar como `pi` con el perfil `chromium-kalodata`): la **sesión sobrevive** en el perfil, así que ya no hace falta que Arturo esté en casa. Un reinicio **borra los filtros** (región y fecha) → reaplicarlos.
+- El **filtro de fecha son dos clics**: selector → **`Dates`** (la clase `hover:bg-filterOptionBgHover` marca las *categorías* del panel, no las opciones) → la opción `Yesterday` → `Submit`.
+- Verificado de punta a punta: 4 videos bajados y nombrados por su fila real (`video1_336`, `video2_293`, `video4_272`, `video5_252`), cada asset comprobado por `curl`.
+
+## [2026-12-03] runbook | Carruseles y videos de TikTok con SnapTik (y la regla de los botones falsos)
+- Los **carruseles** de Kalodata no se descargan (su modal no trae `Download`) y quedaban solo como enlace. Ahora se bajan completos: **`snaptik.app/download-tiktok-slide`** (el `.fi` cambió de versión y su botón ya no responde a clics sintéticos).
+- **Los videos sueltos** van por **`snaptik.app/en3`**. En ambos, el envío se hace con **Enter** en el campo, no con el botón.
+- **Enlaces cortos** (`vt.tiktok.com/...`): resolverlos primero abriéndolos en una pestaña del Pi y leyendo `location.href`; SnapTik no los acepta directo.
+- **Regla de Arturo (literal): "Tienes que tener cuidado con los botones falsos".** En el resultado hay tres botones casi idénticos: **`Download (No Watermark)`** (BUTTON visible ~576×48) es el real; **`Watch Ad`** es publicidad; `Download HD (No Watermark)` es un SPAN. El falso aparece en la posición (0,0) con 0×0 → elegir siempre por **texto exacto + tamaño real**, nunca por "el primero".
+- **Validar el conteo**: la página declara "N SLIDES" y la extracción cruda puede dar de más (un icono cuadrado de 419×419 y una imagen duplicada). Limpiar por forma (descartar lo no vertical) y por **md5**.
+- Casos verificados: `@c0p1d3` (2 carruseles de 2 imágenes) y `@makoto_blog` (13 slides) — este último es el molde de C23.
+
+## [2026-12-03] entrega | Carrusel C23 recreado: molde @makoto_blog con retrato B/N
+- Caso nuevo `C23_makoto-meigen` en `/root/desmenuzados-carrusel/`: 13 slides del molde copiados **fuera de la caché**, desmenuzado y set montado.
+- Molde: portada con foto (anciano de traje y sombrero con una manzana verde por cabeza), 11 frases en **crema liso con texto vertical** (tategaki), y una slide negra final que es **la app de la otra cuenta** (no se copia).
+- Se aplicó la receta del **caso C01** (retrato B/N + frase centrada, que Arturo ya había aprobado): fondo generado con Seedream v4 (**5 créditos**, 351.75 → 346.75), anciano japonés en B/N, vertical 1600×2848, **sin texto incrustado ni rotación** — pasó el QA visual a la primera.
+- **13 slides** entregadas como PNG individuales por Telegram (portada + 11 frases + **cierre propio**), con número de orden, rótulo `人生の心得` y firma Hamaca Azul. La slide 5 va **sin atribución** (su autor venía como un nombre inexistente; Arturo pidió quitarla).
+- Entregados también el **título y la descripción larga con hashtags** en un bloque listo para pegar (japonés, cuenta hamaca azul). **No se publicó** — Arturo publica a mano.
+
+## [2026-12-03] docs | Runbook de Kalodata y skills actualizados
+- [[kalodata]]: runbook completo (acceso, CDP, filtro de fechas, reporte diario, descarga de videos, carruseles, publicación y pitfalls) + la regla del screenshot de la tabla en cada día.
+- Skills actualizadas: `kalodata-tiktok-shop-jp` (causa raíz de la pestaña, horario de EE.UU., filtro de dos clics, botones falsos) y `carousel-recreation` (sin cambios de fondo, la receta ya estaba).
