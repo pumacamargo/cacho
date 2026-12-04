@@ -190,6 +190,33 @@ cuando lo que necesita ya existe (la tabla de §3 dice qué necesita cada uno).
 Así se puede seguir el orden natural del proyecto, o saltar directo a lo que falta — y el
 panel debería mostrar **qué está bloqueado y por qué**, no solo esconderlo.
 
+### Decisiones de diseño recomendadas (a confirmar)
+
+**Duplicar una publicación** — se copia el **trabajo**, no los resultados:
+
+| Se copia | No se copia |
+|---|---|
+| nombre (con "copia"), parámetros, producto | **resultados / métricas** |
+| script, desmenuzado, mapa de grabaciones | **estado de publicación** (vuelve a "sin publicar") |
+| **rutas** del media (no los archivos) | fechas (nuevas) |
+
+Por qué: copiar los resultados haría que el dashboard **mienta** (sumaría las mismas ventas
+dos veces), y como el propósito es hacer una **variación**, casi todo el trabajo anterior
+sirve. Extra sugerido: un check *"empezar de cero en los módulos"* para una variación limpia.
+
+**Alcance del agente** — **llena y crea ahora, ejecuta después**:
+
+- **Desde el inicio**: llenar campos, sugerir, crear el proyecto.
+- **Fase posterior**: ejecutar los módulos (buscar media, desmenuzar, editar…).
+
+Por qué: el valor inmediato de ttchop3 es el **registro** (ordenar, guardar, consultar), y
+ejecutar arrastra ffmpeg, kie.ai, render y la PC con GPU, que **ya funcionan fuera** de la app.
+Retrasarlo permitiría lo útil sin perderlo.
+
+**Detalle de diseño que sí importa desde hoy** ⭐: construir los módulos como **acciones que el
+agente puede invocar**, aunque al principio solo las llame el agente desde fuera. Así, cuando
+se quiera que la app los ejecute, la puerta ya existe y no hay que rehacer nada.
+
 ## 4. Tecnología
 
 La misma base que ttchop2, para reusar lo que ya funciona y no aprender dos cosas:
