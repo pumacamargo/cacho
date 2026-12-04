@@ -96,9 +96,13 @@ orden**; muchos son **opcionales**.
 | 15 | **Definir si se publicó y la dirección del media** | **obligatorio** | — |
 | 16 | Auditar resultados | opcional | — |
 
-**Cada módulo tiene además su propio mundo de parámetros** ✓ — y por encima de todos hay
-datos generales del proyecto que importan **antes de crear el contenido**: la **resolución**,
-el **idioma** y otros por definir.
+**Cada módulo tiene además su propio mundo de parámetros** ✓.
+
+**Los datos generales del proyecto se definen en el módulo 3 ("Organizar media")**, que es
+donde nace el proyecto: ahí van el nombre, los primeros datos, el tipo de media, y los
+parámetros que importan **antes de crear el contenido** — **resolución**, **idioma** y otros.
+Confirmado por Arturo (2026-12-04): al crear el proyecto se pueden poner unos valores
+**de relleno (placeholders)** y **después cambiarlos** según haga falta.
 
 **Todo se guarda** ✓: cada paso y cada parámetro, para poder **revisarlo después**. Eso es
 justamente el sentido de la herramienta: que el proyecto sea **auditable** de principio a
