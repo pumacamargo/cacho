@@ -1708,3 +1708,9 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 ## [2026-12-04] ingest | Desmenuzado 29 de @elcapitanc1 en el Dashboard Central
 - [Rasuradora eléctrica de doble cabezal](https://lemonsushi.com/uploads/vps2/creators-research/29_rasuradora-elcapitanc1_mx/index.html): HTML y seis GIFs verificados; enlace comprobado en «Desmenuzados de video» del Central. No se publicó el MP4 fuente.
 - [[dashboards-hosting]] registra el caso y precisa el alta en `CASOS`/`PRINCIPAL` y la comprobación en el grupo correcto. No se creó otro índice.
+
+## [2026-12-04] plan | ttchop3: modulo 6 (producto) — conectado al canal, se reusa
+- Arturo definió el módulo 6: se **suben los productos de TikTok Shop conectados al canal** con la **extensión**, igual que en ttchop2; esa información se usa después **para el guion o los overlays**. Y **si el producto ya se subió antes, solo se selecciona de la lista** (no se vuelve a subir).
+- Detalle de diseño que se desprende y quedó anotado: **los productos viven en el canal**, no en cada publicación — se suben una vez y se reúsan.
+- Módulos 5 y 6 cerrados. El 6 depende de la extensión (Fase 5 del plan), así que mientras no exista haría falta poder dar de alta un producto a mano.
+- [[ttchop3-plan]] §9 módulo 6 actualizado.

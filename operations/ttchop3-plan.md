@@ -496,10 +496,19 @@ Producir o aportar el material propio, toma por toma.
 
 ### Módulo 6 — Definir o subir producto *(opcional)*
 
-- **Entra:** la `url` o el `id` del producto en TikTok Shop
-- **Sale:** nombre, SKU, tienda, precio, enlace de afiliado, imagen, y los datos que la
-  extensión ya sabe capturar (ver §3, la extensión de ttchop2)
-- **Fuente:** la extensión de ttchop2 (`createProduct` / `updateProduct`), [[ttchop-webapps]]
+**Qué es** (Arturo, 2026-12-04): se **suben los productos de TikTok Shop conectados al canal**
+con la **extensión** (igual que en ttchop2). Esa información se usa después **para el guion o
+los overlays** — el nombre, el precio, los beneficios, la imagen.
+
+**Si el producto ya se subió antes, solo se selecciona de la lista**: no se vuelve a subir.
+
+- **Entra:** la página del producto en TikTok Shop (vía la extensión) **o** la selección de
+  uno ya guardado
+- **Sale:** el producto guardado en el canal (nombre, SKU, tienda, precio, enlace de
+  afiliado, imagen) y el **producto elegido para esta publicación**
+- **Los productos viven en el canal**, no en cada publicación: se suben una vez y se reúsan
+- **Fuente:** la extensión de ttchop2 (`createProduct` / `updateProduct`, con el botón en las
+  páginas de producto), [[ttchop-webapps]]
 
 ### Módulo 7 — Relacionar grabaciones con el desmenuzado *(opcional)*
 
