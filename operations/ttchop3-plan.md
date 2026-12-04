@@ -68,9 +68,13 @@ Arturo describió: *"busca videos dentro de las cuentas de referencia de tal can
 tengan tal tag"*. Es decir: las referencias se pueden consultar **por canal** y
 **por tag**, y más adelante esa consulta puede alimentar la búsqueda de videos.
 
-### Variables de la ficha de video
+### La ficha de video — PENDIENTE de definir
 
-Propuesta basada en cómo trabaja hoy el pipeline ttchop:
+Arturo lo aclaró (2026-12-04): **todavía no llegamos a los videos**; se define más adelante
+y **va a ser mucho más** que esta propuesta. Lo de abajo queda solo como **borrador de
+trabajo**, no como decisión. No se implementa hasta que él lo defina.
+
+Borrador (para no perder el hilo):
 
 | Grupo | Variables |
 |---|---|
@@ -86,9 +90,14 @@ Propuesta basada en cómo trabaja hoy el pipeline ttchop:
 | **Costo** | créditos gastados (kie.ai, TTS, etc.) |
 | **Notas** | texto libre |
 
-**A decidir:** si los **resultados** se cargan **a mano** al principio, o si quieres
-**importarlos** desde un archivo (export de Kalodata / TikTok Shop). Empezar a mano es
-más rápido y no bloquea nada; la importación se puede agregar después.
+**De dónde salen los números** (confirmado por Arturo, 2026-12-04): **de TikTok, con una
+extensión de navegador** que se parece mucho a la que ya existe en **ttchop2**. No se
+escriben a mano.
+
+La de ttchop2 es una extensión de Chrome (manifest v3) que **agrega un botón en las páginas
+de producto de TikTok Shop** y manda el producto a la app: usa el login de Firebase, escribe
+en Firestore y llama a una Cloud Function. La de ttchop3 seguirá el mismo patrón, pero
+apuntando a **los números de rendimiento** de los videos.
 
 ## 4. Tecnología
 
@@ -136,8 +145,13 @@ Cada fase termina en algo que **se puede ver funcionando**, no en código a medi
 - Captura de métricas por video y resumen (totales por cuenta y por mes)
 - **Listo cuando:** el dashboard responde "¿qué cuenta va mejor este mes?" con datos reales
 
-**Fase 5 — Puentes** (solo si hace falta)
-- Importar resultados desde un archivo exportado
+**Fase 5 — La extensión de navegador** ⭐
+- Extensión de Chrome (manifest v3) que lee los números de rendimiento desde TikTok y los
+  manda a la app, con el patrón de la extensión de ttchop2 (login de Firebase + Firestore)
+- **Listo cuando:** abres TikTok, le das al botón de la extensión, y el video correspondiente
+  aparece con sus números actualizados en el dashboard
+
+**Fase 6 — Puentes** (solo si hace falta)
 - Conectar con el pipeline ttchop para crear fichas automáticamente
 
 ## 6. Cómo se trabaja
@@ -153,19 +167,12 @@ Cada fase termina en algo que **se puede ver funcionando**, no en código a medi
 
 **Abiertas:**
 
-1. **¿La ficha de cada video tiene los datos correctos?** En la tabla de arriba está lo que
-   se propone guardar por video: nombre, producto, canal, formato, idioma, en qué va,
-   dónde están los archivos, el enlace del post, cómo le fue, cuánto costó y notas.
-   *¿Falta algo que tú usas* (por ejemplo el precio del producto, o el enlace de afiliado)
-   *o sobra algo que no vas a llenar nunca?*
-
-2. **¿Quién escribe los números de cómo le fue a cada video?** Es decir: las vistas, los
-   likes, las ventas, el GPM y los ingresos. *¿Los escribes tú a mano en la ficha, o
-   prefieres subir un archivo que exportes de TikTok Shop o de Kalodata y que la app los
-   lea sola?* Empezar a mano es más rápido y no bloquea nada; lo automático se agrega
-   después si lo quieres.
+1. **La ficha de video** — Arturo la define más adelante (será mucho más que el borrador de
+   §3). No se implementa hasta entonces. Es el bloqueo real de la Fase 2.
 
 **Ya contestadas (2026-12-04):**
+- ~~¿Quién escribe los números?~~ → **una extensión de navegador** que los saca de TikTok,
+  parecida a la de ttchop2 (no se escriben a mano).
 - ~~¿Qué tamaño tiene un canal?~~ → **un canal es una cuenta propia**: `hamaca shop` es un
   canal, `hamaca azul` es otro canal.
 - ~~¿Las referencias cruzan plataformas?~~ → **sí**; el modelo lo soporta. Por lo pronto
