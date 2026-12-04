@@ -1739,3 +1739,6 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 ## [2026-12-04] plan | ttchop3: layout para landscape y estilo visual como ttchop2
 - Arturo ya se registró y entró a la app. Agregó dos cosas: (1) **es una webapp hecha para celulares, pero también se usa en la computadora**, así que el **layout debe estar optimizado también para landscape** (lo había pasado por alto); (2) el **estilo visual debe parecerse más a ttchop2** (colores, tipografía, espaciados, componentes), sin copiar su código.
 - [[ttchop3-plan]] §4 actualizado con las dos notas. Despachado al Developer el trabajo de layout y estilo.
+
+## [2026-12-04] decision | Ampliar GIFs al tocarlos en los desmenuzados
+- Arturo aprobó el visor del caso 32: abre el mismo GIF animado en grande sin salir de la página y funciona con ambos órdenes de tomas. Quedaron documentados el comportamiento y la comprobación en navegador en [[dashboards-hosting]]. No se cambiaron páginas publicadas en esta actualización documental.

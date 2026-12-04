@@ -37,6 +37,12 @@ related: [acceso-ftps-lemon-sushi, estudio-creadores-fuentes-datos, ttchop-webap
 - **Caso 29:** [Rasuradora eléctrica de doble cabezal · @elcapitanc1](https://lemonsushi.com/uploads/vps2/creators-research/29_rasuradora-elcapitanc1_mx/index.html). Referencia en español, seis GIFs, enlace verificado en el grupo el 2026-12-04. El MP4 fuente no se publicó.
 - **Casos 30 y 31:** [Rasuradora 2 en 1](https://lemonsushi.com/uploads/vps2/creators-research/30_rasuradora-2en1-elcapitanc1_mx/index.html) y [Kit 4 en 1](https://lemonsushi.com/uploads/vps2/creators-research/31_kit-4en1-elcapitanc1_mx/index.html), de @elcapitanc1. Referencias en español, 12 GIFs animados por caso y ambos enlaces verificados en el Central. Los MP4 fuente no se publicaron.
 
+### Ampliar el GIF al tocarlo
+
+- Cada GIF de una toma se puede tocar o seleccionar con el teclado para abrir **el mismo GIF animado, más grande, dentro de la página**. El visor se adapta a la pantalla, conserva la proporción y se cierra con un botón o con Escape. No sustituir el GIF por una imagen fija ni regenerarlo para añadir el visor.
+- Usar un botón en la miniatura y un visor `<dialog>` con `showModal()`. Definir una altura de visualización adaptable, no solo `max-height`: limitar el alto no amplía por sí solo el tamaño natural. Verificar en navegador que el GIF mide más que la miniatura, que el visor cierra y que sigue funcionando al alternar «Agrupado» y «Por orden».
+- Ejemplo aprobado: [caso 32 · Gyro Ball](https://lemonsushi.com/uploads/vps2/creators-research/32_gyro-ball-elcapitanc1_mx/index.html). Conserva sus ocho GIFs y el selector de orden.
+
 ## Dashboard integrado del estudio de creadores (los 3 creadores)
 
 - **URL (activa, 3 creadores):** https://lemonsushi.com/uploads/vps2/creators-research/study-standard-3c-281212a2a442/index.html
