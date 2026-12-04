@@ -213,3 +213,34 @@ Arturo aprobó una sombra negra más grande y oscura, con poco difuminado y **si
 - Proyecto: [[proyecto-ttchop]] · automatizaciones: [[ttchop-automatizaciones]] ·
   generación de video: [[ttchop-video-generation]]
 - Servidor: `ttchop-server` (ver [[ttchop-automatizaciones]]) · categoría [[categoria-tts]]
+
+### ttchop3 — webapp nueva con su propio Firebase (en preparación, 2026-12-04)
+
+Arturo anunció una webapp nueva, **ttchop3**, con su **propio proyecto de Firebase**.
+Al 2026-12-04 el repo **aún no existe** en `vps-projects` (los que hay:
+`webapp`, `webapp2`).
+
+**Dónde va la config del SDK cliente (Firebase SDK):** en el `.env` del repo nuevo,
+en su raíz, igual que `webapp2/.env`. Con el prefijo que exija el framework —sin él
+la variable no llega al navegador:
+
+| Framework | Prefijo |
+|---|---|
+| Vite (como webapp2) | `VITE_FIREBASE_*` |
+| Next.js | `NEXT_PUBLIC_FIREBASE_*` |
+| Create React App | `REACT_APP_FIREBASE_*` |
+
+Variables base, con **los mismos nombres** que `webapp2` para poder copiar el código
+sin traducir: `FIREBASE_API_KEY`, `FIREBASE_AUTH_DOMAIN`, `FIREBASE_PROJECT_ID`,
+`FIREBASE_STORAGE_BUCKET`, `FIREBASE_MESSAGING_SENDER_ID`, `FIREBASE_APP_ID`
+(y `FIREBASE_MEASUREMENT_ID` si usa Analytics).
+
+**Reglas:** el `.env` **no** va al repo (verificar que esté en el `.gitignore`);
+Arturo pone los valores y el asistente **no los teclea ni los lee**. Las llaves del
+**SDK cliente son públicas por diseño** — lo que protege el proyecto son los
+**dominios autorizados** en Firebase Auth y las **reglas de Firestore**. La
+credencial de servicio (`GOOGLE_APPLICATION_CREDENTIALS`) es aparte, server-side y
+Admin: solo si ttchop3 la necesita.
+
+**Por verificar cuando exista el repo:** nombre exacto del proyecto de Firebase,
+framework, y si necesita credencial de servicio además de la config cliente.

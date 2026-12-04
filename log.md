@@ -1595,3 +1595,8 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 - **27_creatine-coffee_mx** (7 tomas): `01A`←`221252`, `02A`←`221306`, `03A`←`221337`, `04A`←`221610` (el vaso), `05A`←`221444`, `06A`←`221501`, `07A`←`221403`. Corrección de Arturo: yo había asignado por orden de grabación y falló en una — el del vaso es el archivo más tardío y el que puse en la 4 va en la 7.
 - **28_gel-ducha_mx** (5 tomas, 4 archivos): `01A`←`220551`, `02A`←`220816`, `03A`←`220749`, `05A`←`220733`; la toma 4 es transición (absorbida en la 3) y `20261202_220710.mp4` queda sin asignar. Corrección de Arturo: su reparto cambió la 2, la 3 y la 5 respecto de mi propuesta.
 - Todo verificado **por bytes** antes y después de cada renombrado. Las correcciones se aplicaron en el mapa del generador, nunca reordenando archivos a mano.
+
+## [2026-12-04] docs | ttchop3: webapp nueva con su propio Firebase
+- Arturo anunció **ttchop3**, con su propio proyecto de Firebase. Al día de hoy el repo **no existe** en `vps-projects` (hay `webapp` y `webapp2`).
+- Documentado en [[ttchop-webapps]] dónde va la config del **SDK cliente**: `.env` en la raíz del repo, con el prefijo del framework (`VITE_` / `NEXT_PUBLIC_` / `REACT_APP_`), con los mismos nombres base que `webapp2`. Recordado que el `.env` no va al repo, que Arturo pone los valores, y que lo que protege el proyecto son los **dominios autorizados** y las **reglas de Firestore** (las llaves del SDK cliente son públicas por diseño).
+- Por verificar cuando exista el repo: nombre del proyecto de Firebase, framework, y si necesita credencial de servicio.
