@@ -349,3 +349,94 @@ módulo es lo que produjo el anterior**. Por lo tanto, **si te saltas un módulo
   descargarla produce un **archivo**. Son cosas distintas.
 - ~~¿14 (crear post) es aparte del 13?~~ → **aparte**: a veces no se necesitan overlays y no
   siempre hay subtítulos, así que es un módulo opcional propio, no un paso forzado del 13.
+
+## 9. Parámetros de cada módulo (se van definiendo sobre la marcha)
+
+Los primeros se definen **a partir de lo que ya se hace a mano** y está documentado en esta
+wiki. Cada módulo dice de qué documento sale, para poder verificarlo.
+
+### Módulo 1 — Buscar media *(opcional)*
+
+Buscar media dentro de las **cuentas de referencia** del canal, filtrando por **tag**.
+
+- **Entra:** el canal, los tags, la plataforma
+- **Sale (por cada candidata):** `url`, autor/cuenta, plataforma, descripción o título,
+  métricas visibles (vistas, likes), tags, fecha en que se encontró, notas
+- **Fuente:** [[kalodata]] (búsqueda de videos por producto), [[nicho-cabello-tiktok]],
+  [[creator-search-insights-acceso]]
+
+### Módulo 2 — Descargar media *(opcional)*
+
+Bajar el archivo de una candidata. **Es distinto del 1**: aquí el producto es un archivo.
+
+- **Entra:** la `url`
+- **Sale:** el archivo, con `ruta`, formato, tamaño, resolución, duración, si trae audio,
+  y **método** con que se bajó (SnapTik para carruseles y videos, Kalodata para el top diario)
+- **Fuente:** [[kalodata]] (sección SnapTik), [[desmenuzado-carrusel]]
+
+### Módulo 3 — Organizar media *(obligatorio)*
+
+Aquí **nace el proyecto**. Es el único obligatorio de la primera mitad.
+
+- **Entra:** un **video de referencia** *o* un **script**
+- **Sale:** el proyecto con su `nombre`, su `tipo` (video / carrusel / otra media), su canal,
+  y los **parámetros generales** — `resolución`, `idioma`, relación de aspecto, duración
+  objetivo, y los que se vayan sumando. Se pueden dejar **en valores por defecto** y
+  cambiarlos después
+- **Fuente:** [[planes-de-video-nuevos]], [[recrear-video-creadores-edits]]
+
+### Módulo 4 — Desmenuzar media *(opcional)*
+
+Analizar el media de referencia para sacar de ahí la estructura del video propio. Es el
+módulo con más trabajo documentado.
+
+- **Entra:** el media de referencia
+- **Sale:** el desmenuzado, que incluye
+  - **tomas**: número, rango de tiempo, encuadre, ángulo, movimiento, profundidad de campo,
+    descripción de qué hay que grabar
+  - **guion por línea** (lo que se dice, con su tiempo)
+  - **transcripción** del audio original
+  - **gifs o cuadros por toma** (para comparar después)
+  - **plan de edición por intervalo**: duración, orden, velocidad, subtítulos, titulares,
+    posición, gráficos, transiciones
+  - **límites**: lo que no se pudo medir
+- **Fuente:** [[desmenuzado-recordings]], [[desmenuzado-carrusel]],
+  [[recrear-video-creadores-edits]], [[video-reference-breakdown]]
+
+### Módulo 5 — Grabar / subir media *(opcional)*
+
+Producir o aportar el material propio, toma por toma.
+
+- **Entra:** el desmenuzado (lista de tomas)
+- **Sale:** por cada toma, el archivo con `ruta`, `toma`, `variante` (A, B…), fecha,
+  tamaño, resolución y duración
+- **Fuente:** [[desmenuzado-recordings]], [[relaciones-tomas-grabaciones]]
+
+### Módulo 6 — Definir o subir producto *(opcional)*
+
+- **Entra:** la `url` o el `id` del producto en TikTok Shop
+- **Sale:** nombre, SKU, tienda, precio, enlace de afiliado, imagen, y los datos que la
+  extensión ya sabe capturar (ver §3, la extensión de ttchop2)
+- **Fuente:** la extensión de ttchop2 (`createProduct` / `updateProduct`), [[ttchop-webapps]]
+
+### Módulo 7 — Relacionar grabaciones con el desmenuzado *(opcional)*
+
+Decir **qué archivo es cada toma**. Es el paso que hoy se hace comparando gifs.
+
+- **Entra:** las grabaciones (módulo 5) y el desmenuzado (módulo 4)
+- **Sale:** el **mapa toma → archivo**, con el nombre final de cada archivo, la confirmación
+  de quién lo aprobó y las correcciones que hubo
+- **Fuente:** [[relaciones-tomas-grabaciones]] (el registro de los casos 27 y 28),
+  [[desmenuzado-recordings]]
+
+### Módulo 8 — Crear script / concepto *(obligatorio)*
+
+- **Entra:** el tema o el concepto
+- **Sale:** el guion, con sus versiones y cuál quedó aprobada
+- **Fuente:** [[recrear-video-creadores-edits]], [[hooks-para-inicio-de-video]],
+  [[planes-de-video-nuevos]]
+
+**Los módulos 9 a 16 se definen igual, sobre la marcha.** Ya hay documentación de varios
+(voice over en [[voz-personaje-kie]] y [[ttchop-music-generation]], carrusel en
+[[ttchop-carousel-creation]] y [[desmenuzado-carrusel]], overlays y subtítulos en
+[[ttchop-video-paths]] y [[estandar-thumbnail-video]]).
