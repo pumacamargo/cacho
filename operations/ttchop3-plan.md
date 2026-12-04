@@ -68,13 +68,52 @@ Arturo describió: *"busca videos dentro de las cuentas de referencia de tal can
 tengan tal tag"*. Es decir: las referencias se pueden consultar **por canal** y
 **por tag**, y más adelante esa consulta puede alimentar la búsqueda de videos.
 
-### La ficha de video — PENDIENTE de definir
+### La publicación = un proyecto con módulos (definido por Arturo, 2026-12-04)
 
-Arturo lo aclaró (2026-12-04): **todavía no llegamos a los videos**; se define más adelante
-y **va a ser mucho más** que esta propuesta. Lo de abajo queda solo como **borrador de
-trabajo**, no como decisión. No se implementa hasta que él lo defina.
+Cada video **es un proyecto** ✓: el usuario **crea una publicación nueva**, que puede ser
+un **video**, un **carrusel** u otra media. Dentro de esa publicación van **módulos en
+orden**; muchos son **opcionales**.
 
-Borrador (para no perder el hilo):
+**La regla**: se sigue el orden, y **te puedes saltar los opcionales** siempre que
+**proporciones el input necesario** de los que siguen.
+
+| # | Módulo | ¿Opcional? | Qué necesita |
+|---|---|---|---|
+| 1 | Buscar media (en los canales de referencia) | opcional | — |
+| 2 | Descargar media | opcional | — |
+| 3 | **Organizar media** (nombre, primeros datos, tipo) | **obligatorio** | un video de referencia **o** un script |
+| 4 | Desmenuzar media | opcional | — |
+| 5 | Grabar / subir media | opcional | — |
+| 6 | Definir o subir producto | opcional | — |
+| 7 | Relacionar grabaciones con el desmenuzado | opcional | — |
+| 8 | **Crear script / concepto** | **obligatorio** | — |
+| 9 | Crear voice over | opcional | — |
+| 10 | Crear música | opcional | — |
+| 11 | Crear overlays | opcional | — |
+| 12 | Crear imágenes para carrusel, o imágenes AI para video AI | opcional | — |
+| 13 | **Crear media** (edición, carrusel, AI video, motion graphics) | **obligatorio** | — |
+| 14 | Crear post: overlays, subtítulos | opcional | — |
+| 15 | **Definir si se publicó y la dirección del media** | **obligatorio** | — |
+| 16 | Auditar resultados | opcional | — |
+
+**Cada módulo tiene además su propio mundo de parámetros** ✓ — y por encima de todos hay
+datos generales del proyecto que importan **antes de crear el contenido**: la **resolución**,
+el **idioma** y otros por definir.
+
+**Todo se guarda** ✓: cada paso y cada parámetro, para poder **revisarlo después**. Eso es
+justamente el sentido de la herramienta: que el proyecto sea **auditable** de principio a
+fin, no solo el resultado final.
+
+Nota de contexto: estos módulos **no son inventados** — son el pipeline que Arturo ya opera
+a mano (buscar referencias, desmenuzar, grabar, relacionar grabaciones, carrusel, voice
+over, overlays, publicar, auditar). ttchop3 es lo que los **ordena, registra y hace
+consultables**.
+
+### Otros datos que guarda cada proyecto (lista parcial, por completar)
+
+Además de los módulos, cada proyecto guarda datos generales. Esta lista es **parcial**:
+Arturo dijo que hay "un mundo de parámetros" más, sobre todo los que importan **antes** de
+crear el contenido (resolución, idioma y otros por definir).
 
 | Grupo | Variables |
 |---|---|
@@ -142,10 +181,12 @@ Cada fase termina en algo que **se puede ver funcionando**, no en código a medi
 **Fase 2 — La base de datos** ⭐
 - **Usuarios** y, dentro, **canales** con su plataforma (tiktok / instagram / youtube)
 - **Cuentas de referencia** por canal, con su URL y sus **tags**
-- La ficha de **video** con las variables de §3, dentro de su canal
+- La **publicación** (el proyecto) dentro de su canal, con sus **módulos en orden**:
+  obligatorios y opcionales, con la regla de saltarse los opcionales **si se aporta el
+  input necesario**, y **cada módulo guardando sus parámetros**
 - Alta, edición y baja de cada cosa; subir una imagen de portada
 - **Listo cuando:** creas tu usuario, un canal de TikTok, metes 3 cuentas de referencia
-  con tags, y das de alta 3 videos reales en ese canal
+  con tags, y das de alta 3 publicaciones reales recorriendo sus módulos
 
 **Fase 3 — El dashboard**
 - Lista con filtros (canal, plataforma, estado, formato, fecha, tag) y búsqueda
