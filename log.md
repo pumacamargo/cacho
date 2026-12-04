@@ -1577,3 +1577,7 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 - Regla documentada en [[desmenuzado-recordings]]: se absorbe en la **anterior** porque la transición se genera desde el final de la toma que sale y así la que sigue queda limpia (sobre todo si es el CTA). El número de archivos de grabación puede ser menor que el de tomas del plan, y la numeración puede tener huecos (`01A`, `02A`, `03A`, `05A`: no hay `04A`) — **el nombre dice el shot, no el orden de los archivos**.
 - Actualizado el `comparaciones.json` del caso (rangos + aviso) y republicada la página de comparación. Los gifs se reusaron: ningún video se volvió a leer.
 - Además, en el NAS las grabaciones del 28 ya quedaron renombradas a su shot: `01A`, `02A`, `03A`, `05A`, verificadas por tamaño. Queda sin asignar `20261202_220710.mp4`.
+
+## [2026-12-04] docs | Glosario: "punto de corte" en lugar de "offset editorial"
+- Arturo preguntó qué significa "offset editorial" (no entendía el término). Quedó definido en [[desmenuzado-recordings]] como **punto de corte**: el segundo **dentro de la grabación** donde empieza la toma. El desmenuzado da la **duración**; el punto de corte lo decide Arturo. Ejemplo del `27`: `01A.mp4` dura 8.25 s y la toma 1 debe durar 3.4 s — si el gesto bueno arranca en el segundo 2, el corte es 2.0 → 5.4.
+- Nota de terminología agregada a [[recording-cuts]]. Regla de comunicación: no usar términos en inglés sin explicación cuando hay equivalente claro en español.

@@ -221,3 +221,15 @@ transición). **El nombre dice el shot, no el orden de los archivos.**
 Al corregir esto, actualizar también el `comparaciones.json` del caso (los rangos
 de las tomas y el aviso de la página) para que el desmenuzado y la página cuenten
 lo mismo.
+
+### Glosario: "punto de corte" (antes llamado offset editorial)
+
+**Punto de corte** = el segundo **dentro de tu grabación** donde empieza la toma.
+El desmenuzado dice **cuánto dura** cada toma; el punto de corte dice **dónde
+arranca** ese pedazo bueno. Es criterio humano (de ahí "editorial"): cuál momento
+se ve mejor, dónde no estás acomodándote. Ninguna herramienta lo adivina; Arturo
+lo aprueba y la herramienta lo aplica.
+
+Ejemplo (`27`, toma 1): la grabación `01A.mp4` dura 8.25 s y la toma debe durar
+3.4 s. Si el gesto bueno arranca en el segundo 2, el corte es **2.0 → 5.4**; si
+arrancara en 0, el clip empezaría con el acomodo ✗.

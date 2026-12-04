@@ -10,6 +10,9 @@ related: [desmenuzado-recordings, acceso-remoto-pumadeskasus, acceso-nas-polaris
 
 # Cortes por toma y ffmpeg portátil en la PC
 
+
+> **Terminologia:** donde este documento diga *offset* o *punto de inicio*, significa el **punto de corte**: el segundo dentro de la grabacion donde empieza la toma. El desmenuzado da la duracion; el punto de corte lo aprueba Arturo.
+
 Complementa [[desmenuzado-recordings]]: primero identificar y renombrar las grabaciones. Acceso Windows: [[acceso-remoto-pumadeskasus]]; almacenamiento: [[acceso-nas-polaris]].
 
 ## 1. Qué hace y dónde vive
