@@ -1,7 +1,7 @@
 ---
 title: Dashboards publicados en el hosting Lemon Sushi
 created: 2026-11-24
-updated: 2026-12-02
+updated: 2026-12-04
 type: runbook
 tags: [runbook, almacen, red, integracion, proceso]
 status: active
@@ -32,6 +32,8 @@ related: [acceso-ftps-lemon-sushi, estudio-creadores-fuentes-datos, ttchop-webap
 
 - El **Dashboard Central** es el único índice público de desmenuzados, en su grupo «Desmenuzados de video». No publicar ni regenerar un tablero independiente.
 - Las páginas de cada caso y sus GIF siguen en `creators-research/<caso>/`. Tras agregar un caso, verifica que el enlace directo figure en el grupo correcto del Central.
+- Para dar de alta un caso, registra el nombre exacto de su carpeta en `CASOS` de `/root/desmenuzados/build_dashboard.py` y, si tiene un HTML principal, fija ese archivo en `PRINCIPAL`. Ejecuta solo `/root/central/build_central.py`. Comprueba en el navegador que el enlace esté dentro de «Desmenuzados de video», no solo en el índice plano. Si ya está en el grupo, no regeneres ni dupliques la entrada.
+- **Caso 29:** [Rasuradora eléctrica de doble cabezal · @elcapitanc1](https://lemonsushi.com/uploads/vps2/creators-research/29_rasuradora-elcapitanc1_mx/index.html). Referencia en español, seis GIFs, enlace verificado en el grupo el 2026-12-04. El MP4 fuente no se publicó.
 
 ## Dashboard integrado del estudio de creadores (los 3 creadores)
 

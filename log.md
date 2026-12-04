@@ -1704,3 +1704,7 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 - Arturo definió el módulo 4: darle un video (el de referencia, o el que venga de módulos anteriores) y **extraer todo lo que ya extraemos y más** (guion, concepto, tomas, plan de edición, **overlays y fuentes**/tipografías): un desglose detallado.
 - **Lo nuevo y más importante: el resultado es EDITABLE** ⭐ — el guion se corrige a mano si la transcripción se equivocó; los **cortes se pueden agregar a mano**, o pedirle al agente que los agregue, si a la detección se le pasó uno. La detección es un **punto de partida**, no un resultado cerrado, y las correcciones quedan guardadas.
 - Entrega un **reporte como el HTML que ya hacemos pero más completo**. [[ttchop3-plan]] §9 módulo 4 actualizado.
+
+## [2026-12-04] ingest | Desmenuzado 29 de @elcapitanc1 en el Dashboard Central
+- [Rasuradora eléctrica de doble cabezal](https://lemonsushi.com/uploads/vps2/creators-research/29_rasuradora-elcapitanc1_mx/index.html): HTML y seis GIFs verificados; enlace comprobado en «Desmenuzados de video» del Central. No se publicó el MP4 fuente.
+- [[dashboards-hosting]] registra el caso y precisa el alta en `CASOS`/`PRINCIPAL` y la comprobación en el grupo correcto. No se creó otro índice.
