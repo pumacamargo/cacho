@@ -29,6 +29,7 @@ Arturo confirmó el 2026-12-04 el destino de las cuatro versiones **en español*
 | 2026-12-01 | **C20** — «Snacks para cuando necesitas concentrarte» (estudio y alimentación) | `C20_snacks-estudio/final_es/`; 5 PNG, Telegram **6704–6708** verificado. |
 | 2026-12-03 | **C22** — «¿Por qué no debo contarle todo a la gente?» (confianza) | `C22_confianza/ai_dos_mitades/`; dos láminas en español enviadas; usar `02_mitad_corregida.png` para la segunda. La versión japonesa es aparte y no queda asignada aquí. |
 | 2026-12-03 | **C24** — «Cuando entiendes esto, ellos empiezan a rogarte» (atracción y relaciones) | `C24_atraccion-1950/final/`; dos PNG locales, sin recibo de entrega localizado. |
+| 2026-12-04 | **«Al otro lado del río»** (relato no religioso sobre soltar) | `totocha-al-otro-lado-del-rio/final_es_numerado/`; ocho PNG numerados 1/8–8/8, CTA de seguimiento al cierre, Telegram **7298–7305** verificado. Descripción larga con hashtags entregada; sin publicar en TikTok por el agente. |
 
 El guion de Adler quedó en pausa sin montar y el borrador C25 fue descartado; ninguno forma parte de este lote.
 

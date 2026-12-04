@@ -1525,3 +1525,8 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 
 ## [2026-12-04] docs | Cuatro carruseles de diciembre confirmados para Totocha
 - Arturo confirmó que las versiones en español de **C18** (hábitos japoneses), **C20** (snacks para estudiar), **C22** (confianza) y **C24** (atracción y relaciones) son para **Totocha**. Rutas y estados de entrega en [[nicho-totocha]]. No se atribuye la versión japonesa de C22 ni se registra publicación en TikTok.
+
+## [2026-12-04] entrega | Totocha — «Al otro lado del río»
+- Carrusel narrativo no religioso en español de México, basado en la idea de Arturo: un maestro ayuda a una mujer a cruzar un río y el alumno se queda dándole vueltas a lo ocurrido. Ocho PNG de 1080×1440, con paisajes al óleo de dominio público de The Met y CTA final «Sígueme para más historias como esta.» Sin gasto de créditos.
+- Texto aprobado, muestra de portada **7284** y primera entrega **7287–7294**. A petición de Arturo se añadió únicamente la numeración visible **1/8–8/8**; la versión vigente se entregó como ocho documentos (**7298–7305**), con lectura de vuelta y comprobación SHA-256 de los ocho PNG. Se entregaron título y descripción larga con hashtags. No se publicó en TikTok.
+- Archivos: `/root/desmenuzados-carrusel/totocha-al-otro-lado-del-rio/`; guion `copy_v1.md`; versión vigente, manifiesto y recibos en `final_es_numerado/`. Ver [[nicho-totocha]].
