@@ -94,10 +94,22 @@ Borrador (para no perder el hilo):
 extensión de navegador** que se parece mucho a la que ya existe en **ttchop2**. No se
 escriben a mano.
 
-La de ttchop2 es una extensión de Chrome (manifest v3) que **agrega un botón en las páginas
-de producto de TikTok Shop** y manda el producto a la app: usa el login de Firebase, escribe
-en Firestore y llama a una Cloud Function. La de ttchop3 seguirá el mismo patrón, pero
-apuntando a **los números de rendimiento** de los videos.
+La extensión de ttchop2 (Chrome, manifest v3) hace **dos cosas**, y las dos nos sirven:
+
+1. **Productos de TikTok Shop** — un botón en las páginas de producto; el producto se manda
+   a la app (`createProduct` / `updateProduct`, buscando por `sourceId` para no duplicar).
+2. **Estadísticas de los videos publicados** — se capturan **desde TikTok Studio**
+   (`studio-content.js` + `studio-interceptor.js`). Guarda **un documento por video**
+   (`tiktok_videos/{uid}_{itemId}`) y **cada guardado sobrescribe** el anterior.
+
+Un detalle de diseño que vale copiar: el registro de **importación** (`imports`) es el
+**contenedor** —"General" o una cuenta— y vive **aparte del video**, para que reasignar un
+video a otra cuenta sea **una sola escritura**. Los videos se escriben en lotes de 400
+(bajo el límite de 500 por commit). El login lo resuelve dentro de la extensión con el
+usuario de Firebase (`signIn` + refresco de token).
+
+La de ttchop3 seguirá el mismo patrón, apuntando a **los números de rendimiento** de los
+videos, que es justo la parte 2.
 
 ## 4. Tecnología
 
@@ -146,8 +158,10 @@ Cada fase termina en algo que **se puede ver funcionando**, no en código a medi
 - **Listo cuando:** el dashboard responde "¿qué cuenta va mejor este mes?" con datos reales
 
 **Fase 5 — La extensión de navegador** ⭐
-- Extensión de Chrome (manifest v3) que lee los números de rendimiento desde TikTok y los
-  manda a la app, con el patrón de la extensión de ttchop2 (login de Firebase + Firestore)
+- Extensión de Chrome (manifest v3) que lee **los números de rendimiento de los videos
+  publicados** desde TikTok Studio y los manda a la app, con el patrón ya probado en la
+  extensión de ttchop2 (login de Firebase, un documento por video, contenedor de importación
+  aparte, escritura por lotes)
 - **Listo cuando:** abres TikTok, le das al botón de la extensión, y el video correspondiente
   aparece con sus números actualizados en el dashboard
 
