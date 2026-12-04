@@ -244,3 +244,21 @@ Admin: solo si ttchop3 la necesita.
 
 **Por verificar cuando exista el repo:** nombre exacto del proyecto de Firebase,
 framework, y si necesita credencial de servicio además de la config cliente.
+
+**Mapeo del objeto `firebaseConfig` al `.env`** (el que trae la consola de Firebase):
+
+| En el código (`firebaseConfig`) | En el `.env` (prefijo Vite) |
+|---|---|
+| `apiKey` | `VITE_FIREBASE_API_KEY` |
+| `authDomain` | `VITE_FIREBASE_AUTH_DOMAIN` |
+| `projectId` | `VITE_FIREBASE_PROJECT_ID` |
+| `storageBucket` | `VITE_FIREBASE_STORAGE_BUCKET` |
+| `messagingSenderId` | `VITE_FIREBASE_MESSAGING_SENDER_ID` |
+| `appId` | `VITE_FIREBASE_APP_ID` |
+| `measurementId` (si aparece) | `VITE_FIREBASE_MEASUREMENT_ID` |
+
+**Aclaración que Arturo preguntó (2026-12-04):** esos valores **no son secretos** — son la
+dirección pública del proyecto y viajan en el JavaScript del navegador. Se guardan en el
+`.env` por **orden** (poder cambiar de proyecto pruebas/producción sin tocar código), no por
+secreto. Lo que sí protege es: **dominios autorizados** en Auth, **reglas de Firestore** y,
+opcional, restringir la API key por dominio en Google Cloud.
