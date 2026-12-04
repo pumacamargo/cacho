@@ -154,6 +154,42 @@ usuario de Firebase (`signIn` + refresco de token).
 La de ttchop3 seguirá el mismo patrón, apuntando a **los números de rendimiento** de los
 videos, que es justo la parte 2.
 
+### El canal tiene identidad visual ⭐
+
+Cada canal tiene su **identidad visual**: **logo**, **colores** y **estilos tipográficos**.
+Define el estilo propio del canal, y se usa como **referencia en cualquier parte del proceso
+donde se necesite diseño** — overlays, imágenes, carrusel, portadas, subtítulos. La regla es
+que **el estilo no se inventa cada vez**: se sigue el del canal.
+
+### La publicación: crear, editar, duplicar
+
+Dentro de un canal, el usuario puede:
+
+- **Crear** una publicación nueva
+- **Editar** una publicación existente
+- **Duplicar** una publicación para hacer una **variación** (cambiar el ángulo, el formato,
+  el producto, el idioma…)
+
+Al crear una nueva, **nace como un proyecto vacío**: solo un **nombre** y **parámetros por
+defecto**, que se pueden **modificar en cualquier momento**. No hay que llenarlo todo para
+empezar — la misma idea de los placeholders del módulo 3.
+
+### El agente
+
+Un **agente** (como el asistente de Hermes) puede **ayudar a llenar** el proyecto, y también
+**crear el proyecto nuevo** por su cuenta. Es un participante más del sistema, con la misma
+jerarquía: entra al canal, crea o completa publicaciones, y todo lo que hace queda guardado
+igual que si lo hubiera hecho una persona.
+
+### El panel de módulos
+
+A la izquierda, un **panel con todos los módulos posibles**. Se puede **empezar por el primero
+o por cualquier otro**, siempre que **no haya candados de inputs**: un módulo está disponible
+cuando lo que necesita ya existe (la tabla de §3 dice qué necesita cada uno).
+
+Así se puede seguir el orden natural del proyecto, o saltar directo a lo que falta — y el
+panel debería mostrar **qué está bloqueado y por qué**, no solo esconderlo.
+
 ## 4. Tecnología
 
 La misma base que ttchop2, para reusar lo que ya funciona y no aprender dos cosas:
