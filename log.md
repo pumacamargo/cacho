@@ -1589,3 +1589,9 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 ## [2026-12-04] corrección | No adelantar los puntos de corte
 - Arturo: *"eso ya me ayudabas a hacerlo tú, pero hasta que te pida que hagas el video no lo tienes que definir por adelantado"*. Los puntos de corte **no se proponen al cerrar el emparejamiento**; se definen **cuando pida el video**.
 - Anotado en [[desmenuzado-recordings]] y en [[correcciones-arturo]]. Regla general: **no adelantar pasos que Arturo hará cuando pida el trabajo** — preparar de más también es ruido.
+
+## [2026-12-04] registro | Relaciones toma↔grabación y renombres en el NAS (casos 27 y 28)
+- Nuevo runbook de consulta [[relaciones-tomas-grabaciones]] con las dos tablas completas y los bytes de verificación.
+- **27_creatine-coffee_mx** (7 tomas): `01A`←`221252`, `02A`←`221306`, `03A`←`221337`, `04A`←`221610` (el vaso), `05A`←`221444`, `06A`←`221501`, `07A`←`221403`. Corrección de Arturo: yo había asignado por orden de grabación y falló en una — el del vaso es el archivo más tardío y el que puse en la 4 va en la 7.
+- **28_gel-ducha_mx** (5 tomas, 4 archivos): `01A`←`220551`, `02A`←`220816`, `03A`←`220749`, `05A`←`220733`; la toma 4 es transición (absorbida en la 3) y `20261202_220710.mp4` queda sin asignar. Corrección de Arturo: su reparto cambió la 2, la 3 y la 5 respecto de mi propuesta.
+- Todo verificado **por bytes** antes y después de cada renombrado. Las correcciones se aplicaron en el mapa del generador, nunca reordenando archivos a mano.
