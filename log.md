@@ -1663,3 +1663,7 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 - Arturo pidió definir los primeros módulos **sobre la marcha** pero empezando por los que ya tienen documentación. Escrita la §9 de [[ttchop3-plan]] con los módulos **1 a 8**: buscar media, descargar media, organizar media (donde nace el proyecto), desmenuzar media, grabar/subir, producto, relacionar grabaciones y crear script/concepto.
 - Cada módulo quedó con **qué entra**, **qué sale** (los campos que se guardan) y **de qué documento sale**, para poder verificarlo. Base: el pipeline real ya operado (desmenuzados, grabaciones del 27 y 28, relación toma↔archivo, Kalodata, carruseles, extensiones) y los runbooks de Cacho.
 - Los módulos 9 a 16 se definirán igual sobre la marcha; ya hay documentación de varios (voice over, música, carrusel, overlays, subtítulos).
+
+## [2026-12-04] plan | ttchop3: definicion aprobada (por lo pronto)
+- Arturo aprobó el plan tal como está: *"Sí está bien por lo pronto así"*. Queda **cerrada la definición** de: qué es ttchop3, la jerarquía (usuario → canal con identidad visual → cuentas de referencia con tags y publicaciones), los 16 módulos con obligatorios y opcionales, la regla del input necesario, los parámetros de los módulos 1 a 8, el alcance del agente y las reglas de duplicar.
+- Pendiente para cuando Arturo lo pida: los parámetros de los módulos 9 a 16, y la Fase 0 técnica (Firestore, login, enlace del repo). No se arranca nada sin que lo pida.
