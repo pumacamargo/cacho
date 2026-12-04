@@ -248,3 +248,16 @@ La herramienta `cut_recordings.py` queda como **opcional**, para cuando convenga
 cortar en lote: montajes automáticos, no cargar los 4K completos al editor, o
 producir clips ligeros. Si Arturo edita a mano desde los archivos completos, no
 se necesita.
+
+### Regla de Arturo: no adelantar los puntos de corte
+
+Literal (2026-12-04): *"eso ya me ayudabas a hacerlo tú, pero hasta que te pida que
+hagas el video no lo tienes que definir por adelantado"*.
+
+Es decir: los puntos de corte **no se proponen ni se definen por adelantado** al
+cerrar el emparejamiento. Se definen **cuando Arturo pida el video**. Al terminar
+de identificar las grabaciones, el entregable es el **emparejamiento** (qué archivo
+es cada toma) y nada mas.
+
+Regla general que se desprende: **no adelantar pasos que Arturo hara cuando pida el
+trabajo**. Preparar de mas tambien es ruido.

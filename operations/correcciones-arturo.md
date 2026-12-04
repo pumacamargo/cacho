@@ -80,3 +80,14 @@ Reglas que Arturo corrigió **en vivo**. No son sugerencias: son la forma en que
     recomendar, preguntarse **dónde está Arturo**.
 17. **Los límites de plataforma se dicen de frente.** Telegram no deja bajar archivos de más de
     20 MB (API de bots): él tuvo que partir un video en dos. Avisar antes, no después.
+
+## No adelantar los puntos de corte (2026-12-04)
+
+Literal: *"eso ya me ayudabas a hacerlo tú, pero hasta que te pida que hagas el video
+no lo tienes que definir por adelantado"*.
+
+Los puntos de corte de cada toma **no se proponen al cerrar el emparejamiento**; se
+definen **cuando Arturo pida el video**. El entregable al identificar las grabaciones
+es solo el emparejamiento (qué archivo es cada toma).
+
+**Regla general:** no adelantar pasos que Arturo hará cuando pida el trabajo.

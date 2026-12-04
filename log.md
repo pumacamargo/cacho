@@ -1585,3 +1585,7 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 ## [2026-12-04] corrección | Los puntos de corte se deciden al editar, no antes
 - Arturo aclaró que **el punto de corte se decide al editar** (en el timeline, viendo el material): no es un paso previo ni bloquea nada. Yo lo había planteado como pendiente bloqueante ✗.
 - Queda claro qué sí hace falta antes de editar y ya está resuelto: **saber qué grabación es cada toma** (`01A` = toma 1), porque el editor no conoce el desmenuzado. La herramienta `cut_recordings.py` queda como **opcional** (cortar en lote, montajes automáticos, no cargar los 4K completos al editor).
+
+## [2026-12-04] corrección | No adelantar los puntos de corte
+- Arturo: *"eso ya me ayudabas a hacerlo tú, pero hasta que te pida que hagas el video no lo tienes que definir por adelantado"*. Los puntos de corte **no se proponen al cerrar el emparejamiento**; se definen **cuando pida el video**.
+- Anotado en [[desmenuzado-recordings]] y en [[correcciones-arturo]]. Regla general: **no adelantar pasos que Arturo hará cuando pida el trabajo** — preparar de más también es ruido.
