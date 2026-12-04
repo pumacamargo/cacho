@@ -29,7 +29,7 @@ que las resume.
 - **Solo TikTok como plataforma activa**: el modelo contempla Instagram y YouTube, pero
   en la interfaz al principio solo se ofrece TikTok
 - Un dashboard simple: lista de videos, filtros y un resumen de resultados
-- Login (para que no quede abierto al mundo)
+- **Varios usuarios**, cada uno con **correo y contraseña**, igual que ttchop y ttchop2
 
 **No entra (por ahora):**
 - Publicar automáticamente en TikTok/YouTube/Instagram
@@ -96,7 +96,10 @@ La misma base que ttchop2, para reusar lo que ya funciona y no aprender dos cosa
 
 - **React 19 + Vite** (interfaz y build)
 - **Firebase 12**: Firestore (la base de datos), Auth (el login), Hosting (publicar)
-- **Español** en la interfaz
+- **Se construye desde cero**, usando **ttchop2 como referencia** de cómo hacer las cosas
+  (no se copia su código ni se arrastran funciones que no necesitamos)
+- **Idioma**: **inglés por defecto**, con selector para cambiar a **español** y **japonés**
+  (los tres desde el inicio)
 
 Firestore es una base de datos de **documentos**: cada video es un documento con sus
 variables. Encaja bien aquí porque las fichas cambian de forma con el tiempo.
@@ -148,13 +151,29 @@ Cada fase termina en algo que **se puede ver funcionando**, no en código a medi
 
 ## 7. Lo que necesito que decidas
 
-1. **Las variables de §3**: ¿faltan o sobran campos? (sobre todo las de **Resultados**)
+**Abiertas:**
+
+1. **¿La ficha de cada video tiene los datos correctos?** En la tabla de arriba está lo que
+   se propone guardar por video: nombre, producto, canal, formato, idioma, en qué va,
+   dónde están los archivos, el enlace del post, cómo le fue, cuánto costó y notas.
+   *¿Falta algo que tú usas* (por ejemplo el precio del producto, o el enlace de afiliado)
+   *o sobra algo que no vas a llenar nunca?*
+
+2. **¿Quién escribe los números de cómo le fue a cada video?** Es decir: las vistas, los
+   likes, las ventas, el GPM y los ingresos. *¿Los escribes tú a mano en la ficha, o
+   prefieres subir un archivo que exportes de TikTok Shop o de Kalodata y que la app los
+   lea sola?* Empezar a mano es más rápido y no bloquea nada; lo automático se agrega
+   después si lo quieres.
 
 **Ya contestadas (2026-12-04):**
 - ~~¿Qué tamaño tiene un canal?~~ → **un canal es una cuenta propia**: `hamaca shop` es un
   canal, `hamaca azul` es otro canal.
 - ~~¿Las referencias cruzan plataformas?~~ → **sí**; el modelo lo soporta. Por lo pronto
   todo arranca **solo en TikTok**.
+- ~~¿El login?~~ → **correo y contraseña**, para más gente, igual que ttchop y ttchop2.
+- ~~¿El idioma?~~ → **inglés por defecto**, con selector a **español** y **japonés**.
+- ~~¿Desde cero o sobre ttchop2?~~ → **desde cero**, usando ttchop2 solo como referencia,
+  para no arrastrar funciones que no se necesitan.
 2. **Los resultados a mano o importados** (§3)
 3. **El login**: ¿solo tu cuenta, o también correo/contraseña para más gente?
 4. **El idioma de la interfaz**: español (propuesto) o japonés también
