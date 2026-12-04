@@ -19,6 +19,13 @@ Datos propios de esta cuenta. **No se mezclan** con los de hamaca azul (ver [[cu
 - **Antecedentes de noviembre:** C09 y C13 (hábitos y ánimo), C11 (lecciones de vida), C14 (disciplina) y C16 (reflexión «lo que siembras, cosechas», sin cita bíblica), identificados como Totocha en la bitácora.
 - **Auditoría de publicaciones pendiente:** el destino de producción no confirma publicación. Con el perfil confirmado o los enlaces individuales, registrar fecha y orden de publicación (no el orden de los fijados), enlace o ID, formato, idioma y tema de cada post. El research de abajo es de búsquedas, no de publicaciones.
 
+## Biblia visual de Totocha
+
+Arturo designó una lámina vertical como referencia visual del canal: retrato editorial en primer plano sobre fondo negro, luz cálida, tipografía serif blanca y acentos fucsia. La imagen guía el estilo; no se copia su texto ni se exige reproducir el rostro.
+
+- **Original v1:** `biblia-visual-v1.jpg` (JPEG, 1024 × 1280), guardado fuera de la caché en `/root/desmenuzados-carrusel/_referencias/totocha/` en vps-tools. El JPG no se aloja en este repositorio público.
+- **En cada generación de IA para Totocha**, adjunta el JPG al modelo como entrada de imagen. Indícale: `Use the attached image as the visual style reference for Totocha. Match the editorial mood, lighting, and palette. Do not copy the subject or the text. Leave room for separately typeset copy.` No basta con describir la imagen. Si el proveedor no admite referencia visual o no se tiene acceso al JPG, avisa antes de generar. Exclusivo de Totocha.
+
 ## Carruseles de diciembre confirmados para Totocha
 
 Arturo confirmó el 2026-12-04 el destino de las cuatro versiones **en español**. Las fechas son de producción o entrega, no de publicación. Rutas relativas a `/root/desmenuzados-carrusel/`.

@@ -1746,3 +1746,6 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 ## [2026-12-04] plan | ttchop3: el estilo se COPIA de ttchop2 (solo lo necesario)
 - Arturo aclaró: **"que copie el código pero solo lo que se necesita, nada más"**. Se reusa la **capa de estilo** de ttchop2 (`webapp2/src/index.css`, 733 líneas de CSS puro con variables de color y clases de componente) y **nada de su lógica** (páginas, servicios, datos, Firebase).
 - Se corrigió una instrucción previa equivocada: se le había dicho al Developer "no copies su código, solo el estilo", frase ambigua que provocó que reinventara una versión peor de la interfaz. **El estilo ES código**, así que copiarlo es lo correcto. Registrado en [[ttchop3-plan]] §4.
+
+## [2026-12-04] decision | Biblia visual de Totocha
+- Arturo designó la imagen de referencia de Totocha. El JPG original se conservó fuera de la caché y del repositorio público. [[nicho-totocha]] registra cómo localizarlo y exige adjuntarlo al modelo como referencia visual en cada generación de imágenes para esa cuenta.
