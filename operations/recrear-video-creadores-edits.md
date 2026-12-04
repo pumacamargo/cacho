@@ -116,6 +116,8 @@ Mismo formato que el estudio (ver [[estudio-creadores-fuentes-datos]] y el works
 5. Si no es medible, se marca `NOT_ASSESSABLE`/`UNKNOWN` (velocidad y zoom digital casi siempre
    lo son). Muestrear 2 fps basta para clasificar y deja evidencia (frame + tiempo).
 6. **Entrega del desmenuzado (regla de Arturo, 2026-11-29): la pieza se PUBLICA y se le manda el LINK.**
+   Si Arturo encarga desmenuzar un video público, el encargo incluye esta entrega; no se pide otro OK.
+   Respeta cualquier instrucción de no publicar. Esta regla no cubre material privado, el MP4 fuente ni publicaciones en TikTok.
    No termina en el chat: se sube la lista de shots a `creators-research/<caso>/` por FTPS (con sus GIF),
    se refresca el Dashboard Central y **se le manda el link directo** del caso en el mensaje de entrega.
    Sin el link, la entrega está incompleta.

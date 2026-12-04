@@ -30,10 +30,12 @@ related: [acceso-ftps-lemon-sushi, estudio-creadores-fuentes-datos, ttchop-webap
 
 ## Desmenuzados de video
 
+- Cuando Arturo pide desmenuzar un video público, entrega directamente su página y GIFs en el hosting y registra el caso en el Central, sin pedir otra «luz verde». Si pide no publicar, no lo subas. Esta autorización no se extiende a material privado, MP4 originales ni publicaciones en TikTok. Véase [[recrear-video-creadores-edits]].
 - El **Dashboard Central** es el único índice público de desmenuzados, en su grupo «Desmenuzados de video». No publicar ni regenerar un tablero independiente.
 - Las páginas de cada caso y sus GIF siguen en `creators-research/<caso>/`. Tras agregar un caso, verifica que el enlace directo figure en el grupo correcto del Central.
 - Para dar de alta un caso, registra el nombre exacto de su carpeta en `CASOS` de `/root/desmenuzados/build_dashboard.py` y, si tiene un HTML principal, fija ese archivo en `PRINCIPAL`. Ejecuta solo `/root/central/build_central.py`. Comprueba en el navegador que el enlace esté dentro de «Desmenuzados de video», no solo en el índice plano. Si ya está en el grupo, no regeneres ni dupliques la entrada.
 - **Caso 29:** [Rasuradora eléctrica de doble cabezal · @elcapitanc1](https://lemonsushi.com/uploads/vps2/creators-research/29_rasuradora-elcapitanc1_mx/index.html). Referencia en español, seis GIFs, enlace verificado en el grupo el 2026-12-04. El MP4 fuente no se publicó.
+- **Casos 30 y 31:** [Rasuradora 2 en 1](https://lemonsushi.com/uploads/vps2/creators-research/30_rasuradora-2en1-elcapitanc1_mx/index.html) y [Kit 4 en 1](https://lemonsushi.com/uploads/vps2/creators-research/31_kit-4en1-elcapitanc1_mx/index.html), de @elcapitanc1. Referencias en español, 12 GIFs animados por caso y ambos enlaces verificados en el Central. Los MP4 fuente no se publicaron.
 
 ## Dashboard integrado del estudio de creadores (los 3 creadores)
 

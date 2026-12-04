@@ -1714,3 +1714,7 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 - Detalle de diseño que se desprende y quedó anotado: **los productos viven en el canal**, no en cada publicación — se suben una vez y se reúsan.
 - Módulos 5 y 6 cerrados. El 6 depende de la extensión (Fase 5 del plan), así que mientras no exista haría falta poder dar de alta un producto a mano.
 - [[ttchop3-plan]] §9 módulo 6 actualizado.
+
+## [2026-12-04] decision | Desmenuzados públicos: entrega sin pedir un segundo OK
+- Arturo confirmó que encargar un desmenuzado de un video público incluye subir su HTML y GIFs a Lemon Sushi, indexarlo en el Dashboard Central y entregar el enlace directo. No aplica a material privado, MP4 originales ni publicaciones en TikTok; las instrucciones de no publicar prevalecen. Regla en [[dashboards-hosting]] y [[recrear-video-creadores-edits]].
+- Casos 30 y 31 de @elcapitanc1 incluidos en «Desmenuzados de video». Se verificaron ambos HTML y sus 24 GIFs por FTPS y navegador.
