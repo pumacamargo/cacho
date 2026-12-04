@@ -1676,3 +1676,7 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 ## [2026-12-04] plan | ttchop3: respuestas del modulo 1 y estructura del canal
 - Arturo respondió: (1) **cada contenido nuevo que usó una referencia la registra en ese contenido**, y **ese registro se puede confirmar** — así el módulo sabe qué está repetido sin suponer; (2) **"el más popular" usa el orden de la propia plataforma** (TikTok permite ordenar por más popular, y YouTube también), no un cálculo propio; (3) **dentro del canal hay dos apartados**: uno para definir el **estilo visual** (logo, colores, tipografías) y otro, en sección aparte, para las **cuentas de referencia con sus tags**.
 - [[ttchop3-plan]] actualizado: §3 con los dos apartados del canal, §9 módulo 1 con el orden de la plataforma y con la referencia registrada y confirmable en cada publicación.
+
+## [2026-12-04] plan | ttchop3: el modulo 1 guarda las opciones que ofrecio
+- Arturo agregó: al entrar a un **proyecto viejo**, en el módulo de **buscar media** se ven **los ejemplos que dio** y **cuál se usó como referencia**. Es decir, el módulo guarda no solo el resultado sino **lo que ofreció**, para poder revisar después por qué se eligió lo que se eligió.
+- [[ttchop3-plan]] §9 módulo 1 actualizado. Refuerza el mismo principio del resto del plan: todo el proceso es **auditable**.

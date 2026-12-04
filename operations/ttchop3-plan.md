@@ -378,6 +378,10 @@ y regresa **uno o dos videos como opciones, en URL** (no los archivos: bajarlos 
   2026-12-04): en TikTok se puede organizar por más popular, y también en YouTube
 - **Sale:** una o dos URLs candidatas con sus datos visibles (autor, métricas, fecha), más el
   criterio con que se eligieron
+- **Las opciones que dio quedan guardadas en el proyecto** (confirmado por Arturo,
+  2026-12-04). Al volver a un proyecto viejo, el módulo **muestra los ejemplos que propuso y
+  cuál de ellos se usó como referencia**. O sea: el módulo no solo guarda el resultado, guarda
+  también lo que ofreció — así se puede revisar después por qué se eligió lo que se eligió.
 
 **Consecuencia de diseño importante** ⭐: "que **no se haya recreado**" obliga a comparar
 contra lo ya hecho — es decir, contra las publicaciones del canal. Por eso **cada publicación
