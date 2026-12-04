@@ -433,10 +433,23 @@ Bajar el archivo de una candidata. **Es distinto del 1**: aquí el producto es u
 Aquí **nace el proyecto**. Es el único obligatorio de la primera mitad.
 
 - **Entra:** un **video de referencia** *o* un **script**
-- **Sale:** el proyecto con su `nombre`, su `tipo` (video / carrusel / otra media), su canal,
-  y los **parámetros generales** — `resolución`, `idioma`, relación de aspecto, duración
-  objetivo, y los que se vayan sumando. Se pueden dejar **en valores por defecto** y
-  cambiarlos después
+**Qué se define aquí** (Arturo, 2026-12-04): **el nombre**, **el tipo** y **los parámetros
+técnicos**.
+
+- **Sale:** el proyecto con
+  1. **nombre**
+  2. **tipo** (video / carrusel / otra media)
+  3. **parámetros técnicos** — lista propuesta, a confirmar y completar:
+     - resolución (por ejemplo 1080×1920)
+     - relación de aspecto (9:16 vertical)
+     - duración objetivo
+     - idioma del contenido
+     - plataforma destino (por ahora TikTok)
+     - cuadros por segundo
+     - si lleva audio / voice over
+     - orientación (vertical / horizontal / cuadrada)
+
+Todos se pueden dejar **en valores por defecto** y cambiarlos después.
 - **Fuente:** [[planes-de-video-nuevos]], [[recrear-video-creadores-edits]]
 
 ### Módulo 4 — Desmenuzar media *(opcional)*

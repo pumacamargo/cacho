@@ -1695,3 +1695,7 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 - Arturo corrigió mi propuesta: **los videos y carruseles también van a Firebase**, no fuera. Precisado el detalle técnico: **Firestore no puede guardar archivos** (límite de 1 MB por documento; un video pesa 50-100 MB), así que Firebase se usa en sus **dos mitades**: **Firestore** para los datos y **Storage** para los archivos. En la ficha de Firestore quedan **las dos direcciones** (Storage y NAS).
 - Decisión de Arturo: **Storage** ✓, más una **copia en el NAS** como respaldo local (la app no depende del NAS). Se le avisó del costo de Storage (ocupación + descarga, con varios 4K al día) y tomó la decisión con el dato a la vista.
 - [[ttchop3-plan]] corregido: la sección de dónde vive cada cosa, y se anotó que esto **genera un pendiente**: crear el bucket de Storage (elegir región + activar facturación), que era justo lo que quedó pendiente de la Fase 0.
+
+## [2026-12-04] plan | ttchop3: modulo 3 (organizar media) — nombre, tipo y parametros tecnicos
+- Arturo definió el módulo 3: por lo pronto aquí se define **el nombre**, **el tipo** y **los parámetros técnicos**.
+- [[ttchop3-plan]] §9 módulo 3 actualizado con esa lista y una **propuesta de parámetros técnicos a confirmar**: resolución, relación de aspecto, duración objetivo, idioma, plataforma destino, cuadros por segundo, si lleva audio/voice over y orientación. Todos modificables y con valores por defecto (coherente con lo que ya había dicho de los placeholders).
