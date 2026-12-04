@@ -1530,3 +1530,23 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 - Carrusel narrativo no religioso en español de México, basado en la idea de Arturo: un maestro ayuda a una mujer a cruzar un río y el alumno se queda dándole vueltas a lo ocurrido. Ocho PNG de 1080×1440, con paisajes al óleo de dominio público de The Met y CTA final «Sígueme para más historias como esta.» Sin gasto de créditos.
 - Texto aprobado, muestra de portada **7284** y primera entrega **7287–7294**. A petición de Arturo se añadió únicamente la numeración visible **1/8–8/8**; la versión vigente se entregó como ocho documentos (**7298–7305**), con lectura de vuelta y comprobación SHA-256 de los ocho PNG. Se entregaron título y descripción larga con hashtags. No se publicó en TikTok.
 - Archivos: `/root/desmenuzados-carrusel/totocha-al-otro-lado-del-rio/`; guion `copy_v1.md`; versión vigente, manifiesto y recibos en `final_es_numerado/`. Ver [[nicho-totocha]].
+
+## [2026-12-03] logro | Carruseles y videos de TikTok: ruta que sí funciona (SnapTik) y reglas nuevas
+- El `.fi` que servía para carruseles **cambió de versión** y su botón ya no responde a clics sintéticos ✗. La ruta que funciona es **`snaptik.app/download-tiktok-slide`** (carruseles) y **`snaptik.app/en3`** (videos), ambas con **Enter** en el campo en vez de botón.
+- **Enlaces cortos** (`vt.tiktok.com/...`): resolverlos primero abriéndolos en una pestaña del Pi y leyendo `location.href`.
+- **Regla de Arturo (literal): "Tienes que tener cuidado con los botones falsos"** → elegir por **texto exacto + tamaño real**; el falso vive en (0,0) con 0×0.
+- **Validar el conteo**: la página declara "N SLIDES" y la extracción cruda trae de más (un icono 419×419 y una duplicada) → limpiar por forma (descartar no verticales) y por md5. Verificado en `@c0p1d3`, `@atraccionfemenina` y `@makoto_blog` (13 y 15 slides).
+- **Caso C24** (`@atraccionfemenina`, duotono rosa años 50): el **id real del modelo de OpenAI es `gpt-image-2-text-to-image`** ✗ el corto `gpt-image-2` no existe (rechazo 422, **sin costo**). Comparado: **GPT-image (6 cr) le gana a Seedream (5 cr)** para slides con texto — ortografía perfecta con todos los acentos y mejor encuadre, a la primera. Seedream devolvió un manchón artificial al pedir "zona oscura" y se parecía a Marilyn.
+- **Zona segura de TikTok** (pedido de Arturo): decirle al modelo que el texto vaya en la **banda media**, dejando libres el **18% inferior** (descripción y usuario), el **15% derecho** (botones) y el **10% superior**.
+- El montaje en PIL **queda por debajo** de GPT-image con el texto en el prompt: 3 iteraciones mías (fuente lavada, duotono apagado, cara tapada) contra 1 sola del modelo. Para fuentes variables, **forzar el eje Bold** (`set_variation_by_name`) o sale fina.
+
+## [2026-12-04] entrega | Carrusel C25 (molde @makoto_blog, historia de Ariyoshi y Ueshima)
+- Molde de **15 slides**: la amistad de **有吉弘行 con 上島竜兵** — de 20 millones de yenes al mes a cero, los 30 mil mensuales que le daba Ueshima, el "ahorro Ueshima", el reloj de lujo que Ueshima nunca sacó de la caja, y las copas que compró para brindar y **nunca llegó a regalar**. Slide 15 del molde = **su app** (no se copia).
+- **Regla nueva documentada: TODO carrusel lleva CTA** (Arturo: *"algo importante: todos carruseles tienen que tener CTA"*) → cierre propio con **「チャンネル登録をお願いします」** + **「いいねで応援してください」**. Sin ese slide, la entrega es **incompleta**.
+- **Regla nueva: nunca reutilizar una imagen** (Arturo: *"Ese viejito ya lo habíamos usado, nunca uses la misma imagen, genera una nueva"*). Cada caso estrena su propio fondo aunque el estilo se repita. Y la **pose importa**: los dos primeros retratos salieron formales mirando a cámara y se parecían; el bueno fue el **candid** (de perfil, sin posar, en unos escalones de madera).
+- Montaje en PIL sobre el retrato (0 créditos de generación para el set): texto a la banda negra superior, `QSIZE` 44 para que el bloque no roce la cabeza.
+
+## [2026-12-04] marca | La cuenta cambió de nombre: 人生の知恵 (username hamaca.azul)
+- Arturo renombró la cuenta a **人生の知恵** y dejó el username **hamaca.azul** para distinguirla. **Entre él y yo seguimos llamándola hamaca.azul**; el nombre real es 人生の知恵.
+- **La firma de los carruseles dice 人生の知恵**, no "Hamaca Azul" en romaji. Actualizada en los builders de C23 y C25 y en la plantilla `_tools/build_frase_retrato.py`; ambos casos re-renderizados y verificados con visión (0 créditos).
+- **Pendiente detectado**: el cierre del **C23** aún no lleva el CTA de suscripción + like (se ve en la verificación de las firmas) ✗ — hay que agregarlo para cumplir la regla.
