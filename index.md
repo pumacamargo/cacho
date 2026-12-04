@@ -32,6 +32,7 @@
 - [[proyecto-shortfilm-development]] — desarrollo de cortometrajes (Sandbox)
 - [[proyecto-ttchop]] — proyecto software ttchop: web app + editor de video + bot
 - [[ttchop-automatizaciones]] — automatizaciones del bot (scheduler, pipeline scout→producer, defaults de render)
+- [[ttchop3-plan]] — **plan de desarrollo de ttchop3** (v1): herramienta de contenido para redes (primera etapa: TikTok Shop). Al inicio es la **base de datos de los videos** con sus variables más un dashboard simple. Incluye la propuesta de campos de la ficha (§3), la tecnología (React 19 + Vite + Firebase 12, igual que ttchop2), **5 fases** cada una con criterio de "listo cuando", las decisiones pendientes de Arturo y los riesgos (repo público, peso de los videos, métricas que cambian de forma).
 - [[ttchop-webapps]] — webapps ttchop/ttchop2: dashboard, productos, video, Analytics, distinción sales_file/sales_reference y límites de archivos fuente, acceso seguro y carruseles
 
 ## Hardware
