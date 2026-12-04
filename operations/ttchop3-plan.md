@@ -196,9 +196,25 @@ usuario pueda ver **todas las tasks que tiene, de todos sus canales**.
 - El **dashboard** las muestra **juntas**, de todos los canales del usuario
 - El propósito: no tener que entrar canal por canal a ver qué está pendiente
 
-**A definir:** si las tasks son **(a)** los **pasos pendientes de cada publicación** — que ya
-existen como módulos sin completar —, **(b)** cosas que se **anotan a mano** (una idea, un
-pendiente suelto), o **(c)** **las dos**, y cómo se distinguen.
+**Qué son** (Arturo, 2026-12-04): una **lista de pendientes a mano** — un checklist para
+llevar el control. Ejemplos suyos:
+
+- "Crear 2 videos para hamaca shop"
+- "Pedir 3 samples nuevos de productos"
+
+Cada task lleva al menos: **título**, **canal**, y si está **hecha o pendiente**.
+
+**Ojo con una distinción importante** ⭐ — no es lo mismo que el **estado de las
+publicaciones**:
+
+| | Tasks | Estado de las publicaciones |
+|---|---|---|
+| Quién lo crea | Arturo, a mano | La app, sola |
+| Qué dice | "crear 2 videos", "pedir 3 samples" | "el 27 va en desmenuzado, falta grabar" |
+| Para qué | Llevar el control del trabajo | Saber en qué va cada proyecto |
+
+El **dashboard muestra las dos**: las tasks de todos los canales, y el avance de las
+publicaciones.
 
 ### El panel de módulos
 

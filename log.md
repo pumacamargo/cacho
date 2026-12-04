@@ -1727,3 +1727,7 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 ## [2026-12-04] plan | ttchop3: tasks por canal y dashboard que las junta
 - Nota de Arturo: quiere **tasks por canal**, y que en el **dashboard** el usuario pueda ver **todas las tasks que tiene, de todos sus canales**. Las tasks viven en el canal; el dashboard las muestra juntas para no tener que entrar canal por canal.
 - [[ttchop3-plan]] gana la sección correspondiente, con una pregunta a definir: si las tasks son los **pasos pendientes de cada publicación** (los módulos sin completar, que ya existen), cosas **anotadas a mano**, o **las dos** y cómo se distinguen.
+
+## [2026-12-04] plan | ttchop3: las tasks son un checklist manual (distinto del estado de publicaciones)
+- Arturo aclaró qué son las tasks: una **lista de pendientes a mano**, un checklist para llevar el control. Ejemplos suyos: "Crear 2 videos para hamaca shop", "Pedir 3 samples nuevos de productos". Cada task lleva título, canal y si está hecha o pendiente.
+- Anotada la **distinción importante** en [[ttchop3-plan]]: las **tasks** las crea Arturo a mano y sirven para llevar el control del trabajo; el **estado de las publicaciones** lo sabe la app sola (los módulos sin completar) y sirve para saber en qué va cada proyecto. El **dashboard muestra las dos**.
