@@ -25,7 +25,9 @@ que las resume.
 ## 2. Alcance de la primera etapa
 
 **Entra:**
-- La base de datos de videos con sus variables (§3)
+- La base de datos con la jerarquía de §3 (usuarios, canales, referencias, videos)
+- **Solo TikTok como plataforma activa**: el modelo contempla Instagram y YouTube, pero
+  en la interfaz al principio solo se ofrece TikTok
 - Un dashboard simple: lista de videos, filtros y un resumen de resultados
 - Login (para que no quede abierto al mundo)
 
@@ -49,12 +51,17 @@ usuario                                  (varios, como los ttchops anteriores)
 
 **Usuario** — cada quien tiene su espacio, con sus canales adentro.
 
-**Canal** — un canal del usuario, y se especifica **en qué plataforma vive** (TikTok,
-Instagram o YouTube). Ahí es donde se crean y se guardan los videos.
+**Canal** — **una cuenta propia del usuario** en una plataforma. Confirmado por Arturo
+(2026-12-04): un canal es `hamaca shop`, otro canal es `hamaca azul`. Cada canal declara
+su plataforma (TikTok, Instagram o YouTube) y ahí es donde se crean y se guardan sus videos.
 
 **Cuenta de referencia** — dentro de un canal, una cuenta ajena que interesa seguir.
 Por ahora es **una variable con la URL** del canal o de la cuenta concreta; sirve para
 **revisarla en el futuro** y sacar de ahí más videos o más detalle.
+
+Confirmado por Arturo (2026-12-04): las referencias **sí pueden cruzar plataformas** —un
+canal de TikTok puede tener referencias de YouTube o Instagram— porque el modelo guarda la
+plataforma por referencia, no solo por canal.
 
 **Tags en las cuentas de referencia** — para agruparlas. Esto habilita el filtro que
 Arturo describió: *"busca videos dentro de las cuentas de referencia de tal canal que
@@ -142,10 +149,12 @@ Cada fase termina en algo que **se puede ver funcionando**, no en código a medi
 ## 7. Lo que necesito que decidas
 
 1. **Las variables de §3**: ¿faltan o sobran campos? (sobre todo las de **Resultados**)
-   - y en la jerarquía: ¿un **canal** es una cuenta tuya en una plataforma (p. ej. `hamaca shop`
-     en TikTok), o algo más grande que agrupa varias cuentas?
-   - ¿las **cuentas de referencia** pueden ser de una plataforma distinta a la del canal
-     (p. ej. referencias de YouTube dentro de un canal de TikTok), o siempre la misma?
+
+**Ya contestadas (2026-12-04):**
+- ~~¿Qué tamaño tiene un canal?~~ → **un canal es una cuenta propia**: `hamaca shop` es un
+  canal, `hamaca azul` es otro canal.
+- ~~¿Las referencias cruzan plataformas?~~ → **sí**; el modelo lo soporta. Por lo pronto
+  todo arranca **solo en TikTok**.
 2. **Los resultados a mano o importados** (§3)
 3. **El login**: ¿solo tu cuenta, o también correo/contraseña para más gente?
 4. **El idioma de la interfaz**: español (propuesto) o japonés también
