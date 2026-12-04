@@ -1667,3 +1667,8 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 ## [2026-12-04] plan | ttchop3: definicion aprobada (por lo pronto)
 - Arturo aprobó el plan tal como está: *"Sí está bien por lo pronto así"*. Queda **cerrada la definición** de: qué es ttchop3, la jerarquía (usuario → canal con identidad visual → cuentas de referencia con tags y publicaciones), los 16 módulos con obligatorios y opcionales, la regla del input necesario, los parámetros de los módulos 1 a 8, el alcance del agente y las reglas de duplicar.
 - Pendiente para cuando Arturo lo pida: los parámetros de los módulos 9 a 16, y la Fase 0 técnica (Firestore, login, enlace del repo). No se arranca nada sin que lo pida.
+
+## [2026-12-04] plan | ttchop3: modulo 1 definido (buscar media para cuando no hay ideas)
+- Arturo definió el módulo 1: sirve **para cuando no haya ideas**. El **agente** entra a las **cuentas de referencia** del canal, **dentro de los tags seleccionados**, y busca **el más popular que no se haya recreado** o **el más nuevo**, y regresa **uno o dos videos como opciones, en URL**.
+- Consecuencia de diseño detectada y anotada en [[ttchop3-plan]]: "que no se haya recreado" obliga a **comparar contra las publicaciones del canal**, así que **cada publicación debe guardar de dónde salió** (URL o ID del media de referencia). Sin ese dato el módulo repetiría ideas ya usadas.
+- [[ttchop3-plan]] §9 módulo 1 reescrito con el propósito, quién lo dispara, qué entra y qué sale.

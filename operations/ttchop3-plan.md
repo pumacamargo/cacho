@@ -357,13 +357,28 @@ wiki. Cada módulo dice de qué documento sale, para poder verificarlo.
 
 ### Módulo 1 — Buscar media *(opcional)*
 
-Buscar media dentro de las **cuentas de referencia** del canal, filtrando por **tag**.
+**Para qué sirve** (definido por Arturo, 2026-12-04): **para cuando no haya ideas**. El
+agente entra a las **cuentas de referencia** del canal, **dentro de los tags seleccionados**,
+y busca contenido:
 
-- **Entra:** el canal, los tags, la plataforma
-- **Sale (por cada candidata):** `url`, autor/cuenta, plataforma, descripción o título,
-  métricas visibles (vistas, likes), tags, fecha en que se encontró, notas
+- **el más popular que no se haya recreado todavía**, o
+- **el más nuevo**
+
+y regresa **uno o dos videos como opciones, en URL** (no los archivos: bajarlos es el módulo 2).
+
+- **Quién lo dispara:** el agente, o el usuario desde el panel
+- **Entra:** el canal, los tags seleccionados, y el criterio (más popular / más nuevo)
+- **Sale:** una o dos URLs candidatas con sus datos visibles (autor, métricas, fecha), más el
+  criterio con que se eligieron
+
+**Consecuencia de diseño importante** ⭐: "que **no se haya recreado**" obliga a comparar
+contra lo ya hecho — es decir, contra las publicaciones del canal. Por eso **cada publicación
+debe guardar de dónde salió** (la URL o el ID del media de referencia). Sin ese dato, el
+módulo no puede saber qué está repetido y repetiría ideas ya usadas.
+
 - **Fuente:** [[kalodata]] (búsqueda de videos por producto), [[nicho-cabello-tiktok]],
-  [[creator-search-insights-acceso]]
+  [[creator-search-insights-acceso]], y la extensión de ttchop2 como referencia de cómo se
+  leen datos de TikTok desde el navegador
 
 ### Módulo 2 — Descargar media *(opcional)*
 
