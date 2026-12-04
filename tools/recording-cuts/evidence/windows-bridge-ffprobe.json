@@ -1,0 +1,21 @@
+{
+    "streams": [
+        {
+            "codec_type": "video",
+            "width": 3840,
+            "height": 2160,
+            "side_data_list": [
+                {
+
+                }
+            ]
+        },
+        {
+            "codec_type": "audio"
+        }
+    ],
+    "format": {
+        "duration": "4.416000",
+        "size": "26870623"
+    }
+}

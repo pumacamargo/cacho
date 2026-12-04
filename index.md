@@ -2,7 +2,7 @@
 
 > Catálogo de contenido. Toda página listada bajo su tipo con un resumen de una línea.
 > Léeme primero para encontrar páginas relevantes para cualquier consulta.
-> Last updated: 2026-12-04 | Total pages: 74
+> Last updated: 2026-12-04 | Total pages: 75
 
 ## Persona
 - [[arturo]] — perfil: biografía, carrera (rigger), ubicación, gustos y preferencias
@@ -49,6 +49,7 @@
 - [[hermes-agentes]] — agentes persistentes de Hermes (research, developer, jr_developer, ttchop_robot)
 
 ## Operaciones
+- [[recording-cuts]] — cortes por toma exact/copy, preflight sin sobrescritura, 12 tests y ffmpeg 9.1 portátil en la PC (NAS→PC→NAS sin copiar MP4 al VPS); código respaldado en `tools/recording-cuts/`, aceptación técnica y pendientes editoriales.
 - [[cuentas-tiktok-shop-affiliate]] — las cuentas de TikTok Shop affiliate: **hamaca shop** (principal; **todo el contenido hasta el 2026-11-26 es exclusivo de ella**), **hamaca azul** (secundaria, **nueva**, arranca desde cero con objetivo de **crecer seguidores primero** y vender después) y **totocha** (cuenta nueva de su mamá)
 - [[nicho-cabello-tiktok]] — research de nicho para hamaca azul: extracción y agrupación de **56 temas** de Creator Search Insights (video del 2026-11-26); cabello concentra el **87 %** de la demanda y los 12 de los 15 primeros puestos; nicho elegido = **accesorios y herramientas de peinado** (pinzas 293K ▲1,000 %+, cabello ondulado 221K ▲1,000 %+), plan B bolsos/hogar, y las advertencias (mide demanda, no competencia)
 - [[creator-search-insights-acceso]] — **cómo abrir Creator Search Insights en el celular** (ruta oficial dentro de TikTok + la cadena VPS→Pi→adb, con los pitfalls: la herramienta es una vista híbrida que no expone nodos a `uiautomator`, y el diálogo «Save login» hay que cerrarlo antes de navegar)

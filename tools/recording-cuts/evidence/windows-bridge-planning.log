@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "source": "/root/desmenuzados-video/27_creatine-coffee_mx/breakdown_es.md",
+  "total_rows": 7,
+  "jobs": [
+    {
+      "name": "01A",
+      "reference_id": 1,
+      "reference_start": 0.0,
+      "reference_end": 3.4,
+      "start": 1.0,
+      "duration": 3.4,
+      "mode": "copy",
+      "input": "P:\\Tiktok\\hamaca\\edits\\27_creatine-coffee_mx\\input\\recording\\01A.mp4",
+      "output": "P:\\Tiktok\\hamaca\\edits\\27_creatine-coffee_mx\\_cuts-test-v1\\bridge-copy\\01A_corte.mp4",
+      "command": [
+        "-v",
+        "error",
+        "-nostdin",
+        "-n",
+        "-ss",
+        "1.0",
+        "-i",
+        "P:\\Tiktok\\hamaca\\edits\\27_creatine-coffee_mx\\input\\recording\\01A.mp4",
+        "-t",
+        "3.4",
+        "-map",
+        "0:v:0",
+        "-map",
+        "0:a:0?",
+        "-c",
+        "copy",
+        "-avoid_negative_ts",
+        "make_zero",
+        "-movflags",
+        "+faststart",
+        "P:\\Tiktok\\hamaca\\edits\\27_creatine-coffee_mx\\_cuts-test-v1\\bridge-copy\\01A_corte.mp4"
+      ]
+    }
+  ]
+}

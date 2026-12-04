@@ -1,0 +1,85 @@
+[
+    {
+        "width":  2160,
+        "height":  3840,
+        "probeBytes":  15304,
+        "frameHeight":  3840,
+        "frameWidth":  2160,
+        "bytes":  20592233,
+        "frameBytes":  179898,
+        "duration":  "3.400000",
+        "file":  "\\\\Polaris\\Projects\\Tiktok\\hamaca\\edits\\27_creatine-coffee_mx\\_cuts-test-v1\\batch\\01A_corte.mp4"
+    },
+    {
+        "width":  2160,
+        "height":  3840,
+        "probeBytes":  15304,
+        "frameHeight":  3840,
+        "frameWidth":  2160,
+        "bytes":  17323734,
+        "frameBytes":  190019,
+        "duration":  "2.733333",
+        "file":  "\\\\Polaris\\Projects\\Tiktok\\hamaca\\edits\\27_creatine-coffee_mx\\_cuts-test-v1\\batch\\02A_corte.mp4"
+    },
+    {
+        "width":  2160,
+        "height":  3840,
+        "probeBytes":  15306,
+        "frameHeight":  3840,
+        "frameWidth":  2160,
+        "bytes":  54683168,
+        "frameBytes":  183942,
+        "duration":  "8.100000",
+        "file":  "\\\\Polaris\\Projects\\Tiktok\\hamaca\\edits\\27_creatine-coffee_mx\\_cuts-test-v1\\batch\\03A_corte.mp4"
+    },
+    {
+        "width":  2160,
+        "height":  3840,
+        "probeBytes":  15310,
+        "frameHeight":  3840,
+        "frameWidth":  2160,
+        "bytes":  36750484,
+        "frameBytes":  179704,
+        "duration":  "5.575000",
+        "file":  "\\\\Polaris\\Projects\\Tiktok\\hamaca\\edits\\27_creatine-coffee_mx\\_cuts-test-v1\\batch\\04A_corte.mp4"
+    },
+    {
+        "width":  2160,
+        "height":  3840,
+        "probeBytes":  15307,
+        "frameHeight":  3840,
+        "frameWidth":  2160,
+        "bytes":  54772773,
+        "frameBytes":  198973,
+        "duration":  "7.000000",
+        "file":  "\\\\Polaris\\Projects\\Tiktok\\hamaca\\edits\\27_creatine-coffee_mx\\_cuts-test-v1\\batch\\05A_corte.mp4"
+    },
+    {
+        "width":  2160,
+        "height":  3840,
+        "probeBytes":  15303,
+        "frameHeight":  3840,
+        "frameWidth":  2160,
+        "bytes":  1702087,
+        "frameBytes":  180735,
+        "duration":  "0.300000",
+        "file":  "\\\\Polaris\\Projects\\Tiktok\\hamaca\\edits\\27_creatine-coffee_mx\\_cuts-test-v1\\batch\\06A_corte.mp4"
+    },
+    {
+        "width":  2160,
+        "height":  3840,
+        "probeBytes":  15309,
+        "frameHeight":  3840,
+        "frameWidth":  2160,
+        "bytes":  35365995,
+        "frameBytes":  171767,
+        "duration":  "5.425000",
+        "file":  "\\\\Polaris\\Projects\\Tiktok\\hamaca\\edits\\27_creatine-coffee_mx\\_cuts-test-v1\\batch\\07A_corte.mp4"
+    }
+]
+{
+    "url":  "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip",
+    "sha256":  "B9BBBB3ACECE000CBEEC994F856649354E52C773807841E78908374B24D658FD",
+    "archiveBytes":  119467219
+}
+

@@ -1,0 +1,5 @@
+__pycache__/
+fixtures/
+evidence/**/*.mp4
+evidence/**/*.jpg
+evidence/*.jpg

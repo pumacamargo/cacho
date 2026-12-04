@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "source": "/root/desmenuzados-video/27_creatine-coffee_mx/breakdown_es.md",
+  "total_rows": 7,
+  "jobs": [
+    {
+      "name": "01A",
+      "reference_id": 1,
+      "reference_start": 0.0,
+      "reference_end": 3.4,
+      "start": 1.0,
+      "duration": 3.4,
+      "mode": "exact",
+      "input": "/root/recording-cuts/fixtures/recordings/01A.mp4",
+      "output": "/root/recording-cuts/evidence/linux-exact/01A_corte.mp4",
+      "command": [
+        "-v",
+        "error",
+        "-nostdin",
+        "-n",
+        "-ss",
+        "1.0",
+        "-i",
+        "/root/recording-cuts/fixtures/recordings/01A.mp4",
+        "-t",
+        "3.4",
+        "-map",
+        "0:v:0",
+        "-map",
+        "0:a:0?",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "fast",
+        "-crf",
+        "18",
+        "-pix_fmt",
+        "yuv420p",
+        "-threads",
+        "2",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "192k",
+        "-metadata:s:v:0",
+        "rotate=0",
+        "-movflags",
+        "+faststart",
+        "/root/recording-cuts/evidence/linux-exact/01A_corte.mp4"
+      ]
+    }
+  ]
+}
+COMMAND ["ffmpeg", "-v", "error", "-nostdin", "-n", "-ss", "1.0", "-i", "/root/recording-cuts/fixtures/recordings/01A.mp4", "-t", "3.4", "-map", "0:v:0", "-map", "0:a:0?", "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p", "-threads", "2", "-c:a", "aac", "-b:a", "192k", "-metadata:s:v:0", "rotate=0", "-movflags", "+faststart", "/root/recording-cuts/evidence/linux-exact/01A_corte.mp4"]
+OK /root/recording-cuts/evidence/linux-exact/01A_corte.mp4 20663982 bytes display=(2160, 3840) duration=3.4 requested=3.4 mode=exact

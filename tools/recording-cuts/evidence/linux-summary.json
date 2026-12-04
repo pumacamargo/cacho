@@ -1,0 +1,28 @@
+[
+  {
+    "file": "/root/recording-cuts/evidence/linux-exact/01A_corte.mp4",
+    "bytes": 20663982,
+    "width": 2160,
+    "height": 3840,
+    "duration": "3.400000",
+    "side_data": null,
+    "frame_width": 2160,
+    "frame_height": 3840
+  },
+  {
+    "file": "/root/recording-cuts/evidence/linux-copy/01A_corte.mp4",
+    "bytes": 26870623,
+    "width": 3840,
+    "height": 2160,
+    "duration": "4.416000",
+    "side_data": [
+      {
+        "side_data_type": "Display Matrix",
+        "displaymatrix": "\n00000000:            0      -65536           0\n00000001:        65536           0           0\n00000002:            0           0  1073741824\n",
+        "rotation": 90
+      }
+    ],
+    "frame_width": 2160,
+    "frame_height": 3840
+  }
+]

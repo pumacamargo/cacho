@@ -1,0 +1,3 @@
+WARNING copy: keyframe-approximate start/end; use exact for editing accuracy
+COMMAND ["-v","error","-nostdin","-n","-ss","1.0","-i","\\\\Polaris\\Projects\\Tiktok\\hamaca\\edits\\27_creatine-coffee_mx\\input\\recording\\01A.mp4","-t","3.4","-map","0:v:0","-map","0:a:0?","-c","copy","-avoid_negative_ts","make_zero","-movflags","+faststart","\\\\Polaris\\Projects\\Tiktok\\hamaca\\edits\\27_creatine-coffee_mx\\_cuts-test-v1\\copy\\01A_corte.mp4"]
+OK \\Polaris\Projects\Tiktok\hamaca\edits\27_creatine-coffee_mx\_cuts-test-v1\copy\01A_corte.mp4 26870623 bytes display=2160x3840 duration=4.416000 requested=3.4 mode=copy

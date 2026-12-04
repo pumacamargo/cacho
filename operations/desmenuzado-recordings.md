@@ -1,3 +1,13 @@
+---
+title: Grabaciones por toma
+created: 2026-12-04
+updated: 2026-12-04
+type: runbook
+tags: [runbook, cli, almacen]
+status: active
+related: [recording-cuts, acceso-nas-polaris]
+---
+
 # Grabaciones por toma: identificar, comparar y renombrar (`01A.mp4`)
 
 Runbook para tomar las grabaciones crudas de un caso de `edits/` y dejarlas
@@ -173,3 +183,11 @@ quedó en la toma 4.
 - `build_comparaciones.py` — generador de la página (en la carpeta de cada caso).
 - `/root/video-breakdown-235f/tools/nas/{get,put,list_dir,rename,_rm_nas}.py`
 - `/root/desmenuzados-video/_tools/publish_ftp.py` — publicación al hosting.
+
+## 9. Actualización 2026-12-04: herramienta de corte por toma
+
+Añadido [[recording-cuts]]: código en `/root/recording-cuts/`, symlink `tools/nas/cut_recordings.py` del toolkit y respaldo en Cacho `tools/recording-cuts/`. Incluye comandos exactos del HANDOFF, preflight sin sobrescritura, 12 tests y aceptación técnica. `exact` autorrota a 2160x3840 sin scale/crop; `copy` aproxima por keyframes (3.4 s pedidos → 4.416 s reales). Los cortes actuales empiezan en el segundo 1 y NO son selecciones editoriales aprobadas; 28 está planeado, pero sin cortar.
+
+## 10. Actualización 2026-12-04: ffmpeg portátil en la PC
+
+El aviso de la sección 6 queda como antecedente histórico, no como estado vigente: ya existe ffmpeg 9.1 portátil en `C:\Users\puma_\AppData\Local\Arturo\ffmpeg-portable\bin\`, sin instalación global, PATH, admin ni registro. Por pumassh, el corte se ejecuta en Windows leyendo y escribiendo el NAS: el video NO sale del NAS. Comandos, límites y evidencia en [[recording-cuts]]; acceso en [[acceso-remoto-pumadeskasus]] y [[acceso-nas-polaris]]. No se implementó ni probó un generador de GIF nuevo en PC; la entrega probada son cortes + cuadros.

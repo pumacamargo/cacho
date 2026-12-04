@@ -1,0 +1,18 @@
+[
+    {
+        "Name":  "01A_corte.mp4",
+        "Length":  26870623
+    },
+    {
+        "Name":  "01A_corte.mp4.jpg",
+        "Length":  177468
+    },
+    {
+        "Name":  "01A_corte.mp4.probe.json",
+        "Length":  15404
+    }
+]
+{
+    "Path":  "C:\\Users\\puma_\\AppData\\Local\\Arturo\\recording-cuts\\cut-recordings.ps1",
+    "Hash":  "236FDE6D21F3F1C97AD176C45277A790C5724940AAB01D11AF6B969BB9285F88"
+}

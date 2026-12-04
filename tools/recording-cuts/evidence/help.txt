@@ -1,0 +1,28 @@
+usage: cut_recordings.py [-h] --recordings RECORDINGS --output OUTPUT
+                         [--variant {A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z}]
+                         [--start START] [--offsets OFFSETS] [--shot SHOT]
+                         [--mode {copy,exact}] [--plan PLAN] [--execute]
+                         [--ffmpeg FFMPEG] [--ffprobe FFPROBE]
+                         case
+
+Plan/cut renamed recordings. No network, upload or implicit raw offsets.
+Reference times set LENGTH only. --start explicitly selects the raw offset;
+--offsets JSON {"01A": 1.2, ...} overrides it. Markdown curated rows win over
+scene detection JSON; filenames follow row ORDER, not obsolete scene IDs.
+
+positional arguments:
+  case
+
+options:
+  -h, --help            show this help message and exit
+  --recordings RECORDINGS
+  --output OUTPUT
+  --variant {A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z}
+  --start START         Explicit raw start for all selected shots
+  --offsets OFFSETS     JSON map of raw offsets by recording name
+  --shot SHOT           Ordinal (repeatable); default all
+  --mode {copy,exact}   copy is keyframe-approximate, NOT frame accurate
+  --plan PLAN           Write plan JSON exclusively (also usable on Windows)
+  --execute             Without this, plan only; never modifies media
+  --ffmpeg FFMPEG
+  --ffprobe FFPROBE
