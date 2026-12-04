@@ -202,7 +202,14 @@ llevar el control. Ejemplos suyos:
 - "Crear 2 videos para hamaca shop"
 - "Pedir 3 samples nuevos de productos"
 
-Cada task lleva al menos: **título**, **canal**, y si está **hecha o pendiente**.
+Cada task lleva: **título**, **canal**, **fecha**, **cantidad** (opcional) y si está **hecha
+o pendiente**.
+
+**Quién las crea y las cierra** (Arturo, 2026-12-04): las crea él a mano — **y también le
+puede pedir al agente** que las **cree**, o que las **marque como completadas** (las del día).
+
+Es el mismo principio del resto del plan: **el agente es un participante más**, con los
+mismos permisos que Arturo, y lo que hace queda registrado igual que si lo hubiera hecho él.
 
 **Ojo con una distinción importante** ⭐ — no es lo mismo que el **estado de las
 publicaciones**:

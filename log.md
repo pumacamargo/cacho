@@ -1731,3 +1731,7 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 ## [2026-12-04] plan | ttchop3: las tasks son un checklist manual (distinto del estado de publicaciones)
 - Arturo aclaró qué son las tasks: una **lista de pendientes a mano**, un checklist para llevar el control. Ejemplos suyos: "Crear 2 videos para hamaca shop", "Pedir 3 samples nuevos de productos". Cada task lleva título, canal y si está hecha o pendiente.
 - Anotada la **distinción importante** en [[ttchop3-plan]]: las **tasks** las crea Arturo a mano y sirven para llevar el control del trabajo; el **estado de las publicaciones** lo sabe la app sola (los módulos sin completar) y sirve para saber en qué va cada proyecto. El **dashboard muestra las dos**.
+
+## [2026-12-04] plan | ttchop3: las tasks las crea Arturo o el agente, y el agente puede cerrarlas
+- Arturo agregó: las tasks las crea él, **y también le puede pedir al agente que las cree o que las marque como completadas** (las del día). Es el mismo principio del plan: el agente es un participante más, con los mismos permisos, y lo que hace queda registrado.
+- Se fijaron los campos de la task: **título, canal, fecha, cantidad (opcional) y hecha o pendiente** — la fecha y la cantidad quedaron confirmadas por sus ejemplos ("crear 2 videos", "pedir 3 samples", "las del día").
