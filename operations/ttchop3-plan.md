@@ -223,18 +223,28 @@ Retrasarlo permitiría lo útil sin perderlo.
 agente puede invocar**, aunque al principio solo las llame el agente desde fuera. Así, cuando
 se quiera que la app los ejecute, la puerta ya existe y no hay que rehacer nada.
 
-### Todo el registro vive en Firestore
+### Dónde vive cada cosa (confirmado por Arturo, 2026-12-04)
 
-Regla confirmada por Arturo (2026-12-04): **todo se guarda en Firestore** — los datos, las
-**rutas de los archivos**, el estado de cada módulo, las opciones que ofreció el agente y lo
-que se eligió. Firestore es **la fuente de verdad**: lo que no está ahí, no existe para la app.
+- **Los datos** — fichas, estados, rutas, decisiones, las opciones que ofreció el agente —
+  van a **Firestore**. Es **la fuente de verdad**: lo que no está ahí no existe para la app.
+- **Los archivos de media** (videos, carruseles, imágenes) van a **Firebase Storage**.
+  *(Firestore no puede guardarlos: tiene un límite de 1 MB por documento y un video pesa
+  50-100 MB. Por eso Firebase se usa en sus dos mitades: Firestore para los datos, Storage
+  para los archivos.)*
+- **Y una copia en el NAS**, como respaldo local. La app **no depende** de él.
 
-**Los archivos de media** (videos y carruseles) son la única excepción, por peso: se quedan
-fuera (NAS / disco de trabajo) y en Firestore va **su ruta**, para poder encontrarlos después.
-Las imágenes ligeras (portadas, miniaturas) sí pueden vivir en Firebase Storage.
+En la ficha de Firestore quedan **las dos direcciones** de cada archivo (la de Storage y la
+del NAS), para poder encontrarlo por cualquiera de los dos caminos.
 
-Consecuencia práctica: el **módulo 2** guarda en el proyecto la ruta de cada archivo bajado,
-y el **módulo 5** la de cada grabación. La app siempre puede decir **dónde está** cada cosa.
+**Aviso de costo:** Storage se paga por lo que ocupa y por lo que se descarga. Con varios
+videos 4K al día se acumula. Arturo tomó la decisión con el dato a la vista.
+
+Consecuencia práctica: el **módulo 2** sube cada archivo bajado a Storage y guarda su
+dirección, y el **módulo 5** hace lo mismo con cada grabación. La app siempre puede decir
+**dónde está** cada cosa.
+
+**Pendiente que esto genera:** hay que **crear el bucket de Storage** (elegir región y
+activar facturación). Era el pendiente que dejó la Fase 0; ahora sí hace falta.
 
 ## 4. Tecnología
 
