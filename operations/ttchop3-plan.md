@@ -223,6 +223,19 @@ Retrasarlo permitiría lo útil sin perderlo.
 agente puede invocar**, aunque al principio solo las llame el agente desde fuera. Así, cuando
 se quiera que la app los ejecute, la puerta ya existe y no hay que rehacer nada.
 
+### Todo el registro vive en Firestore
+
+Regla confirmada por Arturo (2026-12-04): **todo se guarda en Firestore** — los datos, las
+**rutas de los archivos**, el estado de cada módulo, las opciones que ofreció el agente y lo
+que se eligió. Firestore es **la fuente de verdad**: lo que no está ahí, no existe para la app.
+
+**Los archivos de media** (videos y carruseles) son la única excepción, por peso: se quedan
+fuera (NAS / disco de trabajo) y en Firestore va **su ruta**, para poder encontrarlos después.
+Las imágenes ligeras (portadas, miniaturas) sí pueden vivir en Firebase Storage.
+
+Consecuencia práctica: el **módulo 2** guarda en el proyecto la ruta de cada archivo bajado,
+y el **módulo 5** la de cada grabación. La app siempre puede decir **dónde está** cada cosa.
+
 ## 4. Tecnología
 
 La misma base que ttchop2, para reusar lo que ya funciona y no aprender dos cosas:
