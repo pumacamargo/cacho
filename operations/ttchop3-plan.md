@@ -512,11 +512,22 @@ los overlays** — el nombre, el precio, los beneficios, la imagen.
 
 ### Módulo 7 — Relacionar grabaciones con el desmenuzado *(opcional)*
 
-Decir **qué archivo es cada toma**. Es el paso que hoy se hace comparando gifs.
+**Qué es**: decir **qué archivo es cada toma**. Es el paso que hoy se hace comparando gifs a
+mano, y que ya se trabajó completo en los casos `27_creatine-coffee_mx` y `28_gel-ducha_mx`.
 
 - **Entra:** las grabaciones (módulo 5) y el desmenuzado (módulo 4)
-- **Sale:** el **mapa toma → archivo**, con el nombre final de cada archivo, la confirmación
-  de quién lo aprobó y las correcciones que hubo
+- **Cómo:** comparar **el gif de cada toma de la referencia** contra **un gif de cada
+  grabación**, lado a lado, y que el usuario confirme
+- **Regla aprendida:** **no** emparejar por orden de grabación ✗ — en el `27` falló una (la
+  toma 4, "el vaso", era el archivo **más tardío**). El orden es **hipótesis**, no hecho.
+- **Sale:** el **mapa toma → archivo**, con el nombre final de cada archivo, quién lo aprobó
+  y las correcciones que hubo
+- **Extras que ya se resolvieron y deben conservarse:**
+  - Las **transiciones** del plan no se graban: su tiempo se **absorbe en la toma anterior**
+    (caso `28`: la toma 4 se absorbió en la 3, que quedó en 10.33–19.77 s)
+  - La **numeración puede tener huecos** (`01A`, `02A`, `03A`, `05A`): **el nombre dice el
+    shot, no el orden de los archivos**
+  - Los archivos se **verifican por tamaño** antes y después de renombrar
 - **Fuente:** [[relaciones-tomas-grabaciones]] (el registro de los casos 27 y 28),
   [[desmenuzado-recordings]]
 

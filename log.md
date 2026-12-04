@@ -1718,3 +1718,8 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 ## [2026-12-04] decision | Desmenuzados públicos: entrega sin pedir un segundo OK
 - Arturo confirmó que encargar un desmenuzado de un video público incluye subir su HTML y GIFs a Lemon Sushi, indexarlo en el Dashboard Central y entregar el enlace directo. No aplica a material privado, MP4 originales ni publicaciones en TikTok; las instrucciones de no publicar prevalecen. Regla en [[dashboards-hosting]] y [[recrear-video-creadores-edits]].
 - Casos 30 y 31 de @elcapitanc1 incluidos en «Desmenuzados de video». Se verificaron ambos HTML y sus 24 GIFs por FTPS y navegador.
+
+## [2026-12-04] plan | ttchop3: modulo 7 aterrizado con el trabajo real del dia
+- Arturo confirmó el módulo 7 (relacionar grabaciones con el desmenuzado). Como es justo el que se trabajó hoy en los casos `27` y `28`, quedó escrito **desde lo real**, sin inventar: entra grabaciones + desmenuzado; se compara el gif de cada toma de la referencia contra un gif de cada grabación y el usuario confirma; sale el mapa toma → archivo con el nombre final, quién aprobó y las correcciones.
+- Conservados los tres extras ya resueltos: las **transiciones se absorben en la toma anterior** (caso 28), la **numeración puede tener huecos** porque el nombre dice el shot y no el orden, y los archivos se **verifican por tamaño** al renombrar. Y la regla aprendida: **no emparejar por orden de grabación** (en el 27 falló una).
+- [[ttchop3-plan]] §9 módulo 7 actualizado.
