@@ -1735,3 +1735,7 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 ## [2026-12-04] plan | ttchop3: las tasks las crea Arturo o el agente, y el agente puede cerrarlas
 - Arturo agregó: las tasks las crea él, **y también le puede pedir al agente que las cree o que las marque como completadas** (las del día). Es el mismo principio del plan: el agente es un participante más, con los mismos permisos, y lo que hace queda registrado.
 - Se fijaron los campos de la task: **título, canal, fecha, cantidad (opcional) y hecha o pendiente** — la fecha y la cantidad quedaron confirmadas por sus ejemplos ("crear 2 videos", "pedir 3 samples", "las del día").
+
+## [2026-12-04] plan | ttchop3: layout para landscape y estilo visual como ttchop2
+- Arturo ya se registró y entró a la app. Agregó dos cosas: (1) **es una webapp hecha para celulares, pero también se usa en la computadora**, así que el **layout debe estar optimizado también para landscape** (lo había pasado por alto); (2) el **estilo visual debe parecerse más a ttchop2** (colores, tipografía, espaciados, componentes), sin copiar su código.
+- [[ttchop3-plan]] §4 actualizado con las dos notas. Despachado al Developer el trabajo de layout y estilo.
