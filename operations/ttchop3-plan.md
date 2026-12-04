@@ -281,6 +281,8 @@ módulo es lo que produjo el anterior**. Por lo tanto, **si te saltas un módulo
 | 15 | **Definir publicación y dirección** | la URL publicada | el enlace | — |
 | 16 | Auditar resultados | los datos de la extensión | las métricas | las métricas |
 
-**Dos dudas sobre la lista misma** (a confirmar):
-- ¿**1 y 2** (buscar y descargar media) son dos módulos de verdad, o en la práctica son uno?
-- ¿**14** (crear post) es un módulo aparte, o es parte del 13 (crear media)?
+**Dudas de la lista, ya resueltas (Arturo, 2026-12-04):**
+- ~~¿1 y 2 son dos módulos o uno?~~ → **dos módulos**: encontrar media produce una **URL**,
+  descargarla produce un **archivo**. Son cosas distintas.
+- ~~¿14 (crear post) es aparte del 13?~~ → **aparte**: a veces no se necesitan overlays y no
+  siempre hay subtítulos, así que es un módulo opcional propio, no un paso forzado del 13.

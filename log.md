@@ -1644,3 +1644,7 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 - Arturo preguntó qué otros inputs creo necesarios. Propuesto y documentado el **principio**: *el input de cada módulo es lo que produjo el anterior*; por lo tanto, **si te saltas un módulo opcional, el "input necesario" es su propio producto**, aportado a mano (te saltas Grabado → aportas las grabaciones; te saltas Desmenuzar → aportas el desmenuzado; te saltas Voice over → aportas el audio).
 - [[ttchop3-plan]] gana la sección "Qué necesita y qué produce cada módulo": tabla de los 16 con lo que necesita, lo que produce y lo que aportas si lo saltas.
 - Dos dudas marcadas sobre la lista: si **1 y 2** (buscar y descargar media) son dos módulos o uno solo en la práctica, y si **14** (crear post) es aparte del 13 (crear media).
+
+## [2026-12-04] plan | ttchop3: cerradas las dudas de la lista de modulos
+- Arturo confirmó: (1) **buscar media y descargar media son dos módulos** — encontrar da una **URL**, descargar da un **archivo**, son cosas distintas; (2) **crear post (overlays, subtítulos) es un módulo aparte** del 13, porque **a veces no se necesitan los overlays y no siempre hay subtítulos**, así que debe ser opcional propio y no un paso forzado de la edición.
+- [[ttchop3-plan]] actualizado. La definición de módulos queda cerrada; lo siguiente es **los parámetros de cada módulo**, uno por uno.
