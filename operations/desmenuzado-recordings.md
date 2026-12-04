@@ -1,0 +1,175 @@
+# Grabaciones por toma: identificar, comparar y renombrar (`01A.mp4`)
+
+Runbook para tomar las grabaciones crudas de un caso de `edits/` y dejarlas
+nombradas con el **número de toma del desmenuzado** (`01A.mp4`, `02A.mp4`, …),
+que es la convención de Arturo: el nombre dice a qué shot del desmenuzado
+corresponde el archivo.
+
+Probado en `27_creatine-coffee_mx` (7 tomas ↔ 7 grabaciones) el 2026-12-04.
+
+## 0. Dónde vive cada cosa
+
+| Qué | Dónde |
+|---|---|
+| Desmenuzado del caso (referencia) | `/root/desmenuzados-video/<caso>/breakdown_es.md` |
+| Cuadros y gifs de la referencia | `/root/desmenuzados-video/<caso>/shots/` (`s01.gif`…, `shotlist.json`, `intervals.json`) |
+| Transcripción del audio de la referencia | `/root/desmenuzados-video/<caso>/transcript.json` |
+| **Grabaciones crudas** | NAS: `Tiktok/hamaca/edits/<caso>/input/recording/` |
+| Herramientas del NAS | `/root/video-breakdown-235f/tools/nas/` (venv `/root/.venvs/nas-smb/bin/python`) |
+
+## 1. Leer el plan de tomas
+
+El `breakdown_es.md` trae la sección **`## Recordings por intervalo`**: una fila
+por toma con rango de tiempo, encuadre, ángulo, movimiento y qué hay que grabar.
+Ese es el **plan**; las grabaciones son su ejecución.
+
+```bash
+awk '/^## Recordings por intervalo/,/^## Video editing/' \
+    /root/desmenuzados-video/<caso>/breakdown_es.md
+```
+
+`shots/shotlist.json` clasifica las tomas por tipo — útil para emparejar por
+**acción** y no solo por orden:
+
+- **A** Gancho con B-roll insertado — el presentador **señala** el recuadro
+- **B** Presentador con el producto — de frente, producto en mano
+- **C** Uso y detalle — manos usando o mostrando de cerca
+- **D** Transiciones — cuadro corto de paso, sin diálogo
+
+**Cuadre esperado**: el número de tomas del plan debe igualar el número de
+archivos en `input/recording/`. Si no cuadra, falta grabar (caso
+`26_gomitas_mx`: 9 tomas planificadas y carpeta `recording/` inexistente).
+
+## 2. Traer las grabaciones (o no traerlas)
+
+**Preferencia de Arturo: el video no debe salir del NAS.** La PC (`PumaDeskAsus`)
+lee el NAS directo por `P:`, así que lo ideal es generar ahí los gifs y bajar solo
+los gifs. Ver el aviso de la sección 6.
+
+Vía VPS (funciona, pero mueve cientos de MB):
+
+```bash
+cd /root/video-breakdown-235f/tools/nas
+/root/.venvs/nas-smb/bin/python get.py \
+  "Tiktok/hamaca/edits/<caso>/input/recording/<archivo>.mp4" \
+  /root/desmenuzados-video/<caso>/recordings/<archivo>.mp4
+```
+
+El `get.py` imprime `OK <ruta> <bytes> <sha256>`. **Cotejar el tamaño** contra el
+listado del NAS antes de dar por buena la descarga: un archivo incompleto no
+falla ruidosamente, simplemente rompe el gif después.
+
+```bash
+/root/.venvs/nas-smb/bin/python list_dir.py "Tiktok/hamaca/edits/<caso>/input/recording"
+```
+
+## 3. Emparejar toma ↔ grabación
+
+**No asumir que el orden de grabación es el orden de las tomas.** En el `27` la
+asignación por orden falló en una: la toma 4 (el vaso) era el archivo **más
+tardío** y el que le seguía por hora iba en la 7. El orden es una **hipótesis**,
+no un hecho.
+
+Método que funciona:
+
+1. Generar un **gif por grabación** (sección 4) y un **cuadro de la referencia**.
+2. Poner los pares lado a lado en una página (sección 5) y **pedirle a Arturo que
+   confirme**. Él conoce el material y corrige en segundos.
+3. Aplicar las correcciones en el **mapa explícito** del generador, nunca
+   reordenando archivos a mano.
+
+## 4. Pitfall: grabaciones 4K verticales y la bandera de rotación
+
+Las grabaciones del teléfono son **4K verticales** pero se guardan como
+`3840×2160` con **bandera de rotación** en el contenedor. Consecuencia:
+
+- `ffmpeg -vf scale=360:-1` calcula el ancho **antes** de rotar → devuelve un
+  **recorte de pared** ✗ (parece que el presentador no está en cuadro).
+- `ffmpeg -ss <t> -i v.mp4 -frames:v 1 ...` **sí** aplica la rotación bien.
+
+**Solución que funciona**: extraer cuadros con ffmpeg y **ensamblar el gif con
+PIL**, sin pedirle a ffmpeg que escale el video completo.
+
+```python
+# por cada cuadro del tramo
+subprocess.run(["ffmpeg","-v","error","-ss",str(t),"-i",video,"-frames:v","1",
+                "-vf","scale=300:-1","-q:v","3", out_jpg, "-y"])
+# luego
+ims[0].save(out_gif, save_all=True, append_images=ims[1:],
+            duration=int(1000/fps), loop=0, optimize=True)
+```
+
+Elegir el tramo **donde se ve la acción** de la toma (p. ej. 1.0–4.0 s para un
+gancho donde el presentador señala), no los primeros segundos, que suelen ser de
+acomodo.
+
+## 5. Página de comparación para revisar en el FTP
+
+Arturo pidió revisar esto en el navegador, no por chat: «ponmelos en un html en
+el ftp para que sea mas facil revisarlos».
+
+Generador: `/root/desmenuzados-video/<caso>/build_comparaciones.py`
+- `MAPA = {toma: archivo.mp4}` — el mapa **explícito** (aquí van las correcciones).
+- `TOMAS` — nombre, descripción, rango de tiempo y encuadre de cada toma.
+- Copia los `shots/s0N.gif` de la referencia y genera `shotN_mia.gif` por toma.
+- CSS con `img{max-height:460px}` — las verticales ocupan toda la columna si no.
+
+Publicación (endpoint y credenciales en `/root/.config/ftp/config.json`):
+
+```bash
+cd /root/desmenuzados-video/_tools
+python3 publish_ftp.py put <archivo> /public_html/uploads/vps2/comparaciones-shots/<caso>/
+```
+
+URL resultante:
+`https://lemonsushi.com/uploads/vps2/comparaciones-shots/<caso>/comparaciones.html`
+
+**Verificar siempre** con `curl -o /dev/null -w "%{http_code} %{size_download}"`.
+Ojo: el CDN **cachea**; para comprobar el contenido nuevo hay que forzar
+`?v=N`. Al pedirle a Arturo que revise, recordarle **Ctrl+Shift+R**.
+
+## 6. Aviso: la PC no tiene ffmpeg (pendiente)
+
+`pumassh` permite leer el NAS desde la PC (`P:\Tiktok\hamaca\edits\...`) sin
+bajar nada, pero la PC **no tiene ffmpeg** ✗ — se buscó en las rutas típicas, en
+WinGet y en DaVinci Resolve. Sin ffmpeg no puede convertir tramos en gifs, así
+que hoy la generación de gifs se hace en el VPS (lo que obliga a bajar los
+videos, contra la preferencia de Arturo). Opciones evaluadas, todas requieren su
+autorización: `winget install ffmpeg`, ffmpeg portátil, `pip install
+imageio-ffmpeg`.
+
+## 7. Renombrar a la convención de Arturo
+
+Convención: **`NN` = número de toma + letra de variante** (`01A.mp4` = toma 1,
+primera grabación; `01B.mp4` sería una segunda toma de lo mismo).
+
+```bash
+cd /root/video-breakdown-235f/tools/nas
+/root/.venvs/nas-smb/bin/python rename.py \
+  "Tiktok/hamaca/edits/<caso>/input/recording/<original>.mp4" \
+  "Tiktok/hamaca/edits/<caso>/input/recording/01A.mp4"
+```
+
+`rename.py` verifica que el origen exista y que el destino **no** exista antes de
+tocar nada, y confirma después. Es **reversible** (otro rename de vuelta).
+
+**Verificación obligatoria por tamaño**: listar antes y después y cotejar los
+bytes. Así se demuestra que el mapa quedó bien y que no se perdió ni se duplicó
+nada — en el `27`, `04A` con 96,758,663 bytes es la prueba de que el del vaso
+quedó en la toma 4.
+
+```bash
+/root/.venvs/nas-smb/bin/python list_dir.py "Tiktok/hamaca/edits/<caso>/input/recording"
+```
+
+## 8. Pendientes de este flujo
+
+- Las grabaciones del `26_gomitas_mx` (9 tomas planificadas, sin carpeta).
+- Decidir cómo generar gifs en la PC (sección 6).
+- Cerrar `28_gel-ducha_mx` (5 tomas) con el mismo procedimiento.
+
+## Archivos de referencia
+
+- `build_comparaciones.py` — generador de la página (en la carpeta de cada caso).
+- `/root/video-breakdown-235f/tools/nas/{get,put,list_dir,rename,_rm_nas}.py`
+- `/root/desmenuzados-video/_tools/publish_ftp.py` — publicación al hosting.
