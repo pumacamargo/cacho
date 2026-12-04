@@ -1639,3 +1639,8 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 ## [2026-12-04] plan | ttchop3: los parametros generales se definen en el modulo 3
 - Arturo aclaró que los datos generales del proyecto (**resolución**, **idioma** y los demás) **se definen en el módulo 3 "Organizar media"**, que es donde nace el proyecto. Al crearlo se ponen unos valores **de relleno (placeholders)** que después se pueden **cambiar** según se necesiten.
 - [[ttchop3-plan]] actualizado en §3. Queda abierta una sola pregunta: **el "input necesario" de cada módulo opcional** (solo el 3 lo tiene descrito: un video de referencia o un script).
+
+## [2026-12-04] plan | ttchop3: input y producto de cada modulo
+- Arturo preguntó qué otros inputs creo necesarios. Propuesto y documentado el **principio**: *el input de cada módulo es lo que produjo el anterior*; por lo tanto, **si te saltas un módulo opcional, el "input necesario" es su propio producto**, aportado a mano (te saltas Grabado → aportas las grabaciones; te saltas Desmenuzar → aportas el desmenuzado; te saltas Voice over → aportas el audio).
+- [[ttchop3-plan]] gana la sección "Qué necesita y qué produce cada módulo": tabla de los 16 con lo que necesita, lo que produce y lo que aportas si lo saltas.
+- Dos dudas marcadas sobre la lista: si **1 y 2** (buscar y descargar media) son dos módulos o uno solo en la práctica, y si **14** (crear post) es aparte del 13 (crear media).

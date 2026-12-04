@@ -255,3 +255,32 @@ Cada fase termina en algo que **se puede ver funcionando**, no en código a medi
   métricas como un registro por fecha, no como campos fijos, para no rehacer la base
 - **No duplicar el trabajo**: lo que ya resuelve Kalodata o el pipeline ttchop no se
   reconstruye aquí
+
+### Qué necesita y qué produce cada módulo
+
+**Principio** (propuesto por el asistente, 2026-12-04, a confirmar): **el input de cada
+módulo es lo que produjo el anterior**. Por lo tanto, **si te saltas un módulo opcional, el
+"input necesario" es su propio producto**, aportado a mano en lugar de generado por la app.
+
+| # | Módulo | Qué necesita | Qué produce | Si te lo saltas, aportas |
+|---|---|---|---|---|
+| 1 | Buscar media | el canal y sus tags | lista de media candidata | una URL |
+| 2 | Descargar media | la URL | el archivo | el archivo |
+| 3 | **Organizar media** | un video de referencia **o** un script | **el proyecto** (nombre, tipo, parámetros) | — |
+| 4 | Desmenuzar media | el media de referencia | el desmenuzado (tomas, guion, tiempos) | el desmenuzado ya hecho |
+| 5 | Grabar / subir media | el desmenuzado (lista de tomas) | las grabaciones | las grabaciones |
+| 6 | Definir producto | la URL o el ID | los datos del producto | los datos del producto |
+| 7 | Relacionar grabaciones | grabaciones + desmenuzado | el mapa toma → archivo | el mapa |
+| 8 | **Crear script/concepto** | el tema | el script | — |
+| 9 | Voice over | el script | el audio | el audio |
+| 10 | Música | el tono y la duración | la pista | la pista |
+| 11 | Overlays | el script (textos) | los gráficos | los gráficos |
+| 12 | Imágenes | el script (prompts) | las imágenes | las imágenes |
+| 13 | **Crear media** | todo lo anterior | el media final | — |
+| 14 | Post (overlays, subtítulos) | el media final | la versión publicable | la versión publicable |
+| 15 | **Definir publicación y dirección** | la URL publicada | el enlace | — |
+| 16 | Auditar resultados | los datos de la extensión | las métricas | las métricas |
+
+**Dos dudas sobre la lista misma** (a confirmar):
+- ¿**1 y 2** (buscar y descargar media) son dos módulos de verdad, o en la práctica son uno?
+- ¿**14** (crear post) es un módulo aparte, o es parte del 13 (crear media)?
