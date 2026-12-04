@@ -1699,3 +1699,8 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 ## [2026-12-04] plan | ttchop3: modulo 3 (organizar media) — nombre, tipo y parametros tecnicos
 - Arturo definió el módulo 3: por lo pronto aquí se define **el nombre**, **el tipo** y **los parámetros técnicos**.
 - [[ttchop3-plan]] §9 módulo 3 actualizado con esa lista y una **propuesta de parámetros técnicos a confirmar**: resolución, relación de aspecto, duración objetivo, idioma, plataforma destino, cuadros por segundo, si lleva audio/voice over y orientación. Todos modificables y con valores por defecto (coherente con lo que ya había dicho de los placeholders).
+
+## [2026-12-04] plan | ttchop3: modulo 4 (desmenuzar) — editable, mas completo
+- Arturo definió el módulo 4: darle un video (el de referencia, o el que venga de módulos anteriores) y **extraer todo lo que ya extraemos y más** (guion, concepto, tomas, plan de edición, **overlays y fuentes**/tipografías): un desglose detallado.
+- **Lo nuevo y más importante: el resultado es EDITABLE** ⭐ — el guion se corrige a mano si la transcripción se equivocó; los **cortes se pueden agregar a mano**, o pedirle al agente que los agregue, si a la detección se le pasó uno. La detección es un **punto de partida**, no un resultado cerrado, y las correcciones quedan guardadas.
+- Entrega un **reporte como el HTML que ya hacemos pero más completo**. [[ttchop3-plan]] §9 módulo 4 actualizado.

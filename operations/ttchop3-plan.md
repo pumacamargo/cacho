@@ -457,6 +457,21 @@ Todos se pueden dejar **en valores por defecto** y cambiarlos después.
 Analizar el media de referencia para sacar de ahí la estructura del video propio. Es el
 módulo con más trabajo documentado.
 
+- **Qué es** (definido por Arturo, 2026-12-04): darle un video —el de referencia, o el que
+venga de módulos anteriores— y **extraer todo lo que ya extraemos, y más**: el guion, el
+concepto, las tomas, el plan de edición, **los overlays y las fuentes** (tipografías). Un
+**desglose detallado**.
+
+**Lo nuevo y lo más importante: el resultado es EDITABLE** ⭐
+- El **guion** se puede corregir a mano, por si la transcripción se equivocó
+- Los **cortes** se pueden **agregar a mano** si a la detección se le pasó uno — o pedirle al
+  agente que los agregue
+
+Es decir: la detección es un **punto de partida**, no un resultado cerrado. Todo lo que
+produzca el módulo se puede corregir, y esa corrección queda guardada.
+
+**Entrega un reporte** como el HTML que ya hacemos, **pero más completo**.
+
 - **Entra:** el media de referencia
 - **Sale:** el desmenuzado, que incluye
   - **tomas**: número, rango de tiempo, encuadre, ángulo, movimiento, profundidad de campo,
