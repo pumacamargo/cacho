@@ -35,21 +35,46 @@ que las resume.
 - Integración automática con Kalodata (los resultados se cargan a mano o por importación)
 - Multiusuario con roles
 
-## 3. Los datos: una ficha por video ⭐
+## 3. Los datos: la jerarquía ⭐
 
-Esta es **la decisión más importante del proyecto** ✓: qué variables lleva cada video.
+Esta es **la decisión más importante del proyecto** ✓. Definida por Arturo el 2026-12-04:
+
+```
+usuario                                  (varios, como los ttchops anteriores)
+ └── canal                               (plataforma: tiktok | instagram | youtube)
+      ├── cuentas de referencia          (URL + tags[])
+      │     └── sirven para revisarlas después y sacar más videos o más detalle
+      └── videos creados                 (los que produce ese canal)
+```
+
+**Usuario** — cada quien tiene su espacio, con sus canales adentro.
+
+**Canal** — un canal del usuario, y se especifica **en qué plataforma vive** (TikTok,
+Instagram o YouTube). Ahí es donde se crean y se guardan los videos.
+
+**Cuenta de referencia** — dentro de un canal, una cuenta ajena que interesa seguir.
+Por ahora es **una variable con la URL** del canal o de la cuenta concreta; sirve para
+**revisarla en el futuro** y sacar de ahí más videos o más detalle.
+
+**Tags en las cuentas de referencia** — para agruparlas. Esto habilita el filtro que
+Arturo describió: *"busca videos dentro de las cuentas de referencia de tal canal que
+tengan tal tag"*. Es decir: las referencias se pueden consultar **por canal** y
+**por tag**, y más adelante esa consulta puede alimentar la búsqueda de videos.
+
+### Variables de la ficha de video
+
 Propuesta basada en cómo trabaja hoy el pipeline ttchop:
 
 | Grupo | Variables |
 |---|---|
 | **Identificación** | `id`, título, fecha de creación, fecha de publicación |
+| **Dónde vive** | usuario, canal, plataforma (heredados del canal) |
 | **Producto** | nombre, SKU, tienda, enlace de afiliado |
-| **Cuenta** | `hamaca shop` / `hamaca azul` / `totocha` |
 | **Formato** | video / carrusel |
 | **Idioma** | español / japonés |
 | **Estado** | idea → guion → grabado → editado → aprobado → publicado |
 | **Archivos** | rutas en el NAS y/o URLs de Firebase Storage |
-| **Publicación** | URL del post, ID del post, cuenta publicada |
+| **Publicación** | URL del post, ID del post |
 | **Resultados** | vistas, likes, comentarios, ventas, GPM, ingresos |
 | **Costo** | créditos gastados (kie.ai, TTS, etc.) |
 | **Notas** | texto libre |
@@ -83,15 +108,19 @@ Cada fase termina en algo que **se puede ver funcionando**, no en código a medi
 - Proyecto React + Vite, pantalla de login, sesión
 - **Listo cuando:** entras con tu cuenta y ves una pantalla vacía con tu nombre
 
-**Fase 2 — La base de datos de videos** ⭐
-- Colección `videos` con las variables de §3
-- Alta, edición y baja de una ficha; subir una imagen de portada
-- **Listo cuando:** puedes dar de alta 3 videos reales y verlos listados
+**Fase 2 — La base de datos** ⭐
+- **Usuarios** y, dentro, **canales** con su plataforma (tiktok / instagram / youtube)
+- **Cuentas de referencia** por canal, con su URL y sus **tags**
+- La ficha de **video** con las variables de §3, dentro de su canal
+- Alta, edición y baja de cada cosa; subir una imagen de portada
+- **Listo cuando:** creas tu usuario, un canal de TikTok, metes 3 cuentas de referencia
+  con tags, y das de alta 3 videos reales en ese canal
 
 **Fase 3 — El dashboard**
-- Lista con filtros (cuenta, estado, formato, fecha) y búsqueda
-- Vista de detalle por video
-- **Listo cuando:** encuentras cualquier video en menos de 10 segundos
+- Lista con filtros (canal, plataforma, estado, formato, fecha, tag) y búsqueda
+- Vista de detalle por video; lista de cuentas de referencia filtrable **por canal y por tag**
+- **Listo cuando:** encuentras cualquier video en menos de 10 segundos, y puedes ver
+  "las cuentas de referencia de tal canal que tengan tal tag" 
 
 **Fase 4 — Resultados**
 - Captura de métricas por video y resumen (totales por cuenta y por mes)
@@ -113,6 +142,10 @@ Cada fase termina en algo que **se puede ver funcionando**, no en código a medi
 ## 7. Lo que necesito que decidas
 
 1. **Las variables de §3**: ¿faltan o sobran campos? (sobre todo las de **Resultados**)
+   - y en la jerarquía: ¿un **canal** es una cuenta tuya en una plataforma (p. ej. `hamaca shop`
+     en TikTok), o algo más grande que agrupa varias cuentas?
+   - ¿las **cuentas de referencia** pueden ser de una plataforma distinta a la del canal
+     (p. ej. referencias de YouTube dentro de un canal de TikTok), o siempre la misma?
 2. **Los resultados a mano o importados** (§3)
 3. **El login**: ¿solo tu cuenta, o también correo/contraseña para más gente?
 4. **El idioma de la interfaz**: español (propuesto) o japonés también
