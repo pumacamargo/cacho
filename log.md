@@ -1723,3 +1723,7 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 - Arturo confirmó el módulo 7 (relacionar grabaciones con el desmenuzado). Como es justo el que se trabajó hoy en los casos `27` y `28`, quedó escrito **desde lo real**, sin inventar: entra grabaciones + desmenuzado; se compara el gif de cada toma de la referencia contra un gif de cada grabación y el usuario confirma; sale el mapa toma → archivo con el nombre final, quién aprobó y las correcciones.
 - Conservados los tres extras ya resueltos: las **transiciones se absorben en la toma anterior** (caso 28), la **numeración puede tener huecos** porque el nombre dice el shot y no el orden, y los archivos se **verifican por tamaño** al renombrar. Y la regla aprendida: **no emparejar por orden de grabación** (en el 27 falló una).
 - [[ttchop3-plan]] §9 módulo 7 actualizado.
+
+## [2026-12-04] plan | ttchop3: tasks por canal y dashboard que las junta
+- Nota de Arturo: quiere **tasks por canal**, y que en el **dashboard** el usuario pueda ver **todas las tasks que tiene, de todos sus canales**. Las tasks viven en el canal; el dashboard las muestra juntas para no tener que entrar canal por canal.
+- [[ttchop3-plan]] gana la sección correspondiente, con una pregunta a definir: si las tasks son los **pasos pendientes de cada publicación** (los módulos sin completar, que ya existen), cosas **anotadas a mano**, o **las dos** y cómo se distinguen.

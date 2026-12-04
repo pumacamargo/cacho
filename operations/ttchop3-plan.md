@@ -187,6 +187,19 @@ Un **agente** (como el asistente de Hermes) puede **ayudar a llenar** el proyect
 jerarquía: entra al canal, crea o completa publicaciones, y todo lo que hace queda guardado
 igual que si lo hubiera hecho una persona.
 
+### Tasks por canal, y el dashboard que las junta
+
+**Nota de Arturo (2026-12-04):** quiere **tasks por canal** — y que en el **dashboard** el
+usuario pueda ver **todas las tasks que tiene, de todos sus canales**.
+
+- Las tasks **viven en el canal** (cada canal tiene las suyas)
+- El **dashboard** las muestra **juntas**, de todos los canales del usuario
+- El propósito: no tener que entrar canal por canal a ver qué está pendiente
+
+**A definir:** si las tasks son **(a)** los **pasos pendientes de cada publicación** — que ya
+existen como módulos sin completar —, **(b)** cosas que se **anotan a mano** (una idea, un
+pendiente suelto), o **(c)** **las dos**, y cómo se distinguen.
+
 ### El panel de módulos
 
 A la izquierda, un **panel con todos los módulos posibles**. Se puede **empezar por el primero
