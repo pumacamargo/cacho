@@ -55,6 +55,12 @@ usuario                                  (varios, como los ttchops anteriores)
 (2026-12-04): un canal es `hamaca shop`, otro canal es `hamaca azul`. Cada canal declara
 su plataforma (TikTok, Instagram o YouTube) y ahí es donde se crean y se guardan sus videos.
 
+**Dentro del canal hay dos apartados** (confirmado por Arturo, 2026-12-04):
+
+1. **Estilo visual** — donde el usuario define la identidad del canal (logo, colores,
+   tipografías).
+2. **Cuentas de referencia** — con sus tags.
+
 **Cuenta de referencia** — dentro de un canal, una cuenta ajena que interesa seguir.
 Por ahora es **una variable con la URL** del canal o de la cuenta concreta; sirve para
 **revisarla en el futuro** y sacar de ahí más videos o más detalle.
@@ -368,13 +374,19 @@ y regresa **uno o dos videos como opciones, en URL** (no los archivos: bajarlos 
 
 - **Quién lo dispara:** el agente, o el usuario desde el panel
 - **Entra:** el canal, los tags seleccionados, y el criterio (más popular / más nuevo)
+- **El "más popular" usa el orden de la propia plataforma** (confirmado por Arturo,
+  2026-12-04): en TikTok se puede organizar por más popular, y también en YouTube
 - **Sale:** una o dos URLs candidatas con sus datos visibles (autor, métricas, fecha), más el
   criterio con que se eligieron
 
 **Consecuencia de diseño importante** ⭐: "que **no se haya recreado**" obliga a comparar
 contra lo ya hecho — es decir, contra las publicaciones del canal. Por eso **cada publicación
-debe guardar de dónde salió** (la URL o el ID del media de referencia). Sin ese dato, el
-módulo no puede saber qué está repetido y repetiría ideas ya usadas.
+guarda la referencia que usó** (la URL o el ID del media), y **ese dato se puede confirmar**
+(confirmado por Arturo, 2026-12-04). Sin eso, el módulo no puede saber qué está repetido y
+te regresaría ideas ya usadas.
+
+O sea: **si un contenido usó una referencia, queda registrado en ese contenido** — y se puede
+confirmar, para que el registro sea confiable y no una suposición.
 
 - **Fuente:** [[kalodata]] (búsqueda de videos por producto), [[nicho-cabello-tiktok]],
   [[creator-search-insights-acceso]], y la extensión de ttchop2 como referencia de cómo se

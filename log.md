@@ -1672,3 +1672,7 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 - Arturo definió el módulo 1: sirve **para cuando no haya ideas**. El **agente** entra a las **cuentas de referencia** del canal, **dentro de los tags seleccionados**, y busca **el más popular que no se haya recreado** o **el más nuevo**, y regresa **uno o dos videos como opciones, en URL**.
 - Consecuencia de diseño detectada y anotada en [[ttchop3-plan]]: "que no se haya recreado" obliga a **comparar contra las publicaciones del canal**, así que **cada publicación debe guardar de dónde salió** (URL o ID del media de referencia). Sin ese dato el módulo repetiría ideas ya usadas.
 - [[ttchop3-plan]] §9 módulo 1 reescrito con el propósito, quién lo dispara, qué entra y qué sale.
+
+## [2026-12-04] plan | ttchop3: respuestas del modulo 1 y estructura del canal
+- Arturo respondió: (1) **cada contenido nuevo que usó una referencia la registra en ese contenido**, y **ese registro se puede confirmar** — así el módulo sabe qué está repetido sin suponer; (2) **"el más popular" usa el orden de la propia plataforma** (TikTok permite ordenar por más popular, y YouTube también), no un cálculo propio; (3) **dentro del canal hay dos apartados**: uno para definir el **estilo visual** (logo, colores, tipografías) y otro, en sección aparte, para las **cuentas de referencia con sus tags**.
+- [[ttchop3-plan]] actualizado: §3 con los dos apartados del canal, §9 módulo 1 con el orden de la plataforma y con la referencia registrada y confirmable en cada publicación.
