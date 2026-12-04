@@ -191,3 +191,33 @@ Añadido [[recording-cuts]]: código en `/root/recording-cuts/`, symlink `tools/
 ## 10. Actualización 2026-12-04: ffmpeg portátil en la PC
 
 El aviso de la sección 6 queda como antecedente histórico, no como estado vigente: ya existe ffmpeg 9.1 portátil en `C:\Users\puma_\AppData\Local\Arturo\ffmpeg-portable\bin\`, sin instalación global, PATH, admin ni registro. Por pumassh, el corte se ejecuta en Windows leyendo y escribiendo el NAS: el video NO sale del NAS. Comandos, límites y evidencia en [[recording-cuts]]; acceso en [[acceso-remoto-pumadeskasus]] y [[acceso-nas-polaris]]. No se implementó ni probó un generador de GIF nuevo en PC; la entrega probada son cortes + cuadros.
+
+## Transiciones del plan: se absorben, no se graban
+
+Una toma del desmenuzado que dura **menos de 1 s** y está marcada como *transición*
+o *cuadro corto de paso* **no se graba**: es un efecto de edición. Su tiempo se
+**absorbe en la toma anterior** (la transición sale del final de esa toma), y la
+toma siguiente conserva su inicio.
+
+Regla de por qué **la anterior y no la siguiente**: la transición se genera desde
+el final de la toma que sale, y así la toma que sigue queda limpia — importa sobre
+todo cuando la siguiente es el **cierre o el CTA**, que no conviene contaminar.
+
+Ejemplo real (`28_gel-ducha_mx`):
+
+| Toma | Antes | Después |
+|---|---|---|
+| 3 | 10.33–19.50 s | **10.33–19.77 s** (absorbe los 0.27 s) |
+| 4 | 19.50–19.77 s (transición) | absorbida en la 3, no se graba |
+| 5 | 19.77–26.80 s | 19.77–26.80 s (intacta) |
+
+La suma de las tomas debe seguir dando la **duración de la referencia**
+(26.80 s en este caso): si no da, hay hueco o traslape y la edición va a fallar.
+Por eso el número de **archivos de grabación** puede ser **menor** que el número
+de tomas del plan, y por eso la numeración de los archivos puede tener huecos
+(el `28` tiene `01A`, `02A`, `03A` y `05A`: no hay `04A` porque esa toma es la
+transición). **El nombre dice el shot, no el orden de los archivos.**
+
+Al corregir esto, actualizar también el `comparaciones.json` del caso (los rangos
+de las tomas y el aviso de la página) para que el desmenuzado y la página cuenten
+lo mismo.
