@@ -233,3 +233,18 @@ lo aprueba y la herramienta lo aplica.
 Ejemplo (`27`, toma 1): la grabación `01A.mp4` dura 8.25 s y la toma debe durar
 3.4 s. Si el gesto bueno arranca en el segundo 2, el corte es **2.0 → 5.4**; si
 arrancara en 0, el clip empezaría con el acomodo ✗.
+
+### Los puntos de corte NO son un paso obligatorio
+
+Arturo lo aclaró (2026-12-04): **el punto de corte se decide al editar**, en el
+timeline, viendo el material. No es un requisito previo para empezar a editar y
+no bloquea nada.
+
+Lo que **sí** hace falta antes de editar —y ya se hace en este flujo— es saber
+**qué grabación corresponde a cada toma** (`01A.mp4` = toma 1). Eso no lo resuelve
+el editor, porque el editor no conoce el desmenuzado.
+
+La herramienta `cut_recordings.py` queda como **opcional**, para cuando convenga
+cortar en lote: montajes automáticos, no cargar los 4K completos al editor, o
+producir clips ligeros. Si Arturo edita a mano desde los archivos completos, no
+se necesita.

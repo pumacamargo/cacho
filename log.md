@@ -1581,3 +1581,7 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 ## [2026-12-04] docs | Glosario: "punto de corte" en lugar de "offset editorial"
 - Arturo preguntó qué significa "offset editorial" (no entendía el término). Quedó definido en [[desmenuzado-recordings]] como **punto de corte**: el segundo **dentro de la grabación** donde empieza la toma. El desmenuzado da la **duración**; el punto de corte lo decide Arturo. Ejemplo del `27`: `01A.mp4` dura 8.25 s y la toma 1 debe durar 3.4 s — si el gesto bueno arranca en el segundo 2, el corte es 2.0 → 5.4.
 - Nota de terminología agregada a [[recording-cuts]]. Regla de comunicación: no usar términos en inglés sin explicación cuando hay equivalente claro en español.
+
+## [2026-12-04] corrección | Los puntos de corte se deciden al editar, no antes
+- Arturo aclaró que **el punto de corte se decide al editar** (en el timeline, viendo el material): no es un paso previo ni bloquea nada. Yo lo había planteado como pendiente bloqueante ✗.
+- Queda claro qué sí hace falta antes de editar y ya está resuelto: **saber qué grabación es cada toma** (`01A` = toma 1), porque el editor no conoce el desmenuzado. La herramienta `cut_recordings.py` queda como **opcional** (cortar en lote, montajes automáticos, no cargar los 4K completos al editor).
