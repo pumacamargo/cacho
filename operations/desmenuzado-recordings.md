@@ -261,3 +261,15 @@ es cada toma) y nada mas.
 
 Regla general que se desprende: **no adelantar pasos que Arturo hara cuando pida el
 trabajo**. Preparar de mas tambien es ruido.
+
+### Cuidado con los trabajos de fondo que fallan
+
+Un trabajo de fondo que falla **no desaparece**: puede terminar **horas después** y
+**sobrescribir** lo que se hizo mientras. Pasó con la primera generación de la página del
+`28_gel-ducha_mx`: falló al leer el mapa, se quedó colgado, y al terminar subió una versión
+con el **mapa del 27** encima de la versión correcta (todas las tomas aparecían "sin
+grabación").
+
+**Regla:** antes de dar por bueno un resultado publicado, **comprobar la fecha del archivo** y
+**leer el contenido en vivo** — no basta con que el archivo exista o responda 200. Y al
+relanzar algo que ya falló, **terminar el intento anterior** en vez de dejarlo vivo.

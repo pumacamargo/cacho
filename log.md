@@ -1680,3 +1680,8 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 ## [2026-12-04] plan | ttchop3: el modulo 1 guarda las opciones que ofrecio
 - Arturo agregó: al entrar a un **proyecto viejo**, en el módulo de **buscar media** se ven **los ejemplos que dio** y **cuál se usó como referencia**. Es decir, el módulo guarda no solo el resultado sino **lo que ofreció**, para poder revisar después por qué se eligió lo que se eligió.
 - [[ttchop3-plan]] §9 módulo 1 actualizado. Refuerza el mismo principio del resto del plan: todo el proceso es **auditable**.
+
+## [2026-12-04] corrección | Un trabajo de fondo viejo sobrescribió la página del 28
+- Un intento **viejo** de generar la página del `28_gel-ducha_mx` (el del parche frágil, que había fallado) **terminó horas después** y subió una versión con el **mapa del 27** encima de la versión correcta: todas las tomas aparecían "sin grabación". Detectado porque llegó su aviso de finalización y el resultado no cuadraba con lo ya verificado.
+- Corregido regenerando con el generador bueno (`_tools/build_comparaciones.py` + `comparaciones.json`) y resubiendo: página de 4,583 bytes, con la asignación de Arturo y la transición absorbida. El `27` quedó intacto.
+- Lección documentada en [[desmenuzado-recordings]]: un trabajo de fondo que falla **puede terminar tarde y sobrescribir**; antes de dar por bueno algo publicado hay que **comprobar la fecha del archivo y leer el contenido en vivo**, no solo que responda 200. Y al relanzar algo que falló, **terminar el intento anterior**.
