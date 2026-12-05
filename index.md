@@ -2,102 +2,117 @@
 
 > Catálogo de contenido. Toda página listada bajo su tipo con un resumen de una línea.
 > Léeme primero para encontrar páginas relevantes para cualquier consulta.
-> Last updated: 2026-12-05 | Total pages: 90
+> Last updated: 2026-12-05 | Total pages: 91
 
-Total pages: 92
-Last updated: 2026-12-05
+## Persona
+- [[arturo]] — perfil: biografía, carrera (rigger), ubicación, gustos y preferencias
 
-## Catálogo
+## Categorías de proyectos
+- [[categorias-proyectos]] — mapa de las 6 categorías de proyectos de Arturo
+- [[categoria-backpack]] — aprendizaje/práctica (Japanese, Drums, Draw, Singing)
+- [[categoria-macanishi]] — proyectos familiares (Travel, Farmers)
+- [[categoria-tts]] — TikTok Shop (ttchop affiliate, Lemon Sushi seller)
+- [[categoria-moon]] — proyectos financieros (moon-sto, moon-fut)
+- [[categoria-cliff]] — creación de contenido (Apex, Papa, Tacosdepulpo, Chava)
+- [[categoria-sandbox]] — desarrollo (App, Game, Shortfilm)
 
-- [[entities/arturo]] — Arturo
-- [[entities/cacho]] — Cacho (repositorio)
-- [[entities/categoria-backpack]] — Categoría Backpack
-- [[entities/categoria-cliff]] — Categoría Cliff
-- [[entities/categoria-macanishi]] — Categoría Macanishi
-- [[entities/categoria-moon]] — Categoría Moon
-- [[entities/categoria-sandbox]] — Categoría Sandbox
-- [[entities/categoria-tts]] — Categoría TT's (TikTok Shop)
-- [[entities/categorias-proyectos]] — Categorías de Proyectos
-- [[entities/hardware-celular-android]] — Celular Android
-- [[entities/hardware-desktop-puma]] — Desktop Puma (PumaDeskAsus, Windows)
-- [[entities/hardware-inventario]] — Hardware (inventario)
-- [[entities/hardware-raspberry-pi5]] — Raspberry Pi 5
-- [[entities/hardware-vps-projects]] — Hardware VPS Proyectos
-- [[entities/hardware-vps-tools]] — Hardware VPS Tools
-- [[entities/hermes-agent]] — Hermes Agent
-- [[entities/hermes-agentes]] — Hermes — Agentes persistentes (research, developer, jr_developer, ttchop_robot)
-- [[entities/proyecto-app-development]] — Proyecto App Development
-- [[entities/proyecto-draw]] — Proyecto Draw
-- [[entities/proyecto-drums]] — Proyecto Drums
-- [[entities/proyecto-farmers]] — Proyecto Farmers
-- [[entities/proyecto-game-development]] — Proyecto Game Development
-- [[entities/proyecto-japanese]] — Proyecto Japanese
-- [[entities/proyecto-lemon-sushi]] — Proyecto Lemon Sushi
-- [[entities/proyecto-moon-fut]] — Proyecto Moon FUT
-- [[entities/proyecto-moon-sto]] — Proyecto Moon STO
-- [[entities/proyecto-shortfilm-development]] — Proyecto Shortfilm Development
-- [[entities/proyecto-singing]] — Proyecto Singing
-- [[entities/proyecto-travel]] — Proyecto Travel
-- [[entities/proyecto-ttchop]] — ttchop (proyecto)
-- [[entities/ttchop-automatizaciones]] — ttchop automatizaciones
-- [[entities/ttchop-webapps]] — ttchop webapps (ttchop / ttchop2)
-- [[entities/ttchop]] — ttchop (empresa y pipeline)
-- [[entities/ttchop3]] — ttchop3 — base de datos de videos y dashboard
-- [[operations/acceso-ftps-lemon-sushi]] — Acceso FTPS y publicaciones web Lemon Sushi
-- [[operations/acceso-nas-polaris]] — Acceso a Polaris desde el VPS y orden de alternativas
-- [[operations/acceso-remoto-pumadeskasus]] — Acceso SSH a PumaDeskAsus
-- [[operations/cacho]] — cacho
-- [[operations/chromecast-gtv-debloat]] — Limpiar la Chromecast con Google TV (CleanYourTV)
-- [[operations/correcciones-arturo]] — Correcciones y preferencias de Arturo (leer antes de trabajar)
-- [[operations/creator-search-insights-acceso]] — Acceso a Creator Search Insights (TikTok en el celular)
-- [[operations/cuentas-tiktok-shop-affiliate]] — Cuentas de TikTok (Hamaca Shop, Hamaca Azul y Totocha)
-- [[operations/dashboards-hosting]] — Dashboards publicados en el hosting Lemon Sushi
-- [[operations/desmenuzado-carrusel]] — Carruseles de frases para hamaca azul (desmenuzar + recrear)
-- [[operations/desmenuzado-recordings]] — Grabaciones por toma
-- [[operations/diagnostico-espacio-disco-vps]] — Diagnóstico de espacio en disco en vps-tools
-- [[operations/entrega-de-videos-telegram]] — Entrega de videos por Telegram (por qué a veces no llegan)
-- [[operations/estandar-thumbnail-video]] — Estándar de portada/thumbnail de video
-- [[operations/estudio-creadores-fuentes-datos]] — Estudio de creadores — fuentes, datos y versiones
-- [[operations/hooks-para-inicio-de-video]] — Hooks: cómo usarlos al inicio de un video
-- [[operations/kalodata-acceso]] — Kalodata — runbook de uso diario (leer antes de tocar nada)
-- [[operations/kalodata-paneles]] — Kalodata — paneles de Product y Creator (parámetros reales)
-- [[operations/kalodata-reporte-videos]] — Reporte diario — videos con más productos vendidos (Kalodata)
-- [[operations/kalodata]] — Kalodata — acceso, reporte diario, descarga de videos y publicación
-- [[operations/keywords-tiktok-shop-jp-hamaca-shop]] — Keywords de TikTok Shop JP — cruce Shop vs Creator Insights (hamaca shop)
-- [[operations/montaje-video-en-pc]] — Montar videos en la PC (collage_builder en PumaDeskAsus)
-- [[operations/moonlight-sunshine-tv]] — Escritorio de la PC en la Chromecast (Moonlight + Sunshine)
-- [[operations/nicho-cabello-tiktok]] — Research de nicho TikTok — cabello (para hamaca azul)
-- [[operations/nicho-frases-hamaca-azul]] — Nicho de frases/reflexiones — hamaca azul
-- [[operations/nicho-totocha]] — Research de nicho — cuenta totocha
-- [[operations/planes-de-video-nuevos]] — Planes de video nuevo (shot list HTML + animatic) para productos futuros
-- [[operations/recording-cuts]] — Cortes por toma y ffmpeg portátil en la PC
-- [[operations/recrear-video-creadores-edits]] — Recrear un video de creador (tiktok/hamaca/edits)
-- [[operations/relaciones-tomas-grabaciones]] — relaciones-tomas-grabaciones
-- [[operations/separar-videos-nas-por-cortes]] — Separar videos del NAS por cortes visuales
-- [[operations/tareas-diarias-ttchop]] — Tareas diarias — TikTok Shop (ttchop)
-- [[operations/traduccion-video-pumasvoice-sincronizada]] — Traducir un video con PumaVoice y alinear inicio y fin de voz
-- [[operations/transcripcion-curso-gerardo-santiago]] — Transcripción del curso Gerardo Santiago
-- [[operations/transcripcion-gpu-pumadeskasus]] — Transcripción con GPU en PumaDeskAsus (Windows)
-- [[operations/ttchop-carousel-creation]] — Creación de carruseles editoriales de TTChop
-- [[operations/ttchop-filmcraft-video-tests]] — Pruebas de edición de video con FilmCraft para TTChop2
-- [[operations/ttchop-music-generation]] — Generación manual de canciones con ElevenLabs Music
-- [[operations/ttchop-neon-tubes-webgl]] — Motion Graphics Video — Neon Tubes con Lemo-Opuscar
-- [[operations/ttchop-popup-book-commercial]] — Comerciales con libro pop-up — Lemo-Opuscar y caso Enchenal
-- [[operations/ttchop-raw-asset-manual-edit]] — Edición manual Producer-style con solo audio y videos
-- [[operations/ttchop-video-generation]] — Generación de videos en TTChop2
-- [[operations/ttchop-video-paths]] — Vías para hacer un video (punto de entrada)
-- [[operations/ttchop-vox-collage-commercial]] — Comercial VOX Enchenal — Announcer y variación de imágenes
-- [[operations/ttchop3-acceso-agentes]] — Acceso de agentes a ttchop3 (cuenta de Arturo)
-- [[operations/ttchop3-generar-imagenes-carrusel]] — Generar las imágenes de un carrusel de ttchop3 con IA
-- [[operations/ttchop3-llenar-publicacion]] — Llenar una publicación de ttchop3 desde un agente
-- [[operations/ttchop3-plan]] — ttchop3-plan
-- [[operations/voz-personaje-kie]] — Voz de personaje con Gemini TTS en kie.ai (voz Charon)
-- [[raw/creator-search-insights-2026-11-26-videos-suggested]] — creator-search-insights-2026-11-26-videos-suggested
-- [[raw/creator-search-insights-2026-11-26]] — creator-search-insights-2026-11-26
-- [[raw/creator-search-insights-2026-12-02-suggested-content-gap]] — creator-search-insights-2026-12-02-suggested-content-gap
-- [[raw/creator-search-insights-hamaca-azul-2026-12-02]] — creator-search-insights-hamaca-azul-2026-12-02
-- [[raw/creator-search-insights-hamaca-azul-semillas-2026-12-02]] — creator-search-insights-hamaca-azul-semillas-2026-12-02
-- [[raw/creator-search-insights-hamaca-shop-volumenes-2026-12-02]] — creator-search-insights-hamaca-shop-volumenes-2026-12-02
-- [[raw/creator-search-insights-totocha-2026-11-27]] — creator-search-insights-totocha-2026-11-27
-- [[raw/tiktok-shop-jp-keywords-hamaca-shop-2026-12-02]] — tiktok-shop-jp-keywords-hamaca-shop-2026-12-02
-- [[raw/totocha-solo-espanol-2026-11-27]] — totocha-solo-espanol-2026-11-27
+## Proyectos
+- [[proyecto-japanese]] — aprendizaje de japonés (Backpack)
+- [[proyecto-drums]] — práctica de batería (Backpack)
+- [[proyecto-draw]] — dibujo (Backpack)
+- [[proyecto-singing]] — canto (Backpack)
+- [[proyecto-travel]] — automatización de viajes + potencial vlog (Macanishi)
+- [[proyecto-farmers]] — booth de tacos en farmers markets (Macanishi)
+- [[ttchop]] — TikTok Shop affiliate, pipeline scout→producer (TT's)
+- [[proyecto-lemon-sushi]] — TikTok Shop seller, playeras impresas (TT's)
+- [[proyecto-moon-sto]] — portafolio de inversiones (Moon)
+- [[proyecto-moon-fut]] — daytrading de futuros (Moon)
+- [[proyecto-app-development]] — desarrollo de apps (Sandbox)
+- [[proyecto-game-development]] — desarrollo de videojuegos (Sandbox)
+- [[proyecto-shortfilm-development]] — desarrollo de cortometrajes (Sandbox)
+- [[proyecto-ttchop]] — proyecto software ttchop: web app + editor de video + bot
+- [[ttchop-automatizaciones]] — automatizaciones del bot (scheduler, pipeline scout→producer, defaults de render)
+- [[ttchop3-plan]] — **plan de desarrollo de ttchop3** (v1): herramienta de contenido para redes (primera etapa: TikTok Shop). Al inicio es la **base de datos de los videos** con sus variables más un dashboard simple. Incluye la propuesta de campos de la ficha (§3), la tecnología (React 19 + Vite + Firebase 12, igual que ttchop2), **5 fases** cada una con criterio de "listo cuando", las decisiones pendientes de Arturo y los riesgos (repo público, peso de los videos, métricas que cambian de forma).
+- [[ttchop-webapps]] — webapps ttchop/ttchop2: dashboard, productos, video, Analytics, distinción sales_file/sales_reference y límites de archivos fuente, acceso seguro y carruseles
+
+## Hardware
+- [[hardware-inventario]] — resumen de todo el hardware + red Tailscale
+- [[hardware-vps-tools]] — VPS principal (este host), corre Hermes
+- [[hardware-vps-projects]] — segundo VPS para proyectos
+- [[hardware-raspberry-pi5]] — Raspberry Pi 5 (pi5puma01)
+- [[hardware-desktop-puma]] — desktop Windows (PumaDeskAsus)
+- [[hardware-celular-android]] — celular Android (draft)
+- [[chromecast-gtv-debloat]] — runbook: limpiar la Chromecast con Google TV 4K (CleanYourTV); acceso por depuración inalámbrica, respaldo previo y regreso con una línea
+- [[moonlight-sunshine-tv]] — runbook: poner el escritorio de la PC en la Chromecast con Moonlight (TV) + Sunshine (PC); por qué se descartaron Chrome Remote Desktop y RDP, instalación, emparejado y verificación NVENC
+
+## Sistemas
+- [[ttchop3]] — **base de datos de videos y dashboard**: la tercera webapp de ttchop. React 19 + Vite + Firebase 12, en https://ttchop3.web.app. Jerarquía usuario → canal → publicaciones con 16 módulos; la app **registra** el trabajo (no genera) y las reglas aíslan por dueño
+- [[hermes-agent]] — agente Hermes en vps-tools; voz local Vosk aislada y TTS es-MX
+- [[hermes-agentes]] — agentes persistentes de Hermes (research, developer, jr_developer, ttchop_robot)
+
+## Operaciones
+- [[ttchop3-acceso-agentes]] — **cómo un agente obtiene acceso autorizado a ttchop3** en la cuenta de Arturo: el token del CLI de Firebase en vps-projects (no una contraseña), cómo refrescarlo, cómo habilitarlo en otro perfil y qué NO se hace
+- [[ttchop3-llenar-publicacion]] — **cómo un agente llena una publicación de ttchop3**: bajar la media (Chromium del Pi + SnapTik), subirla a Storage y llenar los módulos con el código de la app; con lo que NO funciona y la tabla de síntomas
+- [[kalodata]] — Kalodata: acceso, reporte diario, descarga de videos y publicacion
+- [[recording-cuts]] — cortes por toma exact/copy, preflight sin sobrescritura, 12 tests y ffmpeg 9.1 portátil en la PC (NAS→PC→NAS sin copiar MP4 al VPS); código respaldado en `tools/recording-cuts/`, aceptación técnica y pendientes editoriales.
+- [[cuentas-tiktok-shop-affiliate]] — las cuentas de TikTok Shop affiliate: **hamaca shop** (principal; **todo el contenido hasta el 2026-11-26 es exclusivo de ella**), **hamaca azul** (secundaria, **nueva**, arranca desde cero con objetivo de **crecer seguidores primero** y vender después) y **totocha** (cuenta nueva de su mamá)
+- [[nicho-cabello-tiktok]] — research de nicho para hamaca azul: extracción y agrupación de **56 temas** de Creator Search Insights (video del 2026-11-26); cabello concentra el **87 %** de la demanda y los 12 de los 15 primeros puestos; nicho elegido = **accesorios y herramientas de peinado** (pinzas 293K ▲1,000 %+, cabello ondulado 221K ▲1,000 %+), plan B bolsos/hogar, y las advertencias (mide demanda, no competencia)
+- [[creator-search-insights-acceso]] — **cómo abrir Creator Search Insights en el celular** (ruta oficial dentro de TikTok + la cadena VPS→Pi→adb, con los pitfalls: la herramienta es una vista híbrida que no expone nodos a `uiautomator`, y el diálogo «Save login» hay que cerrarlo antes de navegar)
+- [[kalodata-reporte-videos]] — **RUNBOOK DEL REPORTE DIARIO**: videos con más productos vendidos (Kalodata) — la secuencia de 5 pasos, la clave del filtro de fechas (buscar por la clase `hover:bg-filterOptionBgHover` y clic real) y el formato de entrega con traducción
+- [[correcciones-arturo]] — **correcciones y preferencias de Arturo** (traducciones obligatorias, research separado por cuenta, publicación solo si la pide, automatizar sin manejar credenciales, documentar para otros agentes). **Leer antes de trabajar**
+- [[kalodata-paneles]] — **parámetros reales de los paneles de Product y Creator de Kalodata** (leídos del DOM, no de memoria), con los filtros que importan para una cuenta de afiliado
+- [[kalodata-acceso]] — **Kalodata (analítica de TikTok Shop) — RUNBOOK DE USO DIARIO**: cadena VPS→Pi→Chromium(CDP), rutina de 3 pasos, el perfil que conserva la sesión, y los pitfalls (Cloudflare bloquea el VPS; wayvnc usa RSA-AES y TightVNC no lo soporta): el Chromium del Raspberry Pi sí pasa Cloudflare (IP de casa + navegador real); el navegador del VPS no, ni con proxy ni con pantalla virtual. Falta el login de Arturo
+- [[keywords-tiktok-shop-jp-hamaca-shop]] — **keywords de TikTok Shop JP (hamaca shop)**: cruce del autocompletado de Shop con los volúmenes de Creator Insights, la regla de uso (video = término de contenido, oferta = término de Shop) y un glosario de traducciones. Publicado en `lemonsushi.com/uploads/vps2/tiktok-shop-keywords/`
+- [[nicho-frases-hamaca-azul]] — **research del nicho de frases/reflexiones (hamaca azul)**: 6 semillas japonesas buscadas en Creator Search Insights; los términos más grandes y qué ángulo usar (poemas de relación, 四字熟語 «palabras profundas», «刺さる»)
+- [[nicho-totocha]] — **Totocha: español de México, sin contenido religioso** desde el 2026-12-04. Inventario de carruseles, incluidos C18, C20, C22 y C24, y research histórico.
+- [[relaciones-tomas-grabaciones]] — **registro de consulta**: qué grabación es cada toma y cómo quedó renombrada en el NAS, caso por caso, con los bytes de verificación (`27_creatine-coffee_mx`: 7 tomas `01A`–`07A`; `28_gel-ducha_mx`: 4 archivos `01A`, `02A`, `03A`, `05A` y la transición absorbida en la 3). Incluye las correcciones de Arturo y cómo llenarlo para un caso nuevo.
+- [[desmenuzado-recordings]] — runbook para dejar las **grabaciones crudas** de un caso nombradas con el **número de toma** del desmenuzado (`01A.mp4`, `02A.mp4`, …): leer el plan de `Recordings por intervalo`, traerlas del NAS, **emparejar contra la referencia** (el orden de grabación **no** es confiable ✗ — en el `27` falló una), el pitfall de las **4K verticales con bandera de rotación** (ffmpeg escala antes de rotar y devuelve un recorte ✗ → gif con PIL desde cuadros), la **página de comparación** en el FTP para que Arturo confirme, y el **renombrado verificado por tamaño** con `tools/nas/rename.py`.
+- [[desmenuzado-carrusel]] — **runbook reutilizable** para los carruseles de **hamaca azul**: desmenuzar un carrusel ajeno (ficha técnica medida, slide por slide con rol + JP + ES, arco) y **recrearlo con texto y fondo propios** (pipeline paso a paso, especificación de diseño, fondos B/N generados con IA y guardados para reusar, costo y pitfalls); **separado** del desmenuzado de video. Primer caso: frases de Adler (10 slides).
+- [[tareas-diarias-ttchop]] — rutina diaria del proyecto TikTok Shop: Request Samples de Asu/Sora/Taku, grabar 3 videos, editar 3 videos, 1 video para cuenta nueva; checklist publicado en el hosting
+- [[acceso-ftps-lemon-sushi]] — FTPS verificado al hosting; raíz /public_html/uploads/vps2, subcarpetas obligatorias, URL base y límites de privacidad pública
+- [[dashboards-hosting]] — Dashboard Central (5 grupos, único índice de desmenuzados), estudio integrado (Asu/Sora/Taku), estudios por creador y mapas; generadores y reglas
+- [[acceso-nas-polaris]] — orden de acceso: SMB directo VPS→NAS primero; 5 MP4s y 3 PNGs escritos y verificados con hash de vuelta; Windows por IP/FQDN si se necesita; wrapper corto histórico conservado
+- [[acceso-remoto-pumadeskasus]] — alternativa Windows: SSH por Tailscale, encendido/apagado y PowerShell a Polaris/P: con pumassh; mantiene historial y límites, no habilita acceso nativo global
+- [[diagnostico-espacio-disco-vps]] — auditoría de solo lectura del disco: 96 % usado; Docker (~48 GB), caché npm (11 GB) y logs de contenedores sin rotación; 35–45 GB liberables, limpieza pendiente de autorización
+- [[estandar-thumbnail-video]] — **estándar fijo de portada/thumbnail**: 1080×1920, último fotograma, ≤2 líneas JP, KeinannMaruPOPjp Regular 400, fontSize 80 / lineHeight 1.15 / #ffffff + contorno #101010 (6), texto **siempre centrado (x=540) con centro del bloque en y=378** (19.7 %) vía `endCard` prop-driven; incluye las mediciones reales de `17_carpet` y `18_shaver` (se quedan como están, Arturo 2026-11-19) y la verificación de que **19 y 20 sí cumplen**; desde el **2026-11-23** añade la trampa del **último cuadro en negro** (el `endCard` puede quedar vacío, también en el render de Arturo), cómo **recomponer** una portada a mano con **KeinannMaruPOPjp** (no el *fallback* Noto: rompe el formato) y **la portada de una variación** (otro cuadro y otro texto)
+- [[estudio-creadores-fuentes-datos]] — inventario del estudio de creadores (Asu, Sora y desde 2026-11-24 Taku): 43+19 videos y transcripciones en el NAS, reportes publicados, historial de 11 versiones del estudio y dónde vive cada medición
+- [[montaje-video-en-pc]] — montar con `collage_builder` en la PC: causa real (CIFS del VPS a ~0,12 MB/s por 243 ms de latencia), comparación medida **10.4 s vs 213 s** para la misma receta, montador adaptado a Windows, requisitos que ya existen en la máquina y las trampas resueltas
+- [[recrear-video-creadores-edits]] — runbook de recreación: japonés por defecto, transcripción, shotlist HTML/GIF, TTS, montaje y overlays. §7: sincronización con la voz y checklist **una edición, varios productos (A/B/C)**, verificada con `23_shavers` C. §8: variaciones y manifiestos reproducibles.
+- [[transcripcion-curso-gerardo-santiago]] — ocho videos originales del curso: transcripción NAS→TXT, hashes, reanudación y límites STT
+- [[transcripcion-gpu-pumadeskasus]] — runbook: transcribir en la PC con GPU leyendo el NAS por SMB; las tres trampas (parche spnego/ntlm, credenciales multilínea por stdin, mapeo imposible por SSH) y por qué el VPS muere con audio largo
+- [[separar-videos-nas-por-cortes]] — FFmpeg y revisión visual para segmentar Juice/EllisWhite, cuatro partes iguales y QA de entrega al NAS; entregas Tagilas/Shampoo registradas en log.md el 2026-10-27
+- [[ttchop-carousel-creation]] — runbook: Kie.ai local, composición de carruseles, créditos, autenticación y QA
+- [[ttchop3-generar-imagenes-carrusel]] — **generar las imágenes de un carrusel de ttchop3 con IA**: la API de nano-banana-2 con las imágenes de identidad del canal y la referencia como plantilla de layout y tipografía, el prompt que funcionó, los costos reales por resolución, y **los errores a no repetir**
+- [[ttchop-popup-book-commercial]] — comercial Enchenal con Lemo-Opuscar/Three.js: cuento continuo, poses Kie en una generación, voz japonesa a 1.5×, storyboard, cámara sutil y reconstrucción de la entrega final `v3_fixed`
+- [[ttchop-vox-collage-commercial]] — build VOX Enchenal separado del Book: HyperFrames, ocho escenas, Announcer JP, variación de imágenes Kie aprobadas y reproducción offline de `vox_shaver_full_announcer_images_v2.mp4`
+- [[ttchop-neon-tubes-webgl]] — Neon Tubes original WebGL2: prueba, render reanudable en dos VPS, Saori JP a 1.25×, subtítulos sin cambiar el audio y archivos verificados para retomar.
+- [[ttchop-video-paths]] — **punto de entrada**: las vías para hacer un video y sus reglas compartidas, incluido **japonés como idioma de salida predeterminado**; incluye herramientas, cuándo usar cada flujo y dónde montar (VPS por CIFS o PC ~20× más rápida).
+- [[planes-de-video-nuevos]] — runbook para planear un video aún no filmado: shot list HTML, imágenes IA y animatic; **japonés por defecto** para voz/guion, salvo que Arturo pida otro idioma; estructura/tiempos de desmenuzados y guion propio basado en Asu.
+- [[hooks-para-inicio-de-video]] — runbook: **cómo usar un clip de hook al inicio** (visual + texto + VO apuntando a la misma idea), las ventanas y umbrales de retención, el dato de 43 videos de Shop (los ganadores abren con una persona/momento/resultado, no con el producto), las dos trampas (promesa que el producto no paga y **derechos de clips de terceros**), la plantilla de tiempos 0–3 s, el mapeo de los **12 hooks de referencia** de la biblioteca (no publicables), el **shot list de 12 estilos propios** para grabar en una sesión y la **matriz de 3 variantes** (dolor / curiosidad / resultado) para A/B; **§10 el empalme (prepend)** con la receta y las trampas medidas (audio en una sola pasada de filtro con `adelay` exacto, y el offset medido por **mínimo del RMS de la diferencia**)
+- [[ttchop-video-generation]] — runbook: flujos UI/collage y traducción manual `ttchop-server` → FilmCraft con 3 pistas por defecto; distingue el default automático regional del Producer del japonés predeterminado para videos pedidos por Arturo; Producer no usa FilmCraft
+- [[ttchop-raw-asset-manual-edit]] — edición Producer-style sin catálogo; casos Juice Discount/ELLISS y Ellis if01; tres overlays nuevos, clips IF01 01–03 y montaje continuo 01–02–03 con instrumental aprobado actualizados en Polaris
+- [[ttchop-filmcraft-video-tests]] — runbook FilmCraft (flujo local-first autorizado en `D:\staging`, transferencia a Polaris, relink/export/QA) y estado por caso: MAGINA Tagiras completado; Ellis if01 portable copiado y hash-verificado en Polaris, con reapertura GUI pendiente; **02_blanket** reconstruido desde el recetario de `collage_builder` (799 frames, 1080×1920 a 30 fps, sin medios offline) con **overlays de texto nativos dentro de FilmCraft**, **layout escalonado en 3 pistas** y el **portable relinkeado a `P:` y validado en la GUI**; **`19_dualshaver`** y **`20_dualshaver`** reconstruidos en `filmcraft-20261119` (proyecto local + portable a `P:`) con 3 pitfalls nuevos; no mezclar proyectos entre productos
+- [[ttchop-music-generation]] — runbook: canto manual con ElevenLabs Music, montaje vía `audioBase64`, QA de duración y límites de publicación
+- [[traduccion-video-pumasvoice-sincronizada]] — traducir ES→JA con TTS PumaVoice, alinear inicio/fin de voz mediante atempo/adelay, conservar imagen y medir créditos reales; no lip-sync
+- [[voz-personaje-kie]] — voz **Charon** con Gemini TTS en kie.ai: receta exacta (`createTask` + sondeo + descarga), el `style` aprobado, jerarquía de voces (Charon → Announcer/Jessica/PumaVoice01) y reglas de gasto
+- [[entrega-de-videos-telegram]] — por qué a veces «no llega el video»: el tag `MEDIA:` puede no llegar al texto despachado; entrega verificable por `sendVideo` de la Bot API (`scripts/tg_send_video.py`), logs del gateway **por perfil** y formato ligero para el chat
+
+## Repositorio
+- [[cacho]] — wiki versionada: aplicar documentación y código pedidos directamente en main; preservar autorización separada para producción/infra
+
+## Datos crudos
+- [[creator-search-insights-2026-11-26]] — datos crudos: Creator Search Insights, captura del 2026-11-26
+- [[creator-search-insights-2026-11-26-videos-suggested]] — datos crudos: videos sugeridos por Creator Search Insights (2026-11-26)
+- [[creator-search-insights-2026-12-02-suggested-content-gap]] — datos crudos: huecos de contenido sugeridos (2026-12-02)
+- [[creator-search-insights-hamaca-azul-2026-12-02]] — datos crudos: Creator Search Insights de la cuenta hamaca.azul (2026-12-02)
+- [[creator-search-insights-hamaca-azul-semillas-2026-12-02]] — datos crudos: semillas de busqueda de hamaca.azul (2026-12-02)
+- [[creator-search-insights-hamaca-shop-volumenes-2026-12-02]] — datos crudos: volumenes de busqueda de hamaca shop (2026-12-02)
+- [[creator-search-insights-totocha-2026-11-27]] — datos crudos: Creator Search Insights de la cuenta totocha (2026-11-27)
+- [[tiktok-shop-jp-keywords-hamaca-shop-2026-12-02]] — datos crudos: palabras clave de TikTok Shop JP para hamaca shop (2026-12-02)
+- [[totocha-solo-espanol-2026-11-27]] — datos crudos: contenido solo en espanol para totocha (2026-11-27)
+
+## Concepts
+
+## Comparisons
+
+## Queries
