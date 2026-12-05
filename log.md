@@ -1792,3 +1792,8 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 - **Quitar el parámetro de imagen viejo:** el campo de texto **"Logo URL / NAS path"** sobra, porque el logo ahora se sube. Los campos de texto de colores y tipografías se quedan (no los pidió quitar).
 - **Elegir la red social:** hoy no hay dónde escogerla (solo el badge que dice "TikTok"). Falta un **selector TikTok / YouTube / Instagram** que cambie el badge de la tarjeta; por defecto TikTok.
 - [[ttchop3-plan]] actualizado con los dos.
+
+## [2026-12-04] corrección | ttchop3: fuera los TRES campos de texto de la identidad (no solo el del logo)
+- Arturo aclaró: no es solo quitar el campo del logo, sino **todos los que pedían texto y ahora se suben como imagen**: "Logo URL / NAS path", "Colors (comma separated)" y "Type styles / fonts".
+- Queda solo: **nombre** del canal, **selector de red social** y los **cuatro campos de subida**. La identidad se define con **imágenes**, no escribiendo valores.
+- Se paró el trabajo que había arrancado con la instrucción vieja (decía conservar colores y tipografías) y se relanzó corregido. [[ttchop3-plan]] actualizado.
