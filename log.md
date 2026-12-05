@@ -528,3 +528,8 @@
   - **Estilo medido, no estimado** (con ffmpeg sobre los pixeles): texto **#f0e1d6** y acento **#e79597**, consistentes en los dos slides medidos; **sin caja** (0-19 filas uniformes de 820). Cuerpo e interlineado quedaron vacios a proposito: no se midieron, y es mejor un hueco que un numero inventado.
   - Arco narrativo: gancho -> pasos en pares -> cierre con reencuadre. **Sin CTA** (esta cuenta no los usa; nuestra regla si lo exige al recrear).
 - Nota: la publicacion de Arturo tiene ahora 3 de 16 modulos completos (2, 3, 4); el siguiente con trabajo real es el 8 (crear script), que ya tiene lo que necesita.
+
+## [2026-12-05] plan | ttchop3: valor de cercanía a la referencia (por canal, ajustable por contenido)
+- Arturo: definir **por canal** qué tanto cambia lo recreado respecto al original — qué tan cercano a la referencia o qué tan único. **Totocha = 95%** ("que cambien unas palabras pero siga siendo la misma idea").
+- **El valor del canal es punto de partida**: cada contenido puede tener su propio número (en el módulo 3, donde viven los parámetros) y manda sobre el del canal; los contenidos nuevos heredan el del canal.
+- Se anota que **no es una medida automática**: es una instrucción para el guion y el diseño (a 95% se cambian unas palabras y se conserva idea y estructura). [[ttchop3-plan]] actualizado.

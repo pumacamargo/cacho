@@ -227,6 +227,25 @@ badge con "TikTok". Hace falta un **selector** con **TikTok / YouTube / Instagra
 nombre, que **cambie el badge** de la tarjeta. Por defecto **TikTok** (es con el que se
 empieza), pero debe poder cambiarse en cualquier momento.
 
+### Cuanto se parece lo recreado a la referencia (valor por canal, ajustable por contenido)
+
+**Pedido de Arturo (2026-12-05):** *"quiero definir por canal un valor de cuando se recrea
+contenido que tanto cambia del original. Que tan cercano a la referencia o al contrario que
+tanto unico es."*
+
+- **Un solo numero, en porcentaje**, que dice **que tan cerca queda lo recreado de la
+  referencia**: `100%` = casi identico; `0%` = totalmente distinto.
+- **Para Totocha: 95%** — *"que cambien unas palabras pero siga siendo la misma idea"*.
+- **El valor del canal es solo un punto de partida.** Cada **contenido** puede tener su propio
+  numero, y ese manda sobre el del canal.
+- El valor del canal se define en **el canal**; el del contenido, en **el modulo 3 (Organizar
+  media)**, que es donde ya viven los parametros. Un contenido nuevo **hereda** el del canal y se
+  puede cambiar en cualquier momento.
+
+**Ojo con lo que significa:** no es una medida automatica de similitud que la app calcule sola —
+es una **instruccion** para quien escribe el guion y arma el diseno: a 95% se cambian unas
+palabras y se conserva la idea y la estructura; a un numero bajo, se toma el tema y se hace algo
+propio. Conviene que la etiqueta lo diga asi de claro, en los tres idiomas.
 ### El modulo 4 (Desmenuzar) tiene DOS formas: video y carrusel
 
 **Definido por Arturo (2026-12-05):** *"este tiene que funcionar uno para video y otro para
