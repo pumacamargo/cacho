@@ -190,3 +190,27 @@ línea. El ciclo de encendido y apagado se verificó el 2026-10-21.
 Para revocar el acceso, elimina únicamente la línea `hermes-vps-to-pumadeskasus`
 de `administrators_authorized_keys`. Consulta [[hardware-desktop-puma]] y
 [[hardware-vps-tools]].
+## Trampa: `P:` NO lo ven los programas nativos (solo PowerShell)
+
+El `P:` que monta `pumassh` es un **PSDrive** (`New-PSDrive`), y un PSDrive **solo existe dentro
+de la sesión de PowerShell que lo creó**. Un ejecutable nativo lanzado desde ahí —`ffmpeg`,
+`ffprobe`, `robocopy`, `python`— **no lo ve**: falla con
+`P:\...\archivo.mp4: No such file or directory` aunque `Test-Path` sobre la MISMA ruta devuelva
+`True` en PowerShell.
+
+**Solución sin mapeos globales y sin credenciales en argumentos:** que **PowerShell haga la copia**
+(él sí ve `P:`) a una carpeta local y que el programa nativo trabaje sobre **la copia local**.
+
+```powershell
+Copy-Item -Path 'P:\ruta\clip.mp4' -Destination "$env:TEMP\clip.mp4" -Force
+& "$env:LOCALAPPDATA\Microsoft\WinGet\Links\ffmpeg.exe" -i "$env:TEMP\clip.mp4" ...
+Remove-Item "$env:TEMP\clip.mp4" -Force      # borrar la copia al terminar
+```
+
+`net use` / `New-SmbMapping` sí lo verían los nativos, pero crean un mapeo de sesión y piden las
+credenciales otra vez; la copia evita las dos cosas. El clip se borra al final, así que la PC solo
+lo tiene unos segundos.
+
+**Ruido de salida:** `pumassh` devuelve la salida de PowerShell serializada en CLIXML
+(`<Objs …>`), ilegible. Para leer resultados, que el script los escriba a un `.txt`/`.json` en
+`$env:TEMP` y se lea ese archivo, en vez de pelear con el stdout.
