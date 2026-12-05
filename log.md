@@ -533,3 +533,10 @@
 - Arturo: definir **por canal** qué tanto cambia lo recreado respecto al original — qué tan cercano a la referencia o qué tan único. **Totocha = 95%** ("que cambien unas palabras pero siga siendo la misma idea").
 - **El valor del canal es punto de partida**: cada contenido puede tener su propio número (en el módulo 3, donde viven los parámetros) y manda sobre el del canal; los contenidos nuevos heredan el del canal.
 - Se anota que **no es una medida automática**: es una instrucción para el guion y el diseño (a 95% se cambian unas palabras y se conserva idea y estructura). [[ttchop3-plan]] actualizado.
+
+## [2026-12-05] entrega | Guion creado por el agente en el modulo 8 (Totocha)
+- Pedido: *"creame el script en el post de totocha que me estabas ayudando"*. Publicacion `SA0O17MKD3Q2TSE53C`, canal Totocha. **Modulos completos: 2, 3, 4 y 8.**
+- Guion **v1** (1,939 caracteres), escrito a **95%** de cercania: misma idea y misma estructura que la referencia (gancho -> pasos en pares -> cierre), **cambiando palabras**. Con las **notas de produccion** dentro: estilo medido (serif Didone, #f0e1d6, acento #e79597, sin caja), fondos propios por slide, **no reutilizar las imagenes de la referencia** y la zona segura de TikTok.
+- **Se agrego el CTA** que la referencia NO trae ("Si esto te hizo sentido, guárdalo y sígueme para más"): la regla de carruseles de Arturo lo exige.
+- `approvedVersion` se dejo **vacia a proposito**: aprobar el guion es decision de Arturo, no del agente. El modulo queda `complete` (existe una version con guion) sin darlo por aprobado.
+- Verificado leyendo el documento de vuelta, incluida la seccion del cierre con el CTA.
