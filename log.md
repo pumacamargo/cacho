@@ -1755,3 +1755,7 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 - El **dashboard** al entrar muestra: (1) **analíticas de sus canales** — sin definir todavía, así que va un **placeholder** por ahora; (2) si no ha seleccionado canal, **arriba de las analíticas** aparecen **sus canales**, cada uno con su **logo**, el **nombre debajo**, y en la **esquina del logo un símbolo de la plataforma** (TikTok / YouTube / Instagram).
 - Jerarquía de vistas resultante: **Dashboard** (analíticas + tarjetas de canales) → **Canal elegido** (info del canal + crear contenido) → **Dentro de un contenido** (el Production Pipeline con los 16 módulos).
 - [[ttchop3-plan]] gana la sección correspondiente.
+
+## [2026-12-04] plan | ttchop3: los menus de los tres niveles quedan por definir
+- Arturo agregó que en el dashboard se definirá **después** cuál es el **menú principal de cada nivel**: el del **dashboard**, el de **dentro del canal**, y el de **dentro del contenido** (que probablemente sea el **Production Pipeline**).
+- Anotado en [[ttchop3-plan]] como pendiente explícito, con la tabla de los tres niveles y su estado. No es bloqueo para el trabajo en curso.
