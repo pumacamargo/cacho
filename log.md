@@ -1802,3 +1802,13 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 - Arturo: igual que los canales quedaron hasta arriba en el dashboard, **dentro del canal el contenido (las publicaciones) debe quedar hasta arriba**, compacto.
 - Medido en 375x667: hoy el contenido queda fuera de pantalla. Arriba se llevan el espacio el título grande, el subtítulo y las 3 tarjetas de estadísticas; y la tarjeta de identidad visual es enorme (muestra el logo **dos veces**, con una copia gigante de ~450 px).
 - Se pide: contenido hasta arriba en tarjetas compactas; identidad visual reducida a un resumen (el detalle, en la pestaña Identity); estadísticas compactadas o más abajo. [[ttchop3-plan]] actualizado.
+
+## [2026-12-04] corrección | Reglas de Storage: separar delete de create/update
+- El Developer reportó que **no podía borrar** imágenes de prueba: Storage devolvía **403**.
+- **La causa era mi regla, no el Developer.** Tenía un solo `allow write` con las comprobaciones de tamaño y tipo. **Al borrar, `request.resource` es `null`** (no hay archivo entrante), así que `request.resource.size` y `.contentType` fallan y **niegan el borrado del propio dueño**.
+- Arreglado en `storage.rules`: `allow create, update` conserva el límite de 200 MB y el tipo; `allow delete` pide **solo ser el dueño**. Desplegado y commiteado en ttchop3.
+- **Verificado con mi propia sesión** (token sacado de `localStorage`, clave `firebase:authUser:<apiKey>:[DEFAULT]` → `stsTokenManager.accessToken`):
+  - `DELETE` de una ruta inexistente **en mi carpeta** → **404** (la regla me deja pasar; el archivo no existe).
+  - `DELETE` en **carpeta ajena** → **403** (correcto).
+- Truco útil para probar un borrado sin destruir nada: borrar una ruta que no existe — 404 = permitido, 403 = negado.
+- Documentado en el skill [[firebase-web-app]].
