@@ -1773,3 +1773,9 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 - Dos veces hoy el push del Cacho falló y se reportó como exitoso: al usar `git push | tail`, el `$?` lee el código de **`tail`**, no del push. Documentado en [[cacho]] cómo verificarlo bien: sin tubería (`if git push ...`) o comparando `git rev-parse HEAD` contra `origin/main`.
 - Anotado también que el ayudante de credenciales `git-credential-github-token` **falla de forma intermitente** (`fatal: could not read Username`); el reintento pasa, pero hay que confirmar.
 - El commit del plan sobre la identidad por upload (`885be89`) ya quedó subido y verificado (local = remoto).
+
+## [2026-12-04] logro | Storage de ttchop3 activo: bucket, reglas y convencion de carpetas
+- Arturo activó el plan **Blaze** y creó el bucket de Storage. Verificado: `ttchop3.firebasestorage.app` responde 403 (existe y pide credenciales), y el deploy de reglas funciona.
+- Escritas y **desplegadas** las reglas de `storage.rules`: **convención `users/{uid}/...`** (cada usuario solo su carpeta, igual que Firestore), límite de **200 MB** por archivo y tipo `image/*` o `video/*`; todo lo demás cerrado. Commit pusheado y verificado (local = remoto).
+- La identidad de un canal va en `users/{uid}/channels/{cid}/identity/...`. Con esto **la subida de la identidad se puede implementar de verdad**, no como placeholder.
+- [[ttchop3-plan]] actualizado: el bloqueo de Storage quedó marcado como resuelto.
