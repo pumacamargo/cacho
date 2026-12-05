@@ -1797,3 +1797,8 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 - Arturo aclaró: no es solo quitar el campo del logo, sino **todos los que pedían texto y ahora se suben como imagen**: "Logo URL / NAS path", "Colors (comma separated)" y "Type styles / fonts".
 - Queda solo: **nombre** del canal, **selector de red social** y los **cuatro campos de subida**. La identidad se define con **imágenes**, no escribiendo valores.
 - Se paró el trabajo que había arrancado con la instrucción vieja (decía conservar colores y tipografías) y se relanzó corregido. [[ttchop3-plan]] actualizado.
+
+## [2026-12-04] plan | ttchop3: dentro del canal, el contenido va hasta arriba
+- Arturo: igual que los canales quedaron hasta arriba en el dashboard, **dentro del canal el contenido (las publicaciones) debe quedar hasta arriba**, compacto.
+- Medido en 375x667: hoy el contenido queda fuera de pantalla. Arriba se llevan el espacio el título grande, el subtítulo y las 3 tarjetas de estadísticas; y la tarjeta de identidad visual es enorme (muestra el logo **dos veces**, con una copia gigante de ~450 px).
+- Se pide: contenido hasta arriba en tarjetas compactas; identidad visual reducida a un resumen (el detalle, en la pestaña Identity); estadísticas compactadas o más abajo. [[ttchop3-plan]] actualizado.

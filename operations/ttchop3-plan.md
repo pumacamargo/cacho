@@ -227,6 +227,28 @@ badge con "TikTok". Hace falta un **selector** con **TikTok / YouTube / Instagra
 nombre, que **cambie el badge** de la tarjeta. Por defecto **TikTok** (es con el que se
 empieza), pero debe poder cambiarse en cualquier momento.
 
+### Dentro del canal, el CONTENIDO va hasta arriba
+
+**Pedido de Arturo (2026-12-04):** igual que en el dashboard los canales quedaron hasta arriba,
+**dentro del canal el contenido (las publicaciones) debe quedar hasta arriba**, compacto, para
+que sea lo primero que se vea y se pueda entrar o crear contenido sin bajar.
+
+**Como esta hoy (medido en 375x667):**
+- Arriba se llevan el espacio el titulo grande, el subtitulo de dos lineas y las **3 tarjetas de
+  estadisticas** (publicaciones / cuentas de referencia / canales).
+- Luego la tarjeta de **identidad visual**, que es **enorme**: muestra el logo dos veces (el
+  avatar chiquito y **una copia gigante de ~450 px**).
+- Resultado: **las publicaciones quedan fuera de la pantalla**, hay que bajar mucho para verlas.
+
+**Que se pide:**
+- **El contenido hasta arriba**, como tarjetas compactas (mismo tratamiento que las tarjetas de
+  canal del dashboard): si hay publicaciones se ven de inmediato; si no hay, se ve el estado
+  vacio y el boton de crear.
+- **La identidad visual, compacta**: un resumen (logo + badge) y el detalle **solo en la
+  pestana Identity**. Fuera la copia gigante del logo.
+- Las **3 tarjetas de estadisticas**: compactarlas o bajarlas, que no empujen el contenido.
+- **No romper**: los tres niveles, los menus, el pipeline dentro del contenido, la subida de
+  imagenes de la identidad, el badge de plataforma y el marcador de inicial.
 ### La publicación: crear, editar, duplicar
 
 Dentro de un canal, el usuario puede:
