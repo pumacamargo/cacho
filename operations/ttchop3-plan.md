@@ -167,6 +167,26 @@ Define el estilo propio del canal, y se usa como **referencia en cualquier parte
 donde se necesite diseño** — overlays, imágenes, carrusel, portadas, subtítulos. La regla es
 que **el estilo no se inventa cada vez**: se sigue el del canal.
 
+### La identidad visual se SUBE, no se escribe
+
+**Pedido de Arturo (2026-12-04):** dentro del canal, la identidad visual debe poder **subirse
+con upload**, no solo escribirse a mano:
+
+| Campo | Hoy | Debe ser |
+|---|---|---|
+| **Logo** | campo de URL o ruta del NAS | **subir la imagen** |
+| **Colores** | texto (`#0d1017, #25f4ee`) | **subir imagen de referencia** |
+| **Estilo** | — | **subir imagen de referencia** |
+| **Tipografías** | texto (`Inter, system-ui`) | **subir imagen de referencia** |
+
+Las **imágenes de referencia** quedan guardadas en el canal y sirven para que todo el diseño
+que se genere después (overlays, imágenes, carrusel, portadas) siga ese estilo — es la
+identidad del canal aplicada donde haga falta.
+
+**Bloqueo conocido:** subir archivos necesita **Firebase Storage** (bucket, región y
+facturación), que es justo el pendiente de Arturo. Mientras no exista, la interfaz del upload
+puede quedar lista (con su vista previa y su aviso), pero **la subida real no funcionará**.
+
 ### La publicación: crear, editar, duplicar
 
 Dentro de un canal, el usuario puede:

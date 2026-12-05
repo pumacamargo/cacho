@@ -1763,3 +1763,8 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 ## [2026-12-04] plan | ttchop3: prioridad al movil y compactar el dashboard
 - **Regla de Arturo: prioridad al móvil.** La webapp es para celular primero; se usa también en computadora, pero el móvil manda. Registrado en [[ttchop3-plan]] §4.
 - Corrección concreta: en el dashboard la **sección de canales ocupa demasiado espacio** — el avatar del canal queda a ~40% de la pantalla por el espacio vacío de arriba (título grande, subtítulo y descripciones largas). Los canales deben quedar **pegados arriba**, con tarjetas compactas, para que las analíticas se vean sin bajar.
+
+## [2026-12-04] plan | ttchop3: la identidad visual se sube con upload (logo, colores, estilo, fonts)
+- Pedido de Arturo: dentro del canal, la **identidad visual se sube**, no se escribe: el **logo** con upload de imagen, y **colores**, **estilo** y **tipografías** con **imágenes de referencia**. Las referencias quedan guardadas en el canal y sirven para que todo el diseño posterior (overlays, imágenes, carrusel, portadas) siga ese estilo.
+- **Bloqueo registrado:** subir archivos necesita **Firebase Storage** (bucket, región y facturación) — el pendiente de Arturo. La interfaz puede quedar lista, pero la subida real no funciona hasta que exista el bucket.
+- [[ttchop3-plan]] gana la sección correspondiente.
