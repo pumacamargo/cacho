@@ -71,9 +71,9 @@ diferencia entre local y portable son las **17 rutas de medios**; el portable no
   el máster: misma toma y encuadre, ±1 cuadro de origen. Se midió y se reporta; no se afirma igualdad binaria.
 - El **bug del cuadro negro final sí se reprodujo** (export de 1038 cuadros, el último con luma 0.01); se recortó
   solo en la copia de evidencia (`29A-verification-1037.mp4`), nunca en el `.fcproj`.
-- **Reapertura GUI pendiente**: SSH no demuestra que el FilmCraft del escritorio abra el portable ni que su `P:`
-  esté en línea. SHA-256: máster `46e4f43e…`, portable `.fcproj` `6fb566bd…`, export crudo `8981cbe6…`,
-  copia de evidencia `b12f1be3…`. Sin publicación.
+- **Reapertura GUI CONFIRMADA por Arturo (2026-12-05)**: el portable abre en el FilmCraft de su sesión
+  interactiva, así que `P:` resuelve fuera del CLI. SHA-256: máster `46e4f43e…`, portable `.fcproj` `6fb566bd…`,
+  export crudo `8981cbe6…`, copia de evidencia `b12f1be3…`. Sin publicación.
 
 ## 1. Producer vigente (referencia; no ejecutar para un pedido manual)
 

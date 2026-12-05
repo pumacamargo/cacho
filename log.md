@@ -636,3 +636,13 @@
   esté en línea. Sin Producer, sin Firestore, sin despliegue y **sin publicación**. Caso documentado en
   [[ttchop-filmcraft-video-tests]]; scripts y evidencia en el workspace del perfil `ttchop_robot`
   (`29_shavers_A/filmcraft/`).
+
+## [2026-12-05] verify | Reapertura GUI del portable 29A confirmada por Arturo
+
+- Arturo confirmó que **pudo abrir el proyecto portable de 29A** en el FilmCraft de su sesión interactiva
+  (`P:\Tiktok\hamaca\edits\29_shaver\filmcraft-29A\29A-portable.fcproj`), lo que cierra la verificación que había
+  quedado pendiente en la entrada anterior: `P:` resuelve fuera del CLI y el proyecto carga en la GUI.
+- Se actualizaron **solo documentos** del paquete en el NAS: `README.md` (SHA-256 `ee85b78f…`, 5859 bytes) y
+  `source-media-manifest.json` (`gui_verified: true` + nota, SHA-256 `52c0351e…`, 8723 bytes), con reemplazo por
+  nombre desde el staging `D:` y lectura de vuelta de tamaño/hash. El **`.fcproj` no se tocó** (sigue
+  `6fb566bd…`) ni ningún medio. Documentación en [[ttchop-filmcraft-video-tests]] actualizada.
