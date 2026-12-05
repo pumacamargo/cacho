@@ -124,4 +124,5 @@ firebase deploy --project ttchop3 --only hosting --non-interactive
   darla por buena porque "se ve bien".
 
 El procedimiento para que un agente llene una publicación está en
-[[ttchop3-llenar-publicacion]].
+[[ttchop3-llenar-publicacion]], y **cómo obtiene acceso** un agente (el token del CLI,
+no una contraseña) en [[ttchop3-acceso-agentes]].

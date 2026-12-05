@@ -30,6 +30,9 @@ una publicación, sin romper nada. Es lo que se hizo con los carruseles de Totoc
 - **Lanzar dos trabajos del Developer a la vez.** Se pisan los archivos. Y **nunca revertir** el
   checkout mientras uno trabaja.
 
+**Antes de nada:** el acceso autorizado a los datos de Arturo se explica en
+[[ttchop3-acceso-agentes]] — **no** se entra a la web con su cuenta.
+
 ## La rutina (en orden)
 
 ### 1. Bajar la media
