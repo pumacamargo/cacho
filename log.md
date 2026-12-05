@@ -552,3 +552,8 @@
 - **v3 guardada**: el guion lleva **por slide el texto + el concepto visual del fondo** (tomado del desmenuzado) más la instrucción de **generar uno propio** (no se puede reutilizar el de la referencia). Medición del texto: **95.0%** (114/120, los mismos 6 cambios) — los conceptos visuales no bajan el número porque se mide contra las palabras de la referencia.
 - **Pitfall:** reescribir una versión **no puede perder lo que ya tenía**. La v2 quedó "más limpia" y por eso **más pobre**. Al sacar una versión nueva: comparar campo por campo con la anterior antes de guardar.
 - Nota: la v2 sigue **aprobada** (`approvedVersion`) porque su **texto** es el bueno; la v3 solo le **agrega** los conceptos visuales. [[ttchop3-plan]] actualizado.
+
+## [2026-12-05] plan | ttchop3: la identidad alimenta cada generación, y quién pone el texto es parámetro
+- Arturo: en carruseles hay que **usar el arte del canal** — Totocha ya tiene su estilo definido, así que **cada generación de IA debe llevar las imágenes de referencia del canal** para que la IA sepa qué hace y en qué estilo. Y la IA debe hacer la **imagen completa**.
+- **Parámetro nuevo** (canal + modificable por contenido, como el de cercanía): si **la IA crea la imagen completa** o **solo el fondo** (y el texto se agrega en el post). **Totocha: la IA genera todo.**
+- Conecta con lo que ya había dicho al definir el canal: *"que se use en cualquier parte del proceso que se necesite diseño se use la identidad como referencia"*. El módulo 12 debe mostrar las imágenes de referencia del canal al lado, para tenerlas a mano al generar. [[ttchop3-plan]] actualizado.

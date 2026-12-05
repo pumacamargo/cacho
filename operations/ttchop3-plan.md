@@ -227,6 +227,32 @@ badge con "TikTok". Hace falta un **selector** con **TikTok / YouTube / Instagra
 nombre, que **cambie el badge** de la tarjeta. Por defecto **TikTok** (es con el que se
 empieza), pero debe poder cambiarse en cualquier momento.
 
+### La identidad del canal ALIMENTA cada generacion (y quien pone el texto es un parametro)
+
+**Definido por Arturo (2026-12-05):** *"es muy importante en carruseles usar el arte definido en el
+canal; el canal de totocha ya tiene definido su estilo, entonces cada generacion de IA tienes que
+agregarle las imagenes como referencia para que sepa la IA que es lo que esta haciendo y en que
+estilo. Y tambien la IA tiene que hacer la imagen completa. De hecho este deberia de ser otro
+parametro de canal que se pueda modificar en cada publicacion: si la IA crea la imagen completa o
+solo el fondo, y en post se puede agregar el texto. Pero en Totocha quiero que la IA genere todo."*
+
+**Dos cosas, y la primera es la que hace que la identidad sirva de algo:**
+
+1. **Las imagenes de referencia del canal se adjuntan a CADA generacion.** El canal ya tiene su
+   **Estilo visual** (logo, y las imagenes de referencia de color, estilo y tipografia). Esas
+   imagenes son la **entrada** de la generacion: sin ellas la IA no sabe que esta haciendo ni en
+   que estilo, y sale arte generico que no es del canal. Esto es exactamente para lo que existe la
+   identidad — *"que se use en cualquier parte del proceso que se necesite diseño"*.
+   - El modulo 12 debe **mostrar las imagenes de referencia del canal** al lado, para tenerlas a
+     mano al generar (ya viven en Storage, con su URL).
+
+2. **Parametro nuevo: quien pone el texto.** `AI crea la imagen completa` o `AI crea solo el fondo`
+   (y el texto se agrega despues, en el post).
+   - **En el CANAL** (junto al valor de cercania) y **modificable en cada CONTENIDO** (modulo 12),
+     con la misma regla que el resto: el contenido nuevo **hereda** el del canal y el del contenido
+     manda.
+   - **Para Totocha: la IA genera todo** (imagen completa, con el texto puesto).
+   - Etiqueta honesta en los tres idiomas: si es "solo el fondo", el texto se agrega en el post.
 ### El guion lleva el concepto visual de cada slide (no solo el texto)
 
 **Correccion de Arturo (2026-12-05):** *"esos 4 conceptos ya deberian venir desde el desmenuzado y
