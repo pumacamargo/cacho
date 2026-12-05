@@ -183,9 +183,49 @@ Las **imágenes de referencia** quedan guardadas en el canal y sirven para que t
 que se genere después (overlays, imágenes, carrusel, portadas) siga ese estilo — es la
 identidad del canal aplicada donde haga falta.
 
-**Bloqueo conocido:** subir archivos necesita **Firebase Storage** (bucket, región y
-facturación), que es justo el pendiente de Arturo. Mientras no exista, la interfaz del upload
-puede quedar lista (con su vista previa y su aviso), pero **la subida real no funcionará**.
+**RESUELTO (2026-12-04):** Arturo activó el plan Blaze y creó el bucket. **Storage ya
+funciona.** Reglas desplegadas y verificadas:
+
+- Bucket: `ttchop3.firebasestorage.app`
+- **Convención de carpetas: `users/{uid}/...`** — cada usuario solo su carpeta, igual que en
+  Firestore. La identidad de un canal va en `users/{uid}/channels/{cid}/identity/...`
+- Las reglas permiten leer y escribir **solo al dueño**, con **límite de 200 MB** por archivo y
+  tipo `image/*` o `video/*`. Todo lo demás está cerrado.
+- Archivo: `storage.rules` en el repo (commit pusheado).
+
+**VERIFICADO EN VIVO (2026-12-04)** — subida real, no simulada:
+1. Se eligió el logo y se pulsó **Save** → el archivo subió a
+   `users/{uid}/channels/{cid}/identity/logo/{uuid}.png`.
+2. La URL quedó en Firestore y **el logo se ve en la tarjeta del canal**.
+3. **Se recargó la página entera** y el logo **persistió**, cargándose desde Storage.
+4. **Prueba de seguridad**: pedir el archivo **sin sesión** devuelve **403** (existe y está
+   protegido; un extraño no lo puede leer).
+
+**Trampa que costó tiempo:** el `.env` tenía `VITE_FIREBASE_STORAGE_BUCKET` pero **le faltaba
+`VITE_FIREBASE_STORAGE_ENABLED=true`**. El código exige las dos cosas
+(`src/lib/identity-storage.js`). Sin la bandera, la app muestra "Local preview only" y **no sube
+nada** — sin decir por qué. Si la subida "no hace nada", revisar esa bandera primero. Ojo
+también: **la subida ocurre al pulsar Save**, no al elegir el archivo.
+
+### La identidad se define con IMAGENES, no escribiendo valores
+
+**Pedido de Arturo (2026-12-04), despues de probar la subida (ya subio 2 imagenes):**
+
+**1. Fuera TODOS los campos de texto que ahora se suben como imagen.** No es solo el del logo,
+son **los tres** — los que pedian texto y ahora reciben una imagen:
+
+- **"Logo URL / NAS path"** (el logo ahora se sube)
+- **"Colors (comma separated)"** (ahora es imagen de referencia)
+- **"Type styles / fonts"** (ahora es imagen de referencia)
+
+**Queda solo**: el **nombre** del canal, el **selector de red social** y los **cuatro campos de
+subida** (logo, color, estilo, tipografia). La identidad visual del canal se define con
+**imagenes**, no escribiendo valores.
+
+**2. Poder elegir la red social del canal.** Hoy **no hay donde** escogerla: solo aparece el
+badge con "TikTok". Hace falta un **selector** con **TikTok / YouTube / Instagram**, junto al
+nombre, que **cambie el badge** de la tarjeta. Por defecto **TikTok** (es con el que se
+empieza), pero debe poder cambiarse en cualquier momento.
 
 ### La publicación: crear, editar, duplicar
 
