@@ -35,3 +35,19 @@ archivo quedar **igual**. El commit entonces solo lleva `log.md` y parece que si
    `grep -c "<algo de lo nuevo>" archivo` y `git diff --numstat -- archivo`.
 4. **Verificar que el commit traiga el archivo**: `git show --stat --oneline <commit>` — si solo
    sale `log.md`, el cambio del documento no entro.
+
+## Copiar un skill a otro perfil: la copia se queda vieja sola
+
+El perfil de un agente implementador tiene **su propia carpeta de skills**
+(`~/.hermes/profiles/<nombre>/skills/<categoria>/<skill>/`). Un skill que vive en el perfil
+principal **no llega** al implementador: hay que **copiarlo**, o el implementador repite los
+errores que el skill existe para evitar.
+
+Y la copia **se queda vieja sola**: si el skill principal se edita despues (aqui paso un minuto
+despues, con cinco lecciones nuevas), la copia del perfil ya no lo refleja. Entonces:
+
+- **Copiar antes de delegar** trabajo de ese dominio, no una vez para siempre.
+- **Confirmar por hash**, no por fecha ni por "lo copie": `sha256sum` de los dos `SKILL.md` debe
+  coincidir. Una fecha parecida no prueba nada.
+- Si difieren, **volver a copiar** y re-verificar. En Cacho el caso real: el principal quedo en
+  333 lineas y la copia en 313 — cinco lecciones por detras.
