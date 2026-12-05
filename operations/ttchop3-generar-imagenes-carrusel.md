@@ -147,8 +147,13 @@ Saldo: empezó en 179.75 y terminó en 1023.75 (Arturo recargó en medio).
 ## Pendiente
 
 - **El slide 3** conserva la palabra repetida (*«alineada alineada»*). Arturo decidió **dejarlo así**.
-- **Los 5 slides** están en `/root/comparativa/final/` y **hay que subirlos al Storage** y llenar el
-  módulo 12 antes de que caduquen las URLs de kie (24 h).
+- **Los 5 slides YA ESTÁN en el Storage de ttchop3** (2026-12-05) y el **módulo 12 quedó en
+  `complete`** con los 5 archivos. Ruta:
+  `users/{uid}/channels/{cid}/publications/SA0O17MKD3Q2TSE53C/images/slide01.png` … `slide05.png`.
+  Copia local en `/root/comparativa/final/`. Las URLs se comprobaron **sin autenticación** (como las
+  ve el celular): 200, `image/png`, tamaño exacto y PNG válido en las 5.
+- Queda del carrusel: **módulo 14** (el post: texto y hashtags) y **15** (publicación, que hace
+  Arturo a mano). El **13** no aplica: en un carrusel las imágenes **son** el media.
 - **Defecto de ttchop3 detectado**: guardar la **identidad** del canal **borra los otros campos** del
   canal (`imageTextMode`, `imageModel`, `videoModel`). El formulario parece guardar el documento
   completo en vez de solo la identidad. Hay que pasárselo al Developer.
