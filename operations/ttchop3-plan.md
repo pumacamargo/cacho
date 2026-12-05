@@ -227,6 +227,38 @@ badge con "TikTok". Hace falta un **selector** con **TikTok / YouTube / Instagra
 nombre, que **cambie el badge** de la tarjeta. Por defecto **TikTok** (es con el que se
 empieza), pero debe poder cambiarse en cualquier momento.
 
+### El modulo 4 (Desmenuzar) tiene DOS formas: video y carrusel
+
+**Definido por Arturo (2026-12-05):** *"este tiene que funcionar uno para video y otro para
+carruseles y cada uno con sus parametros unicos. En el desmenuce es entender que pasa en cada
+slide, fondo, texto, estilo, todos los detalles importantes."*
+
+Hoy el modulo 4 solo tiene la forma de **video** (tomas, guion por linea, transcripcion, plan de
+edicion). Un carrusel **no tiene nada de eso**: no hay tomas, ni cortes, ni velocidad, ni
+transiciones, y el texto **esta dentro de los slides**, no aparte. Hay que agregar la forma de
+**carrusel**, tomada del runbook [[desmenuzado-carrusel]] (que ya la tiene escrita y probada).
+
+**Forma de carrusel** — por cada slide:
+- **numero**
+- **rol narrativo**: hook / definicion / mecanismo / tesis / juicio / consecuencia / consejo /
+  mandato / reencuadre / cierre-CTA
+- **fondo**: que se ve, y si se **repite** o cambia respecto a los otros slides
+- **texto**: el original **y** la traduccion de revision (la referencia puede venir en otro idioma)
+- **estilo**: tipografia, cuerpo, color, con caja o sin caja, sombra, alineacion
+- **detalles**: todo lo importante que no entre en los campos de arriba
+
+**Mas la ficha del formato** (medida, no estimada): cuantos slides de contenido, pixeles reales,
+si el fondo se repite, y el estilo comun del texto.
+**Mas el arco narrativo**: como encadenan y donde estan el gancho y el cierre.
+
+**Dos cosas que esto obliga:**
+1. **El editor muestra la forma que toque** segun el **tipo** que se definio en el modulo 3
+   (video -> la de video; carrusel -> la nueva). Las dos formas conviven; no se borra ninguna.
+2. **La logica de "esta completo" tambien** — hoy el modulo 4 se da por bueno mirando `shots`, y
+   un carrusel **nunca** tendria `shots`: con la forma nueva, un carrusel debe poder completarse
+   con sus slides.
+3. Sigue valiendo la regla del modulo: **el resultado es editable** (punto de partida, no
+   resultado cerrado).
 ### La media se MUESTRA: miniaturas arriba, clic para verla grande
 
 **Pedido de Arturo (2026-12-05):** *"lo mas importante cuando bajas el media es mostrarlo"*. Al

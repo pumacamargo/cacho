@@ -515,3 +515,8 @@
 - **Verificacion fuerte:** no basta con que el documento este bien — se comprobo que **las 4 URLs sirven la imagen** (HTTP 200, `image/jpeg`, con los bytes exactos y JPEG valido) y lo mismo la portada. Es lo que decide si los thumbnails cargan o salen rotos.
 - **Editorial:** esta cuenta **no usa CTA** (los dos carruseles cierran con contenido). La regla de Arturo lo exige, asi que al recrear hay que agregarlo.
 - Herramientas guardadas en **`/root/tiktok-tools/`** (con LEEME): `resolver_url.py` (que es una URL corta), `bajar_carrusel.py` (bajar y validar) y las notas de subida. Ya no viven en el scratch, que se poda solo.
+
+## [2026-12-05] plan | ttchop3: el módulo 4 necesita dos formas (video y carrusel)
+- Arturo: *"este tiene que funcionar uno para video y otro para carruseles y cada uno con sus parámetros únicos. En el desmenuce es entender qué pasa en cada slide, fondo, texto, estilo, todos los detalles importantes."*
+- Hoy el módulo 4 es solo de video (tomas, guion por línea, transcripción, plan de edición); un carrusel no tiene nada de eso. La forma de carrusel se toma del runbook [[desmenuzado-carrusel]], que ya la tiene escrita: por slide → número, **rol narrativo**, **fondo**, **texto** (original + traducción), **estilo** y detalles; más la ficha del formato y el arco narrativo.
+- **Dos consecuencias:** el editor muestra la forma según el tipo del módulo 3, y la lógica de "está completo" también tiene que aceptar la forma de carrusel (hoy mira `shots`, que un carrusel nunca tendría). [[ttchop3-plan]] actualizado.
