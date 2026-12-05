@@ -123,3 +123,19 @@ Los valores van **tipados**: `{stringValue}`, `{integerValue}`, `{booleanValue}`
 - **Los datos de Arturo no se tocan**: para probar se usa la cuenta desechable; las publicaciones
   reales solo se llenan cuando él lo pide.
 - **No se gastan créditos** (imágenes, voz, video) sin un "sí" explícito.
+
+## Trampa: escribir un campo cuyo nombre es un NÚMERO (módulos)
+
+Los módulos se llaman `"1"` … `"16"`. Al escribir con la API REST de Firestore **por campo**
+(`PATCH … ?updateMask.fieldPaths=…`) la ruta `modules.8.data.versions` devuelve **HTTP 400**:
+un segmento que no es un identificador válido tiene que ir **entre comillas invertidas**.
+
+```
+mal :  updateMask.fieldPaths=modules.8.data.versions        -> 400
+bien:  updateMask.fieldPaths=modules.`8`.data.versions      -> 200
+```
+
+En `encodeURIComponent` las comillas invertidas viajan tal cual; el resto de la ruta no cambia.
+**Y siempre leer de vuelta**: el 200 dice que el PATCH entró, no que el texto quedó como querías.
+Comprobar con una condición sobre el valor releído (p. ej. «¿sigue apareciendo el número viejo?»
+debe dar que no).
