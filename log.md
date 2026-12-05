@@ -485,3 +485,11 @@
   - Un **id que no existe** no rompe: cae al dashboard con el aviso "This channel or publication no longer exists or is unavailable".
 - Comprobado tambien que **lo servido es lo construido** (mismo sha256 del bundle) y que el repo quedo limpio.
 - Pitfall de la propia verificacion: la **tarjeta** de la publicacion esta en y≈252 en 375x667; clicar en y=146 pega en la barra de seleccion y no entra. Localizar la tarjeta por un texto que solo ella tiene ("0 / 16"), no por "el nombre de la publicacion".
+
+## [2026-12-05] logro | Primera publicacion llenada por un agente (canal Totocha)
+- Arturo mando `https://vt.tiktok.com/ZSsnNj1Gw/` para el canal **Totocha**. Se resolvio con el **Chromium del Pi** (CDP): es un **carrusel** de `@atraccionfemenina`, `photo/7715693545528577301`, **3 slides** (el conteo declarado cuadra con los 3 enlaces). Bajado con **SnapTik `/download-tiktok-slide`**; las imagenes son `<img>` del CDN, no enlaces: hay que filtrar por `photomode-image` y descartar el avatar (`cropcenter:1080:1080`). Medidas: 1024x1536 / 942x1672 / 1024x1536.
+- **Hallazgo editorial:** el carrusel de referencia **no tiene CTA** (cierra con contenido). La regla de carruseles de Arturo lo exige, asi que al recrearlo hay que agregarlo. Y los slides no vienen todos del mismo tamaño.
+- **Primera vez que un agente llena una publicacion.** Totocha no tenia ninguna, asi que se creo una. Clave: **usar el codigo de la app** (`newPublication` + `moduleAction` de `src/lib/project.js`) para construir el documento, y escribirlo con el token de admin del CLI; asi la forma **cuadra exactamente** con la de una publicacion hecha por la app (14 campos, 16 modulos, modulo 2 con `data,status`), verificada comparando ambas.
+- Publicacion: `64EM00PXFDU4PHNJ6V` (canal `7TLUfw9lTfP7PYVUj4ID`), modulo 2 en `complete` con datos reales (742,009 bytes, jpg, 1024x1536, sin audio, metodo SnapTik), portada = slide 1 y las 3 URLs en las notas.
+- **Regla nueva de Arturo:** lo que pida descargar se guarda **siempre** en el Storage de ttchop3, ademas del NAS. Rutas de media: `users/{uid}/channels/{cid}/publications/{pid}/media/`.
+- Pitfall: al subir hay que tener ya el **id** de la publicacion; si no, los archivos caen en una carpeta `nuevo/` que hay que limpiar despues.
