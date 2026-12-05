@@ -1786,3 +1786,9 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 - **Seguridad**: pedir el archivo sin sesión devuelve **403** (existe y está protegido). Las reglas por dueño funcionan.
 - **Trampa encontrada:** al `.env` le faltaba `VITE_FIREBASE_STORAGE_ENABLED=true` (solo tenía el bucket). El código exige ambas (`src/lib/identity-storage.js`); sin la bandera la app muestra "Local preview only" y no sube nada, **sin decir por qué**. Y la subida ocurre **al pulsar Save**, no al elegir el archivo.
 - El Developer implementó la interfaz completa pero no leyó el plan actualizado: dejó la subida detrás de la bandera apagada. Bastó encenderla y reconstruir. [[ttchop3-plan]] actualizado.
+
+## [2026-12-04] plan | ttchop3: quitar el campo de imagen viejo y elegir la red social del canal
+- Arturo probó la subida: **ya subió 2 imágenes** y funciona. Dos correcciones suyas:
+- **Quitar el parámetro de imagen viejo:** el campo de texto **"Logo URL / NAS path"** sobra, porque el logo ahora se sube. Los campos de texto de colores y tipografías se quedan (no los pidió quitar).
+- **Elegir la red social:** hoy no hay dónde escogerla (solo el badge que dice "TikTok"). Falta un **selector TikTok / YouTube / Instagram** que cambie el badge de la tarjeta; por defecto TikTok.
+- [[ttchop3-plan]] actualizado con los dos.
