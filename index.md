@@ -2,7 +2,7 @@
 
 > Catálogo de contenido. Toda página listada bajo su tipo con un resumen de una línea.
 > Léeme primero para encontrar páginas relevantes para cualquier consulta.
-> Last updated: 2026-12-05 | Total pages: 87
+> Last updated: 2026-12-05 | Total pages: 89
 
 ## Persona
 - [[arturo]] — perfil: biografía, carrera (rigger), ubicación, gustos y preferencias
@@ -46,10 +46,12 @@
 - [[moonlight-sunshine-tv]] — runbook: poner el escritorio de la PC en la Chromecast con Moonlight (TV) + Sunshine (PC); por qué se descartaron Chrome Remote Desktop y RDP, instalación, emparejado y verificación NVENC
 
 ## Sistemas
+- [[ttchop3]] — **base de datos de videos y dashboard**: la tercera webapp de ttchop. React 19 + Vite + Firebase 12, en https://ttchop3.web.app. Jerarquía usuario → canal → publicaciones con 16 módulos; la app **registra** el trabajo (no genera) y las reglas aíslan por dueño
 - [[hermes-agent]] — agente Hermes en vps-tools; voz local Vosk aislada y TTS es-MX
 - [[hermes-agentes]] — agentes persistentes de Hermes (research, developer, jr_developer, ttchop_robot)
 
 ## Operaciones
+- [[ttchop3-llenar-publicacion]] — **cómo un agente llena una publicación de ttchop3**: bajar la media (Chromium del Pi + SnapTik), subirla a Storage y llenar los módulos con el código de la app; con lo que NO funciona y la tabla de síntomas
 - [[kalodata]] — Kalodata: acceso, reporte diario, descarga de videos y publicacion
 - [[recording-cuts]] — cortes por toma exact/copy, preflight sin sobrescritura, 12 tests y ffmpeg 9.1 portátil en la PC (NAS→PC→NAS sin copiar MP4 al VPS); código respaldado en `tools/recording-cuts/`, aceptación técnica y pendientes editoriales.
 - [[cuentas-tiktok-shop-affiliate]] — las cuentas de TikTok Shop affiliate: **hamaca shop** (principal; **todo el contenido hasta el 2026-11-26 es exclusivo de ella**), **hamaca azul** (secundaria, **nueva**, arranca desde cero con objetivo de **crecer seguidores primero** y vender después) y **totocha** (cuenta nueva de su mamá)

@@ -1,0 +1,122 @@
+---
+title: Llenar una publicación de ttchop3 desde un agente
+created: 2026-12-05
+updated: 2026-12-05
+type: runbook
+tags: [runbook, cli, almacen]
+status: active
+related: [ttchop3, ttchop3-plan, kalodata-acceso]
+---
+
+# Llenar una publicación de ttchop3 desde un agente
+
+Cómo un agente (Hermes) **descarga media, la sube al Storage de ttchop3 y llena los módulos** de
+una publicación, sin romper nada. Es lo que se hizo con los carruseles de Totocha
+([[ttchop3]] es la app; [[ttchop3-plan]] es el diseño).
+
+## ⛔ Lo que NO funciona (no lo reintentes)
+
+- **Escribir el documento de Firestore "a mano" con la forma que parece.** La app espera campos
+  exactos y un objeto distinto por módulo. Se comprueba comparando contra una publicación **hecha
+  por la app**; si no coinciden los campos, está mal.
+- **Subir la media antes de tener el id de la publicación.** Cae en una carpeta `nuevo/` que hay
+  que limpiar después. **Primero el id, después los archivos.**
+- **Deduplicar los slides por URL.** El mismo slide puede llegar con **dos URLs distintas**: hay
+  que deduplicar por **md5** (caso real: declaraba 4, bajaron 5, uno era copia exacta).
+- **Dar un porcentaje de cercanía "a ojo".** Medido con `difflib` puede estar 3-4 puntos abajo.
+  **Se mide, no se afirma.**
+- **Confiar en que la medición se rompe al agregar cosas.** No: se mide **cuántas palabras de la
+  referencia sobreviven**, así que **agregar el CTA no baja el número**.
+- **Lanzar dos trabajos del Developer a la vez.** Se pisan los archivos. Y **nunca revertir** el
+  checkout mientras uno trabaja.
+
+## La rutina (en orden)
+
+### 1. Bajar la media
+
+Las URLs cortas de TikTok (`vt.tiktok.com/...`) **no se resuelven con `curl`** (TikTok contesta
+200 sin redirigir): hay que abrirla en el **Chromium del Pi**, que es un navegador real en IP
+residencial. Ver [[kalodata-acceso]] para el túnel y el navegador.
+
+```bash
+ssh -f -N -L 9222:localhost:9222 root@100.117.79.114      # túnel, si no está
+python3 /root/tiktok-tools/resolver_url.py "https://vt.tiktok.com/XXXXXXX/"
+```
+
+Dice la URL real y si es **CARRUSEL** (`/photo/`) o **VIDEO** (`/video/`), y deja el `TARGET`.
+
+```bash
+python3 /root/tiktok-tools/bajar_carrusel.py <TARGET> "<url real>" <carpeta>
+```
+
+Deja `slide01.jpg`, `slide02.jpg`… **Valida el conteo** contra el "N SLIDES" que declara SnapTik y
+**deduplica por md5** y renumera.
+
+### 2. Construir el documento con el código de la app
+
+Lo que hace que la forma cuadre: **importar las funciones del propio repo** en vez de escribir el
+objeto a mano.
+
+```js
+import { newPublication, moduleAction } from '/root/projects/ttchop/ttchop3/src/lib/project.js'
+let p = newPublication('Nombre de la publicación')
+p = moduleAction(p, 2, { url, path, format, size, resolution, duration, audio, method, files }, 'complete')
+```
+
+`moduleAction(project, n, data, status)` es el que valida: exige los inputs del módulo y que el
+módulo tenga su salida. Si algo falta, **truena** — y eso es bueno.
+
+### 3. Subir la media a Storage (ya con el id)
+
+```
+users/{uid}/channels/{cid}/publications/{pid}/media/{archivo}
+```
+
+Y **guardar la lista de archivos** en el módulo 2, campo `files`:
+
+```js
+files: [ { url, name, kind: 'image' | 'video', width, height, bytes } ]
+```
+
+`kind` es lo que decide si la galería lo muestra como imagen o como **video reproducible**.
+
+### 4. Escribir en Firestore
+
+Con el token de admin del CLI de Firebase (`~/.config/configstore/firebase-tools.json` en
+vps-projects), contra la API REST:
+
+```
+PATCH https://firestore.googleapis.com/v1/projects/ttchop3/databases/(default)/documents/users/{uid}/channels/{cid}/publications/{pid}
+```
+
+Los valores van **tipados**: `{stringValue}`, `{integerValue}`, `{booleanValue}`, `{nullValue}`,
+`{arrayValue:{values:[…]}}`, `{mapValue:{fields:{…}}}`.
+
+## Cómo saber que SÍ quedó
+
+1. **Leer el documento de vuelta** y comparar los **nombres de los campos** contra una publicación
+   hecha por la app (mismos campos, 16 módulos, cada módulo con `status` y `data`).
+2. **Comprobar que las URLs sirven la media de verdad**: `GET` de cada URL debe dar **200**,
+   `image/jpeg` (o `video/mp4`) y el tamaño esperado. Esto es lo que decide si los thumbnails
+   cargan o salen rotos.
+3. **Manejarla** con una cuenta desechable si hace falta ver la pantalla.
+
+## Si algo falla
+
+| Síntoma | Causa | Arreglo |
+|---|---|---|
+| `curl` de la URL corta da 200 sin destino | TikTok no redirige a un `curl` | Abrirla en el Chromium del Pi |
+| El conteo de slides no cuadra | Un slide vino duplicado con otra URL | Deduplicar por md5 |
+| Un slide mide 0×0 | La miniatura aún no cargaba al medir | El archivo baja igual: comprobar el md5 |
+| Firestore responde 200 pero la app no muestra la media | Falta el campo `files` (solo había `path`) | Agregar `files` y volver a escribir |
+| La app dice "no configurado" y no sube | Falta `VITE_FIREBASE_STORAGE_ENABLED=true` | Ver [[ttchop3-plan]] |
+| Los slides caen en `nuevo/` | Se subió antes de tener el id | Generar el id primero y limpiar |
+
+## Reglas que no se negocian
+
+- **La media que Arturo pida descargar va SIEMPRE al Storage de ttchop3**, además del NAS.
+- **No se reutilizan las imágenes de la referencia**: los fondos se generan propios.
+- **El CTA en carruseles es obligatorio**, aunque la referencia no lo traiga.
+- **Los datos de Arturo no se tocan**: para probar se usa la cuenta desechable; las publicaciones
+  reales solo se llenan cuando él lo pide.
+- **No se gastan créditos** (imágenes, voz, video) sin un "sí" explícito.
