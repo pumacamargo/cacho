@@ -227,6 +227,34 @@ badge con "TikTok". Hace falta un **selector** con **TikTok / YouTube / Instagra
 nombre, que **cambie el badge** de la tarjeta. Por defecto **TikTok** (es con el que se
 empieza), pero debe poder cambiarse en cualquier momento.
 
+### La media se MUESTRA: miniaturas arriba, clic para verla grande
+
+**Pedido de Arturo (2026-12-05):** *"lo mas importante cuando bajas el media es mostrarlo"*. Al
+abrir un contenido, lo primero tiene que ser **la media**, no los datos.
+
+**Que se pide:**
+- **Miniaturas hasta arriba** en la vista del contenido: la media descargada se ve de inmediato,
+  en fila (deslizable en el celular), con el mismo tratamiento compacto del resto.
+- **Clic en una miniatura -> se abre grande** (visor a pantalla completa, con su boton de
+  cerrar). **Lo mismo para los videos**: al abrirse, se **reproducen** con controles.
+- **Los datos tecnicos van DESPUES**: el formulario del modulo (URL, formato, tamano, resolucion,
+  metodo...) queda **debajo** de la media. La media manda; el dato acompania.
+- Si **no hay media**, no se inventa nada: se ve el estado vacio donde irian las miniaturas.
+
+**Cambio de modelo que esto obliga (importante):** hoy el modulo 2 guarda una **ruta** (`path`) y
+no una lista de archivos, asi que la app **no puede** mostrar la media. Hay que agregar al modulo
+2 un campo **`files`** (tipo `json`, como `candidates` del modulo 1) con la lista:
+
+```
+files: [ { url, name, kind: 'image' | 'video', width, height, bytes } ]
+```
+
+`url` es la URL de descarga del archivo en Storage; `kind` decide si se muestra como imagen o
+como video reproducible. El visor y las miniaturas se alimentan de ahi.
+
+**Diseno para crecer:** la galeria debe leerse desde los modulos que producen media, no con el
+modulo 2 cableado a mano — hoy el 2 (descargar), y mas adelante el 5 (grabaciones), el 12
+(imagenes) y el 13 (media final) alimentan la misma galeria sin rehacerla.
 ### La direccion (URL) lleva el lugar: refrescar no regresa al dashboard
 
 **Pedido de Arturo (2026-12-04):** hoy la app vive en **estado interno**, asi que al dar refresh

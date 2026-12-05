@@ -493,3 +493,7 @@
 - Publicacion: `64EM00PXFDU4PHNJ6V` (canal `7TLUfw9lTfP7PYVUj4ID`), modulo 2 en `complete` con datos reales (742,009 bytes, jpg, 1024x1536, sin audio, metodo SnapTik), portada = slide 1 y las 3 URLs en las notas.
 - **Regla nueva de Arturo:** lo que pida descargar se guarda **siempre** en el Storage de ttchop3, ademas del NAS. Rutas de media: `users/{uid}/channels/{cid}/publications/{pid}/media/`.
 - Pitfall: al subir hay que tener ya el **id** de la publicacion; si no, los archivos caen en una carpeta `nuevo/` que hay que limpiar despues.
+
+## [2026-12-05] plan | ttchop3: la media se muestra (miniaturas arriba, clic para verla grande)
+- Arturo: *"lo más importante cuando bajas el media es mostrarlo"*. Al abrir un contenido, **miniaturas hasta arriba**, clic para **abrirla grande**, **lo mismo para los videos** (que se reproduzcan), y **los datos técnicos después**.
+- **Consecuencia de modelo:** hoy el módulo 2 guarda solo `path` (una ruta), así que la app **no puede** mostrar la media. Se agrega al módulo 2 un campo **`files`** (json, como `candidates` del módulo 1): `[{ url, name, kind: image|video, width, height, bytes }]`. La galería se diseña para que después la alimenten también los módulos 5, 12 y 13 sin rehacerla. [[ttchop3-plan]] actualizado.
