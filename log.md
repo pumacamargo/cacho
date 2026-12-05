@@ -613,3 +613,26 @@
   van las imágenes (confirmado por Arturo).
 - Páginas: [[ttchop3-generar-imagenes-carrusel]] · [[ttchop-carousel-creation]] · [[ttchop3]] ·
   [[ttchop3-llenar-publicacion]]
+
+## [2026-12-05] create | 29A convertido a proyecto FilmCraft editable (por capas, sin Producer)
+
+- Convertido el máster de `29_shavers` A (`prod_hli50yi`, SHA-256 `46e4f43e…`) a un proyecto FilmCraft 0.9.0 con
+  el mismo flujo manual que 23A: **proyecto local** `D:\staging\filmcraft-29A\29A-final.fcproj` + **portable
+  relinkeado a `P:`** en `P:\Tiktok\hamaca\edits\29_shaver\filmcraft-29A\` (31 archivos, 295 697 734 bytes;
+  `.fcproj` portable SHA-256 `6fb566bd…`). La única diferencia entre local y portable son las **17 rutas de
+  medios** (comprobado restando el portable del local); el portable no contiene ninguna ruta `D:`.
+- Secuencia **1080×1920 · 30 fps · 1037 cuadros**: seis cortes escalonados 2/2/2 en V1–V3 (toma 1 a 1.3577×
+  pre-retime; el resto ≈1×), dos fotos del gancho en V4 ([14,92) y [92,151)), siete fondos de píldora sin letras
+  en V5, **siete textos JP nativos editables** en V6 (`KeinannMaruPOPjp` Regular 48 px, #101010, línea base 522),
+  portada en V7 (cuadro 1036) y la voz aprobada separada en A1. Los seis originales completos viajan en
+  `assets/raw/` (mismos SHA-256 que en `input/recordings`).
+- **QA del export por CLI** (`--gpu-rendering off`): `offlineMedia: []`; voz correlación 0.999855 / SNR 35.37 dB;
+  SSIM medio 0.9612 (0.944–0.972 por toma); sin desfase sistemático (con el máster desplazado un cuadro baja a
+  0.753). En **349 de 1037 cuadros** el conformado VFR→CFR de los cortes derivados elige un **cuadro vecino** del
+  que usó el máster (misma toma y encuadre, ±1 cuadro de origen): se midió y se reporta; no se afirma igualdad
+  binaria con el máster. El **bug del cuadro negro final sí se reprodujo** (export de 1038 cuadros, el último con
+  luma 0.01) y se recortó solo en la copia de evidencia (`29A-verification-1037.mp4`), nunca en el `.fcproj`.
+- **Reapertura GUI pendiente**: SSH no demuestra que el FilmCraft del escritorio abra el portable ni que su `P:`
+  esté en línea. Sin Producer, sin Firestore, sin despliegue y **sin publicación**. Caso documentado en
+  [[ttchop-filmcraft-video-tests]]; scripts y evidencia en el workspace del perfil `ttchop_robot`
+  (`29_shavers_A/filmcraft/`).

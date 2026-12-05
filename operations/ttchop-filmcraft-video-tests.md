@@ -54,6 +54,27 @@ Dos reconstrucciones nuevas (misma metodología que 02_blanket: **proyecto local
 - **(b) Reemplazar un medio por otro con el MISMO nombre de archivo evita el relink.** Así se aplicó la **voz corregida** del 20: se sobrescribió `assets/voice_final.mp3` (mismo nombre) y el `.fcproj` siguió apuntando a él sin relinkear. **Antes de sobrescribir** se respaldó el archivo (`voice_final_backup_20261119.mp3`) **y** el `.fcproj` (`20_dualshaver_ja_v2_backup_20261119.fcproj`). Es un atajo útil y también un riesgo: un reemplazo silencioso no avisa de que cambió el medio.
 - **(c) Los rótulos nativos del proyecto se editan SIN re-render del video.** Son **texto nativo** (no PNG): en el 20 se **intercambiaron dos textos** para que coincidieran con la voz corregida, y en el 19 se **añadieron** paneles/tarjeta **sobre una copia** del proyecto y luego se aplicaron al **proyecto real con respaldo previo** (originales intactos, mismo SHA-256). Editar el texto no obliga a re-encodear los clips.
 
+### `29_shavers` A — proyecto FilmCraft (2026-12-05)
+
+Caso **29A** (`prod_hli50yi`), convertido del máster aprobado con el mismo flujo manual que 23A: **proyecto
+local** `D:\staging\filmcraft-29A\29A-final.fcproj` + **portable relinkeado a `P:`**
+`P:\Tiktok\hamaca\edits\29_shaver\filmcraft-29A\29A-portable.fcproj` (31 archivos, 295 697 734 bytes). La única
+diferencia entre local y portable son las **17 rutas de medios**; el portable no contiene ninguna ruta `D:`.
+
+- Secuencia **1080×1920 · 30 fps · 1037 cuadros**: seis cortes escalonados 2/2/2 en V1–V3 (toma 1 a 1.3577×
+  pre-retime, el resto ≈1×), dos fotos del gancho en V4 ([14,92) y [92,151)), siete fondos de píldora sin letras
+  en V5, **siete textos JP nativos editables** en V6 (`KeinannMaruPOPjp` Regular 48 px, #101010, línea base 522),
+  portada en V7 (cuadro 1036) y la voz aprobada separada en A1. Los seis originales completos viajan en `assets/raw/`.
+- **QA del export por CLI**: `offlineMedia: []`; voz correlación 0.999855 / SNR 35.37 dB; SSIM medio 0.9612
+  (0.944–0.972 por toma); sin desfase sistemático (comparar con el máster desplazado un cuadro baja a 0.753).
+  En **349 de 1037 cuadros** el conformado VFR→CFR de los cortes derivados elige un **cuadro vecino** del que usó
+  el máster: misma toma y encuadre, ±1 cuadro de origen. Se midió y se reporta; no se afirma igualdad binaria.
+- El **bug del cuadro negro final sí se reprodujo** (export de 1038 cuadros, el último con luma 0.01); se recortó
+  solo en la copia de evidencia (`29A-verification-1037.mp4`), nunca en el `.fcproj`.
+- **Reapertura GUI pendiente**: SSH no demuestra que el FilmCraft del escritorio abra el portable ni que su `P:`
+  esté en línea. SHA-256: máster `46e4f43e…`, portable `.fcproj` `6fb566bd…`, export crudo `8981cbe6…`,
+  copia de evidencia `b12f1be3…`. Sin publicación.
+
 ## 1. Producer vigente (referencia; no ejecutar para un pedido manual)
 
 Código inspeccionado en `vps-projects:/root/projects/ttchop`: `ttchop-bot` commit `706529b` (`modules/producer/index.js`, `modules/delivery/index.js`) y `ttchop-server` commit `d45332a` (`routes/collage.js`, `scripts/collage_builder.py`). Confirma los commits antes de reutilizar estos detalles. Esta ruta no llama a FilmCraft: usa generación de receta y FFmpeg/Python.
