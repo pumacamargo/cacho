@@ -586,3 +586,29 @@
 - **Montaje:** 1037 cuadros a 30 fps, 1080×1920; los cortes caen en los **inicios de pausa** de la voz aprobada (`silencedetect -35 dB`), un tramo por toma y velocidad ≈1,0×. Siete rótulos JP (uno por línea), **dos fotos propias del gancho** generadas y aprobadas (`bigote_v3_2` a la izquierda, `barba_v5_2` a la derecha) y portada `電気シェーバー / 極薄メッシュ刃` con el texto estándar en el último cuadro, sola (el último rótulo termina un cuadro antes).
 - **Verificación:** decodificación completa, 1037 PTS = n/30, AAC mono 44,1 kHz con correlación 0,99996 contra el MP3 aprobado, portada idéntica al último cuadro (glifo centrado en 540,5 / 378,5). Máster sha256 `7e35773db102a0bd3faff076c5916cae385f205ec14253a8aecea11f87c7449a`; portada `e356d8d0f6630a8909503456cb6eca7a9290e6d2af309111bb75c9c8abad25d3`.
 - **Entregado por Telegram** (máster + copia ligera + PNG de portada). **No** se publicó en TikTok ni se subió al NAS. Detalle de montaje y artefactos en `workspace/29_shavers_A/` del perfil `ttchop_robot`.
+
+## [2026-12-05] runbook | Imágenes de carrusel de ttchop3 con la identidad del canal
+
+- Se generaron los **5 slides** del carrusel «Energía femenina oscura» de **Totocha** con
+  `nano-banana-2` de kie.ai, mandando **las 4 imágenes de identidad del canal** en `image_input` y
+  **la imagen original** de la referencia como plantilla de layout y tipografía. Total **~96 créditos**
+  (12 por imagen a 2K). Procedimiento y prompt completo en [[ttchop3-generar-imagenes-carrusel]].
+- **El error grande (no repetirlo):** el primer prompt decía solo *«use the reference images for
+  style»* y **no prohibía reutilizarlas**. La IA **usó la foto de la referencia como fondo** y solo le
+  encimó el texto: no generó nada, **copió** la imagen ajena. El arreglo es nombrar el papel de cada
+  imagen y añadir *«do not reuse, crop, paste or trace»*.
+- **Otros errores y sus mecanismos:** el precio `creditsPerImage: 8` de `pipeline/kieai.js` es el de
+  **1K** (a 2K cuesta **12**); el formato correcto es **3:4** y no 9:16 (la referencia es 3:4); el texto
+  generado por la IA salió con una **palabra partida** (`D`/`ominar`) y una **repetida**
+  (`alineada alineada`), así que el prompt ahora prohíbe las dos; y leer el canal **antes** de que
+  Arturo guardara mostró un estado intermedio que parecía un borrado.
+- **Defecto de ttchop3 detectado:** guardar la **identidad** del canal **borra los otros campos** del
+  canal (`imageTextMode`, `imageModel`, `videoModel`). El formulario parece guardar el documento
+  completo en vez de solo la identidad. Pendiente de pasar al Developer.
+- **Verificación:** los 5 slides revisados uno por uno con la vista (texto completo, tipografía serif
+  con cursiva rosa, paleta oscura propia, foto nueva, sin marcas de agua); 4 comparativas lado a lado
+  con la original; saldo de kie.ai medido antes y después de cada corrida. Los 5 quedan en
+  `/root/comparativa/final/` **pendientes de subir al Storage** y de llenar el módulo 12, que es donde
+  van las imágenes (confirmado por Arturo).
+- Páginas: [[ttchop3-generar-imagenes-carrusel]] · [[ttchop-carousel-creation]] · [[ttchop3]] ·
+  [[ttchop3-llenar-publicacion]]

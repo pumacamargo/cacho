@@ -9,7 +9,9 @@ confidence: high
 related: [ttchop-webapps, ttchop-automatizaciones]
 ---
 
-> **Vía / punto de entrada:** [[ttchop-video-paths]] — cuál de las vías usar y qué comparten.
+> **Vía / punto de entrada:** [[ttchop-video-paths]]
+>
+> **Versión ttchop3 (imágenes con la identidad del canal):** [[ttchop3-generar-imagenes-carrusel]] — cuál de las vías usar y qué comparten.
 
 # Creación de carruseles editoriales de TTChop
 
