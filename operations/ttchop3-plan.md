@@ -223,6 +223,34 @@ publicaciones**:
 El **dashboard muestra las dos**: las tasks de todos los canales, y el avance de las
 publicaciones.
 
+### El dashboard es la entrada: analíticas + canales
+
+**Corrección de Arturo (2026-12-04):** el **Production Pipeline NO va en el dashboard**. Los 16
+módulos solo se ven **cuando se está dentro de un contenido** (una publicación). En el
+dashboard el usuario ve otra cosa.
+
+**Al entrar, el usuario ve su dashboard con:**
+
+1. **Analíticas de sus canales** — todavía **sin definir**, así que por ahora va un
+   **placeholder**.
+2. **Si todavía no ha seleccionado un canal**, arriba de las analíticas aparecen **sus
+   canales**, cada uno con:
+   - el **logo** del canal
+   - **debajo** del logo, el **nombre**
+   - en la **esquina del logo**, un **símbolo de la plataforma** (TikTok / YouTube / Instagram)
+     según sea el canal
+
+El objetivo: que lo primero que haga el usuario sea **ver su dashboard** y de ahí **seleccionar
+un canal** para ver información más específica o **crear contenido**.
+
+**La jerarquía de vistas queda así:**
+
+| Vista | Qué muestra |
+|---|---|
+| **Dashboard** (sin canal elegido) | Analíticas (placeholder) + las tarjetas de sus canales |
+| **Canal elegido** | Información de ese canal + crear contenido |
+| **Dentro de un contenido** | El **Production Pipeline** con los 16 módulos |
+
 ### El panel de módulos
 
 A la izquierda, un **panel con todos los módulos posibles**. Se puede **empezar por el primero

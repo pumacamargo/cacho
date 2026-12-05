@@ -1749,3 +1749,9 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 
 ## [2026-12-04] decision | Biblia visual de Totocha
 - Arturo designó la imagen de referencia de Totocha. El JPG original se conservó fuera de la caché y del repositorio público. [[nicho-totocha]] registra cómo localizarlo y exige adjuntarlo al modelo como referencia visual en cada generación de imágenes para esa cuenta.
+
+## [2026-12-04] plan | ttchop3: el Production Pipeline va DENTRO de un contenido, no en el dashboard
+- Arturo corrigió la estructura: el **Production Pipeline (los 16 módulos) no va en el dashboard**; solo se ve **cuando se está dentro de un contenido** (una publicación).
+- El **dashboard** al entrar muestra: (1) **analíticas de sus canales** — sin definir todavía, así que va un **placeholder** por ahora; (2) si no ha seleccionado canal, **arriba de las analíticas** aparecen **sus canales**, cada uno con su **logo**, el **nombre debajo**, y en la **esquina del logo un símbolo de la plataforma** (TikTok / YouTube / Instagram).
+- Jerarquía de vistas resultante: **Dashboard** (analíticas + tarjetas de canales) → **Canal elegido** (info del canal + crear contenido) → **Dentro de un contenido** (el Production Pipeline con los 16 módulos).
+- [[ttchop3-plan]] gana la sección correspondiente.
