@@ -497,3 +497,13 @@
 ## [2026-12-05] plan | ttchop3: la media se muestra (miniaturas arriba, clic para verla grande)
 - Arturo: *"lo más importante cuando bajas el media es mostrarlo"*. Al abrir un contenido, **miniaturas hasta arriba**, clic para **abrirla grande**, **lo mismo para los videos** (que se reproduzcan), y **los datos técnicos después**.
 - **Consecuencia de modelo:** hoy el módulo 2 guarda solo `path` (una ruta), así que la app **no puede** mostrar la media. Se agrega al módulo 2 un campo **`files`** (json, como `candidates` del módulo 1): `[{ url, name, kind: image|video, width, height, bytes }]`. La galería se diseña para que después la alimenten también los módulos 5, 12 y 13 sin rehacerla. [[ttchop3-plan]] actualizado.
+
+## [2026-12-05] logro | Galeria de media de ttchop3 verificada en vivo (miniaturas, visor, video)
+- El Developer agrego el campo `files` al modulo 2 y la galeria (commit `88898cc`, sin dependencias nuevas). **Verificado por el supervisor en la app** con una publicacion de prueba en la cuenta dummy (imagen + video reales):
+  - **Miniaturas hasta arriba**: la tarjeta "Media" empieza en **y=127 de 667 (19%)**, en fila deslizable; el **primer campo del formulario queda en y=614**, o sea la media manda y lo tecnico va despues (comprobado por posicion, no a ojo).
+  - **Clic -> se abre grande**: la imagen al **94% del ancho**, con boton "Close viewer".
+  - **Videos**: se abren con `controls` y `autoplay` y **se reproducen de verdad** (llego a 0:03/0:03).
+  - La **tarjeta** de la publicacion en el canal tambien muestra la miniatura (imagen) o el sello "video" con boton de reproducir.
+- **Migracion de la publicacion real de Arturo** (canal Totocha, `64EM00PXFDU4PHNJ6V`): sus 3 slides estaban como texto en las notas (el campo `files` no existia). Se movieron a `modules["2"].data.files` con `moduleAction` del propio repo; el modulo queda en `complete` con `name, kind, width, height, bytes, url` por archivo. Verificado leyendo el documento de vuelta.
+- Pitfall: al subir media hay que tener ya el **id** de la publicacion; si no, cae en una carpeta `nuevo/` que hay que limpiar despues.
+- Pitfall de la verificacion: la tarjeta de la publicacion en el canal esta en **y≈252** en 375x667; clicar en y=146 pega en la barra de nombre/boton y no entra. Ir por **URL directa** (`/channel/<cid>/publication/<pid>`) es mas rapido y ademas prueba el enlace profundo.
