@@ -157,3 +157,15 @@ Saldo: empezó en 179.75 y terminó en 1023.75 (Arturo recargó en medio).
 - **Defecto de ttchop3 detectado**: guardar la **identidad** del canal **borra los otros campos** del
   canal (`imageTextMode`, `imageModel`, `videoModel`). El formulario parece guardar el documento
   completo en vez de solo la identidad. Hay que pasárselo al Developer.
+
+## Regla: las carpetas de trabajo se nombran por CANAL, no por tema
+
+Arturo lo corrigió en vivo (2026-12-05): la descripción del carrusel de **Totocha** quedó guardada
+dentro de `/root/guiones/alfombra-irodori-falso/`, que es la carpeta del guion de la **alfombra
+IroDori** — y esa alfombra es de **Hamaca Shop**. *«lo guardaste en alfombra? estas mezclando
+canales?»*
+
+Los datos de una cuenta **no se mezclan** con los de otra (regla permanente). Al guardar material de
+un canal, la carpeta se nombra por **el canal y el caso**, no por el tema ni por la primera cosa que
+se trabajó ahí. Si ya existe una carpeta del canal, el material va adentro; si no, se crea con el
+nombre del canal.

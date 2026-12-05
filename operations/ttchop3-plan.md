@@ -529,7 +529,7 @@ un canal** para ver información más específica o **crear contenido**.
 |---|---|
 | **Dashboard** (sin canal elegido) | Analíticas (placeholder) + las tarjetas de sus canales |
 | **Canal elegido** | Información de ese canal + crear contenido |
-| **Dentro de un contenido** | El **Production Pipeline** con los módulos (16 en la app; 17 con `Title and description`) |
+| **Dentro de un contenido** | El **Production Pipeline** con los módulos (17, con `Title and description` incluido) |
 
 ### El panel de módulos
 
@@ -887,7 +887,7 @@ mano, y que ya se trabajó completo en los casos `27_creatine-coffee_mx` y `28_g
 [[ttchop-carousel-creation]] y [[desmenuzado-carrusel]], overlays y subtítulos en
 [[ttchop-video-paths]] y [[estandar-thumbnail-video]]).
 
-### Módulo 15 — Título y descripción del post (NUEVO, 2026-12-05)
+### Módulo 15 — Título y descripción del post (NUEVO, 2026-12-05 — construido)
 
 **Lo que dice Arturo (sus palabras):** *«nos falta agregar un módulo que va entre el módulo 14 y 15
 que se llame title and description. En este como su nombre lo dice va a tener el título y

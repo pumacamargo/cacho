@@ -40,35 +40,42 @@ usuario                        (correo y contraseña)
       ├── plataforma           tiktok / youtube / instagram  (por ahora todo tiktok)
       ├── Estilo visual        logo + imagenes de referencia de color, estilo y tipografia
       ├── cuentas de referencia (URL + tags; pueden cruzar plataforma)
-      └── publicaciones        cada una con sus 16 modulos (17 con el nuevo)
+      └── publicaciones        cada una con sus 17 modulos
 ```
 
 En Firestore: `users/{uid}` → `channels/{cid}` → `publications/{pid}`. En Storage:
 `users/{uid}/channels/{cid}/identity/...` y `.../publications/{pid}/media/...`.
 
-## Los 16 módulos de una publicación
+## Los 17 módulos de una publicación
 
-> **Cambio planeado (2026-12-05):** Arturo pidió un módulo nuevo, **`Title and description`**,
-> **entre el 14 y el 15**. Al numerarse, el **15 (Publicación)** pasa a **16** y el **16 (Auditar)**
-> a **17**. La app todavía tiene 16; el detalle y la consecuencia están en [[ttchop3-plan]].
+> **Cambio hecho (2026-12-05):** se agregó el módulo **15 `Title and description`** entre el
+> **14 (Post)** y la publicación. Al numerarse, el anterior **15 (Publicación)** pasó a **16** y
+> el **16 (Auditar)** a **17**. La app tiene **17 módulos**; el detalle está en [[ttchop3-plan]].
 
 Van en orden, y **muchos son opcionales**. La app misma dice qué falta en cada uno (hay una
 función `missingInputs`), así que no hay que adivinarlo.
 
 | # | Módulo | | # | Módulo |
 |---|---|---|---|---|
-| 1 | Buscar media *(opcional)* | | 9 | Voice over *(opcional)* |
-| 2 | Descargar media *(opcional)* | | 10 | Música *(opcional)* |
-| 3 | Organizar media **(obligatorio)** | | 11 | Overlays *(opcional)* |
-| 4 | Desmenuzar media *(opcional)* | | 12 | Imágenes *(opcional)* |
-| 5 | Grabar / registrar media *(opcional)* | | 13 | Crear media **(obligatorio)** |
-| 6 | Definir producto *(opcional)* | | 14 | Crear post *(opcional)* |
-| 7 | Relacionar grabaciones *(opcional)* | | 15 | Estado y URL de publicación **(obligatorio)** |
-| 8 | Crear script / concepto **(obligatorio)** | | 16 | Auditar resultados *(opcional)* |
+| 1 | Buscar media *(opcional)* | | 10 | Música *(opcional)* |
+| 2 | Descargar media *(opcional)* | | 11 | Overlays *(opcional)* |
+| 3 | Organizar media **(obligatorio)** | | 12 | Imágenes *(opcional)* |
+| 4 | Desmenuzar media *(opcional)* | | 13 | Crear media **(obligatorio)** |
+| 5 | Grabar / registrar media *(opcional)* | | 14 | Crear post *(opcional)* |
+| 6 | Definir producto *(opcional)* | | 15 | Título y descripción del post *(opcional)* |
+| 7 | Relacionar grabaciones *(opcional)* | | 16 | Estado y URL de publicación **(obligatorio)** |
+| 8 | Crear script / concepto **(obligatorio)** | | 17 | Auditar resultados *(opcional)* |
+| 9 | Voice over *(opcional)* | | | |
 
 **Ojo con las dos rutas:** los módulos **5, 7, 9, 10 y 11 son de video** (grabar, relacionar tomas,
 voz, música, overlays). **Un carrusel no los usa**: su camino es **2 → 3 → 4 → 8 → 12 → 13 → 14 →
-15 → 16**.
+15 → 16 → 17**.
+
+El **módulo 15 (`Title and description`)** guarda `title` y `description` del post; los hashtags
+van **dentro** de la descripción, no en un campo aparte. La forma sigue al tipo guardado en el
+contenido (`modules['3'].data.type`): en **video** solo pide el título con hashtags; en **carrusel**
+añade la descripción larga con hashtags. Se llena **a mano** en el formulario o **por un agente**
+vía `updateModule`, sin botón de IA.
 
 El **módulo 4 tiene dos formas**, según el tipo que se definió en el módulo 3: una de **video**
 (tomas, guion por línea, transcripción, plan de edición) y una de **carrusel** (por slide: rol
