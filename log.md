@@ -1779,3 +1779,10 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 - Escritas y **desplegadas** las reglas de `storage.rules`: **convención `users/{uid}/...`** (cada usuario solo su carpeta, igual que Firestore), límite de **200 MB** por archivo y tipo `image/*` o `video/*`; todo lo demás cerrado. Commit pusheado y verificado (local = remoto).
 - La identidad de un canal va en `users/{uid}/channels/{cid}/identity/...`. Con esto **la subida de la identidad se puede implementar de verdad**, no como placeholder.
 - [[ttchop3-plan]] actualizado: el bloqueo de Storage quedó marcado como resuelto.
+
+## [2026-12-04] logro | Subida de la identidad VERIFICADA en vivo (ttchop3)
+- **Funciona de punta a punta**, comprobado con la cuenta dummy: se eligió el logo, se pulsó **Save**, el archivo subió a `users/{uid}/channels/{cid}/identity/logo/{uuid}.png` (petición real a `firebasestorage.googleapis.com`), la URL quedó en Firestore y el logo se ve en la tarjeta del canal.
+- **Persistencia**: se recargó la página entera y el logo siguió ahí, cargándose desde Storage.
+- **Seguridad**: pedir el archivo sin sesión devuelve **403** (existe y está protegido). Las reglas por dueño funcionan.
+- **Trampa encontrada:** al `.env` le faltaba `VITE_FIREBASE_STORAGE_ENABLED=true` (solo tenía el bucket). El código exige ambas (`src/lib/identity-storage.js`); sin la bandera la app muestra "Local preview only" y no sube nada, **sin decir por qué**. Y la subida ocurre **al pulsar Save**, no al elegir el archivo.
+- El Developer implementó la interfaz completa pero no leyó el plan actualizado: dejó la subida detrás de la bandera apagada. Bastó encenderla y reconstruir. [[ttchop3-plan]] actualizado.
