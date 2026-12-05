@@ -227,6 +227,26 @@ badge con "TikTok". Hace falta un **selector** con **TikTok / YouTube / Instagra
 nombre, que **cambie el badge** de la tarjeta. Por defecto **TikTok** (es con el que se
 empieza), pero debe poder cambiarse en cualquier momento.
 
+### Modelo de imagen y de video preferidos (parametro de canal, ajustable por contenido)
+
+**Pedido de Arturo (2026-12-05):** *"vamos a agregar tambien un parametro de canal si hay alguna
+preferencia en el modelo de imagenes y modelo de video ia en el canal y que se pueda especificar
+tambien en cada publicacion"*.
+
+- **En el CANAL**: el **modelo de imagen** y el **modelo de video** que prefiere por defecto.
+- **En cada CONTENIDO**: se puede especificar el suyo, con la misma regla que los otros dos
+  parametros — hereda el del canal y **el del contenido manda**.
+- Donde se usa: el modelo de **imagen** en el **modulo 12** (las imagenes del carrusel) y el de
+  **video** en el **modulo 13** (la media).
+
+**Lo que sabemos hoy (y lo que NO):**
+- Modelos de **imagen** (kie.ai), con su precio real de hoy: **Seedream v4** (5 creditos),
+  **GPT-image-2** (6, es el que escribe texto bien), **nano-banana-2** (8, acepta **imagenes de
+  referencia** — el unico de los tres que sirve para generar con la identidad del canal).
+- Modelos de **video**: **NO tenemos ids ni precios confirmados.** No inventarlos. La lista debe
+  quedar **configurable** y marcada como *por definir*, para llenarla cuando se use uno de verdad
+  (y entonces anotar su id y su precio aqui).
+- El precio que se muestre es **el que conocemos hoy**; puede cambiar. La etiqueta debe decirlo.
 ### La identidad del canal ALIMENTA cada generacion (y quien pone el texto es un parametro)
 
 **Definido por Arturo (2026-12-05):** *"es muy importante en carruseles usar el arte definido en el

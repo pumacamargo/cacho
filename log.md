@@ -557,3 +557,8 @@
 - Arturo: en carruseles hay que **usar el arte del canal** — Totocha ya tiene su estilo definido, así que **cada generación de IA debe llevar las imágenes de referencia del canal** para que la IA sepa qué hace y en qué estilo. Y la IA debe hacer la **imagen completa**.
 - **Parámetro nuevo** (canal + modificable por contenido, como el de cercanía): si **la IA crea la imagen completa** o **solo el fondo** (y el texto se agrega en el post). **Totocha: la IA genera todo.**
 - Conecta con lo que ya había dicho al definir el canal: *"que se use en cualquier parte del proceso que se necesite diseño se use la identidad como referencia"*. El módulo 12 debe mostrar las imágenes de referencia del canal al lado, para tenerlas a mano al generar. [[ttchop3-plan]] actualizado.
+
+## [2026-12-05] plan | ttchop3: modelo de imagen y de video preferidos (canal, ajustable por contenido)
+- Arturo: agregar **parámetro de canal** con la preferencia de **modelo de imágenes** y de **modelo de video** IA, y que se pueda **especificar también en cada publicación** (misma regla: el contenido hereda y manda el suyo).
+- Dónde se usa: imagen en el módulo 12, video en el módulo 13.
+- **Lo que sabemos y lo que no:** modelos de imagen con su precio real de hoy — Seedream v4 (5), GPT-image-2 (6, el que escribe texto bien), nano-banana-2 (8, **el único que acepta imágenes de referencia**, o sea el que sirve para generar con la identidad del canal). De **video NO tenemos ids ni precios** → la lista queda **configurable y marcada "por definir"**; **no inventarlos**. [[ttchop3-plan]] actualizado.
