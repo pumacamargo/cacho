@@ -529,7 +529,7 @@ un canal** para ver información más específica o **crear contenido**.
 |---|---|
 | **Dashboard** (sin canal elegido) | Analíticas (placeholder) + las tarjetas de sus canales |
 | **Canal elegido** | Información de ese canal + crear contenido |
-| **Dentro de un contenido** | El **Production Pipeline** con los 16 módulos |
+| **Dentro de un contenido** | El **Production Pipeline** con los módulos (16 en la app; 17 con `Title and description`) |
 
 ### El panel de módulos
 

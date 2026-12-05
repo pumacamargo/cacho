@@ -40,13 +40,17 @@ usuario                        (correo y contraseña)
       ├── plataforma           tiktok / youtube / instagram  (por ahora todo tiktok)
       ├── Estilo visual        logo + imagenes de referencia de color, estilo y tipografia
       ├── cuentas de referencia (URL + tags; pueden cruzar plataforma)
-      └── publicaciones        cada una con sus 16 modulos
+      └── publicaciones        cada una con sus 16 modulos (17 con el nuevo)
 ```
 
 En Firestore: `users/{uid}` → `channels/{cid}` → `publications/{pid}`. En Storage:
 `users/{uid}/channels/{cid}/identity/...` y `.../publications/{pid}/media/...`.
 
 ## Los 16 módulos de una publicación
+
+> **Cambio planeado (2026-12-05):** Arturo pidió un módulo nuevo, **`Title and description`**,
+> **entre el 14 y el 15**. Al numerarse, el **15 (Publicación)** pasa a **16** y el **16 (Auditar)**
+> a **17**. La app todavía tiene 16; el detalle y la consecuencia están en [[ttchop3-plan]].
 
 Van en orden, y **muchos son opcionales**. La app misma dice qué falta en cada uno (hay una
 función `missingInputs`), así que no hay que adivinarlo.
