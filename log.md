@@ -507,3 +507,11 @@
 - **Migracion de la publicacion real de Arturo** (canal Totocha, `64EM00PXFDU4PHNJ6V`): sus 3 slides estaban como texto en las notas (el campo `files` no existia). Se movieron a `modules["2"].data.files` con `moduleAction` del propio repo; el modulo queda en `complete` con `name, kind, width, height, bytes, url` por archivo. Verificado leyendo el documento de vuelta.
 - Pitfall: al subir media hay que tener ya el **id** de la publicacion; si no, cae en una carpeta `nuevo/` que hay que limpiar despues.
 - Pitfall de la verificacion: la tarjeta de la publicacion en el canal esta en **y≈252** en 375x667; clicar en y=146 pega en la barra de nombre/boton y no entra. Ir por **URL directa** (`/channel/<cid>/publication/<pid>`) es mas rapido y ademas prueba el enlace profundo.
+
+## [2026-12-05] entrega | Segundo contenido en Totocha (carrusel de 4 slides) + herramientas guardadas
+- Arturo mando `https://vt.tiktok.com/ZSsnhnwvr/` para Totocha. Resuelto con el Chromium del Pi: **carrusel** de `@atraccionfemenina`, `photo/7713027309367823617`, **4 slides**, tema **"energia femenina oscura"** (`#energiafemeninaoscura`).
+- **La regla de limpieza se gano su lugar:** SnapTik declaraba **4 SLIDES**, salieron **5 unicos por URL** — y `slide01` y `slide02` eran **el mismo archivo** (mismo md5). Deduplicando **por md5** quedaron los 4 declarados. Ojo tambien: una miniatura puede medir 0x0 si aun no carga, pero el archivo baja bien.
+- Publicacion creada en Totocha: `SA0O17MKD3Q2TSE53C`, modulo 2 en `complete` con 4 archivos (1086x1448, 1,004,812 bytes en total). Esta vez **sin migracion**: el campo `files` ya existia.
+- **Verificacion fuerte:** no basta con que el documento este bien — se comprobo que **las 4 URLs sirven la imagen** (HTTP 200, `image/jpeg`, con los bytes exactos y JPEG valido) y lo mismo la portada. Es lo que decide si los thumbnails cargan o salen rotos.
+- **Editorial:** esta cuenta **no usa CTA** (los dos carruseles cierran con contenido). La regla de Arturo lo exige, asi que al recrear hay que agregarlo.
+- Herramientas guardadas en **`/root/tiktok-tools/`** (con LEEME): `resolver_url.py` (que es una URL corta), `bajar_carrusel.py` (bajar y validar) y las notas de subida. Ya no viven en el scratch, que se poda solo.
