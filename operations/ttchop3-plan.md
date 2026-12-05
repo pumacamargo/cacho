@@ -629,7 +629,7 @@ produzca el módulo se puede corregir, y esa corrección queda guardada.
     posición, gráficos, transiciones
   - **límites**: lo que no se pudo medir
 - **Fuente:** [[desmenuzado-recordings]], [[desmenuzado-carrusel]],
-  [[recrear-video-creadores-edits]], [[video-reference-breakdown]]
+  [[recrear-video-creadores-edits]], `video-reference-breakdown`
 
 ### Módulo 5 — Grabar / subir media *(opcional)*
 

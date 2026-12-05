@@ -2,7 +2,7 @@
 
 > Catálogo de contenido. Toda página listada bajo su tipo con un resumen de una línea.
 > Léeme primero para encontrar páginas relevantes para cualquier consulta.
-> Last updated: 2026-12-04 | Total pages: 75
+> Last updated: 2026-12-05 | Total pages: 87
 
 ## Persona
 - [[arturo]] — perfil: biografía, carrera (rigger), ubicación, gustos y preferencias
@@ -50,6 +50,7 @@
 - [[hermes-agentes]] — agentes persistentes de Hermes (research, developer, jr_developer, ttchop_robot)
 
 ## Operaciones
+- [[kalodata]] — Kalodata: acceso, reporte diario, descarga de videos y publicacion
 - [[recording-cuts]] — cortes por toma exact/copy, preflight sin sobrescritura, 12 tests y ffmpeg 9.1 portátil en la PC (NAS→PC→NAS sin copiar MP4 al VPS); código respaldado en `tools/recording-cuts/`, aceptación técnica y pendientes editoriales.
 - [[cuentas-tiktok-shop-affiliate]] — las cuentas de TikTok Shop affiliate: **hamaca shop** (principal; **todo el contenido hasta el 2026-11-26 es exclusivo de ella**), **hamaca azul** (secundaria, **nueva**, arranca desde cero con objetivo de **crecer seguidores primero** y vender después) y **totocha** (cuenta nueva de su mamá)
 - [[nicho-cabello-tiktok]] — research de nicho para hamaca azul: extracción y agrupación de **56 temas** de Creator Search Insights (video del 2026-11-26); cabello concentra el **87 %** de la demanda y los 12 de los 15 primeros puestos; nicho elegido = **accesorios y herramientas de peinado** (pinzas 293K ▲1,000 %+, cabello ondulado 221K ▲1,000 %+), plan B bolsos/hogar, y las advertencias (mide demanda, no competencia)
@@ -94,6 +95,17 @@
 
 ## Repositorio
 - [[cacho]] — wiki versionada: aplicar documentación y código pedidos directamente en main; preservar autorización separada para producción/infra
+
+## Datos crudos
+- [[creator-search-insights-2026-11-26]] — datos crudos: Creator Search Insights, captura del 2026-11-26
+- [[creator-search-insights-2026-11-26-videos-suggested]] — datos crudos: videos sugeridos por Creator Search Insights (2026-11-26)
+- [[creator-search-insights-2026-12-02-suggested-content-gap]] — datos crudos: huecos de contenido sugeridos (2026-12-02)
+- [[creator-search-insights-hamaca-azul-2026-12-02]] — datos crudos: Creator Search Insights de la cuenta hamaca.azul (2026-12-02)
+- [[creator-search-insights-hamaca-azul-semillas-2026-12-02]] — datos crudos: semillas de busqueda de hamaca.azul (2026-12-02)
+- [[creator-search-insights-hamaca-shop-volumenes-2026-12-02]] — datos crudos: volumenes de busqueda de hamaca shop (2026-12-02)
+- [[creator-search-insights-totocha-2026-11-27]] — datos crudos: Creator Search Insights de la cuenta totocha (2026-11-27)
+- [[tiktok-shop-jp-keywords-hamaca-shop-2026-12-02]] — datos crudos: palabras clave de TikTok Shop JP para hamaca shop (2026-12-02)
+- [[totocha-solo-espanol-2026-11-27]] — datos crudos: contenido solo en espanol para totocha (2026-11-27)
 
 ## Concepts
 
