@@ -918,5 +918,6 @@ piden **descripción larga con hashtags** y *videos* solo **título con hashtags
 **no es el mismo formulario** en los dos casos, y el tipo ya está guardado en el contenido
 (`modules['3'].data.type` = `carousel` | `video`), así que la app puede decidirlo sola sin preguntar.
 
-**Pendiente de definir (Arturo):** confirmar la renumeración y si el título y la descripción se
-escriben **a mano**, los **propone la IA** a partir del guion, o las dos cosas con un botón.
+**Confirmado por Arturo (2026-12-05):** la renumeración **sí** (el nuevo es el **15**, y el 15 y el
+16 corren a 16 y 17). Y el título y la descripción se pueden escribir **a mano** o **llenarlos un
+agente** — las dos formas, así que el módulo tiene que aceptar las dos y no obligar a ninguna.
