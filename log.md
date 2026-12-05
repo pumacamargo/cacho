@@ -520,3 +520,11 @@
 - Arturo: *"este tiene que funcionar uno para video y otro para carruseles y cada uno con sus parámetros únicos. En el desmenuce es entender qué pasa en cada slide, fondo, texto, estilo, todos los detalles importantes."*
 - Hoy el módulo 4 es solo de video (tomas, guion por línea, transcripción, plan de edición); un carrusel no tiene nada de eso. La forma de carrusel se toma del runbook [[desmenuzado-carrusel]], que ya la tiene escrita: por slide → número, **rol narrativo**, **fondo**, **texto** (original + traducción), **estilo** y detalles; más la ficha del formato y el arco narrativo.
 - **Dos consecuencias:** el editor muestra la forma según el tipo del módulo 3, y la lógica de "está completo" también tiene que aceptar la forma de carrusel (hoy mira `shots`, que un carrusel nunca tendría). [[ttchop3-plan]] actualizado.
+
+## [2026-12-05] logro | Modulo 4 de ttchop3 con dos formas, y primer desmenuzado de carrusel llenado por el agente
+- El Developer agrego la forma de carrusel al modulo 4 (commit `68e8194`): el campo es **`carousel`** (`format` + `slides` + `narrativeArc`), el editor muestra la forma segun el `type` del modulo 3, y **arreglo la logica de completado**: antes el modulo 4 se validaba mirando `shots`, que un carrusel nunca tiene, asi que un carrusel **no podia completarse**; ahora un carrusel se da por bueno con al menos un slide con su texto original.
+- **Primer desmenuzado de carrusel hecho por el agente** en la publicacion de Totocha `SA0O17MKD3Q2TSE53C` ("Energia femenina oscura"): modulos **2, 3 y 4 en `complete`**.
+  - 4 slides con rol narrativo (hook, consejo, consejo, cierre), fondo descrito, texto completo, estilo y detalles.
+  - **Estilo medido, no estimado** (con ffmpeg sobre los pixeles): texto **#f0e1d6** y acento **#e79597**, consistentes en los dos slides medidos; **sin caja** (0-19 filas uniformes de 820). Cuerpo e interlineado quedaron vacios a proposito: no se midieron, y es mejor un hueco que un numero inventado.
+  - Arco narrativo: gancho -> pasos en pares -> cierre con reencuadre. **Sin CTA** (esta cuenta no los usa; nuestra regla si lo exige al recrear).
+- Nota: la publicacion de Arturo tiene ahora 3 de 16 modulos completos (2, 3, 4); el siguiente con trabajo real es el 8 (crear script), que ya tiene lo que necesita.
