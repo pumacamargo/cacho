@@ -662,16 +662,18 @@
   (píldora 48 px, centro y=505) + **3 tarjetas del gancho** con alfombras de producto similar generadas con
   `seedream-v4` (1 tarea, **5 créditos**; sin tachar, como pidió Arturo) + **portada** en el último cuadro
   (glifo 540.5/378.5, coincidencia píxel a píxel).
-- **Corrección de los overlays del gancho (2ª pasada)**: Arturo señaló que no coincidían con el dedo. Se midió la
-  punta del índice de la toma 01 con rejilla del 10% (0.67 s arriba-derecha 74%/26%; 2.0 s centro-derecha
-  55%/45%; 3.3-4.7 s abajo-izquierda 25-60%/55%) y se recolocaron: tarjeta gris en (660,150) con ventana
-  (20,62), beige en (700,380) con (62,100) y redonda en (30,720) con (100,146) — cada una arriba de la mano que
-  señala, sin tapar cara ni rótulo. Máster rehecho.
+- **Toma 1 acelerada para cuadrar gesto y voz (2ª corrección)**: Arturo pidió que el gancho fuera más rápido
+  para que los tres señalamientos caigan con los tres 「これも」. Medido en la fuente con rejilla del 10%: los
+  señalamientos empiezan en 0.5 s (26%/30%), 1.4 s (14-18%/23-24%) y 3.4 s (72%/27%), y los latidos de la voz
+  son 0.00-0.94 / 1.06-1.97 / 2.11-3.28 s. Ajuste por mínimos cuadrados `t = lo + s·u` → **lo = 0.315 s,
+  velocidad 1.3759×** (ventana de fuente 0.333-7.167 s): los tres gestos caen en 0.13/0.79/2.25 s, dentro de su
+  latido. Las tarjetas se reanclaron encima del dedo y duran su latido: gris (90,230) en (4,28), beige (10,130)
+  en (32,59), redonda (660,150) en (63,98).
 - **QA** (`verificar.py`): decode completo, 1149 cuadros con PTS `i/30`, 1080×1920/30 fps/9:16, AAC-LC mono
   44.1 kHz; voz correlación **0.999983** / SNR 44.65 dB / ganancia −0.007 dB (cola 0.999989), sin desfase de
   audio (lag audit a 0 en 0.3/19.1/37.1 s) y pico idéntico −0.51 dBFS. **El audio no se tocó**: se usó el MP3
   aprobado `alfombra_ja_1.25x_limpio.mp3` (SHA-256 `04142524…`) tal cual; el MP4 solo lo lleva como AAC 192k.
-  Máster: 62 729 677 bytes, SHA-256 `302243d3…`; copia de chat CRF 25: 14 916 886 bytes, SHA-256 `7a360147…`;
+  Máster: 63 454 225 bytes, SHA-256 `2eaea5c6…`; copia de chat CRF 25: 15 065 356 bytes, SHA-256 `d786b4d9…`;
   portada SHA-256 `c7455d70…`.
 - Sin publicar en TikTok (publica Arturo). Título y hashtags entregados en el mismo mensaje del video.
   Artefactos y scripts: workspace del perfil `ttchop_robot` (`30_carpet/`).
