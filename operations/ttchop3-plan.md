@@ -913,5 +913,10 @@ campos, en las pruebas, en este plan y en [[ttchop3]]. Meter uno en medio **renu
 tiene el 2, 3, 4, 8 y 12), así que **sus datos siguen válidos**; solo hay que cambiar el número de
 los tres últimos en el código, la tabla de campos, las pruebas, el plan y la página de la app.
 
+**El campo cambia de forma según el tipo de contenido.** Lo dijo él en la misma frase: *carruseles*
+piden **descripción larga con hashtags** y *videos* solo **título con hashtags**. O sea que el módulo
+**no es el mismo formulario** en los dos casos, y el tipo ya está guardado en el contenido
+(`modules['3'].data.type` = `carousel` | `video`), así que la app puede decidirlo sola sin preguntar.
+
 **Pendiente de definir (Arturo):** confirmar la renumeración y si el título y la descripción se
 escriben **a mano**, los **propone la IA** a partir del guion, o las dos cosas con un botón.
