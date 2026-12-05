@@ -886,3 +886,32 @@ mano, y que ya se trabajó completo en los casos `27_creatine-coffee_mx` y `28_g
 (voice over en [[voz-personaje-kie]] y [[ttchop-music-generation]], carrusel en
 [[ttchop-carousel-creation]] y [[desmenuzado-carrusel]], overlays y subtítulos en
 [[ttchop-video-paths]] y [[estandar-thumbnail-video]]).
+
+### Módulo 15 — Título y descripción del post (NUEVO, 2026-12-05)
+
+**Lo que dice Arturo (sus palabras):** *«nos falta agregar un módulo que va entre el módulo 14 y 15
+que se llame title and description. En este como su nombre lo dice va a tener el título y
+descripción del post para ponerlo en su red social; en este caso para los carruseles se usa una
+descripción larga con hashtags y en videos simplemente un título con hashtags»*.
+
+- **Nombre:** `Title and description`.
+- **Dónde:** entre el **14 (Post)** y el **15 (Publicación)**.
+- **Qué lleva:** el **título** y la **descripción** que se pegan en la red social.
+- **Carruseles:** descripción **larga, con hashtags**.
+- **Videos:** **título con hashtags**; sin descripción larga.
+
+**Consecuencia que esto obliga (lo que no se ve desde el pedido):** los módulos van **numerados**,
+y el número está escrito en el código (`n >= 1 && n <= 16` en `moduleAction`), en la tabla de
+campos, en las pruebas, en este plan y en [[ttchop3]]. Meter uno en medio **renumera los de atrás**:
+
+| antes | después |
+|---|---|
+| 15 · Publicación | **16** |
+| 16 · Auditar | **17** |
+
+**Lo que NO se rompe:** las publicaciones ya escritas usan los módulos **1 a 14** (la de Totocha
+tiene el 2, 3, 4, 8 y 12), así que **sus datos siguen válidos**; solo hay que cambiar el número de
+los tres últimos en el código, la tabla de campos, las pruebas, el plan y la página de la app.
+
+**Pendiente de definir (Arturo):** confirmar la renumeración y si el título y la descripción se
+escriben **a mano**, los **propone la IA** a partir del guion, o las dos cosas con un botón.
