@@ -1759,3 +1759,7 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 ## [2026-12-04] plan | ttchop3: los menus de los tres niveles quedan por definir
 - Arturo agregó que en el dashboard se definirá **después** cuál es el **menú principal de cada nivel**: el del **dashboard**, el de **dentro del canal**, y el de **dentro del contenido** (que probablemente sea el **Production Pipeline**).
 - Anotado en [[ttchop3-plan]] como pendiente explícito, con la tabla de los tres niveles y su estado. No es bloqueo para el trabajo en curso.
+
+## [2026-12-04] plan | ttchop3: prioridad al movil y compactar el dashboard
+- **Regla de Arturo: prioridad al móvil.** La webapp es para celular primero; se usa también en computadora, pero el móvil manda. Registrado en [[ttchop3-plan]] §4.
+- Corrección concreta: en el dashboard la **sección de canales ocupa demasiado espacio** — el avatar del canal queda a ~40% de la pantalla por el espacio vacío de arriba (título grande, subtítulo y descripciones largas). Los canales deben quedar **pegados arriba**, con tarjetas compactas, para que las analíticas se vean sin bajar.
