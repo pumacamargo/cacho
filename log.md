@@ -1768,3 +1768,8 @@ Piezas hechas con el pipeline `ttchop-server` (`/collage/create`) + voces + over
 - Pedido de Arturo: dentro del canal, la **identidad visual se sube**, no se escribe: el **logo** con upload de imagen, y **colores**, **estilo** y **tipografías** con **imágenes de referencia**. Las referencias quedan guardadas en el canal y sirven para que todo el diseño posterior (overlays, imágenes, carrusel, portadas) siga ese estilo.
 - **Bloqueo registrado:** subir archivos necesita **Firebase Storage** (bucket, región y facturación) — el pendiente de Arturo. La interfaz puede quedar lista, pero la subida real no funciona hasta que exista el bucket.
 - [[ttchop3-plan]] gana la sección correspondiente.
+
+## [2026-12-04] corrección | Verificar el push de verdad (el `$?` tras una tubería miente)
+- Dos veces hoy el push del Cacho falló y se reportó como exitoso: al usar `git push | tail`, el `$?` lee el código de **`tail`**, no del push. Documentado en [[cacho]] cómo verificarlo bien: sin tubería (`if git push ...`) o comparando `git rev-parse HEAD` contra `origin/main`.
+- Anotado también que el ayudante de credenciales `git-credential-github-token` **falla de forma intermitente** (`fatal: could not read Username`); el reintento pasa, pero hay que confirmar.
+- El commit del plan sobre la identidad por upload (`885be89`) ya quedó subido y verificado (local = remoto).
