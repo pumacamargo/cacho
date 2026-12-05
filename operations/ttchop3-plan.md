@@ -227,6 +227,34 @@ badge con "TikTok". Hace falta un **selector** con **TikTok / YouTube / Instagra
 nombre, que **cambie el badge** de la tarjeta. Por defecto **TikTok** (es con el que se
 empieza), pero debe poder cambiarse en cualquier momento.
 
+### La direccion (URL) lleva el lugar: refrescar no regresa al dashboard
+
+**Pedido de Arturo (2026-12-04):** hoy la app vive en **estado interno**, asi que al dar refresh
+siempre cae en el dashboard. Quiere que **la direccion lleve el lugar** y que al refrescar lo
+devuelva **al canal** o **dentro del canal** donde estaba, no al dashboard.
+
+**Como esta hoy:** no hay router; `section`, `channel` y `selected` son `useState` en
+`Workspace.jsx`. El `firebase.json` **ya** tiene el rewrite de SPA (`**` -> `/index.html`), asi
+que las direcciones profundas van a funcionar sin tocar Hosting.
+
+**Esquema de direcciones propuesto:**
+
+| Direccion | Que muestra |
+|---|---|
+| `/` | dashboard |
+| `/channels` `/tasks` `/analytics` `/settings` | los menus del dashboard |
+| `/channel/<id>` | el canal, Overview |
+| `/channel/<id>/publications` | canal, Publicaciones |
+| `/channel/<id>/references` | canal, Cuentas de referencia |
+| `/channel/<id>/products` | canal, Productos |
+| `/channel/<id>/tasks` | canal, Tasks |
+| `/channel/<id>/identity` | canal, Identidad |
+| `/channel/<id>/settings` | canal, Settings |
+| `/channel/<id>/publication/<pid>` | dentro del contenido (Production Pipeline) |
+
+**Requisitos:** refrescar restaura el lugar; atras/adelante del navegador funcionan; un enlace
+profundo abierto en otra pestana cae bien; un id que ya no existe **no rompe** (cae al dashboard
+con aviso); la app no cambia de idioma ni de estilo por esto.
 ### Dentro del canal, el CONTENIDO va hasta arriba
 
 **Pedido de Arturo (2026-12-04):** igual que en el dashboard los canales quedaron hasta arriba,

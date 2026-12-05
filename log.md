@@ -471,3 +471,8 @@
   - `DELETE` en **carpeta ajena** → **403** (correcto).
 - Truco útil para probar un borrado sin destruir nada: borrar una ruta que no existe — 404 = permitido, 403 = negado.
 - Documentado en el skill `firebase-web-app` (perfil principal y del Developer).
+
+## [2026-12-04] plan | ttchop3: la direccion (URL) lleva el lugar
+- Arturo: al refrescar la app no debe volver al dashboard, sino al **canal** o **dentro del canal** donde estaba. Hoy todo vive en estado (`section`, `channel`, `selected` en `Workspace.jsx`) y no hay router.
+- Esquema de direcciones definido: `/`, `/channels|tasks|analytics|settings`, `/channel/<id>` + sus secciones (`publications`, `references`, `products`, `tasks`, `identity`, `settings`) y `/channel/<id>/publication/<pid>` para dentro del contenido.
+- El rewrite de SPA de `firebase.json` **ya existe**, así que las direcciones profundas funcionan sin tocar Hosting. [[ttchop3-plan]] actualizado.
