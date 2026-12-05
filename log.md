@@ -659,12 +659,19 @@
   (1149 cuadros, 38.30 s). Ese era el defecto de la versión anterior: cortes que caían a media frase.
 - **Ocho tomas**, una por línea (ventanas a 1.0×, todas ≥0.9998), con el gesto de cada línea dentro de su tramo
   (verificado en tiras etiquetadas a 4 fps y en el preflight). Capas: **8 rótulos JP nativos** por línea
-  (píldora 48 px, centro y=505) + **3 tarjetas del gancho** en la banda superior (y 105-455, libres del rótulo)
-  con alfombras de producto similar generadas con `seedream-v4` (1 tarea, **5 créditos**; sin tachar, como pidió
-  Arturo) + **portada** en el último cuadro (glifo 540.5/378.5, coincidencia píxel a píxel).
+  (píldora 48 px, centro y=505) + **3 tarjetas del gancho** con alfombras de producto similar generadas con
+  `seedream-v4` (1 tarea, **5 créditos**; sin tachar, como pidió Arturo) + **portada** en el último cuadro
+  (glifo 540.5/378.5, coincidencia píxel a píxel).
+- **Corrección de los overlays del gancho (2ª pasada)**: Arturo señaló que no coincidían con el dedo. Se midió la
+  punta del índice de la toma 01 con rejilla del 10% (0.67 s arriba-derecha 74%/26%; 2.0 s centro-derecha
+  55%/45%; 3.3-4.7 s abajo-izquierda 25-60%/55%) y se recolocaron: tarjeta gris en (660,150) con ventana
+  (20,62), beige en (700,380) con (62,100) y redonda en (30,720) con (100,146) — cada una arriba de la mano que
+  señala, sin tapar cara ni rótulo. Máster rehecho.
 - **QA** (`verificar.py`): decode completo, 1149 cuadros con PTS `i/30`, 1080×1920/30 fps/9:16, AAC-LC mono
-  44.1 kHz; voz correlación **0.999983** / SNR 44.65 dB / ganancia −0.007 dB (cola 0.999989); sin desfase de
-  audio (lag audit a 0). Máster: 62 733 676 bytes, SHA-256 `f174615d…`; copia de chat CRF 25: 14 933 993 bytes,
-  SHA-256 `e56d605c…`; portada SHA-256 `c7455d70…`.
+  44.1 kHz; voz correlación **0.999983** / SNR 44.65 dB / ganancia −0.007 dB (cola 0.999989), sin desfase de
+  audio (lag audit a 0 en 0.3/19.1/37.1 s) y pico idéntico −0.51 dBFS. **El audio no se tocó**: se usó el MP3
+  aprobado `alfombra_ja_1.25x_limpio.mp3` (SHA-256 `04142524…`) tal cual; el MP4 solo lo lleva como AAC 192k.
+  Máster: 62 729 677 bytes, SHA-256 `302243d3…`; copia de chat CRF 25: 14 916 886 bytes, SHA-256 `7a360147…`;
+  portada SHA-256 `c7455d70…`.
 - Sin publicar en TikTok (publica Arturo). Título y hashtags entregados en el mismo mensaje del video.
   Artefactos y scripts: workspace del perfil `ttchop_robot` (`30_carpet/`).
