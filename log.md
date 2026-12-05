@@ -540,3 +540,9 @@
 - **Se agrego el CTA** que la referencia NO trae ("Si esto te hizo sentido, guárdalo y sígueme para más"): la regla de carruseles de Arturo lo exige.
 - `approvedVersion` se dejo **vacia a proposito**: aprobar el guion es decision de Arturo, no del agente. El modulo queda `complete` (existe una version con guion) sin darlo por aprobado.
 - Verificado leyendo el documento de vuelta, incluida la seccion del cierre con el CTA.
+
+## [2026-12-05] corrección | La cercanía se comprueba, no se afirma (lección del guion)
+- El agente escribió un guion diciendo "95%" y **no lo era**: medido con `difflib` sobre las palabras, daba **91.7%**. Nadie lo notó hasta que Arturo pidió ver el original y la propuesta al lado. **El número era una afirmación, no una medición.**
+- Rehecho a **95.0% exacto**: 114 de 120 palabras del original intactas, **6 cambios** (desbloquear→activar, encarnar→habitar, impactan→importan, establece→marca, domina→reconoce, poder→fuerza). Guardado como **v2** en el módulo 8 (v1 no se borró).
+- **Corrección de fondo pedida por Arturo** ("corrige bien para que no pase de nuevo"), al plan y al Developer: el módulo 8 debe (1) **mostrar la referencia al lado** del guion —vive en el módulo 4— y (2) **medir** el % de palabras del original que sobreviven y enseñarlo junto al valor configurado, marcando cuando no se cumple.
+- **Detalle del método:** se mide contra las palabras de la referencia (cuántas sobreviven), **no** una similitud simétrica — así **agregar cosas obligatorias (el CTA) no baja el número**. [[ttchop3-plan]] actualizado.

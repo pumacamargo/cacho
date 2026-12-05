@@ -227,6 +227,32 @@ badge con "TikTok". Hace falta un **selector** con **TikTok / YouTube / Instagra
 nombre, que **cambie el badge** de la tarjeta. Por defecto **TikTok** (es con el que se
 empieza), pero debe poder cambiarse en cualquier momento.
 
+### El valor de cercania se COMPRUEBA, no se afirma
+
+**Leccion del 2026-12-05:** el agente escribio un guion diciendo "95%" y **no lo era** — medido,
+quedaba en **91.7%**. Nadie lo noto hasta que Arturo pidio ver el original y la copia al lado. El
+numero era una **afirmacion**, no una medicion.
+
+**La correccion (dos partes, en el modulo 8):**
+
+1. **Mostrar la referencia al lado.** El modulo 8 debe mostrar el **texto de la referencia**
+   (que ya vive en el modulo 4: `carousel.slides[].text.original` para carrusel, `lines` o
+   `transcription` para video) junto al guion. Escribir "a 95%" es imposible si la referencia no
+   esta a la vista.
+
+2. **Medir la cercania y ensenarla.** Calcular, con el guion escrito y la referencia, **que
+   porcentaje de las palabras de la referencia siguen intactas** (y en el mismo orden), y
+   ponerlo al lado del **valor configurado** (el del contenido, o el del canal si no tiene
+   propio): algo como `medido 91% / objetivo 95%`, marcando claro cuando **no** se cumple.
+
+**Detalles del metodo que hay que respetar:**
+- Se mide **contra las palabras de la referencia** (cuantas sobreviven), **no** una similitud
+  simetrica: asi, **agregar cosas obligatorias no baja el numero**. El CTA que nuestras reglas
+  exigen **no** debe penalizar.
+- Es una **aproximacion honesta** por palabras, no una medida de significado: la etiqueta debe
+  decir que es orientativa.
+- Nada de esto decide por si solo: **el guion lo aprueba Arturo** (el modulo ya tiene
+  `approvedVersion`, y el agente la deja vacia a proposito).
 ### Cuanto se parece lo recreado a la referencia (valor por canal, ajustable por contenido)
 
 **Pedido de Arturo (2026-12-05):** *"quiero definir por canal un valor de cuando se recrea
