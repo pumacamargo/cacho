@@ -476,3 +476,12 @@
 - Arturo: al refrescar la app no debe volver al dashboard, sino al **canal** o **dentro del canal** donde estaba. Hoy todo vive en estado (`section`, `channel`, `selected` en `Workspace.jsx`) y no hay router.
 - Esquema de direcciones definido: `/`, `/channels|tasks|analytics|settings`, `/channel/<id>` + sus secciones (`publications`, `references`, `products`, `tasks`, `identity`, `settings`) y `/channel/<id>/publication/<pid>` para dentro del contenido.
 - El rewrite de SPA de `firebase.json` **ya existe**, así que las direcciones profundas funcionan sin tocar Hosting. [[ttchop3-plan]] actualizado.
+
+## [2026-12-04] logro | ttchop3: las rutas verificadas en vivo (refrescar ya no vuelve al dashboard)
+- El Developer puso las rutas (commit `916bb74`, sin dependencias nuevas: History API). **Verificado por el supervisor manejando la app**:
+  - `/` -> dashboard. Al entrar a un canal la direccion pasa a `/channel/<id>` y **al refrescar se queda en el canal**.
+  - Al entrar a una publicacion la direccion pasa a `/channel/<id>/publication/<pid>` y **al refrescar sigue dentro del contenido**, con el modulo "3. Organize media" intacto.
+  - Cada seccion del canal por URL directa funciona (`/identity` carga sus 4 campos de subida; `/references` y `/publications` no).
+  - Un **id que no existe** no rompe: cae al dashboard con el aviso "This channel or publication no longer exists or is unavailable".
+- Comprobado tambien que **lo servido es lo construido** (mismo sha256 del bundle) y que el repo quedo limpio.
+- Pitfall de la propia verificacion: la **tarjeta** de la publicacion esta en y≈252 en 375x667; clicar en y=146 pega en la barra de seleccion y no entra. Localizar la tarjeta por un texto que solo ella tiene ("0 / 16"), no por "el nombre de la publicacion".
