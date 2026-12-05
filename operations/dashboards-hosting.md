@@ -41,7 +41,9 @@ related: [acceso-ftps-lemon-sushi, estudio-creadores-fuentes-datos, ttchop-webap
 
 - Cada GIF de una toma se puede tocar o seleccionar con el teclado para abrir **el mismo GIF animado, más grande, dentro de la página**. El visor se adapta a la pantalla, conserva la proporción y se cierra con un botón o con Escape. No sustituir el GIF por una imagen fija ni regenerarlo para añadir el visor.
 - Usar un botón en la miniatura y un visor `<dialog>` con `showModal()`. Definir una altura de visualización adaptable, no solo `max-height`: limitar el alto no amplía por sí solo el tamaño natural. Verificar en navegador que el GIF mide más que la miniatura, que el visor cierra y que sigue funcionando al alternar «Agrupado» y «Por orden».
-- Ejemplo aprobado: [caso 32 · Gyro Ball](https://lemonsushi.com/uploads/vps2/creators-research/32_gyro-ball-elcapitanc1_mx/index.html). Conserva sus ocho GIFs y el selector de orden.
+- **Ejemplo aprobado:** [caso 32 · Gyro Ball](https://lemonsushi.com/uploads/vps2/creators-research/32_gyro-ball-elcapitanc1_mx/index.html). Conserva sus ocho GIFs y el selector de orden.
+- **Casos 33–35 de Hamaca Shop:** [ranking de depilación](https://lemonsushi.com/uploads/vps2/creators-research/33_ranking-depilacion-elcapitanc1_mx/index.html), [rasuradora de doble cabezal](https://lemonsushi.com/uploads/vps2/creators-research/34_doble-cabezal-elcapitanc1_mx/index.html) y [sérum con gotero](https://lemonsushi.com/uploads/vps2/creators-research/35_serum-gotero-elcapitanc1_mx/index.html). Son vistas públicas derivadas del módulo 4 de [[ttchop3]]: resumen del guion, notas por toma y 5/8/9 GIFs, sin MP4 fuente ni enlaces de Storage. Los tres se verificaron en Central y con visor y selector en navegador móvil.
+- Al importar `publish_ftp.py` como módulo, pasar `pf.norm(ruta_relativa)` a `ensure_dir` y comprobar `ftp.pwd()` antes de subir. El helper espera la ruta absoluta bajo `ROOT`; pasarle la relativa directamente recorta parte del nombre y deja carpetas fuera de `creators-research`.
 
 ## Dashboard integrado del estudio de creadores (los 3 creadores)
 

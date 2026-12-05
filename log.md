@@ -575,3 +575,7 @@
 - Incluye **cómo habilitarlo en otro perfil** (necesita ejecutar comandos en vps-projects) con la advertencia de que **es decisión de Arturo** porque da lectura y escritura sobre datos de producción; y la tabla de síntomas (token caducado, 403, "pide iniciar sesión" = camino equivocado).
 - **Lo que no se puede deducir:** el **canal destino** lo decide Arturo — los tres canales son Hamaca Shop, Hamaca Azul y Totocha, y ninguno lleva el nombre de un creador, así que si no consta, se pregunta. Se documentó también el resumen para videos de referencia: módulo 2 (bajar y registrar), 4 (desmenuzado de video) y **el 5 solo con grabaciones propias** (el 7 tampoco).
 - Enlazada desde [[ttchop3]] y desde [[ttchop3-llenar-publicacion]]; indexada; **Total pages 89 → 90**. Integridad: 0 sin indexar, conteo cuadrado, solo los 4 enlaces benignos de siempre.
+
+## [2026-12-05] ingest | Hamaca Shop: tres referencias en TTChop3 y desmenuzados 33–35 en Central
+- Fuentes públicas de @elcapitanc1, en orden: `7715481636976004359`, `7715482989517458695`, `7713790979169389842`. TTChop3: módulo 2 y 4 completos, 5 pendiente sin grabaciones propias; MP4 cotejados con Storage. Sin publicación en TikTok.
+- A pedido de Arturo, se publicaron tres HTML derivados del desmenuzado y sus 22 GIFs públicos (5/8/9). SHA-256 cotejados por FTPS en las rutas definitivas, enlaces en «Desmenuzados de video» y selector/visor probados a 375 × 667. Véase [[dashboards-hosting]].
