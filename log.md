@@ -646,3 +646,25 @@
   `source-media-manifest.json` (`gui_verified: true` + nota, SHA-256 `52c0351e…`, 8723 bytes), con reemplazo por
   nombre desde el staging `D:` y lectura de vuelta de tamaño/hash. El **`.fcproj` no se tocó** (sigue
   `6fb566bd…`) ni ningún medio. Documentación en [[ttchop-filmcraft-video-tests]] actualizada.
+
+## [2026-12-05] deliver | 30_carpet: montaje nuevo de la alfombra (iroDori Plus) desde el desmenuzado 32
+
+- Arturo pidió rehacer el video del caso `30_carpet` (la versión que dejó otro agente «no quedó bien») usando su
+  guion (8 líneas JP+ES) y la voz ya sintetizada a 1.25×, siguiendo el desmenuzado de referencia
+  `32_gyro-ball-elcapitanc1_mx` (canonical `7714187206834900232`, 8 tomas).
+- **Los cortes salen de la VOZ, no de la referencia**: PCM de `alfombra_ja_1.25x_limpio.mp3` + `silencedetect`
+  (-30 dB, 0.08 s). Las 8 líneas del guion son la concatenación de las tomas por línea con sus pausas, y los
+  cortes caen dentro de esos silencios: 4.806-5.107 / 12.297-12.685 / 15.301-15.722 / 19.667-19.977 /
+  23.504-23.882 / 27.936-28.324 / 32.212-32.542 s → cuadros 0/149/375/465/595/711/844/971/1149 a 30 fps
+  (1149 cuadros, 38.30 s). Ese era el defecto de la versión anterior: cortes que caían a media frase.
+- **Ocho tomas**, una por línea (ventanas a 1.0×, todas ≥0.9998), con el gesto de cada línea dentro de su tramo
+  (verificado en tiras etiquetadas a 4 fps y en el preflight). Capas: **8 rótulos JP nativos** por línea
+  (píldora 48 px, centro y=505) + **3 tarjetas del gancho** en la banda superior (y 105-455, libres del rótulo)
+  con alfombras de producto similar generadas con `seedream-v4` (1 tarea, **5 créditos**; sin tachar, como pidió
+  Arturo) + **portada** en el último cuadro (glifo 540.5/378.5, coincidencia píxel a píxel).
+- **QA** (`verificar.py`): decode completo, 1149 cuadros con PTS `i/30`, 1080×1920/30 fps/9:16, AAC-LC mono
+  44.1 kHz; voz correlación **0.999983** / SNR 44.65 dB / ganancia −0.007 dB (cola 0.999989); sin desfase de
+  audio (lag audit a 0). Máster: 62 733 676 bytes, SHA-256 `f174615d…`; copia de chat CRF 25: 14 933 993 bytes,
+  SHA-256 `e56d605c…`; portada SHA-256 `c7455d70…`.
+- Sin publicar en TikTok (publica Arturo). Título y hashtags entregados en el mismo mensaje del video.
+  Artefactos y scripts: workspace del perfil `ttchop_robot` (`30_carpet/`).
