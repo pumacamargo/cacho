@@ -227,6 +227,25 @@ badge con "TikTok". Hace falta un **selector** con **TikTok / YouTube / Instagra
 nombre, que **cambie el badge** de la tarjeta. Por defecto **TikTok** (es con el que se
 empieza), pero debe poder cambiarse en cualquier momento.
 
+### El guion lleva el concepto visual de cada slide (no solo el texto)
+
+**Correccion de Arturo (2026-12-05):** *"esos 4 conceptos ya deberian venir desde el desmenuzado y
+se debieron de pasar al script"*. Tenia razon, y el error fue del agente: el desmenuzado (modulo 4)
+**si** trae el fondo de cada slide (`carousel.slides[].background.description`), y el guion **v1**
+los mencionaba **en notas al pie**; al reescribir la **v2**, el agente **los tiro** y no quedo
+ninguno.
+
+**Regla:** el guion lleva, **por cada slide**, dos cosas juntas:
+1. **el texto** (el que se ve en el slide), y
+2. **el concepto visual del fondo**, tomado del desmenuzado.
+
+Asi el modulo 12 (las imagenes del carrusel) tiene todo lo que necesita **sin volver a leer el
+modulo 4**, y no se puede perder por el camino. Y como el fondo de la referencia **no se puede
+reutilizar** (regla), el concepto se acompania de la instruccion de **generar uno propio**.
+
+**Pitfall que esto deja:** reescribir una version **no puede perder lo que ya tenia** la anterior.
+La v2 quedo "mas limpia" y por eso mismo **mas pobre**. Al sacar una version nueva, comparar con
+la anterior campo por campo antes de guardarla.
 ### El valor de cercania se COMPRUEBA, no se afirma
 
 **Leccion del 2026-12-05:** el agente escribio un guion diciendo "95%" y **no lo era** — medido,
