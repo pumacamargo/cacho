@@ -71,6 +71,11 @@ es el método reutilizable, no el registro de un caso suelto.
 - **Los dos pasos son obligatorios:** consultarla **antes de proponer** y **agregar la entrada en cuanto el
   post se hace o se publica** (`ya lo hicimos`). Si solo se hace el primero, el post se vuelve a proponer por
   descuido. Resumen y mecanismo: [[blacklist-posts]].
+- **Si la cuadrícula sale vacía, es el captcha de TikTok, no el perfil.** Con navegaciones repetidas el Chromium
+  del Pi recibe un **captcha de slider** («Drag the slider to fit the puzzle»): la página carga la **cabecera**
+  (nombre, bio, seguidores, likes) pero **sin posts** — solo recuadros grises. El agente **no** resuelve
+  captchas: se pasa a mano por **VNC** en el Pi (o se inicia sesión de TikTok en ese navegador, que además
+  reduce los retos) y se reintenta. Leer **pocos perfiles por corrida** y cerrar cada pestaña, para no dispararlo.
 - **Cerrar las pestañas** que abra la lectura por CDP (`Target.closeTarget`), y reusar una que ya
   exista cuando se pueda. Arturo: *«dejas basura de pestañas»*. Vale para cualquier lectura del
   Chromium del Pi, no solo para carruseles.

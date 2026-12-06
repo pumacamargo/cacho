@@ -49,5 +49,6 @@ significados «feos» (醜い意味をもつ四字熟語), portada de crepúscul
 
 ## Pendiente: paso 2 sin hacer
 
-- **Totocha:** `7713027309367823617` («Energía femenina oscura») **ya se hizo** y no está marcado; la 4.1K
-  `7712867998146596117`, descartada, tampoco. Detalle por post: [[nicho-totocha]].
+- **Totocha:** `7713027309367823617` («Energía femenina oscura») **ya se hizo** y no está marcado; tampoco la 4.1K
+  `7712867998146596117` (descartada) ni `7712956738693057813` (dark feminine energy: carrusel de 3 láminas
+  hecho y entregado el 2026-12-06, Telegram 7465–7467). Detalle por post: [[nicho-totocha]].

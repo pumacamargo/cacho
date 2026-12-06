@@ -788,3 +788,18 @@
   obligatorio). Copia operativa en el skill `ttchop-content-ops` (`references/blacklist-y-candidatas.md`).
 - El paso 2 es el que se olvida: por eso «Energía femenina oscura» (`7713027309367823617`) se hizo y **no**
   quedó marcada.
+
+## [2026-12-06] docs | Captcha de TikTok en el Pi: cómo se ve y qué hace el agente
+
+- Buscando referencias nuevas para Totocha, el Chromium del Pi empezó a pedir **captcha de slider** («Drag the
+  slider to fit the puzzle») tras varias lecturas seguidas del perfil: la página carga la **cabecera** (nombre,
+  bio, seguidores) pero **sin la cuadrícula** — solo recuadros grises. Arturo lo vio en la captura y ordenó:
+  *«ya no lo intentes hasta que yo lo solucione»*.
+- Anotado en [[desmenuzado-carrusel]] §Elegir la referencia: si la cuadrícula sale vacía **es el captcha, no el
+  perfil**; **el agente no lo resuelve** (lo pasa Arturo por VNC, o inicia sesión de TikTok en ese navegador) y
+  conviene leer **pocos perfiles por corrida** cerrando cada pestaña. Copia operativa en el skill
+  `ttchop-content-ops` (`references/blacklist-y-candidatas.md`).
+- Se corrigió además el estado de una referencia: `7712956738693057813` (dark feminine energy) **ya estaba hecha**
+  —3 láminas, guion `guion_es_v2_fiel.md`, entregada en Telegram 7465–7467, carpeta
+  `desmenuzados-carrusel/totocha-7712956738693057813/`— aunque **no** estaba en ttchop3 ni en el blacklist:
+  exactamente el hueco del paso 2. Corregido en [[nicho-totocha]] y [[blacklist-posts]].

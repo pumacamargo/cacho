@@ -134,7 +134,7 @@ El guion de Adler quedó en pausa sin montar y el borrador C25 fue descartado; n
 | `7713027309367823617` | Energía femenina oscura (4 slides) | **Hecho** («Energía femenina oscura»); **falta** marcarlo «ya lo hicimos» en la app |
 | `7712867998146596117` | «La mujer que no persigue ni suplica» (4.1K) | Descartado por ahora; **no** está en el blacklist de la app |
 | `7714438649877679366` | «4 actitudes para hacer que un hombre te extrañe» (2.2K) | Apartado como idea futura; ni hecho ni en blacklist |
-| `7712956738693057813` | Dark feminine energy (1.7K) | Ni hecho ni en blacklist (era el 4.º por popularidad del perfil) |
+| `7712956738693057813` | Dark feminine energy (1.7K) | **Hecho**: carrusel de 3 láminas, guion aprobado (`guion_es_v2_fiel.md`) y entregado en Telegram 7465–7467 (`desmenuzados-carrusel/totocha-7712956738693057813/`); **no** está registrado en ttchop3 ni marcado en el blacklist de la app |
 
 La blacklist vive **en la app** (ver [[blacklist-posts]]); esta tabla es el estado de **esta** cuenta, que es
 lo que hay que consultar antes de proponer la siguiente referencia.
