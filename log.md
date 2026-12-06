@@ -677,3 +677,24 @@
   portada SHA-256 `c7455d70…`.
 - Sin publicar en TikTok (publica Arturo). Título y hashtags entregados en el mismo mensaje del video.
   Artefactos y scripts: workspace del perfil `ttchop_robot` (`30_carpet/`).
+
+## [2026-12-06] create | 30_carpet convertido a proyecto FilmCraft editable (delegado y verificado)
+
+- Convertido el máster del caso `30_carpet` (SHA-256 `2eaea5c674…`, 1149 cuadros, 1080×1920, 30 fps) a un
+  proyecto FilmCraft 0.9.0 editable con el flujo manual de 29A (proyecto local + paquete portable al NAS). Lo
+  ejecutó un **subagente en segundo plano** y lo **verifiqué yo**: leí el paquete por CIFS en solo lectura y
+  comparé el portable contra el local por diff del JSON (no me fié del informe).
+- **Local**: `D:\staging\filmcraft-30\30carpet-final.fcproj` (61 716 B, SHA-256 `b5b96e1c…`). **Portable**:
+  `P:\Tiktok\hamaca\edits\30_carpet\filmcraft-30\30carpet-portable.fcproj` (62 241 B, SHA-256 `bb6b3191…`).
+  Portable y local **idénticos salvo las 21 rutas de medios** (21 referencias únicas, todas bajo
+  `P:\...\filmcraft-30\assets\`, 0 rutas `D:`). Paquete: **37 archivos / 291 235 799 B** con readback de
+  bytes+hash por el wrapper y listado independiente por CIFS.
+- Estructura: 7 pistas de video + 1 de audio; cortes **3/3/2** en V1–V3 (toma 1 a 1.3759×), 3 tarjetas del
+  gancho en V4, 8 fondos de píldora en V5, **8 textos JP nativos editables** en V6, portada en V7 (cuadro 1148)
+  y voz separada en A1; `assets/raw/` con los 8 brutos completos.
+- **Mejora sobre 29A**: los cortes se derivaron muestreando **exactamente los mismos cuadros de origen que el
+  máster** (mapeo `output_to_source_frame` de la receta) en vez del filtro `fps` de FFmpeg → **SSIM medio
+  0.98611** (29A: 0.9612) y **sin cuadro negro final** (el export salió con 1149 cuadros exactos). Voz
+  correlación 0.999863 / SNR 35.63 dB; `offlineMedia: []`.
+- **Reapertura GUI del portable: pendiente** (la hace Arturo). Sin publicar; sin tocar el máster, la voz ni los
+  archivos previos del caso. Documentado en [[ttchop-filmcraft-video-tests]].

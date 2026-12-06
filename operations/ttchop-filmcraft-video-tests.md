@@ -75,6 +75,25 @@ diferencia entre local y portable son las **17 rutas de medios**; el portable no
   interactiva, así que `P:` resuelve fuera del CLI. SHA-256: máster `46e4f43e…`, portable `.fcproj` `6fb566bd…`,
   export crudo `8981cbe6…`, copia de evidencia `b12f1be3…`. Sin publicación.
 
+### `30_carpet` — proyecto FilmCraft (2026-12-06)
+
+Caso **30_carpet** (alfombra iroDori Plus), convertido del máster aprobado
+(SHA-256 `2eaea5c6c674…` → ver `log.md` del 2026-12-06; 1149 cuadros, 1080×1920, 30 fps) con el mismo flujo
+manual que 29A: **proyecto local** `D:\staging\filmcraft-30\30carpet-final.fcproj` (61 716 B, SHA-256
+`b5b96e1c…`) + **portable** `P:\Tiktok\hamaca\edits\30_carpet\filmcraft-30\30carpet-portable.fcproj`
+(62 241 B, SHA-256 `bb6b3191…`), paquete de **37 archivos / 291 235 799 B**.
+
+- Portable y local son **idénticos salvo las 21 rutas de medios** (verificado por diff del JSON, no por
+  confianza en el informe): 21 referencias únicas, todas bajo `P:\...\filmcraft-30\assets\` y **0 rutas `D:`**.
+- 7 pistas de video + 1 de audio: cortes **3/3/2** en V1–V3 (toma 1 a 1.3759×), 3 tarjetas del gancho en V4,
+  8 fondos de píldora sin letras en V5, **8 textos JP nativos editables** en V6, portada en V7 (cuadro 1148) y
+  voz separada en A1. `assets/raw/` con los 8 brutos completos.
+- **Lección reutilizable:** derivar los cortes muestreando **exactamente los cuadros de origen que usó el máster**
+  (mapeo `output_to_source_frame` de la receta) en vez del filtro `fps` de FFmpeg sube el SSIM de **0.948 a
+  0.986** y evita el cuadro negro final. Úsalo por defecto en la próxima conversión.
+- QA: `offlineMedia: []`, 1149 cuadros exactos, SSIM medio **0.98611**, voz correlación 0.999863 / SNR 35.63 dB.
+  **Reapertura GUI pendiente** (la hace Arturo). Sin publicación.
+
 ## 1. Producer vigente (referencia; no ejecutar para un pedido manual)
 
 Código inspeccionado en `vps-projects:/root/projects/ttchop`: `ttchop-bot` commit `706529b` (`modules/producer/index.js`, `modules/delivery/index.js`) y `ttchop-server` commit `d45332a` (`routes/collage.js`, `scripts/collage_builder.py`). Confirma los commits antes de reutilizar estos detalles. Esta ruta no llama a FilmCraft: usa generación de receta y FFmpeg/Python.
