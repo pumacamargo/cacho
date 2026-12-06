@@ -109,6 +109,32 @@ Nada de script/recordings/video-editing: eso es del video.
   **título/hashtags**.
 - **Publicación en TikTok:** ttchop_robot **nunca** publica; Arturo publica a mano.
 
+## Antes de generar: el concepto del canal y sus parámetros de imagen (2026-12-06)
+
+El canal de ttchop3 guarda, en su identidad visual, las condiciones que aplican a **todo** guion o
+imagen de esa cuenta. Se leen **antes** de escribir o de gastar un crédito:
+
+- **`concept`** — las reglas del canal. Hoy:
+  - **Totocha:** agregar CTA si no hay uno.
+  - **Hamaca Azul (人生の知恵):** quitar la publicidad del final del molde y ponerle un CTA propio;
+    la portada, de preferencia un **adulto mayor japonés y todo en blanco y negro**; y la imagen debe
+    ser **candid** — una foto documental espontánea, **no** un retrato posado: que la persona **no
+    mire a la cámara**, que esté **en medio de una acción** (leyendo, escribiendo, caminando), en un
+    escenario real y con luz natural, y con la **parte baja del encuadre en sombra** para que el texto
+    blanco se lea encima. Los retratos formales de frente se ven acartonados y se repiten entre sí
+    (dos retratos posados del mismo perfil se leen como «el mismo viejito»).
+- **`imageTextMode`** — **quién pone el texto del slide**: `'complete'` (la IA crea el slide entero,
+  con el texto) o `'background-only'` (la IA crea **solo el fondo** y el texto se compone aparte, en
+  el post). **`null` o ausente = «sin definir»: se pregunta, no se decide.**
+- **`imageModel`** — con qué modelo se genera. Totocha: `nano-banana-2` (el único que acepta
+  `image_input`). Hamaca Azul: `seedream-v4` (**no** acepta imágenes de referencia).
+
+Se releen **justo antes de generar** (igual que las imágenes de identidad, que cambian de URL al
+reemplazarse). **Error real:** se generó una portada con `nano-banana-2` dibujando el texto cuando
+Hamaca Azul pedía `seedream-v4` con el texto compuesto aparte — 12 créditos tirados y la imagen
+rehecha. El flujo correcto (`background-only`) además es más barato: el fondo cuesta 5 créditos y el
+texto 0.
+
 ## Entregar el guion: el original al lado del propuesto (regla de Arturo, 2026-12-06)
 
 Cuando se le manda un guion a Arturo, va **con el original al lado del propuesto**, comparado
