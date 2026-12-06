@@ -752,3 +752,12 @@
   sobre todo cuando te lo pida»*. Anotado en [[correcciones-arturo]] §Publicación y entrega (punto 5): el agente
   **no publica contenido** (videos, carruseles, páginas) por su cuenta —eso lo hace Arturo—, pero **sí responde
   comentarios** cuando él lo pide, con los textos aprobados antes.
+
+## [2026-12-06] docs | Runbook del celular completado: scripts en el repo y captura del Pi al VPS
+
+- A raíz de la pregunta de Arturo (*«¿documentaste el cómo hiciste todo el proceso?»*) se cerraron los huecos del
+  runbook: quedaron **versionados los scripts** en `tools/celular-tiktok/` (`reply_one.sh`, `reply_batch.sh` y un
+  README con el uso y los requisitos), el comando para **traer la captura del Pi al VPS** y la nota de que
+  **`ADB_INPUT_B64` es el método robusto** para no-ASCII (con `ADB_INPUT_TEXT` funcionando solo en algunos campos).
+- Motivo: las herramientas anteriores de este flujo vivían en la caché del gateway y se autolimpiaron a las 24 h
+  —el propio runbook lo advierte—; ahora viven en el repo, junto al resto de `tools/`.

@@ -48,8 +48,13 @@ vps-tools  --SSH/Tailscale-->  Pi 5 (pi5puma01, 100.117.79.114)  --USB-->  celul
 
 ```bash
 D=RFGL42NBSHB
-# capturar y traer la pantalla
+# capturar la pantalla EN EL PI y traerla al VPS (el adb vive en el Pi)
 adb -s $D exec-out screencap -p > /tmp/pantalla.png
+ssh root@100.117.79.114 'cat /tmp/pantalla.png' > pantalla.png
+
+# texto no-ASCII (japonés, emoji): ver §Escribir japonés. Si ADB_INPUT_TEXT no inserta
+# (pasa en el cuadro de respuesta de comentarios), usar ADB_INPUT_B64 — ver §Responder comentarios.
+# Scripts listos para responder comentarios: tools/celular-tiktok/
 
 # LEER la interfaz y sacar las coordenadas de un botón por su texto (siempre preferible a adivinar)
 adb -s $D shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
@@ -103,6 +108,10 @@ adb -s $D shell ime set com.android.adbkeyboard/.AdbIME
 # 2. enfocar el campo y escribir (acepta japonés, emoji, cualquier Unicode)
 adb -s $D shell input tap <x> <y>
 adb -s $D shell am broadcast -a ADB_INPUT_TEXT --es msg "名言"
+#    Si ADB_INPUT_TEXT NO inserta nada (verificado en el cuadro de respuesta de comentarios),
+#    usar base64: entra perfecto, emoji incluido.
+B64=$(printf '%s' "名言" | base64 -w0)
+adb -s $D shell am broadcast -a ADB_INPUT_B64 --es msg "$B64"
 adb -s $D shell am broadcast -a ADB_CLEAR_TEXT          # limpiar el campo
 # 3. REGRESAR el teclado de Arturo (si no, se queda sin teclado usable)
 adb -s $D shell ime set com.samsung.android.honeyboard/.service.HoneyBoardService
