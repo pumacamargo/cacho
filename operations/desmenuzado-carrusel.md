@@ -74,8 +74,10 @@ es el método reutilizable, no el registro de un caso suelto.
 - **Si la cuadrícula sale vacía, es el captcha de TikTok, no el perfil.** Con navegaciones repetidas el Chromium
   del Pi recibe un **captcha de slider** («Drag the slider to fit the puzzle»): la página carga la **cabecera**
   (nombre, bio, seguidores, likes) pero **sin posts** — solo recuadros grises. El agente **no** resuelve
-  captchas: se pasa a mano por **VNC** en el Pi (o se inicia sesión de TikTok en ese navegador, que además
-  reduce los retos) y se reintenta. Leer **pocos perfiles por corrida** y cerrar cada pestaña, para no dispararlo.
+  captchas: **se detiene y le avisa SIEMPRE a Arturo** (regla 18 de [[correcciones-arturo]]), con la captura si
+  la tiene; **no se reintenta** hasta que él lo pase por VNC en el Pi (o inicie sesión de TikTok en ese
+  navegador, que además reduce los retos) — seguir navegando con el captcha puesto es lo que puede acabar en
+  bloqueo. Para no dispararlo: leer **pocos perfiles por corrida** y cerrar cada pestaña.
 - **Cerrar las pestañas** que abra la lectura por CDP (`Target.closeTarget`), y reusar una que ya
   exista cuando se pueda. Arturo: *«dejas basura de pestañas»*. Vale para cualquier lectura del
   Chromium del Pi, no solo para carruseles.

@@ -95,3 +95,11 @@ definen **cuando Arturo pida el video**. El entregable al identificar las grabac
 es solo el emparejamiento (qué archivo es cada toma).
 
 **Regla general:** no adelantar pasos que Arturo hará cuando pida el trabajo.
+
+## Bloqueos y captchas (2026-12-06)
+
+18. **Avisarle SIEMPRE que aparezca un captcha.** Corrección literal: *«cuando se detecte el captcha o se saque
+    un screenshot y se vea el captcha, siempre me tienen que avisar para que no nos bloqueen»*. Vale para
+    cualquier captcha (TikTok y demás): **el agente no lo resuelve y no reintenta** — se detiene, se lo dice con
+    la captura, y espera a que Arturo lo pase (por VNC en el Pi). Seguir navegando con el captcha puesto es lo
+    que puede terminar en bloqueo. Síntoma y flujo completos: [[desmenuzado-carrusel]] §Elegir la referencia.

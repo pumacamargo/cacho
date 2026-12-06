@@ -803,3 +803,13 @@
   —3 láminas, guion `guion_es_v2_fiel.md`, entregada en Telegram 7465–7467, carpeta
   `desmenuzados-carrusel/totocha-7712956738693057813/`— aunque **no** estaba en ttchop3 ni en el blacklist:
   exactamente el hueco del paso 2. Corregido en [[nicho-totocha]] y [[blacklist-posts]].
+
+## [2026-12-06] docs | Regla 18: avisar SIEMPRE cuando aparezca un captcha
+
+- Arturo: *«cuando se detecte el captcha o se saque un screenshot y se vea el captcha, siempre me tienen que
+  avisar para que no nos bloqueen»*. Queda como **regla 18** en [[correcciones-arturo]] (§Bloqueos y captchas):
+  el agente **no resuelve captchas y no reintenta** — se detiene, avisa con la captura y espera a que Arturo lo
+  pase (VNC en el Pi). Seguir navegando con el captcha puesto es lo que puede acabar en bloqueo.
+- Anotada también donde se trabaja: [[desmenuzado-carrusel]] §Elegir la referencia (síntoma: la cuadrícula del
+  perfil sale vacía aunque la cabecera cargue), [[creator-search-insights-acceso]] (pitfalls del celular) y el
+  skill `ttchop-content-ops` (`references/blacklist-y-candidatas.md`).

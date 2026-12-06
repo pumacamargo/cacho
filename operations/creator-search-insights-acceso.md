@@ -90,6 +90,9 @@ interfaz se mueve): lupa de búsqueda `(650,120)` · botón **View** de la tarje
 - **Un cable de solo carga no aparece ni en `lsusb`.** Si el Pi no ve el teléfono, es el cable
   o el modo USB, no el software. Poner el teléfono en **«Transferencia de archivos»**.
 - **El teléfono tiene que estar desbloqueado** para navegar; el PIN no se maneja desde aquí.
+- **Si aparece un captcha** (en la app o en una captura), **avisarle a Arturo y no seguir**: el agente no lo
+  resuelve ni reintenta (regla 18 de [[correcciones-arturo]]) — seguir navegando con el captcha puesto es lo que
+  puede acabar en bloqueo.
 - Las herramientas viejas (`tap_text.py`, `tap_install.py`) **vivían en la caché del gateway y
   se autolimpiaron a las 24 h**. Si se vuelven a necesitar, **guardarlas en el repo**, no en la
   caché.
