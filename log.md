@@ -745,3 +745,10 @@
   `(648,882)` y al final se **regresó el teclado de Samsung**. Pitfalls: cambiar el IME después de abrir el
   cuadro lo cierra y se pierde lo escrito; al responder en lote, `< /dev/null` en el script interior para que no
   se coma el stdin del bucle.
+
+## [2026-12-06] docs | Regla aclarada: responder comentarios sí, publicar contenido no
+
+- Arturo aclaró la regla de publicación para las interacciones del celular: *«sí puedes responder comentarios,
+  sobre todo cuando te lo pida»*. Anotado en [[correcciones-arturo]] §Publicación y entrega (punto 5): el agente
+  **no publica contenido** (videos, carruseles, páginas) por su cuenta —eso lo hace Arturo—, pero **sí responde
+  comentarios** cuando él lo pide, con los textos aprobados antes.

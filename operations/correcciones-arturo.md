@@ -35,7 +35,11 @@ Reglas que Arturo corrigió **en vivo**. No son sugerencias: son la forma en que
 
 5. **Él decide qué se publica.** Corrección literal: *«no vas a publicar tú nada, lo publico yo a
    mano, solo me lo mandas por aquí»*. Hoy pidió publicar la página de keywords, así que la regla
-   real es: **no publicar por cuenta propia; publicar cuando lo pide**.
+   real es: **no publicar por cuenta propia; publicar cuando lo pide**. **2026-12-06, aclarado para el
+   celular:** *«sí puedes responder comentarios, sobre todo cuando te lo pida»* — responder
+   comentarios sí lo hace el agente (los 6 de @hamaca.azul se respondieron así, con los textos
+   aprobados antes y el teclado de Samsung devuelto al terminar). Lo que el agente no publica por su
+   cuenta es el **contenido** (videos, carruseles, páginas).
 6. **Lo que hay que guardar va al NAS en la carpeta correcta**, y lo que hay que revisar se manda
    por chat.
 7. **Antes de borrar artefactos o versiones: mostrar primero la lista de candidatos.**
