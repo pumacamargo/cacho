@@ -157,6 +157,34 @@ Pitfalls: las coordenadas se mueven, confirmar con un `uiautomator dump` fresco 
 los nodos (`tr '<' '\n' | grep -oE 'text="[^"]*"'`) es más fiable que el OCR; «Save login» sigue sin
 tocarse (si aparece, cerrar con «Not now»).
 
+## Responder comentarios (verificado 2026-12-06)
+
+Ruta: **Inbox → Activity & new followers → menú ▾ → Comments**. Cada comentario trae **Like** y
+**Reply**; el botón clickeable de Reply es un `Button` con `content-desc="@<id>"` a la derecha del
+comentario (no el `text="Reply"` visible, que no es el que responde).
+
+1. Tocar ese botón → se abre el cuadro con el chip **«Replying to \<usuario\>»**.
+2. Tocar **dentro del campo** (≈`(403,760)`) y escribir con el **teclado helper**, activado **antes**:
+   ```bash
+   adb -s $D shell ime set com.android.adbkeyboard/.AdbIME
+   B64=$(printf '%s' "ありがとうございます😊" | base64 -w0)
+   adb -s $D shell am broadcast -a ADB_INPUT_B64 --es msg "$B64"
+   ```
+   **`ADB_INPUT_TEXT` no inserta nada en este campo** (probado: el campo se queda con el placeholder);
+   con **`ADB_INPUT_B64`** entra perfecto, emoji incluido. Leer el `EditText` para confirmar el texto
+   **antes** de enviar.
+3. Enviar: botón `Button` con `content-desc="@2131823538"`, `[599,852][697,912]` → toque en `(648,882)`.
+4. Regresar el teclado de Samsung (`com.samsung.android.honeyboard/.service.HoneyBoardService`).
+
+Pitfalls: cambiar el IME **después** de abrir el cuadro lo cierra y se pierde lo escrito (el helper se
+activa antes, con el campo aún sin abrir); al responder en lote con un `while read`, el script interior
+se come el stdin del bucle — pasarle `< /dev/null`; las coordenadas del campo y del botón solo valen con
+el teclado abierto, confirmar con un dump fresco. Verificación: cada comentario respondido pasa a mostrar
+**«View reply»**.
+
+El 2026-12-06 se respondieron así los **6 comentarios pendientes** de @hamaca.azul, con textos amables
+aprobados por Arturo (japonés, con su traducción al español).
+
 ## Enlaces de la documentación oficial
 
 - `https://support.tiktok.com/en/using-tiktok/creator-tools/creator-search-insights`

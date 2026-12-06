@@ -729,3 +729,19 @@
 - **Estado del dispositivo ese día (12-06):** teléfono por USB al Pi (`RFGL42NBSHB`, SC-53F, 720×1600); la cuenta
   abierta era **@hamaca.azul** (nombre visible 人生の知恵 · 5 seguidos · 72 seguidores · 790 likes). La wiki anota
   la cuenta **por sesión** —lo anterior registrado era hamaca shop (12-02)—, así que no es un valor fijo.
+
+## [2026-12-06] deliver | 6 respuestas a comentarios en @hamaca.azul (desde el celular, por adb)
+
+- Arturo aprobó las respuestas propuestas y pidió mandarlas y documentar el proceso. Se respondieron los **6
+  comentarios pendientes** de la cuenta abierta en el teléfono (@hamaca.azul), cada uno con su texto japonés
+  amable (entregado con traducción al español): 草野博敬「素敵な言葉ですね。」, 岡山賢 y ayumi＊ (😳😳😳),
+  HIRO4466 (sticker), 以蔵「がんばります👍」 y サスケ (sticker). Ninguno tenía respuesta previa.
+- **Verificación**: los 6 pasaron a mostrar **«View reply»** y se abrió la primera para leer el texto completo
+  en la app («ありがとうございます😊 そう言っていただけて、とても嬉しいです。」, 4m). El texto de cada respuesta se
+  leyó del `EditText` **antes** de enviarla.
+- **Método** (documentado en [[creator-search-insights-acceso]] §Responder comentarios): el botón Reply real es
+  un `Button` con `content-desc="@<id>"` (no el `text="Reply"` visible), el cuadro abre con el chip «Replying
+  to …», el japonés entra con **`ADB_INPUT_B64`** (`ADB_INPUT_TEXT` **no** insertaba nada en ese campo), Send en
+  `(648,882)` y al final se **regresó el teclado de Samsung**. Pitfalls: cambiar el IME después de abrir el
+  cuadro lo cierra y se pierde lo escrito; al responder en lote, `< /dev/null` en el script interior para que no
+  se coma el stdin del bucle.
