@@ -53,6 +53,7 @@
 ## Operaciones
 - [[ttchop3-acceso-agentes]] — **cómo un agente obtiene acceso autorizado a ttchop3** en la cuenta de Arturo: el token del CLI de Firebase en vps-projects (no una contraseña), cómo refrescarlo, cómo habilitarlo en otro perfil y qué NO se hace
 - [[ttchop3-llenar-publicacion]] — **cómo un agente llena una publicación de ttchop3**: bajar la media (Chromium del Pi + SnapTik), subirla a Storage y llenar los módulos con el código de la app; con lo que NO funciona y la tabla de síntomas
+- [[ttchop3-agente-en-la-app]] — **idea para después**: conectar un agente de Hermes a ttchop3 para pedirle cosas desde el browser y que las haga y las guarde (o consultarle). Sí se puede: las piezas que ya trae Hermes (API Server, Webhooks, Bot Mode), las tres formas de hacerlo, lo que haría falta y los frenos (nada de publicar, créditos solo con «sí», escribir solo en el canal del solicitante)
 - [[kalodata]] — Kalodata: acceso, reporte diario, descarga de videos y publicacion
 - [[recording-cuts]] — cortes por toma exact/copy, preflight sin sobrescritura, 12 tests y ffmpeg 9.1 portátil en la PC (NAS→PC→NAS sin copiar MP4 al VPS); código respaldado en `tools/recording-cuts/`, aceptación técnica y pendientes editoriales.
 - [[cuentas-tiktok-shop-affiliate]] — las cuentas de TikTok Shop affiliate: **hamaca shop** (principal; **todo el contenido hasta el 2026-11-26 es exclusivo de ella**), **hamaca azul** (secundaria, **nueva**, arranca desde cero con objetivo de **crecer seguidores primero** y vender después) y **totocha** (cuenta nueva de su mamá)
