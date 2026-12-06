@@ -149,6 +149,22 @@ en español era incorrecta y queda reemplazada por esta.
   (p. ej. “lo compré 4 veces”) y **no inventar porcentajes de descuento** — dejar la oferta
   genérica (“muy buena oferta”) o usar el % real de la campaña vigente.
 
+## 3c. Entregar el guion: el original al lado del propuesto (regla de Arturo, 2026-12-06)
+
+Cuando se le manda un guion a Arturo, va **con el original al lado del propuesto**, comparado
+**enunciado por enunciado** (una línea del guion a la vez). Palabras suyas: *«cuando me mandes
+un guion debe de venir el original a un lado del propuesto slide por slide o enunciado por
+enunciado en el caso de los videos»*.
+
+```
+Enunciado 1
+ORIGINAL:  <línea del molde, tal cual>
+PROPUESTO: <nuestra línea>
+```
+
+Mandar solo el propuesto, o solo el propuesto con la nota del porcentaje de cercanía, **no**
+es la entrega.
+
 ## 3b. Lista de shots para grabar (HTML con GIFs)
 
 Cuando hay que **grabar material propio**, antes del montaje se produce una **lista de shots**: un

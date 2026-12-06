@@ -93,6 +93,23 @@ Nada de script/recordings/video-editing: eso es del video.
   **título/hashtags**.
 - **Publicación en TikTok:** ttchop_robot **nunca** publica; Arturo publica a mano.
 
+## Entregar el guion: el original al lado del propuesto (regla de Arturo, 2026-12-06)
+
+Cuando se le manda un guion a Arturo, va **con el original al lado del propuesto**, comparado
+**slide por slide**. Mandar solo el propuesto con una nota de cuánto se parece **no** es la
+entrega: él juzga la variación viendo las dos columnas de un vistazo. Palabras suyas:
+*«cuando me mandes un guion debe de venir el original a un lado del propuesto slide por slide
+o enunciado por enunciado en el caso de los videos»*.
+
+```
+SLIDE 1
+ORIGINAL:  <texto del molde, tal cual>
+PROPUESTO: <nuestro texto>
+```
+
+Tampoco sirve el formato de máquina con rótulos internos (`SLIDE 1 — Portada / TEXTO: … /
+VISUAL: …`): eso es el registro que va en la app, no lo que se le manda. La imagen va aparte.
+
 ## Pipeline reproducible — hacer el siguiente (paso a paso)
 
 ```bash
