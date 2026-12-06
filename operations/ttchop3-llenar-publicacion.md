@@ -139,3 +139,22 @@ En `encodeURIComponent` las comillas invertidas viajan tal cual; el resto de la 
 **Y siempre leer de vuelta**: el 200 dice que el PATCH entró, no que el texto quedó como querías.
 Comprobar con una condición sobre el valor releído (p. ej. «¿sigue apareciendo el número viejo?»
 debe dar que no).
+
+## El token del CLI se vence cada hora (2026-12-06)
+
+Los scripts que escriben en Firestore leen el token de
+`/root/.config/configstore/firebase-tools.json`. Ese access token **dura ~1 hora** y, cuando vence,
+el fallo no lo dice: la respuesta llega **sin `fields`** y el script muere con un error confuso
+(`TypeError: Cannot convert undefined or null to object`), o con un 401 si usa el endpoint REST.
+
+**Refrescarlo antes de correr cualquier script de escritura:**
+
+```bash
+ssh root@100.68.238.117 'cd /root/projects/ttchop/ttchop3 && npx --yes firebase-tools projects:list'
+```
+
+Cualquier llamada al CLI renueva el token en el mismo archivo. Comprobarlo con:
+
+```bash
+python3 -c "import json,datetime; t=json.load(open('/root/.config/configstore/firebase-tools.json'))['tokens']; print('VENCIDO' if (t.get('expires_at') or 0) < datetime.datetime.now().timestamp()*1000 else 'vigente')"
+```
