@@ -158,3 +158,30 @@ Cualquier llamada al CLI renueva el token en el mismo archivo. Comprobarlo con:
 ```bash
 python3 -c "import json,datetime; t=json.load(open('/root/.config/configstore/firebase-tools.json'))['tokens']; print('VENCIDO' if (t.get('expires_at') or 0) < datetime.datetime.now().timestamp()*1000 else 'vigente')"
 ```
+
+## Nunca reusar la misma ruta de objeto entre módulos (2026-12-06)
+
+**Síntoma:** en la vista de publicación la media de un módulo no se ve; las URLs responden
+**403 Forbidden** aunque los datos estén bien y el archivo exista.
+
+**Causa:** dos módulos distintos subieron sus archivos con **el mismo nombre de objeto**
+(`.../publications/<pid>/media/slide01.jpg` en el 2 y otra vez en el 12). Firebase Storage
+**invalida el token de descarga anterior** cuando el objeto se sobrescribe, así que las URLs que
+quedaron guardadas en el primer módulo dejan de servir. El segundo módulo se ve bien; el primero,
+no.
+
+**Regla:** cada módulo sube a **su propia carpeta** dentro de `.../media/`:
+
+```
+módulo 2   → media/molde/        (lo bajado de la referencia)
+módulo 12  → media/              (nuestros slides limpios)
+módulo 14  → numerados/          (los mismos con el índice)
+```
+
+Y **verificar siempre** después de escribir: pedir cada URL con `Range: bytes=0-99` y confirmar
+`200/206` + `content-type` correcto. Un `403` ahí es esto.
+
+**Barrido rápido de todas las publicaciones** (por si ya pasó antes): recorrer los canales, leer
+`modules['2'|'5'|'12'|'13'|'14'].data.files[]` y probar cada URL. En el barrido del 2026-12-06
+salió **1 publicación con 10 URLs rotas** (`Frases de Kakuei Tanaka`, Hamaca Azul, módulo 2) y
+**61 URLs sanas**; se arregló resubiendo a `media/molde/`.
