@@ -47,6 +47,22 @@ es el método reutilizable, no el registro de un caso suelto.
   carpeta/índice del hosting (p. ej. `uploads/vps2/carruseles/`), **nunca** dentro de
   `creators-research` (índice de desmenuzados de video). Ver [[dashboards-hosting]].
 
+### Elegir la referencia (y no dejar basura) — 2026-12-06
+
+- El perfil de TikTok trae un control de orden **Latest / Popular / Oldest**: hay que pulsar
+  **Popular** *antes* de leer. Sin eso la lista sale por fecha, no por vistas, y elegir de ahí es
+  a ciegas. Arturo: *«sigues sin organizarlo por popular. te ahorrarías mucho tiempo y de ahí solo
+  scrapeas las primeras»*.
+- Con el orden puesto, **solo se scrapean los primeros ~20**. Leer el perfil completo (354 posts,
+  diez scrolls) tarda minutos y no aporta nada.
+- De ahí se eligen los que **no** se hayan hecho ya: comparar contra los casos de Cacho y contra las
+  publicaciones de ttchop3 (candidatas del módulo 1).
+- **Cerrar las pestañas** que abra la lectura por CDP (`Target.closeTarget`), y reusar una que ya
+  exista cuando se pueda. Arturo: *«dejas basura de pestañas»*. Vale para cualquier lectura del
+  Chromium del Pi, no solo para carruseles.
+- El `alt` / la descripción de los items del perfil suele ser **el mismo texto de promoción** en
+  todos: para saber de qué va cada post hay que abrirlo, no leer la lista.
+
 ## Fase 1 — desmenuzar (slide por slide)
 
 Nada de script/recordings/video-editing: eso es del video.

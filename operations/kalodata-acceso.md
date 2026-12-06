@@ -138,3 +138,7 @@ Rutas: `/product` (Product Rank), `/creator` (Creator Rank), `/video` (Video & A
 - **En el VPS**: el intento fallido quedó **revertido** — Chromium del harness restaurado
   (`chrome.real` → `chrome`), políticas borradas, `BH_CHROME_PATH` fuera de `~/.hermes/.env`,
   Xvfb apagado, SOCKS 1080 cerrado.
+
+- **Cerrar la pestaña que se abra por CDP.** Cada lectura deja una pestaña abierta; si no se
+  cierra se acumulan y Arturo las ve como basura (*«dejas basura de pestañas»*). Reusar una que ya
+  exista y cerrar la propia con `Target.closeTarget` al terminar.
