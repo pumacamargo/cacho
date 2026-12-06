@@ -761,3 +761,18 @@
   **`ADB_INPUT_B64` es el método robusto** para no-ASCII (con `ADB_INPUT_TEXT` funcionando solo en algunos campos).
 - Motivo: las herramientas anteriores de este flujo vivían en la caché del gateway y se autolimpiaron a las 24 h
   —el propio runbook lo advierte—; ahora viven en el repo, junto al resto de `tools/`.
+
+## [2026-12-06] docs | Blacklist por canal documentada y estado real de las referencias de Totocha
+
+- Arturo avisó que las referencias que le mandé para la nueva publicación de Totocha «o ya las hicimos o están en
+  el blacklist», y pidió revisar la documentación y documentar lo que faltara. Revisado **en vivo**: la blacklist
+  vive en ttchop3 (`channels/{cid}/references/{refId}.blacklist[]`, con `reason` **`no me gusta`** o
+  **`ya lo hicimos`**) y en el wiki solo había **una** entrada, la de Hamaca Azul.
+- Reescrito el documento: `operations/hamaca-azul-blacklist.md` → **`operations/blacklist-posts.md`** (cubre los
+  tres canales; nada lo enlazaba y no estaba en el índice), con el mecanismo, los `refId` (Totocha
+  `rayfIVZ0qzW0dPZCk8Cq` `@atraccionfemenina` · Hamaca Azul `4rQunQzSchcs1646QLgN` `@mottoapp` · Hamaca Shop
+  `fMZWiESIjJFyJhT1sxK8` `@elcapitanc1`), el estado al 2026-12-06 (**1 / 8 / 3** entradas) y los huecos.
+- **Estado real de las referencias de Totocha** (`@atraccionfemenina`), anotado en [[nicho-totocha]]: hechas
+  `7712690550285028629` (y en blacklist) y `7713027309367823617` (**falta** marcarla «ya lo hicimos»); la 4.1K
+  `7712867998146596117` quedó descartada pero **sin** blacklist; y `7714438649877679366` (2.2K) y
+  `7712956738693057813` (1.7K) **no están ni hechas ni bloqueadas**, contra lo que suponía Arturo.

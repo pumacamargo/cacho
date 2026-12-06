@@ -1,7 +1,7 @@
 ---
 title: Research de nicho — cuenta totocha
 created: 2026-11-27
-updated: 2026-12-04
+updated: 2026-12-06
 type: runbook
 tags: [tiktok, nicho, research, totocha, affiliate]
 status: draft
@@ -125,3 +125,16 @@ El guion de Adler quedó en pausa sin montar y el borrador C25 fue descartado; n
   y frase clave en cursiva rosa. **No está en ninguna publicación de ttchop3**: es solo una idea.
 - También quedó visto y descartado para ahora el más popular del perfil (4.1K, ID
   `7712867998146596117`, 2 slides, "la mujer que no persigue ni suplica").
+
+## Estado de las referencias de `@atraccionfemenina` (2026-12-06, leído de ttchop3)
+
+| Post | Tema | Estado |
+|---|---|---|
+| `7712690550285028629` | Rutina para activar tu energía femenina | **Hecho** («Rutina de energía femenina») y **en el blacklist** de la app como «ya lo hicimos» |
+| `7713027309367823617` | Energía femenina oscura (4 slides) | **Hecho** («Energía femenina oscura»); **falta** marcarlo «ya lo hicimos» en la app |
+| `7712867998146596117` | «La mujer que no persigue ni suplica» (4.1K) | Descartado por ahora; **no** está en el blacklist de la app |
+| `7714438649877679366` | «4 actitudes para hacer que un hombre te extrañe» (2.2K) | Apartado como idea futura; ni hecho ni en blacklist |
+| `7712956738693057813` | Dark feminine energy (1.7K) | Ni hecho ni en blacklist (era el 4.º por popularidad del perfil) |
+
+La blacklist vive **en la app** (ver [[blacklist-posts]]); esta tabla es el estado de **esta** cuenta, que es
+lo que hay que consultar antes de proponer la siguiente referencia.
