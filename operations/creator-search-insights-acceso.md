@@ -1,7 +1,7 @@
 ---
 title: Acceso a Creator Search Insights (TikTok en el celular)
 created: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-06
 type: runbook
 tags: [tiktok, celular, adb, research, runbook]
 status: active
@@ -129,6 +129,33 @@ adb -s $D shell settings put global package_verifier_enable 1
 **Regla**: el helper se activa **solo mientras se escribe** y se devuelve el teclado de Samsung
 al terminar; igual con la verificación de instalaciones. Son cambios en el dispositivo de Arturo:
 se restauran siempre, y no se instala nada más sin su OK.
+
+## Inbox, Activity y Comments (verificado 2026-12-06)
+
+Con el teléfono conectado, la **app de TikTok sí expone nodos de texto a `uiautomator`** —a
+diferencia de Creator Search Insights—, así que aquí se navega leyendo los nodos y tocando por
+`bounds`, sin OCR. Referencia: pantalla **720×1600**.
+
+1. **Inbox** — barra inferior, pestaña **Inbox** `(516,1476)`. (La de **Profile** está en
+   `(650,1476)` y ahí se lee el `@handle` de la cuenta abierta.) La lista trae la fila de stories,
+   «Chat with contacts», **Activity & new followers** `[158,769][479,805]`,
+   **Message requests** `[157,905][398,942]`, **System notifications** y los chats.
+2. **Activity** — toque en la **fila** `Activity & new followers`. **Ojo**: hay un nodo con
+   `content-desc="Activity"` arriba (`[385,97][431,127]`) que **no** es la fila — abre
+   «Choose who can see when you're active». Buscar el texto `new followers`, no `Activity` a secas.
+   Dentro: pestañas **Activity** `[168,88][281,129]` y **New followers** `[341,88][551,129]`.
+3. **Menú desplegable de Activity ▾** — el triangulito junto al título, toque en `(300,108)`.
+   Opciones: **Activity** (por defecto), **Likes and saves**, **Comments**, **Mentions**; la que
+   tiene actividad sin ver lleva punto rojo. Ya abierto, los renglones quedan en
+   `Activity [83,196][186,232]` · `Likes and saves [83,286][292,322]` · `Comments [83,376][228,412]` ·
+   `Mentions [83,466][207,502]`. `BACK` (`input keyevent 4`) cierra el menú.
+4. **Comments** — menú ▾ → **Comments**: autor, texto o sticker, tiempo y botones Like/Reply, con la
+   miniatura del post a la derecha. **No tocar Like/Reply** salvo que Arturo lo pida.
+5. **Message requests** — la fila del Inbox: mensajes de cuentas que no sigues.
+
+Pitfalls: las coordenadas se mueven, confirmar con un `uiautomator dump` fresco antes de tocar; leer
+los nodos (`tr '<' '\n' | grep -oE 'text="[^"]*"'`) es más fiable que el OCR; «Save login» sigue sin
+tocarse (si aparece, cerrar con «Not now»).
 
 ## Enlaces de la documentación oficial
 

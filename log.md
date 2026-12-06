@@ -714,3 +714,18 @@
 - Anotado como **defecto conocido** en las fichas de 29A y 30_carpet (ambos proyectos quedan funcionales pero no
   editables en velocidad/corte). Solo las capas (píldoras, tarjetas, portada) y el audio aprobado se siguen
   pre-produciendo; el video de las tomas va crudo. No se modificaron los proyectos ya entregados.
+
+## [2026-12-06] docs | Celular: cómo llegar al Inbox, Activity y Comments (y la cuenta abierta ese día)
+
+- Arturo pidió documentar la ruta porque la va a usar seguido. Ampliada [[creator-search-insights-acceso]] con una
+  sección nueva (verificada en vivo): pestaña **Inbox** `(516,1476)` y **Profile** `(650,1476)` en la barra
+  inferior (720×1600), la fila **Activity & new followers** `[158,769][479,805]`, el menú **▾ de Activity** en
+  `(300,108)` con sus cuatro opciones (**Activity · Likes and saves · Comments · Mentions**), **Comments** y
+  **Message requests**.
+- **Pitfall medido:** un nodo con `content-desc="Activity"` arriba (`[385,97][431,127]`) **no** es la fila de
+  Activity — abre «Choose who can see when you're active». Hay que buscar el texto `new followers`.
+- A diferencia de Creator Search Insights, **la app sí expone nodos de texto a `uiautomator`**: aquí se lee la
+  pantalla por nodos y se toca por `bounds`, sin OCR. No se tocó Like/Reply/Follow ni «Save login».
+- **Estado del dispositivo ese día (12-06):** teléfono por USB al Pi (`RFGL42NBSHB`, SC-53F, 720×1600); la cuenta
+  abierta era **@hamaca.azul** (nombre visible 人生の知恵 · 5 seguidos · 72 seguidores · 790 likes). La wiki anota
+  la cuenta **por sesión** —lo anterior registrado era hamaca shop (12-02)—, así que no es un valor fijo.
