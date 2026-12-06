@@ -57,6 +57,17 @@ es el método reutilizable, no el registro de un caso suelto.
   diez scrolls) tarda minutos y no aporta nada.
 - De ahí se eligen los que **no** se hayan hecho ya: comparar contra los casos de Cacho y contra las
   publicaciones de ttchop3 (candidatas del módulo 1).
+- **Antes de proponer, consultar la blacklist de la cuenta de referencia — y escribirla en cuanto
+  rechaza uno.** El registro vive **en la app**, no en un archivo suelto: cada **cuenta de referencia**
+  del canal (subcolección `references`, con `url`, `platform`, `tags`) lleva adentro su propia
+  `blacklist` (`{postId, url, reason, at}`), así que un post rechazado queda rechazado para **esa**
+  cuenta y nada se duplica en el documento del canal. Motivos que usa: `no me gusta` (él lo descartó) y
+  `ya lo hicimos` (ya salió una publicación de ese post). Escribir con los normalizadores de la app
+  (`normalizeBlacklist` de `src/lib/reference-accounts.js`) y **sin tocar `url`/`platform`/`tags`**:
+  un PATCH con `updateMask.fieldPaths=blacklist` los conserva. Estado al 2026-12-06: Totocha →
+  @atraccionfemenina (1), Hamaca Shop → @elcapitanc1 (3), Hamaca Azul → @mottoapp (8). El botón
+  **Blacklist** se abre dentro de la tarjeta de cada cuenta en el canal; no hay nada de esto en
+  Visual identity.
 - **Cerrar las pestañas** que abra la lectura por CDP (`Target.closeTarget`), y reusar una que ya
   exista cuando se pueda. Arturo: *«dejas basura de pestañas»*. Vale para cualquier lectura del
   Chromium del Pi, no solo para carruseles.
