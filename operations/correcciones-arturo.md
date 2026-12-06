@@ -1,7 +1,7 @@
 ---
 title: Correcciones y preferencias de Arturo (leer antes de trabajar)
 created: 2026-12-02
-updated: 2026-12-04
+updated: 2026-12-06
 type: reference
 tags: [preferencias, correcciones, para-agentes]
 status: active
