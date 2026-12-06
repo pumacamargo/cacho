@@ -117,6 +117,8 @@ Los valores van **tipados**: `{stringValue}`, `{integerValue}`, `{booleanValue}`
 
 ## Reglas que no se negocian
 
+- **Blacklist:** antes de proponer una candidata, **revisar la blacklist del canal**; y **cuando un post se hace
+  o se publica, agregarlo a esa blacklist** como `ya lo hicimos` (ver [[blacklist-posts]]).
 - **La media que Arturo pida descargar va SIEMPRE al Storage de ttchop3**, además del NAS.
 - **No se reutilizan las imágenes de la referencia**: los fondos se generan propios.
 - **El CTA en carruseles es obligatorio**, aunque la referencia no lo traiga.

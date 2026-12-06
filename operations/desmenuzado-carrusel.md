@@ -68,6 +68,9 @@ es el método reutilizable, no el registro de un caso suelto.
   @atraccionfemenina (1), Hamaca Shop → @elcapitanc1 (3), Hamaca Azul → @mottoapp (8). El botón
   **Blacklist** se abre dentro de la tarjeta de cada cuenta en el canal; no hay nada de esto en
   Visual identity.
+- **Los dos pasos son obligatorios:** consultarla **antes de proponer** y **agregar la entrada en cuanto el
+  post se hace o se publica** (`ya lo hicimos`). Si solo se hace el primero, el post se vuelve a proponer por
+  descuido. Resumen y mecanismo: [[blacklist-posts]].
 - **Cerrar las pestañas** que abra la lectura por CDP (`Target.closeTarget`), y reusar una que ya
   exista cuando se pueda. Arturo: *«dejas basura de pestañas»*. Vale para cualquier lectura del
   Chromium del Pi, no solo para carruseles.

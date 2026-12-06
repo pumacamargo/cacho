@@ -776,3 +776,15 @@
   `7712690550285028629` (y en blacklist) y `7713027309367823617` (**falta** marcarla «ya lo hicimos»); la 4.1K
   `7712867998146596117` quedó descartada pero **sin** blacklist; y `7714438649877679366` (2.2K) y
   `7712956738693057813` (1.7K) **no están ni hechas ni bloqueadas**, contra lo que suponía Arturo.
+
+## [2026-12-06] docs | La blacklist: regla de dos pasos (consultar antes, marcar después)
+
+- Arturo corrigió el enfoque: lo que hay que documentar **no** son los TikToks concretos, sino **la regla**:
+  (1) **revisar la blacklist del canal antes de proponer una candidata** y (2) **cuando un post se hace o se
+  publica, agregarlo a esa blacklist como `ya lo hicimos`**.
+- Escrita como los **dos pasos obligatorios** en [[blacklist-posts]] (reescrito hoy: mecanismo, `refId` por
+  canal, estado 1/8/3), y añadida en [[ttchop3-llenar-publicacion]] §Reglas y en [[desmenuzado-carrusel]]
+  §Elegir la referencia (que ya describía la estructura y el modo de escritura, pero no el paso 2 como
+  obligatorio). Copia operativa en el skill `ttchop-content-ops` (`references/blacklist-y-candidatas.md`).
+- El paso 2 es el que se olvida: por eso «Energía femenina oscura» (`7713027309367823617`) se hizo y **no**
+  quedó marcada.
