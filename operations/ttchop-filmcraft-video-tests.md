@@ -54,12 +54,47 @@ Dos reconstrucciones nuevas (misma metodología que 02_blanket: **proyecto local
 - **(b) Reemplazar un medio por otro con el MISMO nombre de archivo evita el relink.** Así se aplicó la **voz corregida** del 20: se sobrescribió `assets/voice_final.mp3` (mismo nombre) y el `.fcproj` siguió apuntando a él sin relinkear. **Antes de sobrescribir** se respaldó el archivo (`voice_final_backup_20261119.mp3`) **y** el `.fcproj` (`20_dualshaver_ja_v2_backup_20261119.fcproj`). Es un atajo útil y también un riesgo: un reemplazo silencioso no avisa de que cambió el medio.
 - **(c) Los rótulos nativos del proyecto se editan SIN re-render del video.** Son **texto nativo** (no PNG): en el 20 se **intercambiaron dos textos** para que coincidieran con la voz corregida, y en el 19 se **añadieron** paneles/tarjeta **sobre una copia** del proyecto y luego se aplicaron al **proyecto real con respaldo previo** (originales intactos, mismo SHA-256). Editar el texto no obliga a re-encodear los clips.
 
+### REGLA: la edición va DENTRO del proyecto, nunca pre-aplicada a los medios (2026-12-06)
+
+Al convertir un render/máster a FilmCraft, **el corte y el cambio de velocidad tienen que quedar dentro del
+`.fcproj`**, hechos con las herramientas del proyecto. Pre-cortar o pre-retimar los medios con FFmpeg y luego
+importarlos **hornea la edición en el archivo**: Arturo ya no puede cambiar la velocidad ni el corte en la app,
+y el proyecto deja de ser editable. Fallo cometido en `29A` y en `30_carpet` (los cortes se derivaron a CFR con
+FFmpeg y se importaron como clips «limpios»); Arturo lo corrigió: «esa edición del video debe estar dentro de
+FilmCraft para poder editarlo, o sea cambiarle la velocidad y cortarlo dentro de FilmCraft, no antes».
+
+Receta verificada (FilmCraft 0.9.0 CLI, 2026-12-06, en un proyecto de prueba):
+
+1. **Importar los originales tal cual** (`filmcraft-cli import <clips>`). FilmCraft **sí respeta** la metadata
+   `rotation=-90` de los brutos (verificado exportando un cuadro: sale de pie), así que **no** hacen falta copias
+   autorrotadas ni conversiones previas.
+2. Colocar con `timeline.place`: `sourceIn` = inicio del tramo en la fuente (ticks) y `duration` = **el tramo de
+   FUENTE** (ticks), no la duración final en el timeline.
+3. `clip.speedDuration {clips:[id], speed:<porcentaje>, ripple:<bool>}` → cambia la velocidad **dentro del
+   proyecto**: la duración en el timeline se acorta (fuente ÷ velocidad) y `sourceIn`/`sourceOut` se conservan
+   (medido: 205 cuadros de fuente a 137.59 % → 148 cuadros en el timeline). Revisa el resultado y ajusta ±1
+   cuadro la `duration` de origen si quieres clavar el número exacto de cuadros de salida.
+4. `clip.fitToFrame {clips:[id]}` (o `clip.scaleToFrameSize`) → FilmCraft **no escala solo**: el bruto 720×1280
+   quedaba con barras negras dentro del 1080×1920; `fitToFrame` devolvió `scale: 150.0` y llenó el cuadro.
+5. Opcional: `clip.setTimeInterpolation {clips:[id], mode:"frameSampling|frameBlending|opticalFlow"}`.
+6. Otros comandos útiles: `clip.makeSubclip` / `clip.editSubclip` (subclips con nombre), `timeline.rateStretch`
+   (estirar un borde), `timeline.trim` / `timeline.razor` / `timeline.slip` / `timeline.slide`.
+
+Lo único que se sigue pre-produciendo son las **capas** (fondos de píldora, tarjetas del gancho, portada) y el
+audio aprobado, porque FilmCraft los consume como medios; el video de las tomas va crudo. El export de FilmCraft
+re-codifica video y audio: eso es inevitable; lo que no se acepta es pre-editar los medios.
+
 ### `29_shavers` A — proyecto FilmCraft (2026-12-05)
 
 Caso **29A** (`prod_hli50yi`), convertido del máster aprobado con el mismo flujo manual que 23A: **proyecto
 local** `D:\staging\filmcraft-29A\29A-final.fcproj` + **portable relinkeado a `P:`**
 `P:\Tiktok\hamaca\edits\29_shaver\filmcraft-29A\29A-portable.fcproj` (31 archivos, 295 697 734 bytes). La única
 diferencia entre local y portable son las **17 rutas de medios**; el portable no contiene ninguna ruta `D:`.
+
+> **Defecto conocido (2026-12-06):** los seis cortes de este proyecto se **pre-retimaron con FFmpeg** (CFR 30 fps
+> a partir de los brutos VFR) y se importaron como clips ya cortados. Se ve bien, pero la velocidad y el corte
+> **no son editables dentro de la app**; ver la REGLA de arriba. Pendiente de rehacer con los originales y
+> `clip.speedDuration` + `clip.fitToFrame` si Arturo lo pide.
 
 - Secuencia **1080×1920 · 30 fps · 1037 cuadros**: seis cortes escalonados 2/2/2 en V1–V3 (toma 1 a 1.3577×
   pre-retime, el resto ≈1×), dos fotos del gancho en V4 ([14,92) y [92,151)), siete fondos de píldora sin letras
@@ -82,6 +117,11 @@ Caso **30_carpet** (alfombra iroDori Plus), convertido del máster aprobado
 manual que 29A: **proyecto local** `D:\staging\filmcraft-30\30carpet-final.fcproj` (61 716 B, SHA-256
 `b5b96e1c…`) + **portable** `P:\Tiktok\hamaca\edits\30_carpet\filmcraft-30\30carpet-portable.fcproj`
 (62 241 B, SHA-256 `bb6b3191…`), paquete de **37 archivos / 291 235 799 B**.
+
+> **Defecto conocido (2026-12-06):** los ocho cortes se **pre-retimaron con FFmpeg** (CFR 30 fps muestreado de los
+> brutos) y se importaron ya cortados, así que la velocidad y el corte **no se editan dentro de la app**; ver la
+> REGLA de arriba. Arturo lo señaló aquí: «esa edición del video debe estar dentro de FilmCraft para poder
+> editarlo». Pendiente de rehacer con los originales y `clip.speedDuration` + `clip.fitToFrame`.
 
 - Portable y local son **idénticos salvo las 21 rutas de medios** (verificado por diff del JSON, no por
   confianza en el informe): 21 referencias únicas, todas bajo `P:\...\filmcraft-30\assets\` y **0 rutas `D:`**.

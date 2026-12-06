@@ -698,3 +698,19 @@
   correlación 0.999863 / SNR 35.63 dB; `offlineMedia: []`.
 - **Reapertura GUI del portable: pendiente** (la hace Arturo). Sin publicar; sin tocar el máster, la voz ni los
   archivos previos del caso. Documentado en [[ttchop-filmcraft-video-tests]].
+
+## [2026-12-06] docs | REGLA FilmCraft: la edición va dentro del proyecto, no pre-aplicada a los medios
+
+- Arturo corrigió el flujo al ver el proyecto de `30_carpet`: «esa edición del video debe estar dentro de
+  FilmCraft para poder editarlo, o sea cambiarle la velocidad y cortarlo dentro de FilmCraft, no antes». En `29A`
+  y en `30_carpet` los cortes se **pre-retimaron con FFmpeg** (CFR 30 fps) y se importaron ya cortados: el
+  proyecto se ve bien pero la velocidad y el corte **no se editan en la app**.
+- Documentada la **receta verificada** en [[ttchop-filmcraft-video-tests]] (sección REGLA), probada en un
+  proyecto de prueba con FilmCraft 0.9.0: importar los **originales** tal cual (FilmCraft **sí respeta**
+  `rotation=-90`; verificado exportando un cuadro); `timeline.place` con `sourceIn` + `duration` = **tramo de
+  fuente**; `clip.speedDuration` con el porcentaje para la velocidad (medido: 205 cuadros de fuente a 137.59 % →
+  148 cuadros en el timeline, conservando `sourceIn`/`sourceOut`); `clip.fitToFrame` para escalar (720×1280 →
+  `scale: 150 %` y llenar el 1080×1920; sin él quedaban barras negras); `clip.setTimeInterpolation` opcional.
+- Anotado como **defecto conocido** en las fichas de 29A y 30_carpet (ambos proyectos quedan funcionales pero no
+  editables en velocidad/corte). Solo las capas (píldoras, tarjetas, portada) y el audio aprobado se siguen
+  pre-produciendo; el video de las tomas va crudo. No se modificaron los proyectos ya entregados.
