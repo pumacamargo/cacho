@@ -114,3 +114,14 @@ El guion de Adler quedó en pausa sin montar y el borrador C25 fue descartado; n
 - Es **una sola captura por video**, en la pestaña *Sugerencia* con filtro *Todo*: mide **demanda de búsqueda, no competencia ni ingresos**.
 - Dos métricas no se alcanzaron a leer en el video 2.
 - Antes de fijar el nicho: repetir con la pestaña **Brecha de contenido** (que la herramienta trae como filtro) y contar cuántos posts existen por tema.
+
+## Ideas apartadas para contenido futuro (no son las que se están haciendo)
+
+- **Carrusel de `@atraccionfemenina` "4 actitudes para hacer que un hombre te extrañe"** (6 slides,
+  **2.2K vistas**, ID `7714438649877679366`). Arturo lo apartó el **2026-12-06** con estas palabras:
+  *«el que habías propuesto como 2 todavía podemos usarlo como propuesta de un contenido futuro»*.
+  Es una lista de 4 actitudes (sé menos disponible / brilla en las redes / ten una vida independiente /
+  usa el silencio estratégico) y cierra con CTA. Estilo: la misma modelo en color, texto serif blanco
+  y frase clave en cursiva rosa. **No está en ninguna publicación de ttchop3**: es solo una idea.
+- También quedó visto y descartado para ahora el más popular del perfil (4.1K, ID
+  `7712867998146596117`, 2 slides, "la mujer que no persigue ni suplica").
