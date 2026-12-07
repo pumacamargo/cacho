@@ -927,3 +927,13 @@ otro agente a petición suya.
   voz). La unidad `P:` **no existe** en la sesión SSH de la PC (mapeo `Unavailable`), así que **no se tocó el
   mapeo**: se usó la ruta prioritaria del runbook, **SMB directo de vps-tools al NAS**, con lectura de vuelta
   por SHA-256 de cada archivo.
+
+## [2026-12-07] video | 22_shavers variación 2 — guion y orden nuevos (producto A)
+
+- **Qué es:** variación del video `22_shavers` (producto A, `prod_hli50yi`): **guion nuevo** (9 líneas, aprobado por Arturo) y **orden nuevo** de tomas. Mismo material: las 9 tomas `01A–09A`; nada se regrabó. El **producto pasa al 3.º bloque** y los problemas quedan al final.
+- **Voz:** PumaVoice01 (eleven_v3), **una línea por bloque** por `tts_lines.mjs` → un `atempo=1.25` local por línea (igual que la v1); 23.638 s = **710 cuadros** a 30 fps.
+- **Montaje:** en la PC con `render_pc.py` (adaptación aislada del collage-builder): cada toma a 1080×1920, 30 fps, Lanczos, sin re-encode en el concat; la voz en un solo AAC.
+- **Orden de tomas:** `01A → 02A → 05A → 06A → 07A → 08A → 04A → 03A → 09A`. Las tomas **01–03** son el rastrillo blanco (el problema) y **04–09** la mini rasuradora negra (el producto). **Corrección de mapeo:** respecto al orden que aprobé por chat, moví `02A`/`04A` y `03A` para que cada imagen sostenga su línea (una toma del producto no ilustra «la cuchilla manual»).
+- **Rótulos y portada:** `captions.ass` (KeinannMaruPOPjp) + encabezado «毎朝のヒゲ剃りには注意» en las tomas del problema + portada nueva en el último cuadro.
+- **Entrega:** máster `shavers22_productA_ja_var2.mp4` (28 932 154 B · 710 cuadros · 23.68 s · SHA-256 `57475b69…`) + copia de chat (11.9 MB) + portada; entregada por Telegram (**message_id 729**). **Sin publicar en TikTok.**
+- **Archivo:** a `tiktok\hamaca\edits\22_shavers\variation_ja_2` (11 archivos: máster, copia, portada, `guion_var2.md`, `timeline.json`, `captions.ass`, `voice_1p25.wav`, `render_pc.py`, `finish.py`, `qa.jpg`, `SHA256SUMS.txt`), con lectura de vuelta OK.
