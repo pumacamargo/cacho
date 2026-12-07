@@ -954,3 +954,10 @@ otro agente a petición suya.
   flags, políticas, reinstalar 153→156) y reiniciar no lo arregla. Detalle en
   [[hardware-raspberry-pi5]]. Consecuencia: TikTok no se lee desde el Pi; la lectura pública del
   perfil sí funciona desde el VPS, la lista de posts necesita login (app del celular).
+
+### Corrección 3 — `22_shavers` var2: fuera el descuento + voz a 1.5×
+
+- **Regla:** los guiones comerciales **no llevan precios ni % de descuento** (Cacho `recrear-video-creadores-edits.md` §3a y skill `ttchop-content-ops` + `references/tiktok-shop-precio-y-descuentos-jp.md`). La var2 había heredado **「今は10%オフ」** de la v1: se quitó.
+- **Línea 9 nueva:** `商品ページによると、1日1分なら最長約75日。リンクからチェックしてね。` (sin descuento). **Voz a 1.5×** (pidió Arturo «aceléralo más para que coincida»).
+- **Pitfall del script de render:** el `apad` estaba fijado a `23.68 s`; ahora se calcula del total de cuadros → **el video y el audio coinciden** (746… → 18.20 s).
+- **Entrega corregida 3:** máster `shavers22_productA_ja_var2.mp4` · 546 cuadros · **18.20 s** · 23 408 971 B · SHA-256 `eb9e1ac5…` · Telegram **message_id 792**. NAS `variation_ja_2` re-subido. **Sin publicar.**
