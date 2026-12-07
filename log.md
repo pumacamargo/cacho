@@ -835,3 +835,35 @@
 - **Blacklist (paso 2 de la regla)**: la referencia quedó marcada **«ya lo hicimos»** (de 1 a 2 entradas, con
   `url`/`platform`/`tags` intactos). Sigue pendiente el **módulo 16** (estado y URL de publicación), que llena
   Arturo al publicar, y el 17 (auditoría). **Sin publicar en TikTok.**
+
+## [2026-12-07] deliver | Hamaca Azul: carrusel «Frases para una noche cansada de amor» (molde @mottoapp)
+
+- Arturo pidió uno para Hamaca Azul. Se leyó el perfil de `@mottoapp` en orden **Popular** (21 posts) después de
+  que él resolviera un **captcha** en el Pi (avisado con captura y sin reintentar: regla 18) y se cruzaron las
+  tres fuentes (blacklist, publicaciones de la app, casos en disco). Se propusieron las candidatas libres con
+  me gusta y tema.
+- Eligió `7469337063662406930` (93.6K me gusta, 15.7K guardados, 2025-2-9): formato **texto vertical (tategaki)
+  sobre fondo crema**, 8 láminas = 7 frases + 1 anuncio de su app. Bajado con SnapTik desde el Pi (declarado
+  8 = únicos 8, md5 distintos) y desmenuzado con medidas (fondo `#F4EDDB` idéntico, tinta oscura, bloque
+  centrado ≈57–61 %).
+- **Instrucción de Arturo: el guion va igual al original** → las 7 frases del molde tal cual. Lo que cambió es lo
+  que el canal exige: fuera el anuncio y dentro **CTA propio** (suscribirse + like), **sin atribuciones a
+  personas**, etiqueta de categoría 「恋に疲れた夜に読みたい言葉», «N / 9» y **sin firma**.
+- **Portada creada** (el molde no traía): fondo **B/N candid** con seedream-v4 (**5 créditos**) — señor japonés
+  de perfil escribiendo junto a la ventana, sin mirar a cámara, parte baja en sombra — y **ese mismo fondo en
+  las 9 láminas**. Corrección de Arturo: la imagen posada del C05 que propuse como modelo no servía; el
+  `concept` del canal pide candid desde el 6-dic.
+- Montado con el renderizador `build_tategaki.py` → `final/01..09.png` (1180×1574) y entregado por Telegram.
+  **Corrección:** *«los firmaste Hamaca Azul y nadie pidió firmarlos»* → se quitó el pie, se volvió a montar y la
+  regla quedó en las **condiciones del canal** (ttchop3), en [[correcciones-arturo]] (19) y en
+  [[desmenuzado-carrusel]].
+- **Registrado en ttchop3** como publicación **`c9QUZCJkY3NVMSEXG0d2`** («Frases para una noche cansada de amor»,
+  `idea`) con los módulos **1, 2, 3, 4, 8, 12, 13, 14, 15** en `complete`; las **26 URLs** de media verificadas
+  (206 + MIME) y el `contentType` de los 26 objetos corregido. **Trampa nueva:** el **módulo 15 exige `title`** y
+  la app solo dice «Missing input» → quedó documentada con los candados de inputs en [[ttchop3-llenar-publicacion]].
+- **Blacklist (paso 2):** `7469337063662406930` marcado `ya lo hicimos` (de 9 a **10** entradas en `@mottoapp`),
+  igual que `7390699215510326545` (el de DiCaprio que Arturo avisó que ya había hecho). De ahí salieron el
+  **Checklist de cierre** ([[blacklist-posts]]) y la **regla 20**: todo se registra en ttchop3 **al mismo tiempo**
+  que se va haciendo.
+- Pendiente: el **título** (puse la etiqueta; falta su OK), el **módulo 16** (estado y URL) que llena él al
+  publicar, y el 17 (auditoría). **Sin publicar en TikTok.**

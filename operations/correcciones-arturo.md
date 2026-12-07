@@ -111,3 +111,8 @@ es solo el emparejamiento (qué archivo es cada toma).
     El error vino de copiar el pie «Hamaca Azul» de las entregas viejas del C03/C05, no de una instrucción.
     Quedó escrito también en las condiciones del canal (`concept` de Hamaca Azul en ttchop3) y en
     [[desmenuzado-carrusel]].
+20. **Todo se registra en ttchop3 al mismo tiempo que se va haciendo.** Corrección literal: *«todo tiene que
+    estar registrado en ttchop3 al mismo tiempo que lo vamos ahciendo»*. La app es el registro **vivo** del
+    trabajo: cada módulo se llena **cuando se produce su artefacto** (molde bajado, desglose, guion, láminas,
+    post), no al final ni en un lote. Si algo se hizo y no está en su módulo, para él el trabajo está
+    incompleto. Flujo y trampas: [[ttchop3-llenar-publicacion]].

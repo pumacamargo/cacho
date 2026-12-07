@@ -208,3 +208,29 @@ Registrar la publicación en la app **no cierra el trabajo**. Antes de decir «l
 referencia a la blacklist de esa cuenta de referencia con `reason: "ya lo hicimos"`, **léelo de vuelta** y
 dilo en el cierre con el conteo antes → después ([[blacklist-posts]] §Checklist de cierre). Si no, la
 siguiente corrida lo vuelve a proponer y se repite el trabajo.
+
+## El registro va al mismo tiempo que el trabajo (regla 20)
+
+No se junta para el final: cada módulo se llena **cuando se produce su artefacto** — el molde al bajarlo, el
+desglose al desmenuzar, el guion al aprobarlo, las láminas al montarlas, el post al escribirlo. La app es el
+registro **vivo**; un carrusel terminado y sin registrar cuenta como incompleto ([[correcciones-arturo]]).
+
+## Candados de inputs y la trampa del módulo 15
+
+`missingInputs` de `src/lib/project.js` valida al marcar `complete`. Lo que pide cada módulo:
+
+| Módulo | Pide |
+|---|---|
+| 2 | `url` (o la salida del 1) |
+| 3 | `reference` o `script` |
+| 4 | `reference` |
+| 8 | `theme` |
+| 12 | `script` (la salida del 8, o `m3.script`) |
+| 13 | `inputs` |
+| 14 | el `path` del módulo 13 |
+| 15 | **`title` siempre** (+ `description` salvo si el 3 es `video`) |
+| 16 | `url` |
+
+**Trampa real (2026-12-07):** con `title: ''` en el 15 la app truena con un **«Missing input»** que **no dice
+de qué módulo**. Para encontrarlo, envuelve el bucle de `moduleAction` en try/catch y reporta el número; si
+Arturo no pidió título, usa la etiqueta del carrusel y avísale para que lo ajuste.
