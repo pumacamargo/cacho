@@ -187,3 +187,17 @@ Y **verificar siempre** después de escribir: pedir cada URL con `Range: bytes=0
 `modules['2'|'5'|'12'|'13'|'14'].data.files[]` y probar cada URL. En el barrido del 2026-12-06
 salió **1 publicación con 10 URLs rotas** (`Frases de Kakuei Tanaka`, Hamaca Azul, módulo 2) y
 **61 URLs sanas**; se arregló resubiendo a `media/molde/`.
+
+## Poner el `contentType` al subir (2026-12-06)
+
+Con `uploadType=multipart` el objeto queda como **`application/octet-stream`** aunque los bytes sean
+correctos: la media se ve, pero la verificación por MIME falla y algunos visores no la pintan. Hay que
+ponerlo explícito después de subir:
+
+```
+PATCH https://storage.googleapis.com/storage/v1/b/{bucket}/o/{ruta-encodeada}
+  { "contentType": "image/png" }     # o image/jpeg
+```
+
+Verificado el 2026-12-06: 11 objetos subidos así se corrigieron y las 11 URLs pasaron a responder
+`206` con `image/png` / `image/jpeg`.

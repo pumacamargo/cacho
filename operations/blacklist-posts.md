@@ -52,3 +52,6 @@ significados «feos» (醜い意味をもつ四字熟語), portada de crepúscul
 - **Totocha:** `7713027309367823617` («Energía femenina oscura») **ya se hizo** y no está marcado; tampoco la 4.1K
   `7712867998146596117` (descartada) ni `7712956738693057813` (dark feminine energy: carrusel de 3 láminas
   hecho y entregado el 2026-12-06, Telegram 7465–7467). Detalle por post: [[nicho-totocha]].
+- **La regla aplicada (2026-12-06):** al registrar el carrusel «Cómo actuar cuando un hombre te ignora»
+  (`7716027411292327188`) se agregó su entrada al blacklist **en el mismo paso**: de **1 a 2** entradas, con
+  `url`/`platform`/`tags` intactos (PATCH con `updateMask.fieldPaths=blacklist`).

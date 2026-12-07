@@ -813,3 +813,25 @@
 - Anotada también donde se trabaja: [[desmenuzado-carrusel]] §Elegir la referencia (síntoma: la cuadrícula del
   perfil sale vacía aunque la cabecera cargue), [[creator-search-insights-acceso]] (pitfalls del celular) y el
   skill `ttchop-content-ops` (`references/blacklist-y-candidatas.md`).
+
+## [2026-12-06] deliver | Totocha: carrusel «Cómo actuar cuando un hombre te ignora» (de la referencia al registro)
+
+- Arturo eligió la referencia entre los **libres** del perfil de `@atraccionfemenina` (lectura con el orden
+  **Popular**, ya sin captcha): `7716027411292327188`, **582 vistas**. Bajado el carrusel con SnapTik desde el Pi
+  (**3 láminas**, declarado 3 = únicos 3, md5 distintos) y escritos el desglose y el guion con el **original al lado
+  de la propuesta**. La referencia **no trae CTA**: se agregó una lámina 4 de cierre con seguir + like (regla del
+  canal).
+- **Láminas generadas con nano-banana-2** (`imageTextMode: complete`) usando la identidad del canal: **4 láminas**
+  de 1792×2400, **48 créditos** en total (12 por lámina). Revisadas una por una: texto exacto con acentos, sin
+  palabras repetidas ni partidas, paleta propia, sin marcas de agua. Después **numeradas** con la insignia «N / 4»
+  (píldora oscura al 89 %), igual que el carrusel «Al otro lado del río».
+- **Registrada en ttchop3**: publicación **`25p7fqeCMwX7pLnMhKP8`** («Cómo actuar cuando un hombre te ignora»,
+  status `idea`) con los módulos **1, 2, 3, 4, 8, 12, 13, 14, 15** en `complete`, armados con el código de la app
+  (`newPublication` + `moduleAction`, que valida la forma). Media en **carpetas por módulo** (`molde/`, `imagenes/`,
+  `numerados/`) para no invalidar tokens entre módulos.
+- **Verificado**: las **11 URLs** de media responden 206 con su MIME (`image/jpeg` / `image/png`). **Lección
+  nueva:** al subir con `uploadType=multipart` los objetos quedaron como `application/octet-stream` y hubo que
+  corregir el `contentType` de los 11 por la API de Storage.
+- **Blacklist (paso 2 de la regla)**: la referencia quedó marcada **«ya lo hicimos»** (de 1 a 2 entradas, con
+  `url`/`platform`/`tags` intactos). Sigue pendiente el **módulo 16** (estado y URL de publicación), que llena
+  Arturo al publicar, y el 17 (auditoría). **Sin publicar en TikTok.**
