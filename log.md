@@ -943,3 +943,9 @@ otro agente a petición suya.
 - Arturo vio la 1ª entrega: «el último shot se queda corto y todavía sigue el audio ahí». **Causa:** la toma `09A` dura **6.95 s** y el shot usaba **6.767 s desde 1.0 s**, así que **agotaba el material** y el `tpad` congelaba el último cuadro mientras seguía la voz.
 - **Arreglo:** shot 9 (`09A`) recortado a **120 cuadros (4.0 s)** y **shot 10 nuevo** = `08A` (83 cuadros, héroe del producto) al cierre. Mismo total: **710 cuadros** (23.68 s). Re-montado en la PC y re-quemados rótulos/portada.
 - **Entrega corregida:** máster `shavers22_productA_ja_var2.mp4` · 29 427 115 B · SHA-256 `2ac5bf91…` · Telegram **message_id 743**. NAS `variation_ja_2` re-subido (12 archivos, lectura de vuelta OK). **Sin publicar.**
+
+### Corrección 2 — `22_shavers` var2: voz regenerada
+
+- Arturo: «la voz está rara en algunas partes». La corrida original tenía **duraciones idénticas** en pares de líneas distintas (`line_02`/`08` y `05`/`07`) — señal de mala generación. Se **regeneró la voz** (misma PumaVoice01, `tts_lines.mjs`) y las 9 líneas salieron distintas.
+- **Re-montado** con la voz nueva: los cuadros por shot cambian (716 total · 23.87 s); el corte del shot 9 (4.0 s) y el shot 10 de cierre se conservan. Rótulos y portada re-quemados con los tiempos nuevos.
+- **Entrega corregida 2:** máster `shavers22_productA_ja_var2.mp4` · 29 649 122 B · SHA-256 `6a71a4df…` · Telegram **message_id 757**. NAS `variation_ja_2` re-subido (+`audio_lines/`). **Sin publicar.**
