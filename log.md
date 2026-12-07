@@ -867,3 +867,16 @@
   que se va haciendo.
 - Pendiente: el **título** (puse la etiqueta; falta su OK), el **módulo 16** (estado y URL) que llena él al
   publicar, y el 17 (auditoría). **Sin publicar en TikTok.**
+
+## [2026-12-07] ops | Tareas de canal en ttchop3 — marcadas las de la mañana
+
+- La app estrena la pestaña **Tareas** por canal: `users/{uid}/channels/{cid}/tasks/{tid}` con
+  `{title, slot, lastDoneAt, createdAt, updatedAt}`, `slot` = morning / afternoon / daily. Se marca **a mano**:
+  `doneToday` compara el día **local** del tick con hoy, así que una diaria vuelve a estar pendiente al día
+  siguiente. Nada se ejecuta solo.
+- Arturo pidió marcar lo que se acomoda a lo hecho en Totocha y Hamaca Azul: **Totocha → «Carrusel de la
+  mañana»** (el carrusel «Cómo actuar cuando un hombre te ignora») y **Hamaca Azul → «Carrusel de la mañana»**
+  («Frases para una noche cansada de amor»). Las de la tarde quedaron pendientes; las de **Hamaca Shop**
+  (Kalodata, editar/publicar 1-3, desmenuzado de 4) no se tocaron.
+- Mecanismo y cómo marcar (con el `toggleDone`/`taskRecord` del propio repo y lectura de vuelta):
+  [[ttchop3-tareas]]. Verificado: `doneToday: true` en las dos.
