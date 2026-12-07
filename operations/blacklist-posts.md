@@ -11,7 +11,7 @@ related: [ttchop3, nicho-totocha, cuentas-tiktok-shop-affiliate]
 # Blacklist de posts (por canal de referencia)
 
 Posts que Arturo **no quiere hacer** (no le gustan) o que **ya se hicieron**. Es la lista que decide qué
-referencias se pueden proponer para un carrusel o un video.
+referencias se pueden proponer para un **carrusel**.
 
 ## LA REGLA (los dos pasos, siempre)
 
@@ -21,14 +21,18 @@ referencias se pueden proponer para un carrusel o un video.
    `reason: "ya lo hicimos"` (mismo `postId` y `url`, con `at` de la fecha). Así no se vuelve a proponer ni se
    repite por descuido.
 
-Vale para carruseles y videos, de cualquier canal.
+Vale **solo para carruseles** (de cualquier canal). Los **videos NO se blacklistean** (corrección de
+Arturo, 2026-12-07): la blacklist marca posts de referencia que ya se rehicieron **como carrusel**.
 
 ## Checklist de cierre (no des nada por terminado sin esto)
 
-Cuando termines un carrusel o un video basado en un post de referencia —**antes** de decir «listo»—:
+Cuando termines un **carrusel** basado en un post de referencia —**antes** de decir «listo»—:
 
 1. Agrega la entrada a la blacklist **del canal**: `reason: "ya lo hicimos"`, con el `postId` y la `url` del post.
 2. **Léelo de vuelta** y confirma: la entrada está, y `url` / `platform` / `tags` siguen intactos.
+
+> **Alcance:** esto aplica a **carruseles**. Un **video** hecho a partir de una referencia **no** se marca
+> (los videos no entran a la blacklist).
 3. Dilo en el mensaje de cierre con el conteo **antes → después** (p. ej. «9 → 10 entradas»).
 
 **La marca es parte de la entrega, no un extra.** Si el trabajo se entregó y el post no está marcado, la
