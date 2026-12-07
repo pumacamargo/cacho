@@ -137,6 +137,13 @@ el NAS desde un script, la ruta preferida es el **SMB directo de vps-tools**
 ([[acceso-nas-polaris]]); si hay que pasar por Windows, usar el wrapper `pumassh`,
 no un SSH pelado. No reparar ni recrear el mapeo de Arturo sin que lo pida.
 
+### Renderizar con FFmpeg en la PC (patrón probado 2026-12-07)
+
+- Sube por `scp` al staging local (`D:\staging\<caso>\`) el vídeo base, los PNG de los overlays, la fuente y el **grafo de filtros como archivo aparte**; antes de renderizar, coteja el **SHA-256 del vídeo en la PC contra el local** (se hizo con la variación 2 del `18_shaver`).
+- **El build de FFmpeg de la PC (9.0.2 essentials) NO tiene `-filter_complex_script`**: falla con `Unrecognized option 'filter_complex_script'`. Pasa el grafo con `-filter_complex <texto>` en **un solo argumento** (en PowerShell: `$filtro = (Get-Content -Raw filter.txt).Trim()` y añadirlo al array de argumentos).
+- **Usa rutas relativas dentro del grafo y ejecuta con el cwd en el staging**: el `:` de `D:\...` rompe la sintaxis de filtros de FFmpeg. Con el cwd puesto, `master.mp4` y `KeinannMaruPOPjp.ttf` no llevan dos puntos.
+- Devuelve también el SHA-256 del resultado (`Get-FileHash`) y compáralo al bajarlo por `scp`.
+
 ### Estado verificado y diagnóstico
 
 **Antecedente por nombre corto (2026-10-27):** `pumassh` falló al preparar `P:` con `pumassh: Not enough memory resources are available to process this command`. Esa operación no completó lectura/escritura. Developer después aisló el fallo en `New-PSDrive`/error nativo 8 para `\\Polaris\Projects`; el nombre resolvía a la misma IP que sí funcionó. No se confirmó causa raíz ni falta de RAM física. La prueba directa del 2026-10-28 sí verificó autenticación/listado/lectura desde el VPS sin Windows: ver [[acceso-nas-polaris]]. TCP/445 por sí solo no basta; la **escritura directa por SMB sí está verificada** (2026-10-28: un MP4 nuevo de 3 303 002 bytes leído de vuelta en `tiktok\hamaca\edits\07_ellis_if01`). Aun así, una transferencia concreta solo cuenta como entregada tras comprobar su salida por la ruta elegida. El fallo del wrapper corto no invalida otras rutas verificadas ni repara la unidad del escritorio.

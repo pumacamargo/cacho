@@ -1050,3 +1050,30 @@ cae en otro chat) y el numerado del tategaki va arriba a la derecha (discreto, m
   cielo claro y **no se veía**. Se corrigió `_tools/build_tategaki.py`: el número lleva ahora **placa
   oscura redondeada (alpha 120) + serif bold 40 px**. Reentregado (Telegram **953–963**) y la media del
   módulo 14 reescrita en `FLsPXM3gyuyRpwcSi1ng`.
+
+## [2026-12-07] create | Totocha: carrusel «Señales de que tu energía femenina está apagada» (molde @atraccionfemenina/7713006188744494356)
+
+Carrusel de Totocha hecho **solo** por el agente (Arturo: «hazlo tú solo»). Referencia elegida por
+Popular y cruzada con la blacklist: `7713006188744494356` (**8 677 vistas · 332 ❤ · 4 💬**) — la primera
+libre tras la blacklist. Bajada con SnapTik desde el Chromium del Pi; **sin captcha**.
+
+- **Caso:** `desmenuzados-carrusel/totocha-7713006188744494356/` — molde de **8 láminas ≈9:16** con
+  medidas irregulares: portada «SEÑALES DE QUE TU ENERGÍA FEMENINA ESTÁ DAÑADA» + 7 señales. Formato:
+  **serif**, título en **rosa**, cuerpo en **blanco itálico**, arco rosa fino, texto centrado a ~0.52-0.62,
+  fotos cálidas a sangre (una por lámina). **El molde NO trae CTA** → se agregó uno propio (seguir + like).
+- **Contenido propio:** las 7 señales y la portada con redacción apenas tocada (95 %), más el CTA.
+  **9 láminas** entregadas por Telegram **986-994** (documento, sin recomprimir) con título, hashtags y
+  descripción larga en español. **Sin publicar.**
+- **Generación:** `nano-banana-2` en modo `complete` a **9:16 (1536×2752)**, **12 créditos por lámina**;
+  **9 × 12 = 108 créditos** + **24** de las dos regeneraciones = **132 créditos** en total.
+- **Pitfall encontrado y corregido (importante):** el prompt de `gen_slide_ttchop3.py` envolvía el texto en
+  `«...»` — *«spelled exactly like this: «{texto}»»* — y **la IA copiaba los guillemets** en la lámina
+  (salió en la 3 y en el CTA). Se cambió el prompt en la **skill** y en los dos scripts del VPS: ahora pide
+  el texto en líneas aparte y prohíbe añadir puntuación, comillas o guillemets que no estén en el texto.
+  Las dos láminas se regeneraron y salieron limpias.
+- **Registro en ttchop3:** publicación **`lXcT5xU1KdxxsgtgHW2v`** (`idea`, 95 %), módulos
+  1,2,3,4,8,12,13,14,15. **Blacklist:** `@atraccionfemenina` pasó de **3 → 4** entradas
+  (`7713006188744494356` «ya lo hicimos»).
+
+Nota de ops: el token de Firebase del VPS estaba caducado (HTTP 401) y se refrescó con
+`firebase login:list` / `npx firebase-tools`.
