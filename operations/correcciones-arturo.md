@@ -116,3 +116,6 @@ es solo el emparejamiento (qué archivo es cada toma).
     trabajo: cada módulo se llena **cuando se produce su artefacto** (molde bajado, desglose, guion, láminas,
     post), no al final ni en un lote. Si algo se hizo y no está en su módulo, para él el trabajo está
     incompleto. Flujo y trampas: [[ttchop3-llenar-publicacion]].
+21. **Las tomas donde aparezca su esposa no se usan.** Corrección literal: *«the third last shot, es de mi
+    esposa … solo la de mi esposa»* (2026-12-07, variación 2 de `17_carpet`). En ese caso es la toma `24A` y se
+    sustituyó por el extra del perro. El resto de las tomas con gente **sí** se pueden usar — él lo confirmó.
