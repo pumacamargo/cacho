@@ -880,3 +880,13 @@
   (Kalodata, editar/publicar 1-3, desmenuzado de 4) no se tocaron.
 - Mecanismo y cómo marcar (con el `toggleDone`/`taskRecord` del propio repo y lectura de vuelta):
   [[ttchop3-tareas]]. Verificado: `doneToday: true` en las dos.
+
+## 2026-12-07 — Nuevo agente Hermes: ttchop_robot2
+
+Arturo pidió un segundo agente del proyecto ttchop porque `ttchop_robot` casi siempre estaba
+ocupado: **`ttchop_robot2`**, clonado de `ttchop_robot` (`hermes profile create ttchop_robot2
+--clone-from ttchop_robot`), con el mismo modelo (deepseek-v4.1-flash por OpenRouter) y las mismas
+skills de ttchop. Se le escribió su propio `SOUL.md` y su memoria, y se le aclaró lo que Arturo
+pidió textual: los dos robots trabajan **independientes**, sin repartirse nada entre ellos — el
+reparto lo hacen los perfiles de desarrollo. Queda pendiente su propio bot de Telegram (BotFather).
+Se corrigió de paso el roster de `entities/hermes-agentes.md`, que traía modelos viejos.

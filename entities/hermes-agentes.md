@@ -1,7 +1,7 @@
 ---
-title: Hermes — Agentes persistentes (research, developer, jr_developer, ttchop_robot)
+title: Hermes — Agentes persistentes (research, developer, developer_ds, jr_developer, ttchop_robot, ttchop_robot2)
 created: 2026-10-14
-updated: 2026-10-16
+updated: 2026-12-07
 type: entity
 tags: [sistema, papel-agente, rol-agente, personal]
 status: active
@@ -21,25 +21,36 @@ descartables): hablarlos por CLI (`hermes -p <nombre> chat` / alias) o bot-a-bot
 
 | Agente | Alias | Misión (única) | Modelo | Telegram |
 |---|---|---|---|---|
-| **Research** | `research` | Investigar y resumir con fuentes verificables | gpt-6-luna | — |
-| **Developer** | `developer` | Desarrollar proyectos con código (escribir, arreglar, probar, entregar) | gpt-6-sol | — |
-| **jr_developer** | `jr_developer` | Ejecutar tareas pequeñas y bien delimitadas de desarrollo | gpt-6-luna | — |
-| **ttchop_robot** | `ttchop_robot` | Asistir el proyecto ttchop (pipeline, bot, webapps, servidores) | gpt-6-luna | conectado como @Puma_gym_bot |
+| **Research** | `research` | Investigar y resumir con fuentes verificables | gpt-6.1-sol (`openai-codex`) | — |
+| **Developer** | `developer` | Desarrollar proyectos con código (escribir, arreglar, probar, entregar) | gpt-6.1-sol (`openai-codex`) | — |
+| **developer_ds** | `developer_ds` | Igual que Developer, pero por OpenRouter cuando el token de ChatGPT está limitado | deepseek-v4.1-flash (`openrouter`) | — |
+| **jr_developer** | `jr_developer` | Ejecutar tareas pequeñas y bien delimitadas de desarrollo | gpt-6-luna (`openai-codex`) | — |
+| **ttchop_robot** | `ttchop_robot` | Asistir el proyecto ttchop (pipeline, bot, webapps, servidores) | deepseek-v4.1-flash (`openrouter`) | conectado como @Puma_gym_bot |
+| **ttchop_robot2** | `ttchop_robot2` | **Segundo** asistente del proyecto ttchop, independiente (existe porque uno solo se ocupaba siempre) | deepseek-v4.1-flash (`openrouter`) | pendiente de su propio bot |
 
 ## Notas comunes
 
-- **Modelos**: los cuatro usan la **suscripción de ChatGPT** de Arturo vía el
-  proveedor `openai-codex` (OAuth nativa en cada `credential_pool`). Comparten
-  la misma familia de token de esa cuenta (openai-codex no admite los modelos
-  `-mini`/`-nano` ni las series 5.4 en una suscripción normal; funcionan los
-  flagships nuevos, p. ej. gpt-6-sol / gpt-6-luna).
-- **Skills**: Research y el roster heredan las skills del perfil base; los cuatro
-  heredan el contexto de infra (hosts y ttchop).
+- **Modelos**: hay dos familias. `research`, `developer` y `jr_developer` van por la
+  **suscripción de ChatGPT** de Arturo (proveedor `openai-codex`, OAuth nativa en cada
+  `credential_pool`) y comparten la misma familia de token de esa cuenta: cuando esa
+  suscripción se agota, fallan todos a la vez. `developer_ds`, `ttchop_robot` y
+  `ttchop_robot2` van por **OpenRouter** con `deepseek-v4.1-flash`, que es lo que los
+  mantiene disponibles cuando el token de ChatGPT está limitado — y por lo mismo, un
+  segundo robot de ttchop **sí** da capacidad extra (no compite por el mismo cupo).
+- **Skills**: el roster hereda las skills del perfil base; `ttchop_robot` y
+  `ttchop_robot2` traen además el juego de ttchop (bot-ops, pipeline-status,
+  producer-ops, server-ops) y el contexto de infra.
+- **Independencia**: los dos robots de ttchop **no se coordinan entre sí** — cada uno
+  atiende lo que Arturo le pide. El reparto del trabajo de código lo hacen los perfiles
+  de desarrollo, que tienen su propia cola.
 - **Telegram**: cada uno tiene su propio bot token (nunca compartido). Hoy solo
-  `ttchop_robot` está en Telegram; la allowlist se restringe al user id de Arturo.
+  `ttchop_robot` está en Telegram (@Puma_gym_bot); la allowlist se restringe al user id
+  de Arturo. `ttchop_robot2` espera su propio bot de BotFather.
 
 ## Relaciones
 
 - Mecanismo: [[hermes-agent]] (Bot Mode = perfiles).
-- Código portal: ChatGPT OAuth (`openai-codex`), que usa la suscripción de Arturo.
-- ttchop_robot asiste el pipeline documentado en [[ttchop]] y [[ttchop-webapps]].
+- Código portal: ChatGPT OAuth (`openai-codex`) para research/developer/jr_developer;
+  OpenRouter para los tres de DeepSeek.
+- `ttchop_robot` y `ttchop_robot2` asisten el pipeline documentado en [[ttchop]] y
+  [[ttchop-webapps]].
