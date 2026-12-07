@@ -48,8 +48,14 @@ turno, pero no cubre un tag que sólo venía en el texto del modelo.)
 ## Solución adoptada (verificable)
 
 Mandar el video **directo por la Bot API de Telegram** (`sendVideo`) con el token del perfil
-(`TELEGRAM_BOT_TOKEN` en `/root/.hermes/profiles/ttchop_robot/.env`, **nunca** imprimirlo) y el chat
+(`TELEGRAM_BOT_TOKEN` en `<HERMES_HOME>/.env`, **nunca** imprimirlo) y el chat
 `6407630145`, y **verificar la respuesta**: `ok: true` + `message_id` es la única prueba real de entrega.
+
+> **Cada perfil de Hermes tiene SU bot y su propio chat con Arturo.** Usar el token del perfil vecino
+> entrega el archivo **en otro chat** aunque el `chat_id` sea el mismo (pasó el 2026-12-07: las láminas
+> de Totocha salieron por el bot de `ttchop_robot` y Arturo las vio en el chat equivocado). El token debe
+> leerse del **perfil activo** — en la práctica `HERMES_HOME` / `HERMES_SESSION_PROFILE`
+> (`env | grep HERMES_HOME`), nunca de una ruta fija a otro perfil.
 
 Script: `scripts/tg_send_video.py` (copia de trabajo en
 `~/.hermes/profiles/ttchop_robot/cache/scratch/tg_send_video.py`).
