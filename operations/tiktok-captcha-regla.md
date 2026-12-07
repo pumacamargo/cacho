@@ -39,11 +39,15 @@ El chequeo va **antes** de cualquier otra cosa y también **después** de cada n
 
 ## Qué hacer (el procedimiento)
 
-1. **Parar en seco** ✗: no clics, no scroll, no reintentos, no recargar.
+1. **Parar en seco** ✗: no clics, no scroll, no reintentos, **no recargar, no hacer refresh**
+   (Arturo: *«cuando tengas el captcha no intentes el refresh, solo me avisas»*). Ni un refresh
+   "para ver si se quita" ✗: eso es justo lo que suma señales en contra.
 2. **Avisarle a Arturo ya** ✗ (Telegram) con: **qué cuenta** ✓, **qué URL** ✓, **qué se estaba
    haciendo** ✓ y una **captura** ✓.
-3. **No intentar resolverlo** ✗ — ni a mano, ni con código, ni con servicios de terceros.
+3. **No intentar resolverlo** ✗ — ni a mano, ni con código, ni con servicios de terceros, **ni
+   refrescando** ✗.
 4. **Esperar su indicación** ✗. Él decide: lo resuelve él ✓, se espera ✓ o se cambia de enfoque ✓.
+   El refresh lo hace **él**, no el agente ✓.
 5. Dejar la sesión **como está** ✗ (el navegador quieto o cerrado ✓). **No** borrar cookies ni
    perfiles ✗: perder la sesión puede empeorar el bloqueo ✗.
 
@@ -72,3 +76,8 @@ Los lectores del Pi (`/root/leer_perfil_h3.py`, `/root/leer_post_nuevo.py`) ya t
 Modal «Drag the slider to fit the puzzle» ✗ sobre el perfil de @hamaca.azul, justo después de
 arreglar el navegador del Pi ✓. Se detuvo todo y se le avisó ✓. Arturo lo resolvió con un
 **refresh** ✓ y no volvió a salir ✓.
+
+Y otra vez el **2026-12-07** ✗, al leer el perfil de **Totocha (@menteclara64)** para subir su
+información a ttchop3: salió el mismo rompecabezas ✗ y el guardia del script lo cazó ✓ — no se
+hizo clic, ni scroll, ni refresh ✗. Causa probable: **la sesión del Pi está sin login** ✗, y TikTok
+reta a los perfiles leídos sin sesión ✗.

@@ -974,3 +974,7 @@ otro agente a petición suya.
 #TikTokShopこれ買い #電動シェーバー #メンズシェーバー #ひげ剃り #肌ケア
 ```
 - Sin precios ni descuentos (regla). Guardado también como `title_ja.txt` en el NAS `22_shavers/variation_ja_2`.
+- **Corrección de la regla del captcha (Arturo):** además de detener todo, **no se intenta el
+  refresh** — *«cuando tengas el captcha no intentes el refresh solo me avisas»*. El refresh lo
+  hace él, no el agente. Actualizado en [[tiktok-captcha-regla]]. Segundo captcha del día, esta vez
+  en **Totocha (@menteclara64)**: lo cazó el guardia, no se tocó nada y se le avisó.
