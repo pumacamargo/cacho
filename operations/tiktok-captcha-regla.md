@@ -81,3 +81,11 @@ Y otra vez el **2026-12-07** ✗, al leer el perfil de **Totocha (@menteclara64)
 información a ttchop3: salió el mismo rompecabezas ✗ y el guardia del script lo cazó ✓ — no se
 hizo clic, ni scroll, ni refresh ✗. Causa probable: **la sesión del Pi está sin login** ✗, y TikTok
 reta a los perfiles leídos sin sesión ✗.
+
+## Pendientes al 2026-12-07 (Arturo: «déjalo pendiente, lo resuelvo más tarde»)
+
+1. **Captcha sin resolver en Totocha** ✗ (`@menteclara64`, el perfil de Mente Clara). No se toca
+   nada de TikTok hasta que Arturo lo resuelva. Causa probable: la sesión del Pi está **sin login** ✗.
+2. **Subir a ttchop3 los 15 posts de Hamaca Azul** ✗ (ya leídos ✓: ids, títulos y likes; el más
+   nuevo es `7716370544265809172`, 19 likes). **No toca TikTok** ✓ — son escrituras a Firestore ✓ —
+   así que se puede hacer en cuanto él diga ✓. Totocha espera al captcha ✗.

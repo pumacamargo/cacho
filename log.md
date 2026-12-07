@@ -978,3 +978,6 @@ otro agente a petición suya.
   refresh** — *«cuando tengas el captcha no intentes el refresh solo me avisas»*. El refresh lo
   hace él, no el agente. Actualizado en [[tiktok-captcha-regla]]. Segundo captcha del día, esta vez
   en **Totocha (@menteclara64)**: lo cazó el guardia, no se tocó nada y se le avisó.
+- **Pendientes (2026-12-07, dicho por Arturo: «déjalo pendiente»):** (1) el captcha de **Totocha
+  (@menteclara64)** sin resolver — no se toca TikTok hasta que él lo resuelva; (2) **subir a ttchop3
+  los 15 posts de Hamaca Azul** (ya leídos, y eso no toca TikTok). Anotados en [[tiktok-captcha-regla]].
