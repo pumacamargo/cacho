@@ -902,3 +902,28 @@ otro agente a petición suya.
 - `ttchop_robot2` quedó conectado a Telegram como **@ttchop_analizerBot** (el gateway lo levantó en
   caliente al escribir el token en su `.env`, sin reiniciar; log: `✓ telegram connected (profile:
   ttchop_robot2)`). Allowlist restringida al user id de Arturo.
+
+## [2026-12-07] video | 17_carpet variación 2 — guion nuevo, orden nuevo y la toma de la esposa fuera
+
+- **Qué es:** una variación del reel ya publicado de `17_carpet` (la alfombra IroDori Plus): **guion nuevo**
+  (7 bloques, aprobado por Arturo) y **orden nuevo** de tomas. El derrame pasa al **gancho** (antes era el
+  centro), el reabastecimiento baja a segundo y **se quita la mención de precio**. Nada se regrabó: mismo
+  material que la v1.
+- **Voz:** PumaVoice01 (eleven_v3), **una sola toma** de 218 caracteres por `tts_lines.mjs` → un único
+  `atempo=1.5` local. Base 31.164082 s → 20.739955 s = **622 cuadros a 30 fps**; los cortes caen en los
+  silencios medidos con `silencedetect`.
+- **Montaje:** 20 tomas en 8 bloques con el script aislado de la PC (`render_pc_var2.py`, adaptación del
+  collage-builder del server): cada toma a 1080×1920, 30 fps, Lanczos, sin re-encode en el concat; base con
+  un solo AAC de la voz. Rótulos con el `caption-overlay` de Remotion (16 captions + etiqueta + flecha +
+  descargo antideslizante) y **portada nueva** en el estándar (cx 50.0 % / cy 19.8 %).
+- **Corrección de Arturo:** el tercer shot desde el final (toma `24A`) **es su esposa** → fuera del video.
+  Lo sustituyó el **extra del perro** (`extraB`, desde 4.0 s, los mismos 52 cuadros). El resto de las tomas
+  con gente se quedan — él lo confirmó. Quedó como **regla 21** en [[correcciones-arturo]] y anotado en la
+  ficha del caso [[recrear-video-creadores-edits]].
+- **Entrega:** máster `carpet17_ja_var2.mp4` (34.1 MB, SHA-256 `15f047c2…`) + copia de chat 8.9 MB +
+  portada 2.05 MB, con título y hashtags en japonés. **Sin publicar en TikTok.**
+- **Archivo:** a `tiktok\hamaca\edits\17_carpet\variation_ja_2` (13 archivos: máster, copia, portada,
+  props, timeline, script de montaje, guion v2, README de reconstrucción, hoja de QA, `SHA256SUMS.txt` y la
+  voz). La unidad `P:` **no existe** en la sesión SSH de la PC (mapeo `Unavailable`), así que **no se tocó el
+  mapeo**: se usó la ruta prioritaria del runbook, **SMB directo de vps-tools al NAS**, con lectura de vuelta
+  por SHA-256 de cada archivo.
