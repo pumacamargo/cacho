@@ -111,6 +111,7 @@ Nada de script/recordings/video-editing: eso es del video.
 - Aunque el **estilo** se repita (retrato B/N con viñeta, duotono rosa, etc.), la **foto se genera nueva** en cada caso.
 - Reutilizar el archivo de un caso anterior es un **error**, no un ahorro: se detecta a simple vista y el material pierde originalidad.
 - El prompt debe **variar** (edad, rostro, pose, iluminación, escenario) para que el resultado sea claramente distinto del anterior.
+- **No basta con que la foto sea «nueva»: tiene que verse DISTINTA.** Regla de Arturo (2026-12-07): *«documenta hacer el esfuerzo que no sean parecidas los fondos»*. Dos generaciones distintas del mismo concepto (p. ej. **señor japonés de perfil escribiendo junto a una ventana**, que salió dos veces el mismo día en Hamaca Azul) se leen como el mismo fondo aunque el archivo y el prompt no coincidan. **Antes de generar, mira el fondo del último caso de esa cuenta y cambia el CONCEPTO, no solo la semilla:** otra escena (calle, parque, mercado, estación), otro encuadre (de espaldas, de lejos) y otra luz. Cuando haya duda, genera 2–3 conceptos, móntalos con el slide real encima y deja que elija.
 - Costo: cada caso paga su propio fondo (Seedream 5 créditos · GPT-image 6 créditos por imagen).
 
 ## Regla del CTA (todo carrusel lo lleva) — 2026-12-03

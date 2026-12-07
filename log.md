@@ -1008,3 +1008,35 @@ apartado como «contenido futuro» el 2026-12-06.
 
 Runbook nuevo: [[navegador-pi-cdp]] — leer TikTok y bajar carruseles desde el Chromium del Pi por CDP
 (driver Node sin dependencias con `--experimental-websocket`, orden Popular, SnapTik y sus pitfalls).
+
+## [2026-12-07] create | Hamaca Azul: carrusel «手放す勇気 — 自分を守る10の言葉» (molde @mottoapp/7704234593901137170)
+
+Segundo carrusel del día para **Hamaca Azul** ([[desmenuzado-carrusel]]), con el formato **tategaki** y
+las condiciones del canal releídas frescas: `imageTextMode: background-only`, `imageModel: seedream-v4`,
+japonés, un solo fondo repetido, candid B/N, sin firma, etiqueta + número.
+
+- **Referencia elegida** por Popular y cruzada con la blacklist y los casos en disco: `7704234593901137170`
+  (**1 846 875 vistas · 83 638 ❤ · 376 💬**), la primera libre (los 11 posts de arriba ya estaban hechos,
+  descartados o en la blacklist). Bajada con SnapTik desde el Chromium del Pi; **sin captcha**.
+- **Casos:** `desmenuzados-carrusel/hamaca-azul-7704234593901137170/` (11 láminas 1180×1574: 10 frases
+  tategaki sobre crema `#F4EDDB` + **anuncio de la app del molde**). El molde **traía CTA ajeno** → se
+  reemplazó por uno propio (follow + like).
+- **Contenido propio:** 10 frases **nuevas** (tema «手放す勇気», etiqueta de 2 columnas 手放す勇気 /
+  読みたい言葉), formato y ritmo conservados. Guion en ES para revisión en `guion_ja_v1.md`.
+- **Fondo (lo que costó una ronda):** generé con seedream-v4 un candid B/N («señor de perfil escribiendo
+  junto a la ventana», 5 créditos) y Arturo lo rechazó: *«el fondo se parece mucho al fondo que hicimos en
+  la mañana»* — el caso de la mañana (`7469337063662406930`) usaba **el mismo concepto**. Se generaron
+  **2 conceptos nuevos** (callejón al anochecer de espaldas; banco de parque) y eligió **B**
+  (`B_calle_anochecer`). Total de fondos: **15 créditos** (3 imágenes; los no elegidos quedan en `fondos/`).
+- **Regla nueva documentada** (a pedido suyo, *«documenta hacer el esfuerzo que no sean parecidas los
+  fondos»*): no basta con que el fondo sea nuevo — tiene que **verse distinto**. Queda en
+  [[desmenuzado-carrusel]] §«Regla del fondo propio», en la skill del carrusel **y en el `concept` del canal
+  Hamaca Azul** en ttchop3 (donde se relee antes de generar).
+- **Entrega:** 11 PNG por Telegram **931–941** (documento, sin recomprimir), con título + hashtags +
+  descripción larga en japonés. **Sin publicar.**
+- **Registro en ttchop3:** publicación **`FLsPXM3gyuyRpwcSi1ng`** (`idea`, `referenceClosenessPercent` 95),
+  módulos 1,2,3,4,8,12,13,14,15, con la media **reescrita al fondo B** (módulos 12 y 14, 26 archivos).
+- **Blacklist:** `@mottoapp` pasó de **10 → 11** entradas (`7704234593901137170` «ya lo hicimos»).
+
+Pitfalls del día, ya en la skill: la entrega por Telegram debe usar el **bot del perfil activo** (si no,
+cae en otro chat) y el numerado del tategaki va arriba a la derecha (discreto, mismo color del texto).
