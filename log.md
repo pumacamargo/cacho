@@ -937,3 +937,9 @@ otro agente a petición suya.
 - **Rótulos y portada:** `captions.ass` (KeinannMaruPOPjp) + encabezado «毎朝のヒゲ剃りには注意» en las tomas del problema + portada nueva en el último cuadro.
 - **Entrega:** máster `shavers22_productA_ja_var2.mp4` (28 932 154 B · 710 cuadros · 23.68 s · SHA-256 `57475b69…`) + copia de chat (11.9 MB) + portada; entregada por Telegram (**message_id 729**). **Sin publicar en TikTok.**
 - **Archivo:** a `tiktok\hamaca\edits\22_shavers\variation_ja_2` (11 archivos: máster, copia, portada, `guion_var2.md`, `timeline.json`, `captions.ass`, `voice_1p25.wav`, `render_pc.py`, `finish.py`, `qa.jpg`, `SHA256SUMS.txt`), con lectura de vuelta OK.
+
+### Corrección — `22_shavers` var2: shot final recortado + shot nuevo al cierre
+
+- Arturo vio la 1ª entrega: «el último shot se queda corto y todavía sigue el audio ahí». **Causa:** la toma `09A` dura **6.95 s** y el shot usaba **6.767 s desde 1.0 s**, así que **agotaba el material** y el `tpad` congelaba el último cuadro mientras seguía la voz.
+- **Arreglo:** shot 9 (`09A`) recortado a **120 cuadros (4.0 s)** y **shot 10 nuevo** = `08A` (83 cuadros, héroe del producto) al cierre. Mismo total: **710 cuadros** (23.68 s). Re-montado en la PC y re-quemados rótulos/portada.
+- **Entrega corregida:** máster `shavers22_productA_ja_var2.mp4` · 29 427 115 B · SHA-256 `2ac5bf91…` · Telegram **message_id 743**. NAS `variation_ja_2` re-subido (12 archivos, lectura de vuelta OK). **Sin publicar.**
