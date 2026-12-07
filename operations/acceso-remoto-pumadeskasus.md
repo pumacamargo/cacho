@@ -124,9 +124,22 @@ a `pumassh` vuelve a preparar el acceso; `P:` no queda disponible automáticamen
 para procesos nativos externos como `cmd.exe`, FFmpeg o FilmCraft. Para estos
 casos se necesita otro mecanismo validado; no asumir que este wrapper los resuelve.
 
+### Trampa: un `ssh <pc> powershell` "pelado" no tiene `P:` ni cmdlets modernos
+
+El `P:` del wrapper vive dentro de **su** proceso PowerShell. Un
+`ssh <pc> "powershell -EncodedCommand ..."` normal no lo ve y falla con
+`DriveNotFoundException: A drive with the name 'P' does not exist` (comprobado el
+2026-12-07 al archivar la variación 2 de `17_carpet`); lo mismo con `New-Item` o
+`Copy-Item` a `P:`. Además esa PowerShell es la **2.0**: `Get-ChildItem -File`
+revienta con `A parameter cannot be found that matches parameter name 'File'`
+(usar `Get-ChildItem` sin `-File`, o filtrar con `Where-Object`). Para escribir en
+el NAS desde un script, la ruta preferida es el **SMB directo de vps-tools**
+([[acceso-nas-polaris]]); si hay que pasar por Windows, usar el wrapper `pumassh`,
+no un SSH pelado. No reparar ni recrear el mapeo de Arturo sin que lo pida.
+
 ### Estado verificado y diagnóstico
 
-**Antecedente por nombre corto (2026-10-27):** `pumassh` falló al preparar `P:` con `pumassh: Not enough memory resources are available to process this command`. Esa operación no completó lectura/escritura. Developer después aisló el fallo en `New-PSDrive`/error nativo 8 para `\\Polaris\Projects`; el nombre resolvía a la misma IP que sí funcionó. No se confirmó causa raíz ni falta de RAM física. La prueba directa del 2026-10-28 sí verificó autenticación/listado/lectura desde el VPS sin Windows: ver [[acceso-nas-polaris]]. TCP/445 por sí solo no basta y la escritura directa sigue sin probar; una transferencia concreta solo está verificada tras comprobar su salida por la ruta elegida. El fallo del wrapper corto no invalida otras rutas verificadas ni repara la unidad del escritorio.
+**Antecedente por nombre corto (2026-10-27):** `pumassh` falló al preparar `P:` con `pumassh: Not enough memory resources are available to process this command`. Esa operación no completó lectura/escritura. Developer después aisló el fallo en `New-PSDrive`/error nativo 8 para `\\Polaris\Projects`; el nombre resolvía a la misma IP que sí funcionó. No se confirmó causa raíz ni falta de RAM física. La prueba directa del 2026-10-28 sí verificó autenticación/listado/lectura desde el VPS sin Windows: ver [[acceso-nas-polaris]]. TCP/445 por sí solo no basta; la **escritura directa por SMB sí está verificada** (2026-10-28: un MP4 nuevo de 3 303 002 bytes leído de vuelta en `tiktok\hamaca\edits\07_ellis_if01`). Aun así, una transferencia concreta solo cuenta como entregada tras comprobar su salida por la ruta elegida. El fallo del wrapper corto no invalida otras rutas verificadas ni repara la unidad del escritorio.
 
 El **2026-10-21**, tras Arturo completar el archivo, dos conexiones SSH nuevas
 e independientes mediante el wrapper terminaron con código `0`: se enumeró la
