@@ -37,6 +37,18 @@ related: [acceso-ftps-lemon-sushi, estudio-creadores-fuentes-datos, ttchop-webap
 - **Caso 29:** [Rasuradora eléctrica de doble cabezal · @elcapitanc1](https://lemonsushi.com/uploads/vps2/creators-research/29_rasuradora-elcapitanc1_mx/index.html). Referencia en español, seis GIFs, enlace verificado en el grupo el 2026-12-04. El MP4 fuente no se publicó.
 - **Casos 30 y 31:** [Rasuradora 2 en 1](https://lemonsushi.com/uploads/vps2/creators-research/30_rasuradora-2en1-elcapitanc1_mx/index.html) y [Kit 4 en 1](https://lemonsushi.com/uploads/vps2/creators-research/31_kit-4en1-elcapitanc1_mx/index.html), de @elcapitanc1. Referencias en español, 12 GIFs animados por caso y ambos enlaces verificados en el Central. Los MP4 fuente no se publicaron.
 
+### Formato de la página del caso (el que Arturo prefiere)
+
+- El formato aprobado es el del generador del toolkit: `/root/desmenuzados-video/_tools/build_shotlist_html.py` (idéntico al versionado en vps-projects, `ttchop-server/scripts/creators/shotlist/`). Ejemplo de referencia: [27_creatine-coffee_mx](https://lemonsushi.com/uploads/vps2/creators-research/27_creatine-coffee_mx/index.html); caso nuevo con el mismo formato: [36_rasuradora-2en1-cuerpo](https://lemonsushi.com/uploads/vps2/creators-research/36_rasuradora-2en1-cuerpo-elcapitanc1_mx/index.html).
+  ```
+  python3 /root/desmenuzados-video/_tools/build_shotlist_html.py <dir_shots> <salida.html> <caso> <shotlist.json> shots/
+  ```
+  - `dir_shots` necesita `intervals.json`, `fNN.jpg` (un frame por toma) y `sNN.gif`.
+  - `shotlist.json`: `{case, by_frame: {"<frame del original>": {enc, ang, act}}, groups: [{id, name, hint, frames}]}`. `by_frame` y `groups[].frames` van **por índice de frame del original**, nunca por el número ya fusionado (fusionar corre las descripciones de lugar).
+  - Salida: encabezado «Shots a grabar — <caso>», línea `N tomas · Xs · vertical 1080×1920`, botones **Agrupado / Por orden**, tarjetas con el número rojo, `duración · encuadre` y una línea de acción. Miniaturas incrustadas en base64; los GIF se sirven como `shots/sNN.gif` y no se incrustan.
+- **Enlace a la fuente:** este generador no lo trae y la regla del hosting lo exige, así que se añade después con `add_ref_link.py <index.html> <url>` (workspace del perfil `ttchop_robot`), que lo inserta en la línea `.sub` y es idempotente.
+- **No** aplicarle a este formato el requisito del visor `<dialog>` de «Ampliar el GIF al tocarlo»: ese requisito nace del formato anterior de vistas derivadas (casos 32–35). Para los desmenuzados nuevos Arturo pidió el formato del toolkit (2026-12-07).
+
 ### Ampliar el GIF al tocarlo
 
 - Cada GIF de una toma se puede tocar o seleccionar con el teclado para abrir **el mismo GIF animado, más grande, dentro de la página**. El visor se adapta a la pantalla, conserva la proporción y se cierra con un botón o con Escape. No sustituir el GIF por una imagen fija ni regenerarlo para añadir el visor.
