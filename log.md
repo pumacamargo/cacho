@@ -899,3 +899,6 @@ segundos de diferencia). **No eran del QA: eran de Arturo**, marcadas a propósi
 hecho esos dos carruseles. Se repusieron con su instante original (2026-12-07 01:56:28Z y 01:56:30Z).
 Lección: antes de desmarcar una tarea suya, **leer el log de Cacho** — la marca pudo haberla hecho
 otro agente a petición suya.
+- `ttchop_robot2` quedó conectado a Telegram como **@ttchop_analizerBot** (el gateway lo levantó en
+  caliente al escribir el token en su `.env`, sin reiniciar; log: `✓ telegram connected (profile:
+  ttchop_robot2)`). Allowlist restringida al user id de Arturo.

@@ -26,7 +26,7 @@ descartables): hablarlos por CLI (`hermes -p <nombre> chat` / alias) o bot-a-bot
 | **developer_ds** | `developer_ds` | Igual que Developer, pero por OpenRouter cuando el token de ChatGPT está limitado | deepseek-v4.1-flash (`openrouter`) | — |
 | **jr_developer** | `jr_developer` | Ejecutar tareas pequeñas y bien delimitadas de desarrollo | gpt-6-luna (`openai-codex`) | — |
 | **ttchop_robot** | `ttchop_robot` | Asistir el proyecto ttchop (pipeline, bot, webapps, servidores) | deepseek-v4.1-flash (`openrouter`) | conectado como @Puma_gym_bot |
-| **ttchop_robot2** | `ttchop_robot2` | **Segundo** asistente del proyecto ttchop, independiente (existe porque uno solo se ocupaba siempre) | deepseek-v4.1-flash (`openrouter`) | pendiente de su propio bot |
+| **ttchop_robot2** | `ttchop_robot2` | **Segundo** asistente del proyecto ttchop, independiente (existe porque uno solo se ocupaba siempre) | deepseek-v4.1-flash (`openrouter`) | conectado como @ttchop_analizerBot |
 
 ## Notas comunes
 
@@ -43,9 +43,11 @@ descartables): hablarlos por CLI (`hermes -p <nombre> chat` / alias) o bot-a-bot
 - **Independencia**: los dos robots de ttchop **no se coordinan entre sí** — cada uno
   atiende lo que Arturo le pide. El reparto del trabajo de código lo hacen los perfiles
   de desarrollo, que tienen su propia cola.
-- **Telegram**: cada uno tiene su propio bot token (nunca compartido). Hoy solo
-  `ttchop_robot` está en Telegram (@Puma_gym_bot); la allowlist se restringe al user id
-  de Arturo. `ttchop_robot2` espera su propio bot de BotFather.
+- **Telegram**: cada uno tiene su propio bot token (nunca compartido). `ttchop_robot` está
+  como @Puma_gym_bot y `ttchop_robot2` como @ttchop_analizerBot; en los dos la allowlist se
+  restringe al user id de Arturo. El gateway es un multiplexor: al escribir el token en el
+  `.env` del perfil lo conecta en caliente, sin reiniciar (log: `✓ telegram connected
+  (profile: <nombre>)`), y enmascara el token en sus logs.
 
 ## Relaciones
 
