@@ -966,3 +966,11 @@ otro agente a petición suya.
   [[tiktok-captcha-regla]]: por qué es grave, cómo se detecta, el procedimiento (parar en seco,
   avisar con cuenta/URL/contexto/captura, no resolverlo, esperar su indicación, no borrar cookies)
   y el fragmento de guarda para los scripts.
+
+#### Título publicado (JP) — `22_shavers` variación 2
+
+```
+毎朝のヒゲ剃り、肌がヒリヒリしてない？ 小型の電動シェーバーでやさしくケア
+#TikTokShopこれ買い #電動シェーバー #メンズシェーバー #ひげ剃り #肌ケア
+```
+- Sin precios ni descuentos (regla). Guardado también como `title_ja.txt` en el NAS `22_shavers/variation_ja_2`.
