@@ -1077,3 +1077,16 @@ libre tras la blacklist. Bajada con SnapTik desde el Chromium del Pi; **sin capt
 
 Nota de ops: el token de Firebase del VPS estaba caducado (HTTP 401) y se refrescó con
 `firebase login:list` / `npx firebase-tools`.
+
+### Corrección del mismo caso (2026-12-07, Totocha «Señales…»)
+
+- **Portada rehecha** a pedido de Arturo. La primera salió con el **texto pequeño y a media izquierda,
+  encima del torso** (el molde y el caso anterior llevan bloque **grande y centrado**). Se rehizo con un
+  prompt propio (`gen_slide_cover_7713.py`): bloque grande centrado al ~75 % del ancho, encuadre
+  **medio** (no cuerpo entero), última frase en rosa itálica y «render the text EXACTLY ONCE».
+  **Tres intentos (36 créditos):** el 1.º salió pequeño y descentrado; el 2.º **inventó una línea**
+  («CENALES DU»); el 3.º quedó bien. Nuevo PNG entregado (Telegram **1002**) y media de la publicación
+  `lXcT5xU1KdxxsgtgHW2v` reescrita (módulos 12 y 14 + `coverUrl`).
+- **Lección:** el prompt genérico de `gen_slide_ttchop3.py` deja que la IA decida el tamaño del bloque; si
+  la portada tiene que llevar el texto GRANDE, hay que decirlo explícitamente y pedir **una sola** pasada
+  del texto (la IA tiende a ecoar una línea).
