@@ -1040,3 +1040,13 @@ japonés, un solo fondo repetido, candid B/N, sin firma, etiqueta + número.
 
 Pitfalls del día, ya en la skill: la entrega por Telegram debe usar el **bot del perfil activo** (si no,
 cae en otro chat) y el numerado del tategaki va arriba a la derecha (discreto, mismo color del texto).
+
+### Correcciones del mismo caso (2026-12-07)
+
+- **Fondo:** Arturo rechazó el candid «señor de perfil escribiendo junto a la ventana» por parecerse al
+  de la mañana; se generaron 2 conceptos y eligió **B_calle_anochecer** (callejón al anochecer, de
+  espaldas). Regla documentada ([[desmenuzado-carrusel]], skill y `concept` del canal).
+- **Numerado:** entregué el set y Arturo: *«te faltó numerarlos»* — el «N / 11» iba en blanco fino sobre el
+  cielo claro y **no se veía**. Se corrigió `_tools/build_tategaki.py`: el número lleva ahora **placa
+  oscura redondeada (alpha 120) + serif bold 40 px**. Reentregado (Telegram **953–963**) y la media del
+  módulo 14 reescrita en `FLsPXM3gyuyRpwcSi1ng`.
