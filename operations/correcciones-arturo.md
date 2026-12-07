@@ -1,7 +1,7 @@
 ---
 title: Correcciones y preferencias de Arturo (leer antes de trabajar)
 created: 2026-12-02
-updated: 2026-12-06
+updated: 2026-12-07
 type: reference
 tags: [preferencias, correcciones, para-agentes]
 status: active
@@ -103,3 +103,11 @@ es solo el emparejamiento (qué archivo es cada toma).
     cualquier captcha (TikTok y demás): **el agente no lo resuelve y no reintenta** — se detiene, se lo dice con
     la captura, y espera a que Arturo lo pase (por VNC en el Pi). Seguir navegando con el captcha puesto es lo
     que puede terminar en bloqueo. Síntoma y flujo completos: [[desmenuzado-carrusel]] §Elegir la referencia.
+
+## Diseño del carrusel (2026-12-07)
+
+19. **Las láminas no se firman.** Corrección literal: *«los firmaste Hamaca Azul y nadie pidió firmarlos»*.
+    Ni la marca del molde ni una propia: al pie quedan solo la etiqueta de categoría y el número de orden.
+    El error vino de copiar el pie «Hamaca Azul» de las entregas viejas del C03/C05, no de una instrucción.
+    Quedó escrito también en las condiciones del canal (`concept` de Hamaca Azul en ttchop3) y en
+    [[desmenuzado-carrusel]].

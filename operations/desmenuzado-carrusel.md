@@ -144,6 +144,9 @@ imagen de esa cuenta. Se leen **antes** de escribir o de gastar un crédito:
     escenario real y con luz natural, y con la **parte baja del encuadre en sombra** para que el texto
     blanco se lea encima. Los retratos formales de frente se ven acartonados y se repiten entre sí
     (dos retratos posados del mismo perfil se leen como «el mismo viejito»).
+  - **No se firma** (2026-12-07): las láminas **no llevan firma ni marca** — ni la del molde ni una
+    propia. Arturo: *«los firmaste Hamaca Azul y nadie pidió firmarlos»*. Al pie quedan solo la
+    etiqueta de categoría y el número de orden.
 - **`imageTextMode`** — **quién pone el texto del slide**: `'complete'` (la IA crea el slide entero,
   con el texto) o `'background-only'` (la IA crea **solo el fondo** y el texto se compone aparte, en
   el post). **`null` o ausente = «sin definir»: se pregunta, no se decide.**
@@ -273,7 +276,7 @@ sobre fondo crema. Es el formato de los casos 02 y 03 (ver `desmenuzado.md` de c
 | Cuerpo | ≈**66–72 px** (ancho de columna ≈63–79 px) |
 | Intercolumnas | paso ≈78 px |
 | Etiqueta / atribución | vertical, ≈**35 px**, al pie **a la izquierda**, en dos columnas |
-| Marca | wordmark del dueño abajo al centro (**su marca: no se reutiliza**) |
+| Marca | **ninguna**: no se firma (regla 2026-12-07). Ni la del molde ni una propia |
 | Número de orden | **«N / 10» arriba a la derecha** (lo pide Arturo; el molde no lo trae) |
 | Extras | sin flechas ni contador (el molde no numera) |
 
