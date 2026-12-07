@@ -99,6 +99,7 @@
 - [[traduccion-video-pumasvoice-sincronizada]] — traducir ES→JA con TTS PumaVoice, alinear inicio/fin de voz mediante atempo/adelay, conservar imagen y medir créditos reales; no lip-sync
 - [[voz-personaje-kie]] — voz **Charon** con Gemini TTS en kie.ai: receta exacta (`createTask` + sondeo + descarga), el `style` aprobado, jerarquía de voces (Charon → Announcer/Jessica/PumaVoice01) y reglas de gasto
 - [[entrega-de-videos-telegram]] — por qué a veces «no llega el video»: el tag `MEDIA:` puede no llegar al texto despachado; entrega verificable por `sendVideo` de la Bot API (`scripts/tg_send_video.py`), logs del gateway **por perfil** y formato ligero para el chat
+- [[tiktok-captcha-regla]] — captcha de TikTok: es señal de peligro, detener todo y avisar a Arturo ya
 
 ## Repositorio
 - [[cacho]] — wiki versionada: aplicar documentación y código pedidos directamente en main; preservar autorización separada para producción/infra

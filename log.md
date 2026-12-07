@@ -961,3 +961,8 @@ otro agente a petición suya.
 - **Línea 9 nueva:** `商品ページによると、1日1分なら最長約75日。リンクからチェックしてね。` (sin descuento). **Voz a 1.5×** (pidió Arturo «aceléralo más para que coincida»).
 - **Pitfall del script de render:** el `apad` estaba fijado a `23.68 s`; ahora se calcula del total de cuadros → **el video y el audio coinciden** (746… → 18.20 s).
 - **Entrega corregida 3:** máster `shavers22_productA_ja_var2.mp4` · 546 cuadros · **18.20 s** · 23 408 971 B · SHA-256 `eb9e1ac5…` · Telegram **message_id 792**. NAS `variation_ja_2` re-subido. **Sin publicar.**
+- **Regla nueva (Arturo): el captcha de TikTok es peligroso** — nos pueden bloquear o banear.
+  Hay que **detectarlo, detener TODO y avisarle lo antes posible**. Documentado en
+  [[tiktok-captcha-regla]]: por qué es grave, cómo se detecta, el procedimiento (parar en seco,
+  avisar con cuenta/URL/contexto/captura, no resolverlo, esperar su indicación, no borrar cookies)
+  y el fragmento de guarda para los scripts.
