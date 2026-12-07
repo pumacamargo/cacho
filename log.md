@@ -949,3 +949,8 @@ otro agente a petición suya.
 - Arturo: «la voz está rara en algunas partes». La corrida original tenía **duraciones idénticas** en pares de líneas distintas (`line_02`/`08` y `05`/`07`) — señal de mala generación. Se **regeneró la voz** (misma PumaVoice01, `tts_lines.mjs`) y las 9 líneas salieron distintas.
 - **Re-montado** con la voz nueva: los cuadros por shot cambian (716 total · 23.87 s); el corte del shot 9 (4.0 s) y el shot 10 de cierre se conservan. Rótulos y portada re-quemados con los tiempos nuevos.
 - **Entrega corregida 2:** máster `shavers22_productA_ja_var2.mp4` · 29 649 122 B · SHA-256 `6a71a4df…` · Telegram **message_id 757**. NAS `variation_ja_2` re-subido (+`audio_lines/`). **Sin publicar.**
+- **Pi 5 / Chromium**: tras el reinicio dejó de cargar páginas (bug del build `+rpt` en trixie).
+  Se descartó todo lo razonable (DNS, DoH, proxy, firewall/Tailscale, extensiones, sandbox, GPU,
+  flags, políticas, reinstalar 153→156) y reiniciar no lo arregla. Detalle en
+  [[hardware-raspberry-pi5]]. Consecuencia: TikTok no se lee desde el Pi; la lectura pública del
+  perfil sí funciona desde el VPS, la lista de posts necesita login (app del celular).
