@@ -70,7 +70,8 @@ es el método reutilizable, no el registro de un caso suelto.
   Visual identity.
 - **Los dos pasos son obligatorios:** consultarla **antes de proponer** y **agregar la entrada en cuanto el
   post se hace o se publica** (`ya lo hicimos`). Si solo se hace el primero, el post se vuelve a proponer por
-  descuido. Resumen y mecanismo: [[blacklist-posts]].
+  descuido. **Cerrar un carrusel incluye esa marca:** no se dice «listo» sin haberla escrito y leído de vuelta,
+  y se reporta el conteo antes → después ([[blacklist-posts]] §Checklist de cierre). Resumen y mecanismo: [[blacklist-posts]].
 - **Si la cuadrícula sale vacía, es el captcha de TikTok, no el perfil.** Con navegaciones repetidas el Chromium
   del Pi recibe un **captcha de slider** («Drag the slider to fit the puzzle»): la página carga la **cabecera**
   (nombre, bio, seguidores, likes) pero **sin posts** — solo recuadros grises. El agente **no** resuelve

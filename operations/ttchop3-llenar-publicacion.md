@@ -201,3 +201,10 @@ PATCH https://storage.googleapis.com/storage/v1/b/{bucket}/o/{ruta-encodeada}
 
 Verificado el 2026-12-06: 11 objetos subidos así se corrigieron y las 11 URLs pasaron a responder
 `206` con `image/png` / `image/jpeg`.
+
+## Al terminar: marca la referencia en la blacklist (paso 2)
+
+Registrar la publicación en la app **no cierra el trabajo**. Antes de decir «listo», agrega el post de
+referencia a la blacklist de esa cuenta de referencia con `reason: "ya lo hicimos"`, **léelo de vuelta** y
+dilo en el cierre con el conteo antes → después ([[blacklist-posts]] §Checklist de cierre). Si no, la
+siguiente corrida lo vuelve a proponer y se repite el trabajo.
