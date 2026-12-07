@@ -981,3 +981,30 @@ otro agente a petición suya.
 - **Pendientes (2026-12-07, dicho por Arturo: «déjalo pendiente»):** (1) el captcha de **Totocha
   (@menteclara64)** sin resolver — no se toca TikTok hasta que él lo resuelva; (2) **subir a ttchop3
   los 15 posts de Hamaca Azul** (ya leídos, y eso no toca TikTok). Anotados en [[tiktok-captcha-regla]].
+
+## [2026-12-07] create | Carrusel de Totocha — «4 actitudes que hacen que un hombre te extrañe»
+
+Segundo carrusel del día para **Totocha** ([[nicho-totocha]]): recreación al 95 % del post de
+`@atraccionfemenina` `7714438649877679366` (**2 337 ❤ · 98 244 vistas · 33 💬**) — el que Arturo había
+apartado como «contenido futuro» el 2026-12-06.
+
+- **Referencia leída y slides bajadas desde el Chromium del Pi** por CDP + SnapTik (método nuevo,
+  documentado en [[navegador-pi-cdp]]): 6 láminas 1122×1402, **sin captcha** (la cuadrícula del VPS sí
+  falla, por eso el Pi).
+- **Caso:** `desmenuzados-carrusel/totocha-7714438649877679366/` (`desmenuzado.md`, `guion_es_v1.md`, `slides/`, `ia_v1/`, `final_es_numerado/`).
+- **Producción:** 6 láminas con `nano-banana-2` en modo `complete` (la IA genera la lámina **con el
+  texto**), **12 créditos cada una = 72 créditos**; fondo propio (misma persona, escenas nuevas) y
+  **CTA propio** (seguir + like) en lugar del CTA de la cuenta ajena. Numeradas «N / 6» con
+  `_tools/numerar.py`, al que se le añadió el parámetro de altura `fy`: por defecto 0.89, aquí **0.945**
+  porque a 0.89 la insignia **se encimaba con el texto** en la lámina 3.
+- **Entrega:** 6 PNG por Telegram **8128–8133** (como documento, sin recomprimir). **Sin publicar.**
+- **Registro en ttchop3:** publicación **AJILYPClPA9HWSR2w93p** («4 actitudes que hacen que un hombre te
+  extrañe», `status: idea`, `published: false`), módulos 1,2,3,4,8,12,13,14,15. Título y descripción
+  larga (es-MX) en el módulo 15.
+- **Blacklist:** referencia marcada «ya lo hicimos» → `@atraccionfemenina` pasa de **2 → 3** entradas
+  (comprobado por lectura de vuelta, `url`/`platform` intactos).
+- **Nota:** el pendiente del **captcha de Totocha (@menteclara64)** sigue abierto; esta corrida leyó la
+  cuenta de **referencia**, no la cuenta propia, y **no apareció captcha**.
+
+Runbook nuevo: [[navegador-pi-cdp]] — leer TikTok y bajar carruseles desde el Chromium del Pi por CDP
+(driver Node sin dependencias con `--experimental-websocket`, orden Popular, SnapTik y sus pitfalls).

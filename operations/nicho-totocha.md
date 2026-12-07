@@ -133,9 +133,10 @@ El guion de Adler quedó en pausa sin montar y el borrador C25 fue descartado; n
 | `7712690550285028629` | Rutina para activar tu energía femenina | **Hecho** («Rutina de energía femenina») y **en el blacklist** de la app como «ya lo hicimos» |
 | `7713027309367823617` | Energía femenina oscura (4 slides) | **Hecho** («Energía femenina oscura»); **falta** marcarlo «ya lo hicimos» en la app |
 | `7712867998146596117` | «La mujer que no persigue ni suplica» (4.1K) | Descartado por ahora; **no** está en el blacklist de la app |
-| `7714438649877679366` | «4 actitudes para hacer que un hombre te extrañe» (2.2K) | Apartado como idea futura; ni hecho ni en blacklist |
+| `7714438649877679366` | «4 actitudes para hacer que un hombre te extrañe» (2.2K) | **Hecho el 2026-12-07** (ver la fila con las vistas reales, 2 337) |
 | `7712956738693057813` | Dark feminine energy (1.7K) | **Hecho**: carrusel de 3 láminas, guion aprobado (`guion_es_v2_fiel.md`) y entregado en Telegram 7465–7467 (`desmenuzados-carrusel/totocha-7712956738693057813/`); **no** está registrado en ttchop3 ni marcado en el blacklist de la app |
 | `7716027411292327188` | «Cómo actuar cuando un hombre te ignora» (582) | **Hecho y registrado el 2026-12-06**: publicación `25p7fqeCMwX7pLnMhKP8` en ttchop3 (módulos 1, 2, 3, 4, 8, 12, 13, 14, 15) y referencia marcada «ya lo hicimos» en el blacklist. Carpeta: `desmenuzados-carrusel/totocha-7716027411292327188/` |
+| `7714438649877679366` | «4 actitudes para hacer que un hombre te extrañe» (2 337) | **Hecho y registrado el 2026-12-07**: publicación `AJILYPClPA9HWSR2w93p` en ttchop3 (módulos 1, 2, 3, 4, 8, 12, 13, 14, 15), 6 láminas «N / 6», entregadas en Telegram 8128–8133, y referencia marcada «ya lo hicimos». Carpeta: `desmenuzados-carrusel/totocha-7714438649877679366/` |
 
 La blacklist vive **en la app** (ver [[blacklist-posts]]); esta tabla es el estado de **esta** cuenta, que es
 lo que hay que consultar antes de proponer la siguiente referencia.
