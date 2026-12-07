@@ -890,3 +890,12 @@ skills de ttchop. Se le escribió su propio `SOUL.md` y su memoria, y se le acla
 pidió textual: los dos robots trabajan **independientes**, sin repartirse nada entre ellos — el
 reparto lo hacen los perfiles de desarrollo. Queda pendiente su propio bot de Telegram (BotFather).
 Se corrigió de paso el roster de `entities/hermes-agentes.md`, que traía modelos viejos.
+
+### Corrección — dos tareas desmarcadas por error (mismo día)
+
+Al asignar los momentos (`slot`) de las 12 tareas, este agente **desmarcó** «Totocha · Carrusel de la
+mañana» y «Hamaca Azul · Carrusel de la mañana» creyendo que eran ticks del QA (se veían con 2
+segundos de diferencia). **No eran del QA: eran de Arturo**, marcadas a propósito porque ya había
+hecho esos dos carruseles. Se repusieron con su instante original (2026-12-07 01:56:28Z y 01:56:30Z).
+Lección: antes de desmarcar una tarea suya, **leer el log de Cacho** — la marca pudo haberla hecho
+otro agente a petición suya.
