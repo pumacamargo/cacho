@@ -84,8 +84,11 @@ reta a los perfiles leídos sin sesión ✗.
 
 ## Pendientes al 2026-12-07 (Arturo: «déjalo pendiente, lo resuelvo más tarde»)
 
-1. **Captcha sin resolver en Totocha** ✗ (`@menteclara64`, el perfil de Mente Clara). No se toca
-   nada de TikTok hasta que Arturo lo resuelva. Causa probable: la sesión del Pi está **sin login** ✗.
+1. ~~**Captcha sin resolver en Totocha**~~ ✓ **RESUELTO** (Arturo, 2026-12-07: *«si el captcha ya está
+   corregido»*). Ya se puede volver a tocar TikTok. Verificado además en la misma fecha: una lectura del
+   perfil de referencia `@atraccionfemenina` desde el Chromium del Pi (37 posts, orden Popular) y un
+   SnapTik de su carrusel **no dispararon captcha** ✓. Causa probable del anterior: la sesión del Pi
+   estaba **sin login** ✗.
 2. **Subir a ttchop3 los 15 posts de Hamaca Azul** ✗ (ya leídos ✓: ids, títulos y likes; el más
    nuevo es `7716370544265809172`, 19 likes). **No toca TikTok** ✓ — son escrituras a Firestore ✓ —
    así que se puede hacer en cuanto él diga ✓. Totocha espera al captcha ✗.

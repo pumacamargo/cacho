@@ -40,6 +40,11 @@ ssh root@100.117.79.114 'node --experimental-websocket -e "console.log(typeof We
 Con eso, un script Node pequeño habla CDP **por sí solo** (WebSocket + `fetch`), sin dependencias. Ese es el
 camino probado.
 
+> **Nota (2026-12-07):** [[tiktok-captcha-regla]] menciona unos lectores del Pi
+> (`/root/leer_perfil_h3.py`, `/root/leer_post_nuevo.py`); **no se encontraron ahí** al revisar el Pi ese
+> día (el `ls` no los ve). El camino que sí corrió de punta a punta es el driver de abajo. Si aparecen,
+> úsense y actualícese esta nota.
+
 ### Driver mínimo (abrir pestaña, navegar, evaluar JS, cerrar la pestaña)
 
 `cdp_read.mjs` — conecta al endpoint del navegador, `Target.createTarget` (pestaña nueva), `Target.attachToTarget`
