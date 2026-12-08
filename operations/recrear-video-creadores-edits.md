@@ -136,6 +136,10 @@ visibles siguen ese idioma, salvo que pida una combinación distinta.
 
 - **Referencia en español:** se puede conservar/clonar su estructura, beats y orden, pero el
   guion de salida se traduce/adapta al japonés; no se conserva el español salvo petición expresa.
+  **El guion se deja CASI LITERAL** (regla de Arturo, 2026-12-08): se conserva la redacción casi
+  palabra por palabra; lo **único** que cambia es lo mínimo para que tenga sentido con el producto
+  propio (por ejemplo, una característica que el producto no tiene se sustituye por la que sí
+  respalda su ficha). No es una reescritura ni una variación: es el mismo guion, traducido.
 - **Referencia en japonés:** se varía la redacción para que el resultado sea propio, conservando
   la estructura y ajustando el orden cuando haga falta.
 
