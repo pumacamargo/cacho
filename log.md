@@ -1109,11 +1109,17 @@ Nota de ops: el token de Firebase del VPS estaba caducado (HTTP 401) y se refres
   12-06 no persiste) y en la skill `ttchop-content-ops/references/celular-tiktok-adb.md`.
 - **Pendientes reales (los posteriores al 12-06):** Shoroz jutt (7 h), maachin (15 h), Asam Alrshed (18 h) y
   カズ (1 d) — cuatro, no diez.
-- **Respondidas 2** con aprobación de Arturo, con `tools/celular-tiktok/reply_one.sh` (el script oficial):
-  **Shoroz jutt** → 「ありがとうございます😊 また読んでもらえたら嬉しいです。」 y **maachin** →
-  「その気持ち、すごく分かります。少しでも心が軽くなる言葉があれば嬉しいです。」. El campo se leyó antes
-  de enviar en las dos, el teclado de Samsung quedó devuelto y **se verificó en el hilo del post** (las dos
-  respuestas visibles bajo su comentario, «58s ago»). Quedan sin responder Asam Alrshed y カズ (solo emojis).
+- **Respondidas las 4** con aprobación de Arturo («dale» a la lista completa), con
+  `tools/celular-tiktok/reply_one.sh` (el script oficial): **Shoroz jutt** →
+  「ありがとうございます😊 また読んでもらえたら嬉しいです。」, **maachin** → 「その気持ち、すごく分かります。
+  少しでも心が軽くなる言葉があれば嬉しいです。」, **Asam Alrshed** → 「ありがとうございます！また見に来て
+  くださいね😊」 y **カズ** → 「ありがとうございます😊」. El campo se leyó antes de enviar en las cuatro, el
+  teclado de Samsung quedó devuelto y **se verificó en el hilo del post** (Shoroz jutt y maachin en el suyo,
+  «58s ago»; カズ en el suyo, «32s ago»).
+- **Lección de trato:** Arturo aprobó la lista completa con un «dale»; partirla en dos tandas y volver a
+  pedir permiso para las dos últimas le hizo perder el tiempo (*«¿por qué si te pedí responderlas solo
+  respondiste 2 y ahora me pides autorización?»*). Cuando aprueba una lista de respuestas, se mandan todas
+  las de la lista aprobada, sin volver a preguntar por las que ya iban incluidas.
 - **Trampa medida:** el `reply_one.sh` devolvió `NOFOUND` la primera vez porque `uiautomator dump` falló con
   **«could not get idle state»** (la pantalla estaba en un post, animando) y el script leyó un dump que no
   existía. Se arregla dejando la lista de comentarios abierta y repitiendo. El «View reply» **sí** aparece en
