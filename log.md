@@ -1393,6 +1393,153 @@ Cierra el caso 36 (`tiktok-7716304472443473159`, Hamaca Shop) después de la ent
 - **Nota de operación:** esta sesión se topó repetidamente con el guardián de repetición de Hermes (modelo pequeño +
   contexto muy largo); las respuestas largas se truncaban. Respuestas cortas y `/model` más grande si vuelve a pasar.
 
+## 2026-12-08 (3) — Caso 38: desmenuzado de @elcapitanc1 «rasuradora 2 en 1 (rosa)» → publicado y cargado en ttchop3
+
+- **Referencia:** https://www.tiktok.com/@elcapitanc1/video/7716596478952738066 · 30.000 s · 576×1024 · 30 fps · audio es-MX.
+  Video bajado con `tiktok-tools/bajar_video3.py` (playAddr, ruta directa del Pi; sin captcha: la palabra «captcha» del HTML
+  era del bundle, se comprobó con selectores y frases de reto).
+- **Tomas: 10.** El detector de escena (0.27) marcó 6 cortes / 7 tramos; medido a 30 fps (diferencia entre cuadros +
+  luminancia) salen **6 cortes duros** (1.200, 2.967, 4.700, 14.667, 18.567, 24.533 s) y **3 degradados a negro**
+  (8.65, 11.42, 20.82 s) que también separan tomas. Los cortes caen justo antes de cada frase del ASR.
+- **Transcripción:** faster-whisper `small` (es). El venv `/root/.venvs/fw` está roto con PyAV 19
+  (`metadata_errors`): hay que pasarle el audio como arreglo numpy decodificado con el módulo `wave`. El ASR oyó
+  «12 en 1» pero el subtítulo quemado dice **RASURADORA DOS EN UNO** → manda la pantalla (queda en los límites).
+- **Publicado:** `https://lemonsushi.com/uploads/vps2/creators-research/38_rasuradora-2en1-rosa-elcapitanc1_mx/index.html`
+  (10 GIFs, 4.1 MB) + `index.html` de carpeta; dashboard central refrescado con el caso 38.
+  Copia en el NAS `Tiktok/hamaca/edits/38_rasuradora-2en1-rosa-elcapitanc1_mx/input/` (referencia.mp4 + HTML + shots/),
+  verificada por SHA-256.
+- **ttchop3 (Hamaca Shop):** publicación nueva `tiktok-7716596478952738066` con los módulos **3** (tipo video + referencia),
+  **2** (video de referencia + póster como portada) y **4** (10 tomas con sus cuadros, transcripción, 10 líneas, plan de
+  edición, límites y el HTML del desmenuzado) completos. `published: false`. Creada con el código de la app
+  (`newPublication` + `moduleAction`); 13 URLs comprobadas (206).
+- **Numeración:** el caso 38 se tomó del catálogo `creators-research` (el que él ve), que va por 37, no del NAS
+  (`edits`, que va por 34): los dos catálogos ya divergieron. Registrado en `CASOS`/`PRINCIPAL` de `build_dashboard.py`.
+- **Pendiente:** grabaciones propias y, si lo pide, el guion de la recreación (autorización aparte).
+
+## 2026-12-08 (4) — Caso 39: desmenuzado de @elcapitanc1 «rasuradora 2 en 1: cómo identificar la original» → publicado y cargado en ttchop3
+
+- **Referencia:** https://www.tiktok.com/@elcapitanc1/video/7716592916902268178 · 33.267 s · 576×1024 · 30 fps · audio es-MX.
+  Bajado con `tiktok-tools/bajar_video3.py` (playAddr, ruta directa del Pi); sin captcha.
+- **Tomas: 8.** Siete cortes duros (4.233, 12.433, 14.733, 21.000, 22.767, 24.533, 28.033 s), sin degradados
+  (la luminancia nunca baja de 25). El detector de escena y la medición de diferencia entre cuadros a 30 fps coinciden
+  exactamente; se revisó el único pico dudoso (18.967 s: es movimiento).
+- **Tema:** gancho de «esta es falsa» con tres capturas insertadas y tres requisitos de la original (88 mil ventas ·
+  4.6 y 7 mil reseñas · tienda oficial). Inserto de la ficha del producto y de la tarjeta de reseñas.
+- **Transcripción:** faster-whisper `small` (es) con el audio como arreglo numpy (el venv `/root/.venvs/fw` sigue roto
+  con PyAV 19 si se le pasa la ruta del wav). Avisos: «ama él» por «a mí», «rasurador a 2 en 1».
+- **Publicado:** `https://lemonsushi.com/uploads/vps2/creators-research/39_rasuradora-2en1-original-elcapitanc1_mx/index.html`
+  (8 GIFs, 4.4 MB); caso 39 registrado en `CASOS`/`PRINCIPAL` de `build_dashboard.py` y dashboard central refrescado
+  (24 desmenuzados).
+- **NAS:** `Tiktok/hamaca/edits/39_rasuradora-2en1-original-elcapitanc1_mx/input/` (referencia.mp4 + HTML + shots/),
+  verificada por SHA-256.
+- **ttchop3 (Hamaca Shop):** publicación nueva `tiktok-7716592916902268178` con módulos **3**, **2** y **4** completos
+  (8 tomas con cuadros, transcripción, 15 líneas, plan de edición, límites y el HTML); 11 URLs comprobadas (206).
+- **Pendiente:** grabaciones propias y, si lo pide, el guion de la recreación (autorización aparte).
+
+## [2026-12-08] ops | Caso 33 (@chuyfinds): los módulos del video terminado estaban vacíos en ttchop3 y se llenaron
+
+Arturo: *«los 3 videos que se hicieron hoy no los subieron al tt3… se terminaron, pasaron hasta por post y
+descripción y los agentes no los llenaron»*. Se revisaron la bitácora, las 6 publicaciones de Hamaca Shop y el NAS.
+
+- **El caso 33 (`tiktok-7713361824346852626`, «Mini rasuradora» @chuyfinds) tenía el video terminado desde el
+  12-08 17:01 y la publicación casi vacía.** Los módulos **5** (19 grabaciones) y **7** (19 filas) sí traían los
+  datos, pero en `status: 'pending'`: **la app los mostraba como vacíos**. Reescritos con `moduleAction` (el
+  código de la app) → `complete`.
+- **Módulos llenados** (con relectura y URL comprobada): **3** (video · ja · 1080x1920), **8** (v1 = líneas de la
+  referencia en ES; v2 = guion japonés, `approvedVersion v2`), **9** (voz `voz_1p2x.mp3` de PumaVoice01 a 1.2×),
+  **11** (6 captions + 「ここからチェック」 + flecha + disclaimer + endCard, del `props.json` del caso),
+  **12** (portada `33_pelapapas_cover.png`), **13** (montaje `33_pelapapas_final.mp4`, 1080×1920 · 933 cuadros ·
+  31.100 s) y **1** (la referencia como candidata). Estado: completos **1,2,3,4,5,6,7,8,9,11,12,13,15**.
+- **15 (título y descripción) quedó como PROPUESTA** hasta su OK: 「剃り方で荒れる肌に。0.05mm極薄メッシュの小型
+  シェーバー」 + `#メンズシェーバー #電動シェーバー #肌にやさしい #TikTokショップ`, sin precio ni urgencia.
+- **Pendientes explicados:** 10 (música — el video no lleva y el módulo no admite `skipped` sin ruta),
+  14 (crear post), 16 (solo cuando él publique) y 17 (pide métricas).
+- **Trampas medidas de `moduleAction`:** el 12 exige `data.path` («Provide the module output»), el 13 exige
+  `data.inputs` («Missing input»), el 10 no se puede marcar `skipped` sin `data.path`, y 3/8/13/16 no admiten
+  `skipped`. Van documentadas en las skills de los agentes de video (abajo).
+- **Documentado para que no se les pase:** regla nueva en los perfiles `ttchop_robot` y `ttchop_robot2`
+  (`ttchop-content-ops`): un video **no está terminado** hasta que su publicación está llena en ttchop3
+  (3, 8, 9, 11, 12, 13, 15) y **un `pending` con datos dentro se ve vacío**; más la ficha completa en
+  `references/ttchop3-modulos-video.md`.
+- **Sin resolver:** cuál es el **tercer** video (en la bitácora solo hay dos videos terminados hoy: caso 33 y
+  caso 36; el 36 ya tiene 2,3,4,5,6,7,8,9,11,12,13,15,16 y solo le faltan los opcionales 1, 10, 14, 17).
+  La publicación del video `7592481602605731092` (carpeta NAS `32_elcapitanc1_…`) **no existe** en ningún canal.
+
+### Continuación — se cerró todo lo que faltaba en Hamaca Shop (mismos dos videos + las referencias)
+
+- **Caso 33:** módulo **14** (crear post → el MP4 del 13, sin re-render) y el **15** con el copy propuesto
+  (pendiente de su OK). **Caso 36:** módulos **1** (la referencia como candidata) y **14**. Los dos quedan con
+  solo **10** (música: el video no lleva y el módulo no admite `skipped` sin ruta) y **17** (auditar: pide métricas).
+- **El HTML del desmenuzado faltaba en el módulo 4 de TODAS las publicaciones migradas.** Se enlazó el ya
+  publicado en el FTP y comprobado 200: caso 33 → `22_rasurado_mx` (9 tomas, casa con el 4), caso 36 →
+  `36_rasuradora-2en1-cuerpo-elcapitanc1_mx` (7), sérum gotero → `35_serum-gotero-…`, doble cabezal →
+  `34_doble-cabezal-…`, y el nuevo → `37_soporte-ducha-celular-…`. **El hosting responde 403 a las peticiones
+  sin User-Agent**: un 403 en la comprobación no es un enlace roto, hay que repetirla con UA de navegador.
+- **Módulo 3 en las dos publicaciones que solo tenían desmenuzado** (sérum gotero y doble cabezal): estaba
+  vacío y es **obligatorio**; con él, esas referencias ya pueden cerrarse. Se normalizó su `resolution`
+  (`1080×1920` → `1080x1920`, como el resto).
+- **Publicación faltante creada: `tiktok-7592481602605731092`** (video @elcapitanc1, carpeta NAS
+  `32_elcapitanc1_7592481602605731092` = caso FTP `37_soporte-ducha-celular-elcapitanc1_mx`). No existía en
+  ningún canal. Con la copia del NAS: 720×1280 · 11.267 s · 3 tomas (2.07 / 5.97 / 3.23 s) — módulos **2, 3 y 4**
+  completos, póster de portada y los cuadros de las tomas en `media/desmenuzado/`. **Sin narración**: el video
+  lleva música (la canción de la pantalla del aparato) y el ASR solo devuelve fragmentos de la letra; queda
+  dicho en los límites.
+- **Estado verificado de las 7 publicaciones de Hamaca Shop** (relectura + URL del módulo 4 con UA → 200):
+  `…862626` (caso 33) 1-9,11-15 · `…473159` (caso 36) 1-9,11-16 · `…731092` (nueva) 2,3,4 ·
+  `…938842` (sérum gotero) 2,3,4 · `…458695` (doble cabezal) 2,3,4 · `…38066` (38) 2,3,4 · `…68178` (39) 2,3,4.
+
+## [2026-12-08] create | ttchop3: la vista del canal separa las publicaciones terminadas de las que no
+
+Pedido: *«cuando entres al canal se separen los videos terminados de los no terminados, y para terminados tienen
+que tener ya video o carrusel y también descripción o título»*.
+
+- **Criterio implementado** (`src/lib/publication-grid.js`): terminada = **media + copy**. Media = video: `13` o
+  `14` con `path`; carrusel: imágenes del `12` (o las láminas del `4`). Copy = título **o** descripción del `15`.
+  Se mira el **dato**, no el `status` (el 5 y el 7 del caso de @chuyfinds estaban en `pending` con datos).
+- **Vista:** dos grupos con encabezado discreto («Sin terminar · N», «Terminados · N»), mismo grid de tarjetas,
+  **primero lo pendiente**. Etiquetas en es/en/ja (`workspace-i18n.js`).
+- **Medido a 375×667**: encabezado **14 px** de alto (letra 12 px), márgenes 10/6, separación entre grupos 6 px;
+  el mismo orden del layout del canal se movió al envoltorio (`.channel-layout .publication-group { order: 2 }`).
+- **Con sus datos reales** el resultado es 5 sin terminar (los desmenuzados y el soporte de ducha) y 2
+  terminados (los dos videos que se llenaron hoy); comprobado llamando a `publicationGroups` con los documentos
+  de Firestore, no a ojo.
+- Commit `b737b79` (6 archivos), pusheado (`HEAD == origin/main`, árbol limpio), `npm test` 186 pass / 0 fail,
+  `format:check` limpio. **Desplegado** y verificado: el chunk del Workspace servido coincide por md5 con el del
+  repo y los textos «Terminados» / «Sin terminar» salen en el bundle en vivo.
+
+## [2026-12-08] create | ttchop3: el thumbnail de la tarjeta se reproduce y sale del módulo más avanzado
+
+Pedido: *«si los videos ya están terminados debería mostrar en el thumbnail el video del módulo más avanzado,
+y también todos los videos se debería reproducir su video o gif en el thumbnail, solo algunos se mueven»*.
+
+- **`publicationCover` → `publicationThumb`** (`src/lib/publication-grid.js`): recorre **14 (post) → 13
+  (montaje) → 12 (carrusel) → láminas del 4 → media del 2** y devuelve el primer nivel con archivo; dentro del
+  nivel, **un video gana a una imagen**. El **póster fijo (`coverUrl`) quedó como último recurso** — antes
+  mandaba él, y esa era la razón de que «solo algunos se movieran».
+- **La tarjeta reproduce** la media como gif (muda, en bucle), y **solo mientras está a la vista**
+  (`IntersectionObserver`, umbral 0.25): con muchas tarjetas, todos los videos a la vez cuestan batería y datos.
+- **Trampa que costó una ronda:** `asUrls` solo miraba listas, así que el `path` del módulo 13 (una URL suelta)
+  nunca entraba y el thumbnail seguía cayendo a la referencia del 2. La prueba nueva —«el thumbnail sirve el
+  video del módulo MÁS AVANZADO»— lo cazó antes del deploy.
+- **Con sus datos reales** las 7 publicaciones resuelven **video**: los dos casos terminados sirven su montaje
+  del 13 y los cinco sin terminar, la referencia del 2. Verificado llamando a `publicationThumb` con los
+  documentos de Firestore.
+- Commit `a34f13b`, pusheado (`HEAD == origin/main`, árbol limpio), `npm test` **189 pass / 0 fail**,
+  `format:check` limpio y **deploy verificado por md5** (el chunk del Workspace servido es el del repo).
+
+### El thumbnail con clip ligero (`previewUrl`) — recordatorio de Arturo
+
+- *«Acuérdate que el video del thumbnail tiene que ser un archivo chiquito que no tarde en cargar.»*
+- **Nuevo campo `previewUrl`** y regla de tamaño en `publicationThumb`: `previewUrl` (clip de 3 s · 480 px · 15 fps
+  · sin audio) → media del módulo más avanzado **solo si pesa ≤ 1.5 MB declarados** → y si no, el póster quieto.
+  Así la rejilla no baja un MP4 de decenas de MB.
+- **Clips generados y registrados para las 7 publicaciones**: 62-183 KB cada uno, salidos de fuentes de 0.8-36 MB
+  (el menor, el del caso 36; el mayor, el del caso 33, que pasó de **36 MB a 98 KB**). Medido uno con `ffprobe`:
+  h264 480×854 · 15 fps · **3.000 s** · 100 793 bytes.
+- Commit `7ce3d22`, pusheado (`HEAD == origin/main`), `npm test` **193 pass / 0 fail**, `format:check` limpio y
+  **deploy verificado por md5**. Regla documentada en las skills de los agentes de video (subir el clip es parte
+  de cerrar el caso).
+
 ## [2026-12-08] pendiente | Carrusel de Totocha «Señales de que tu autoestima está cambiando» — bloqueado por la caída de kie.ai
 
 - **Pedido:** Arturo pidió un carrusel de Totocha. Se decidió hacerlo con **tema propio** (contenido nuevo, sin
@@ -1419,3 +1566,25 @@ Cierra el caso 36 (`tiktok-7716304472443473159`, Hamaca Shop) después de la ent
 - **Nota:** el Pi **volvió a estar en línea ese mismo día** (Tailscale `pi5puma01` activo), así que la vía de
   «recrear una referencia de `@atraccionfemenina`» ya es posible; si Arturo la prefiere en vez del tema propio, hay
   que rehacer el guion (el preparado para tema propio no sirve para una recreación).
+
+
+## 2026-12-08 (3) — Hamaca Azul: carrusel «無理しすぎない生き方» (10 frases + cierre)
+
+- **Cuenta:** 人生の知恵 (@hamaca.azul), japonés. Tema elegido (nicho): **無理しすぎない生き方のヒント** — el término
+  japonés más grande del nicho (599K) y sin explotar; ángulo de alivio («no te exijas de más»).
+- **Piezas:** 10 frases propias (sin atribuir a nadie) + cierre CTA. Etiqueta de serie al pie
+  「無理しすぎない生き方» y número «N / 11» arriba a la derecha. **Sin firma** (el nombre de la cuenta no aparece).
+- **kie.ai CAÍDO:** el dominio `kie.ai` no resuelve (NXDOMAIN en el registro `.ai`, verificado con 1.1.1.1/8.8.8.8,
+  Cloudflare DoH y el navegador). No se pudo generar el retrato con `seedream-v4`. **Fondo reusado de un caso
+  anterior (0 créditos): `C_banco_parque`** (del caso 手放す勇気). Regla documentada en el skill
+  (`carousel-image-workflow.md`) y en [[desmenuzado-carrusel]]: *sin imagen disponible ⇒ reusar un fondo B/C no
+  usado guardado* (por eso no se borran las no elegidas).
+- **Font (error propio, corregido):** la primera pasada se compuso en **mincho** (`NotoSerifCJK`); Arturo lo
+  detectó («¿usas el font correcto?»). La fuente del proyecto es **`Noto Sans CJK JP` Bold (gothic)**,
+  `NotoSansCJK-Bold.ttc` index 0 — y aplica a **todos** los formatos, incluido el de frase/retrato. Rehecho y
+  documentado en [[desmenuzado-carrusel]] y en el skill.
+- **ttchop3:** publicación **`6rB0HhIVla3PFt84C2vX`** (canal Hamaca Azul), módulos **3, 8, 12, 13, 14, 15**,
+  **22/22** URLs con su MIME. **Pitfall nuevo:** el upload `uploadType=multipart` a Storage ahora **rechaza** que
+  el `Content-Type` de la parte (`application/octet-stream`) difiera del metadata (`image/png`) — hay que poner el
+  mismo MIME en la parte.
+- **Entregado** por Telegram (11 JPEG q92, msj **1381-1391**) + título y descripción larga. **Sin publicar.**
