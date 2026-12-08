@@ -1196,3 +1196,42 @@ Errores de ese día y de dónde salió cada uno. Se corrigieron las fuentes para
   del 8 (guion)**. Añadido a `references/ttchop3-modulos-video.md` con el caso concreto (el guion hablaba de
   «dos cabezales» y «todo el cuerpo» cuando el producto es un 往復式 1枚刃).
 - **Costo del error:** 1.04 créditos de kie en la voz de Charon, que se descarta.
+
+## [2026-12-08] create | Totocha: carrusel «Haz esto diario si quieres ser una mujer irresistible» (molde @atraccionfemenina/7715693545528577301)
+
+Carrusel de Totocha hecho por el agente a pedido de Arturo («haz un carrusel de Totocha»). Referencia
+elegida por Popular y cruzada con la blacklist: `7715693545528577301` (**4 346 vistas · 241 ❤ · 1 💬**) —
+la primera libre; las 7 de arriba ya estaban hechas o descartadas. Bajada con SnapTik desde el Chromium del
+Pi.
+
+- **Caso:** `desmenuzados-carrusel/totocha-7715693545528577301/` — molde de **3 láminas**, medidas
+  irregulares (1024×1536, 942×1672, 1024×1536 ≈ 2:3). Es una **rutina de 5 pasos «mujer irresistible»**:
+  portada «Haz esto diario si quieres ser una *mujer irresistible*» (serif blanca; la frase clave dentro de
+  una **píldora malva**), lámina 2 con los pasos **1–3** y lámina 3 con los pasos **4–5**, todo en **paneles
+  redondeados crema** con el **número del paso en un círculo**, viñetas y una frase en píldora por paso.
+  Fotos cálidas a sangre, una por lámina. **El molde NO trae CTA** → se agregó uno propio (seguir + like).
+- **Contenido propio:** el gancho y los 5 pasos con redacción apenas tocada (95 %) y **fotos propias**, más
+  una **4.ª lámina de CTA**. **4 láminas** entregadas por Telegram **1108-1111** (documento, sin
+  recomprimir). **Sin publicar.**
+- **Generación:** `nano-banana-2` en modo `complete` a **3:4 (1792×2400)** — el lienzo unificado que ya se
+  usó en los otros casos de Totocha (el molde mezcla dos medidas, así que se unifica la muestra aprobada),
+  **12 créditos por lámina**; **4 × 12 = 48 créditos**, sin regeneraciones. La IA respetó el texto del molde
+  (salieron las viñetas originales, no la versión recortada que se le pasó): con cercanía 95 % eso es
+  esperable y no se corrigió.
+- **Registro en ttchop3:** publicación **`kFbZhZJB00C2CrhyayCS`** (`idea`, 95 %), módulos
+  1,2,3,4,8,12,13,14,15. **Blacklist:** `@atraccionfemenina` pasó de **4 → 5** entradas
+  (`7715693545528577301`).
+
+### Ops del mismo caso
+
+- **Captcha de TikTok** ✗ al primer intento de lectura del perfil: la cabecera cargaba (2 314 seguidores) y la
+  cuadrícula venía vacía. El agente **se detuvo y avisó con captura** (Telegram **1078**) sin clic, sin
+  scroll, sin refresh (regla 18). Al revisar, **el Chromium del Pi estaba cerrado** (puerto 9222 rechazando
+  conexión) y se relanzó con su perfil (`/home/pi/.config/chromium-kalodata`, como `pi`, en el display); al
+  abrir la pestaña del perfil **el captcha reapareció y lo resolvió Arturo por VNC**; a partir de ahí la
+  cuadrícula leyó 36 posts sin problema.
+- **Lección de lectura:** la lectura en **pestaña nueva** devolvió **0 posts** dos veces seguidas aunque la
+  pestaña abierta a mano sí tenía la cuadrícula completa. Se resolvió **reutilizando la pestaña ya abierta**
+  (`attach_grid.mjs`, sin recargar). Nueva ruta documentada en `navegador-pi-cdp.md`.
+- **Token de Firebase caducado (401)** durante la generación: `firebase login:list` **no** refresca;
+  `npx --yes firebase-tools projects:list` **sí** (~1 h de validez). Reintentar la generación después.
