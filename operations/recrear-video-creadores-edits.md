@@ -165,6 +165,14 @@ PROPUESTO: <nuestra línea>
 Mandar solo el propuesto, o solo el propuesto con la nota del porcentaje de cercanía, **no**
 es la entrega.
 
+**Los dos lados van en ESPAÑOL** (regla de Arturo, 2026-12-08). Arturo **no lee japonés**: el
+`ORIGINAL` **y** el `PROPUESTO` se le muestran **en español**, aunque el idioma de producción del
+video sea el japonés. El japonés es **solo texto de producción** (el guion final que se sintetiza y
+monta): no es la versión que él revisa ni se le manda como propuesta. Lo que él aprueba es la
+propuesta en español; la traducción japonesa se hace **después** de su visto bueno. Si el canal es JP
+y la referencia es mexicana, primero se le presenta la adaptación en español y solo entonces se
+traduce.
+
 ## 3b. Lista de shots para grabar (HTML con GIFs)
 
 Cuando hay que **grabar material propio**, antes del montaje se produce una **lista de shots**: un
