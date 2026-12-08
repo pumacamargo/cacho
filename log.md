@@ -1090,3 +1090,24 @@ Nota de ops: el token de Firebase del VPS estaba caducado (HTTP 401) y se refres
 - **Lección:** el prompt genérico de `gen_slide_ttchop3.py` deja que la IA decida el tamaño del bloque; si
   la portada tiene que llevar el texto GRANDE, hay que decirlo explícitamente y pedir **una sola** pasada
   del texto (la IA tiende a ecoar una línea).
+
+## [2026-12-08] ops | Revisión de comentarios de @hamaca.azul y corrección de la verificación
+
+- **Tarea nueva en Hamaca Azul:** `review-comments` «Revisar los comentarios», slot **morning**, pedida por
+  Arturo. Creada con `ttchop3/scripts/seed-tasks.mjs` (crea solo lo que falta: **1 creada, 9 ya existían**)
+  y verificada por lectura de vuelta. Commit **8874183** en `main`.
+- **Revisión desde el celular** (adb, cuenta abierta **@hamaca.azul**, 117 seguidores): 10 comentarios en
+  `Activity > Comments`, ninguno con señal de respuesta **en esa lista**.
+- **Error detectado por Arturo:** puse como pendientes comentarios de más de 2 días cuando el 2026-12-06 se
+  respondieron los 6 pendientes de esa cuenta. **La lista `Activity > Comments` no marca las respuestas.**
+  Comprobado abriendo los hilos: **草野博敬** (2 d) tiene la respuesta de la cuenta
+  (「ありがとうございます😊 そう言っていただけて、とても嬉しいです。」) y **以蔵** (29 nov) también
+  (「応援しています！無理せず、自分のペース…」). En cambio **maachin** (15 h) **no** tiene respuesta.
+  La verdad está en el **hilo del post**, no en la lista de actividad: se abre el post tocando el texto del
+  comentario y la respuesta sale indentada debajo.
+- **Corregido** en [[creator-search-insights-acceso]] §Responder comentarios (el «View reply» que se vio el
+  12-06 no persiste) y en la skill `ttchop-content-ops/references/celular-tiktok-adb.md`.
+- **Pendientes reales (los posteriores al 12-06):** Shoroz jutt (7 h), maachin (15 h), Asam Alrshed (18 h) y
+  カズ (1 d) — cuatro, no diez. No se respondió nada: espera la aprobación de los textos.
+- **Detalle del dispositivo:** apareció un diálogo de permiso de **contactos** al abrir la app; se descartó
+  con «Don't allow» (no se conceden permisos nuevos). No se tocó Like/Reply/Follow ni «Save login».

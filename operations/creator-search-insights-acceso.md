@@ -191,8 +191,14 @@ comentario (no el `text="Reply"` visible, que no es el que responde).
 Pitfalls: cambiar el IME **después** de abrir el cuadro lo cierra y se pierde lo escrito (el helper se
 activa antes, con el campo aún sin abrir); al responder en lote con un `while read`, el script interior
 se come el stdin del bucle — pasarle `< /dev/null`; las coordenadas del campo y del botón solo valen con
-el teclado abierto, confirmar con un dump fresco. Verificación: cada comentario respondido pasa a mostrar
-**«View reply»**.
+el teclado abierto, confirmar con un dump fresco.
+
+**Ojo con la verificación (corregido 2026-12-08): la lista `Activity > Comments` NO marca las
+respuestas.** El 2026-12-06 se respondieron 6 comentarios y dos días después esa lista los seguía
+mostrando como si nada; el indicador «View reply» que se vio aquel día no persiste. La respuesta de la
+cuenta solo se ve **en el hilo del post**: se abre el post (tocando el texto del comentario en la lista)
+y el panel muestra la respuesta indentada bajo el comentario. Antes de proponer respuestas, ábrelas ahí:
+decir «no tiene respuesta» por lo que muestra la lista es un error ya cometido.
 
 El 2026-12-06 se respondieron así los **6 comentarios pendientes** de @hamaca.azul, con textos amables
 aprobados por Arturo (japonés, con su traducción al español).
