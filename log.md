@@ -1392,3 +1392,30 @@ Cierra el caso 36 (`tiktok-7716304472443473159`, Hamaca Shop) después de la ent
   vacío siendo obligatorio. Los dos quedaron `complete`.
 - **Nota de operación:** esta sesión se topó repetidamente con el guardián de repetición de Hermes (modelo pequeño +
   contexto muy largo); las respuestas largas se truncaban. Respuestas cortas y `/model` más grande si vuelve a pasar.
+
+## [2026-12-08] pendiente | Carrusel de Totocha «Señales de que tu autoestima está cambiando» — bloqueado por la caída de kie.ai
+
+- **Pedido:** Arturo pidió un carrusel de Totocha. Se decidió hacerlo con **tema propio** (contenido nuevo, sin
+  recrear una referencia) porque el **Pi estaba caído** en ese momento (Tailscale `offline, last seen 11 h`; SSH
+  `100.117.79.114:22` con *connection timed out*) y no se podía leer el perfil de `@atraccionfemenina` para elegir
+  una candidata libre. El canal (ttchop3 `7TLUfw9lTfP7PYVUj4ID`, «Totocha») no tenía candidata libre nueva a mano:
+  sus 7 referencias están hechas y la blacklist de `@atraccionfemenina` tiene 5 entradas «ya lo hicimos».
+- **Preparado sin gasto:** guion de **7 láminas** (portada + 5 señales + cierre CTA) en
+  `/root/desmenuzados-carrusel/totocha-senales-autoestima/` (`texto_slide01..07.txt`) y las **referencias de
+  layout** (nuestras propias láminas del caso anterior `totocha-7715693545528577301`) en `slides_ref/`; copiado a
+  vps-projects en `/root/tot_caso/` (junto a `gen_slide.py`).
+- **Bloqueo (externo, verificado):** `api.kie.ai` y `kie.ai` dan **NXDOMAIN** desde Google DNS, Cloudflare y el
+  TLD `.ai` (el dominio no tiene NS); en **RDAP** aparece con status **`client hold`** + `client transfer
+  prohibited` + `inactive` → el registrador lo **suspendió**. El host de subida `kieai.redpandaai.co` sigue vivo,
+  pero solo sirve `/api/file-*-upload` (`/api/v1/jobs/*` → 404), y `ttchop-server` usa únicamente
+  `https://api.kie.ai/api/v1` → **sin host alterno**. La corrida de la lámina 1 falló en `createTask`:
+  **0 créditos gastados** (no se creó ninguna tarea).
+- **Pendiente (retomar cuando `kie.ai` vuelva a resolver):**
+  1. Generar las 7 láminas con `gen_slide_ttchop3.py` (identidad del canal fresca, `imageTextMode: complete` ·
+     `imageModel: nano-banana-2`; **12 créditos/lámina** a 3:4 2K). Enseñar la primera antes del set.
+  2. Numerar «N / total» (`_tools/numerar.py`, insignia a 0.89) y **entregar los PNG en orden** por Telegram.
+  3. **Registrar la publicación en ttchop3** (módulos 1, 2, 3, 4, 8, 12, 13, 14, 15). **La blacklist NO aplica**:
+     es tema propio, sin post de referencia que marcar.
+- **Nota:** el Pi **volvió a estar en línea ese mismo día** (Tailscale `pi5puma01` activo), así que la vía de
+  «recrear una referencia de `@atraccionfemenina`» ya es posible; si Arturo la prefiere en vez del tema propio, hay
+  que rehacer el guion (el preparado para tema propio no sirve para una recreación).
