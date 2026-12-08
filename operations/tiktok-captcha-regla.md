@@ -73,6 +73,12 @@ Los lectores del Pi (`/root/leer_perfil_h3.py`, `/root/leer_post_nuevo.py`) ya t
 
 ## El último que salió (2026-12-07)
 
+**2026-12-08 — @atraccionfemenina (lectura de referencia para un carrusel de Totocha):** misma modal
+«Drag the slider to fit the puzzle» ✗. Se detectó al leer el perfil (la cabecera cargaba normal — 2 314
+seguidores — y la **cuadrícula venía vacía, 0 posts**). El agente **se detuvo y avisó con captura** ✓, sin
+clic, sin scroll, sin refresh ✓. Probable causa acumulada: **muchas navegaciones del mismo Chromium** (toda la
+tanda de Kalodata del mismo día). Pendiente de que Arturo lo resuelva por VNC.
+
 Modal «Drag the slider to fit the puzzle» ✗ sobre el perfil de @hamaca.azul, justo después de
 arreglar el navegador del Pi ✓. Se detuvo todo y se le avisó ✓. Arturo lo resolvió con un
 **refresh** ✓ y no volvió a salir ✓.
