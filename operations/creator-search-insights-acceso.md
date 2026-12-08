@@ -203,6 +203,12 @@ decir «no tiene respuesta» por lo que muestra la lista es un error ya cometido
 El 2026-12-06 se respondieron así los **6 comentarios pendientes** de @hamaca.azul, con textos amables
 aprobados por Arturo (japonés, con su traducción al español).
 
+**Dónde queda el registro.** El *cómo* vive en esta página; el *estado* (qué comentarios se revisaron y con
+qué texto se respondió cada uno) se anota en la **bitácora** (`log.md`) el día que se revisan. La revisión de
+comentarios de **@hamaca.azul** es tarea diaria en ttchop3:
+`channels/myBVTyPzu5Z5Rg0OKyOg/tasks/review-comments`, momento **mañana**. El 2026-12-08 quedaron respondidos
+los 4 pendientes de esa cuenta (Shoroz jutt, maachin, Asam Alrshed y カズ), todos verificados en el hilo del post.
+
 ## Enlaces de la documentación oficial
 
 - `https://support.tiktok.com/en/using-tiktok/creator-tools/creator-search-insights`
