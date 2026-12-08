@@ -70,6 +70,16 @@ Pasos:
 
 **No se puede descargar:** los **carruseles** y los videos con pauta (**AD**). En esos el modal no trae `Download`.
 
+**Atajo verificado (2026-12-08) — no hace falta el botón:** la página de detalle
+(`/video/detail?id=<ID>`) expone la **URL directa del MP4** en su reproductor:
+`document.querySelector('video').src` → `https://live.kalocdn.com/video/<ID>.mp4?key=…&time=…`
+(la firma **caduca**, hay que bajarlo al momento). Funciona igual con los **AD**. Se baja con `fetch` desde un
+script en el Pi o con `curl`. Arturo: *«no importa la marca de agua»* → se entrega el MP4 tal cual, sin
+perseguir el submenú «No Watermark» (los desplegables de Kalodata son **Ant Design** y no abren por CDP ni con
+clic ni con hover en la práctica). **Pitfall:** los textos de los botones traen un **icono en área privada
+(U+E624)** delante; el `innerText` es `"\uE624\nDownload"`, así que hay que comparar con **«contiene»**, no por
+igualdad (`trim()` no quita el PUA).
+
 ## Carruseles (no hay descarga → se manda el enlace)
 
 Un carrusel abre un modal **sin botón `Download`**, pero **con `View on TikTok`**. El enlace se puede **construir sin abrir nada**:
