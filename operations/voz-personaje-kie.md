@@ -11,6 +11,12 @@ related: [traduccion-video-pumasvoice-sincronizada, ttchop-video-generation]
 
 # Voz de personaje con Gemini TTS en kie.ai — voz **Charon**
 
+> ⚠️ **Esta página es de la voz de PERSONAJE, no la de los videos de producto.** Los videos de producto
+> (Hamaca Shop, la serie de afeitadoras, etc.) van con **PumaVoice01** (`ve7BOdejheJbgrBriBx4`, `eleven_v3`)
+> **a 1.25×**, generada con `tts_lines.mjs` — mira la bitácora del último video entregado antes de elegir voz.
+> Charon **solo** se usa cuando Arturo dice «la nueva voz». Leer esta página como si fuera la de los videos
+> de producto hizo generar una voz equivocada el 2026-12-08 (1.04 créditos de kie perdidos).
+
 Receta para generar el diálogo del personaje (locutor carismático, amigable, con energía de comercial) usando **Gemini 3.8 Flash TTS** a través de kie.ai. **Voz elegida por Arturo: `Charon`** (2026-11-24), tras comparar Fenrir, Autonoe, Sadachbia y Charon con la misma frase.
 
 ## Por qué kie.ai y no otra cosa

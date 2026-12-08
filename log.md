@@ -1173,3 +1173,26 @@ Nota de ops: el token de Firebase del VPS estaba caducado (HTTP 401) y se refres
   módulo 3 falló en silencio (401); el segundo script falló por un `dec(doc.fields)` en vez de
   `decode(doc.fields)` (el decodificador de un valor no sirve para el mapa de campos). Renovar con
   `npx --yes firebase-tools projects:list` y releer **siempre** de vuelta antes de dar un módulo por escrito.
+
+### Corrección de documentación (pedida por Arturo el 2026-12-08)
+
+Errores de ese día y de dónde salió cada uno. Se corrigieron las fuentes para que no se repitan:
+
+- **Voz equivocada: generé Charon cuando estos videos van con PumaVoice01.** Origen: la skill
+  `ttchop-content-ops/references/voz-announcer-y-overlays.md` **abría** con «identifica la voz: «la nueva
+  voz» / «la voz definida en la documentación» = Charon», y leí además `operations/voz-personaje-kie.md`,
+  que es la voz de **personaje**. Corregido: el fichero de la skill ahora abre diciendo que **la default de
+  los videos de producto es PumaVoice01 a 1.25×** y que Charon es de personaje; `voz-personaje-kie.md` lleva
+  un aviso arriba. Los otros dos ficheros de voz (`announcer-voz-y-overlays.md`,
+  `collage-ttchop-server-y-voces.md`) quedaron enlazados y con la default correcta.
+- **Idioma equivocado: puse `es` donde iba `ja`.** Origen: la skill `references/clone-video-rules.md`
+  conservaba la regla vieja («referencia mexicana → clonar en español») que el wiki §3a ya había declarado
+  **incorrecta y reemplazada** (salida japonesa por defecto). Corregido: la skill repite ahora la regla del
+  wiki y marca la vieja como superada; añadido que el sufijo `_mx` de las carpetas del NAS es el mercado de la
+  **referencia**, no el destino.
+- **Pregunté lo ya decidido.** La regla «por defecto decide TÚ, no preguntes» (2026-11-27) vive en
+  `collage-ttchop-server-y-voces.md`, que no leí. Ahora está también al principio del fichero de voz.
+- **Escribí el guion antes de tener la ficha.** El flujo de módulos no decía que el **6 (producto) va antes
+  del 8 (guion)**. Añadido a `references/ttchop3-modulos-video.md` con el caso concreto (el guion hablaba de
+  «dos cabezales» y «todo el cuerpo» cuando el producto es un 往復式 1枚刃).
+- **Costo del error:** 1.04 créditos de kie en la voz de Charon, que se descarta.
