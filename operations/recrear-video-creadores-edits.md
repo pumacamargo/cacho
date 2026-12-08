@@ -278,6 +278,13 @@ si algún número no tiene archivo, se reutiliza el clip más parecido (él auto
 Verificar la asignación **contra el contenido** (hoja de contacto) antes de montar: el nombre no
 garantiza que el plano coincida con el de la referencia.
 
+> **El nombre no es de fiar en general** (Arturo, 2026-12-08: *«generalmente no va a venir bien
+> nombrado»*). El caso 36 fue la excepción: 01, 02, 03A, 04A, 05A, 06A y 07A **sí** venían en el orden
+> de los shots. La regla es la contraria: **identificar cada toma por su contenido** (varios cuadros
+> por clip, no uno solo) y **comparar contra la lista de shots**; el nombre, como mucho, propone.
+> En ese caso las tomas **A/B/C no son tres versiones del mismo shot: son tres productos distintos**
+> que repiten todos los shots, así que un set completo (solo las A, solo las B…) es un video por producto.
+
 ## 6. QA y entrega
 
 - `ffprobe` de ambos streams, decodificación completa, `volumedetect` (pico sin clipping),

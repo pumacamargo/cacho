@@ -1126,3 +1126,26 @@ Nota de ops: el token de Firebase del VPS estaba caducado (HTTP 401) y se refres
   la lista justo después de enviar y luego se desvanece: sirve para lo recién mandado, no para el estado viejo.
 - **Detalle del dispositivo:** apareció un diálogo de permiso de **contactos** al abrir la app; se descartó
   con «Don't allow» (no se conceden permisos nuevos). No se tocó Like/Reply/Follow ni «Save login».
+
+## [2026-12-08] ops | Caso 36 (Hamaca Shop): módulo 7 mapeado, arranca la recreación
+
+- Arturo pidió editar el video de la publicación **`tiktok-7716304472443473159`** (Hamaca Shop, referencia
+  @elcapitanc1) y hacerlo **«junto con los módulos de tt3»**. Aclaró que la vía es **la normal (FFmpeg)**, no
+  FilmCraft: *«no necesito que lo traduzcas en FilmCraft todavía»*.
+- **Estado de la publicación:** módulos **2 y 4 completos** (copia de la referencia y desmenuzado de 7 tomas
+  con transcripción y tiempos), **5 con las 17 grabaciones** de Arturo, y el resto pendientes.
+- **Escrito el módulo 7** con el **set A** — shot 1 → `01.mp4`, 2 → `02.mp4`, 3 → `03A.mp4`, 4 → `04A.mp4`,
+  5 → `05A.mp4`, 6 → `06A.mp4`, 7 → `07A.mp4` — y releído de vuelta (completos: **2, 4, 7**).
+- **Hallazgos que cambian el trabajo:**
+  - **A/B/C no son tres tomas del mismo shot: son tres productos distintos** que repiten todos los shots
+    (Arturo). Por eso un set completo es un video por producto y se puede empezar por uno: **arrancamos con
+    las A**.
+  - **El nombre no es de fiar**: *«generalmente no va a venir bien nombrado»*. El caso 36 es la excepción (sí
+    venía en el orden de los shots). Hay que identificar cada toma **por el contenido**, con varios cuadros
+    por clip (el gesto se ve a mitad del clip), y compararla con la lista de shots.
+  - **Las grabaciones son horizontales** (1280×720, 30 fps, H.264 + AAC 48 kHz estéreo) contra una referencia
+    vertical: el recorte al centro deja una franja de ~405 px. Es el camino normal, avisado antes de montar.
+- **Herramienta:** la hoja de contacto se armó con **PIL**, no con `xstack` de FFmpeg (que descoloca las
+  celdas y las etiquetas cuando los cuadros no miden igual).
+- **Pendiente del caso:** módulo 3 (obligatorio), **8** guion (obligatorio), 9 voz, 10 música, 11 overlays,
+  12 imágenes, **13 montaje** (obligatorio) y 15/16.
