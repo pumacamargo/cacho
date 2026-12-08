@@ -1336,3 +1336,28 @@ caso lo cubre.
   (máscara roja de la sudadera) y se revisa en **cuadros grandes** (a 270 px el desalineado no se ve).
 - Montaje completo: 1080x1920, 30 fps, **755 cuadros**, **25.194 s**, 14.3 MB, audio media -18.3 dB pico -1.2 dB.
 - ttchop3: módulos **11** (parches, con imágenes y coordenadas) y **13** (montaje) registrados; completos 2,3,4,6,7,8,9,11,13.
+
+
+## 2026-12-08 — Caso 33 (`33_pelapapas`): recreación «Mini rasuradora» de @chuyfinds (Hamaca Shop)
+
+- **Referencia:** `@chuyfinds` `7713361824346852626` (Hamaca Shop), 30.8 s, 1080×1920, narración **es-MX**, 9 tomas.
+  Desmenuzado ya migrado (módulos 2 y 4 completos). Carpeta NAS: `33_pelapapas`.
+- **Producto definido en la publicación** (módulo 6 «Definir producto», `complete`): **Enchenal Lab メンズシェーバー
+  往復式 1枚刃** (`prod_hli50yi`, PDP `1733606417301014304`, 2,698円). Registrado por el agente con el código de la app.
+- **Guion: casi literal** (referencia en español → se clona casi palabra por palabra; solo se adapta lo mínimo al
+  producto). Único cambio de fondo: «titanio anticorte» → **malla ultrafina de 0.05 mm (肌ガード)**. Sin Black Friday
+  (ya pasó): solo «súper descuentos». Entregado **original + propuesto, los dos en español** (Arturo no lee japonés).
+- **Grabaciones (módulo 5, 19 clips):** las tomas **1–4** son el prop blanco (pelapapas, como el cuchillo/rasuradora
+  de la referencia en la parte del «problema»); las **5–9 traen A/B/C = tres productos distintos** (A = rasuradora
+  **negra** `prod_hli50yi`, B = cabezal cromado, C = blanca). Se usó la **serie A**.
+- **Voz:** PumaVoice01 JP (6 líneas), **1.2×** (calce con la referencia), **31.1 s**. Ayuda: helper
+  `ttchop-server/scripts/creators/tts/tts_lines.mjs`.
+- **Montaje:** `collage_builder.py`, 9 clips con recortes por contenido (se corrigieron las ventanas de las tomas
+  **3, 7 y 8**, que arrancaban después del gesto principal — Arturo lo detectó en la 3). 1080×1920, **31.10 s**.
+- **Overlays:** composición Remotion `caption-overlay` (ttchop-post_templates): 6 **captions** JP (uno por línea) +
+  rótulo 「ここからチェック」 + flecha roja + disclaimer + **`endCard` de 1 cuadro** (portada). Audio **remuxeado**
+  (mono, idéntico al base). QA: decode limpio, media −17.6 dB / pico −0.9 dB.
+- **Entregado:** `33_pelapapas_final.mp4` + `33_pelapapas_cover.png` (portada, texto a `y=378`, estándar).
+- **Reglas nuevas documentadas:** wiki `recrear-video-creadores-edits` §3a (guion casi literal) y §3c (original y
+  propuesto **en español**); skill `ttchop-content-ops` `references/clone-video-rules.md`.
+- **Pendiente:** guardar en el NAS del caso y **convertir a FilmCraft** (encargado a `developer_ds`). Sin publicar.
