@@ -1149,3 +1149,27 @@ Nota de ops: el token de Firebase del VPS estaba caducado (HTTP 401) y se refres
   celdas y las etiquetas cuando los cuadros no miden igual).
 - **Pendiente del caso:** módulo 3 (obligatorio), **8** guion (obligatorio), 9 voz, 10 música, 11 overlays,
   12 imágenes, **13 montaje** (obligatorio) y 15/16.
+
+### Continuación del mismo día — módulos 3 y 8, y el idioma correcto
+
+- **Módulo 3 escrito:** `{type: video, resolution: 1080x1920, language: ja}`. Primero lo puse en `es` y estaba
+  **mal**: el producto (Enchenal Lab メンズシェーバー 往復式 1枚刃) **se vende en Japón** y la referencia es
+  mexicana, así que por la regla del §3a **el clon se traduce**; Arturo lo confirmó: *«es para Japón en japonés
+  y se traduce directamente, solo se adapta dependiendo el producto»*. Corregido a `ja`.
+- **Auditoría de overlays de la referencia** (5 fps, 136 cuadros): **no hay paneles ni tarjetas** — solo
+  **subtítulos palabra por palabra** (blanco con contorno oscuro, centrados, una o dos palabras), un énfasis
+  en píldora negra («LA RASURADORA», 9.4 s) y un corte a negro en 24 s. Nada de tarjeta de producto, reseñas,
+  vendedor, flecha ni CTA gráfico: el montaje propio no debe inventarlos.
+- **Ficha del producto (módulo 6, pendiente de escribir):** `prod_hli50yi` — Enchenal Lab メンズシェーバー
+  往復式 1枚刃 【男の2台目に】, `shop.tiktok.com/jp/pdp/1733606417301014304`, Enchenal Lab PersonalCare,
+  4.2 ★ · 283 reseñas · 5.5K vendidos · 2,698 円 (−10 %), 19 fotos. Es el **mismo producto del caso 18_shaver**.
+  El PDP **no se puede extraer** (TikTok Shop renderiza por JS y devuelve el catálogo genérico), así que los
+  datos vienen del scrape del 2026-11-18; las **cifras** quedan por re-verificar y el guion **no las usa**.
+- **Guion v2 (japonés) en el módulo 8**, traducción directa del clon mexicano con los claims adaptados al
+  producto real: fuera los «dos cabezales» y el «todo el cuerpo» del creador, dentro 往復式1枚刃 · 0.05mm極薄
+  メッシュ · 高速駆動 · 小型/旅行/出張 (lo que respalda el título de la ficha), y sin precio, envío ni urgencia
+  concretos. **Sin aprobar** (queda la voz del módulo 9 tras su OK).
+- **Trampa medida:** el token de Firebase de `vps-projects` **caducó a media faena** y el primer intento del
+  módulo 3 falló en silencio (401); el segundo script falló por un `dec(doc.fields)` en vez de
+  `decode(doc.fields)` (el decodificador de un valor no sirve para el mapa de campos). Renovar con
+  `npx --yes firebase-tools projects:list` y releer **siempre** de vuelta antes de dar un módulo por escrito.
