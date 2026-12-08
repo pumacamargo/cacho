@@ -1222,6 +1222,22 @@ Pi.
   1,2,3,4,8,12,13,14,15. **Blacklist:** `@atraccionfemenina` pasó de **4 → 5** entradas
   (`7715693545528577301`).
 
+### Corrección del mismo caso (2026-12-08, Totocha «Haz esto…»)
+
+- **Lámina 3 rehecha** a pedido de Arturo («la número 3 hazla otra vez»). La v1 no tenía errores de
+  español (se verificó con lupa, arriba y abajo): el problema era la **toma**, no el texto. Se regeneró
+  con los mismos insumos (molde `slide03.jpg` + `texto_slide03.txt`) → **12 créditos**.
+  **Total del caso: 60 créditos.**
+- La v2 **sí respeta el texto del guion propio** (viñetas cortas «Mírate al reflejo, sonríe leve y endereza
+  la postura»), a diferencia de la v1, que había heredado las viñetas del molde; a cambio **pierde las
+  píldoras 👉 Anclaje / 👉 Cierre y sus frases** (porque el guion no las llevaba). Foto y encuadre nuevos
+  (mujer de vestido lencero, salón cálido).
+- Entregada comprimida por Telegram (**1128**, JPG q88, 400 KB) y **registrada en ttchop3** (módulos 12 y 14
+  re-subidos con la v2, `coverUrl` recalculado, `PATCH 200`). La publicación sigue **`kFbZhZJB00C2CrhyayCS`**,
+  los 4 archivos numerados con la lámina 3 nueva.
+
+### Ops del navegador (mismo caso)
+
 ### Ops del mismo caso
 
 - **Captcha de TikTok** ✗ al primer intento de lectura del perfil: la cabecera cargaba (2 314 seguidores) y la
