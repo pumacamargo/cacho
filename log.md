@@ -1260,3 +1260,26 @@ Pi.
   (`attach_grid.mjs`, sin recargar). Nueva ruta documentada en `navegador-pi-cdp.md`.
 - **Token de Firebase caducado (401)** durante la generación: `firebase login:list` **no** refresca;
   `npx --yes firebase-tools projects:list` **sí** (~1 h de validez). Reintentar la generación después.
+
+## [2026-12-08] ops | NAS montado en el Pi, grabaciones del 34 y 33 al módulo 5, y el comando de ffmpeg en el módulo 13
+
+- **El NAS quedó montado en el Pi** (`/mnt/nas`, `//100.91.254.118/Projects`) con la cuenta protegida del
+NAS (`username=vps`). Se instaló `cifs-utils` y las credenciales quedaron en `/root/.smbcreds` del Pi
+(600; pasadas por **stdin**, nunca en la línea de comandos). **No sobrevive un reinicio.** Receta en
+[[acceso-nas-polaris]].
+- **Por qué el Pi:** el cliente SMB del VPS sirve para leer y escribir, pero no le da a un navegador un
+selector de archivos sobre el NAS; el Pi sí puede tener el share montado.
+- **Grabaciones al módulo 5, sin navegador y sin su contraseña** (la app tiene una sola cuenta, la suya):
+`34_pechoabierto` → **17 videos / 264 MB** a «Rasuradora 2 en 1» (`tiktok-7716304472443473159`), tomas
+3–7 con A/B/C; `33_pelapapas` → **19 videos / 320 MB** a «Mini rasuradora»
+(`tiktok-7713361824346852626`), tomas 5–9 con A/B/C. Todo con el **código de la app importado tal cual**
+(`src/lib/recordings.js`). Verificado: **17/17** y **19/19** URLs vivas (Range 0–99 → 206). Receta y
+trampa en [[ttchop3-llenar-publicacion]].
+- **Trampa del shot:** `buildRecording` **no** deduce el shot del nombre; sin pasarle `parseShotVariant` las
+grabaciones quedan sin número de toma (pasó con las 17 primeras y se corrigió con un PATCH del mismo
+arreglo, sin resubir archivos). Quedan **6 archivos sin número** (nombres sin letra: `01`–`04` del 33 y
+`01`/`02` del 34) — ofrecido ponérselos a mano, **pendiente de su respuesta**.
+- **Módulo 13: campo nuevo `command`** (el comando de ffmpeg con el que se hizo el video), texto multilínea
+guardado **tal cual**, etiquetas en los tres idiomas. Lo pidió así: **solo el campo**, sin botón de
+copiar ni nombre de receta. Commits `3187776` y `d89f29e`, pusheados; el módulo mide **246.5 px**.
+- **Sin créditos y sin publicar en TikTok.**

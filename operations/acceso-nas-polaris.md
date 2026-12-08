@@ -85,3 +85,26 @@ El diagnóstico de Developer localizó el error nativo Windows **8** en `New-PSD
 La hipótesis principal es estado de sesión, mapping o autenticación SMB ligado al alias corto; **la causa raíz sigue sin confirmarse**. El mapping global `P:` figuraba `Unavailable`, pero ya había aparecido así antes del wrapper, por lo que no demuestra qué cambió. No se limpiaron sesiones ni se reparó Windows. Informe privado local: `/root/.hermes/profiles/developer/workspace/nas-diagnostico/informe-2026-10-27.md`.
 
 La ruta directa evita ese intermediario para archivos del NAS, pero **no repara `P:` ni acredita medios online en FilmCraft**. Si un `.fcproj` usa rutas Windows, siguen siendo necesarias verificación de esas rutas desde Windows y reapertura del proyecto. Tampoco convierte entregables pendientes de copiar al NAS en entregados: cada operación conserva su estado hasta lectura/hash de vuelta.
+
+## Montar el share en un host Linux, cuando el que lo necesita es un navegador (2026-12-08)
+
+El cliente SMB directo del VPS sirve para leer y escribir archivos, pero **no le da a un navegador un
+selector de archivos** sobre el NAS. Cuando el trabajo es «subir grabaciones desde el NAS a la app»
+(ttchop3, módulo 5), el share tiene que estar montado **en la máquina donde corre ese navegador**.
+Verificado en el Pi (`100.117.79.114`, Raspberry Pi OS / Debian 13) con la **misma cuenta protegida**
+del NAS (`username=vps`; el archivo privado no se imprime, no se copia al repo y no se teclea en ningún
+lado — se pasa por **stdin**):
+
+1. `sudo apt-get install -y -qq cifs-utils` (el Pi no lo traía). Ojo: después de instalarlo,
+ `which mount.cifs` **sigue saliendo vacío** para el usuario normal — vive en `/sbin` y `sudo mount`
+ lo encuentra igual.
+2. Credenciales a un archivo protegido, leído del archivo privado y pasado por tubería:
+ `python3 <script que imprime username/password> | ssh <host> "sudo tee /root/.smbcreds > /dev/null ; sudo chmod 600 /root/.smbcreds"`.
+3. `sudo mkdir -p /mnt/nas && sudo mount -t cifs //100.91.254.118/Projects /mnt/nas -o credentials=/root/.smbcreds,uid=<usuario>,gid=<usuario>,iocharset=utf8,vers=3.0,file_mode=0644,dir_mode=0755`
+4. Verifica con **tres** comprobaciones: `mount | grep /mnt/nas`, `df -h /mnt/nas` (dio 11 T, 8.6 T
+ libres) y una **lectura real** del archivo que se va a usar (`dd if=… of=/dev/null bs=200000 count=1`).
+
+El montaje **no sobrevive un reinicio** del host. No se dejó nada en el arranque ni se tocaron servicios.
+El Pi quedó trabajando así el 2026-12-08 y con eso se subieron las grabaciones de los casos
+`34_pechoabierto` (17 archivos) y `33_pelapapas` (19) al módulo 5 de ttchop3 — ver
+[[ttchop3-llenar-publicacion]] para esa subida y su trampa.

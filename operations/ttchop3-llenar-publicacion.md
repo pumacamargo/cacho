@@ -226,7 +226,7 @@ registro **vivo**; un carrusel terminado y sin registrar cuenta como incompleto 
 | 4 | `reference` |
 | 8 | `theme` |
 | 12 | `script` (la salida del 8, o `m3.script`) |
-| 13 | `inputs` |
+| 13 | `inputs` **y `command`** (el comando de ffmpeg que hizo el video) |
 | 14 | el `path` del módulo 13 |
 | 15 | **`title` siempre** (+ `description` salvo si el 3 es `video`) |
 | 16 | `url` |
@@ -234,3 +234,43 @@ registro **vivo**; un carrusel terminado y sin registrar cuenta como incompleto 
 **Trampa real (2026-12-07):** con `title: ''` en el 15 la app truena con un **«Missing input»** que **no dice
 de qué módulo**. Para encontrarlo, envuelve el bucle de `moduleAction` en try/catch y reporta el número; si
 Arturo no pidió título, usa la etiqueta del carrusel y avísale para que lo ajuste.
+
+## Subir las grabaciones del módulo 5 sin navegador (2026-12-08)
+
+Cuando pide que las grabaciones «aparezcan en mi cuenta» y no quiere loguearse, **la sesión del CLI basta
+y el trabajo lo hace el agente**: sin navegador y sin su contraseña. (La app tiene **una sola cuenta**, la
+suya, y no existe cuenta de agente — por eso la vía por la UI siempre termina necesitando que él teclee.)
+
+Receta verificada con 17 y 19 videos reales:
+
+1. **Traer los videos al host del repo** (vps-projects). Con el NAS montado en el Pi, un `tar` por tubería
+   evita el disco intermedio:
+   `ssh pi@… "tar -C <carpeta> -cf - ." | ssh root@vps-projects "mkdir -p <destino> && tar -C <destino> -xf -"`.
+   Los casos viven en `/mnt/nas/Tiktok/hamaca/edits/<caso>/input/recordings/` (montaje: [[acceso-nas-polaris]]).
+2. **Medir con `ffprobe`** en el Pi (`width`, `height`, `format.duration`) — es lo mismo que la app lee de
+   un `<video>` en el navegador.
+3. **Importar el código de la app tal cual** — `src/lib/recordings.js` es **lógica pura** (sin React, sin
+   red, sin Firestore): `await import('file://…/src/lib/recordings.js')`. De ahí salen
+   `moduleRecordingReference` (la ruta de Storage), `buildRecording` (el documento) y `parseShotVariant`
+   (el shot y la variante desde `01A.mp4`).
+4. **Subir a Storage** por REST (`uploadType=media`, token del CLI); el `downloadTokens` que devuelve es
+   el `token=` del `downloadUrl`.
+5. **Escribir el módulo 5** con el PATCH y su máscara (`modules.\`5\`.data.recordings`).
+
+**LA TRAMPA:** `buildRecording(stub, { url, width, height, duration })` **no** deduce el shot del nombre.
+El widget le pasa `shot: measured.shot ?? proposed.shot` con `parseShotVariant(file.name)`. Sin eso las
+grabaciones quedan con `shot` y `variant` **vacíos** — pasó con las 17 primeras y se corrigió con un PATCH
+del mismo arreglo (sin resubir archivos). Los nombres sin letra (`01.mp4`) quedan sin número **a propósito**
+(es lo que hace la app): avisarle y ofrecerle ponérselo a mano.
+
+**Verificación:** leer de vuelta el documento **y pedir cada URL** (`Range: bytes=0-99` → 200/206), y contar
+los que traen shot asignado, no solo el total. Resultado del 2026-12-08: `34_pechoabierto` → **17 videos /
+264 MB** (tomas 3–7 con A/B/C) a «Rasuradora 2 en 1»; `33_pelapapas` → **19 videos / 320 MB** (tomas 5–9 con
+A/B/C) a «Mini rasuradora»; 17/17 y 19/19 URLs vivas.
+
+## Módulo 13: el comando de ffmpeg (2026-12-08)
+
+El módulo 13 guarda ahora **el comando de ffmpeg con el que se hizo el video**, en el campo `command`
+(texto multilínea, se guarda **tal cual** — un comando trae `$`, `{`, `;` y `|` —, con etiquetas
+`ffmpeg command` / `Comando ffmpeg` / `ffmpeg コマンド`). Así lo pidió: **solo el campo**, sin botón de
+copiar ni nombre de receta. Se ve en la edición y en la vista estándar del módulo.
