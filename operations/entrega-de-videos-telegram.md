@@ -90,3 +90,15 @@ funciona, evita duplicar), pero **no** es garantía: si el video importa, se man
   Se documenta cómo verificar el aspecto (9:16, SAR 1:1) antes de atribuir un problema al archivo.
 - **2026-11-26 — creación.** Diagnóstico con evidencia (logs por perfil) y solución: envío directo por
   `sendVideo` con verificación `ok`/`message_id`.
+
+## Slides de un carrusel en el chat: con compresión moderada (preferencia de Arturo, 2026-12-08)
+
+Cuando manda los slides de un carrusel al chat, **Arturo los quiere ligeros**, no PNG de ~5 MB. Lo pidió así:
+*«mándame los puros slides con un poco de compresión»*.
+
+- **Formato:** **JPG `quality=88`, `optimize=True`, `progressive=True`** — baja cada lámina de ~5 MB a
+  **~500 KB** (10× menos) sin diferencia visible a tamaño de chat.
+- **Envío:** con `--photo` (van **inline**, Telegram los recomprime un poco más) y **sin caption** cuando pide
+  «puros slides». El PNG original **se conserva** en el caso (`final_es_numerado/`) y es el que se registra en
+  ttchop3 (módulo 14); el JPG es solo para el chat.
+- **Cuándo usar documento:** solo si pide «en documento» o «sin recomprimir» (ahí va el PNG tal cual).
