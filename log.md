@@ -1360,7 +1360,9 @@ caso lo cubre.
 - **Entregado:** `33_pelapapas_final.mp4` + `33_pelapapas_cover.png` (portada, texto a `y=378`, estándar).
 - **Reglas nuevas documentadas:** wiki `recrear-video-creadores-edits` §3a (guion casi literal) y §3c (original y
   propuesto **en español**); skill `ttchop-content-ops` `references/clone-video-rules.md`.
-- **Pendiente:** guardar en el NAS del caso y **convertir a FilmCraft** (encargado a `developer_ds`). Sin publicar.
+- **FilmCraft (hecho):** `developer_ds` reconstruyó el montaje como **proyecto editable**; paquete en el NAS
+  `33_pelapapas/filmcraft-20261208/` → `33_pelapapas.fcproj` (local) + `33_pelapapas_portable.fcproj` (relinkeado a `P:`, 0 refs a `D:`) + export `33_pelapapas_filmcraft_export.mp4` + `README.md` + `source-media-manifest.json`.
+  **Verificado por el agente** (no del reporte): export **1080×1920 · 30 fps · 933 frames · 31.104 s** (calza con el master); audio AAC 48 kHz estéreo vs 44.1 kHz mono del máster (diferencia de contenedor). Pendiente: **reapertura en la GUI** con `P:` (única validación que no se puede hacer por SSH). Sin publicar.
 
 ## 2026-12-08 (2) — Caso 36 completo: rótulos, portada, título y conversión a FilmCraft
 
