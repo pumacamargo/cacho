@@ -400,3 +400,14 @@ Cuando Arturo manda la página del descargador (`snaptik.fi`, «Saved by Blink»
 - [[ttchop-carousel-creation]] — creación de carruseles (Kie.ai/local, QA).
 - [[dashboards-hosting]] — dónde viven los dashboards publicados (video).
 - [[recrear-video-creadores-edits]] — el equivalente para VIDEO (no mezclar).
+
+## Espera el OK antes de gastar créditos (kie.ai)
+
+- **Nunca corras una generación sin OK explícito.** Di cuántas láminas y cuántos créditos serán y espera el
+  *«dale»*. `nano-banana-2` en modo `complete` a 3:4/2K cuesta **12 créditos por lámina**.
+- **Un comentario de Arturo no es una orden.** *«Las manos se atraviesan el fondo rosa»* o *«el fondo se parece al
+  de la mañana»* son **observaciones**: acúsalas, propón el arreglo y **pregunta** si lo quiere cambiado. El
+  2026-12-08 se tiraron **~24 créditos** regenerando dos láminas que él no había pedido rehacer.
+- Si pide rehacer, rehaz **solo la pieza pedida**, verifica con visión (**0 créditos**) y no vuelvas a tocar el set.
+- Saldo: `curl -s -H "Authorization: Bearer $KIEAI_API_KEY" https://api.kie.ai/api/v1/chat/credit` (la key vive en
+  `/root/projects/ttchop/ttchop-server/.env`; **nunca imprimirla**).
