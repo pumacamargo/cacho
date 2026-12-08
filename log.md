@@ -1361,3 +1361,32 @@ caso lo cubre.
 - **Reglas nuevas documentadas:** wiki `recrear-video-creadores-edits` §3a (guion casi literal) y §3c (original y
   propuesto **en español**); skill `ttchop-content-ops` `references/clone-video-rules.md`.
 - **Pendiente:** guardar en el NAS del caso y **convertir a FilmCraft** (encargado a `developer_ds`). Sin publicar.
+
+## 2026-12-08 (2) — Caso 36 completo: rótulos, portada, título y conversión a FilmCraft
+
+Cierra el caso 36 (`tiktok-7716304472443473159`, Hamaca Shop) después de la entrada de los parches de torso.
+
+- **Rótulos (módulo 11):** 10 captions, **una frase-clave por línea del guion**, encadenados con los tiempos de la
+  voz, quemados con Remotion `caption-overlay`. **Píldora: `centerY 505`** (≈26.3 % del alto) y `fontSize 48`.
+  *Error cometido:* copié el `centerY 1660` del dualshaver; ahí va abajo porque ese caso lleva banda de advertencia y
+  fotos de producto en la mitad inferior. **La posición es por caso: mírala en la referencia o en el estándar, no la
+  heredes de otro caso.** El audio se remuxeó del base: media −18.3 dB / pico −1.2 dB, idénticos.
+- **Portada (módulo 12):** cuadro de **19.5 s**, no el último: en el último la rasuradora salía como un objeto negro
+  diminuto y el estándar exige que el **producto se reconozca en el fondo**. Texto 「毛深い胸も / これ1台でツルツル」,
+  KeinannMaruPOPjp Regular 400 a 80 px, blanco con contorno, bloque centrado x=540 / y=378, scrim 0.22.
+- **Título (módulo 15):** 「毛深い胸もこれ1台。往復式1枚刃で全身ツルツルお手入れ」
+  + `#メンズシェーバー #電動シェーバー #ムダ毛処理 #TikTokショップ`. Sin precio, sin porcentaje, sin urgencia.
+- **FilmCraft:** developer_ds reconstruyó el montaje como proyecto **editable** (metodología 19/20): 5 pistas de video
+  + 1 de audio, cortes y velocidad como **propiedades de clip** (shot 1 a 1.5× con `speedDuration speed:150` → 91
+  cuadros), 2 parches en V4, 10 rótulos **nativos** en V5, voz en A1. `.fcproj` local + portable (**10 rutas `P:`,
+  0 `D:`**), manifest con hashes y MP4 de verificación.
+- **Verificación propia del entregable de FilmCraft** (no me fié del reporte): bajado del NAS por SMB, 1080×1920 ·
+  **756 cuadros** · 25.218 s · H.264+AAC mono · **SHA-256 `3143c7b3…`** confirmado por dos vías (hash del archivo y
+  `readback` del FTP al publicarlo) · `offlineMedia: []`. Pendiente de Arturo: abrir el portable en la GUI con `P:`
+  montado (desde SSH `P:` no existe y saldrían como *missing*).
+- **Estado en ttchop3:** completos **2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 15, 16** (los cuatro obligatorios 3/8/13/16
+  cerrados). Faltan 1, 10, 14, 17 (opcionales: candidatas, música —no lleva—, crear post, auditar). `published: false`.
+- **Corregido en ttchop3:** el **5 (grabaciones)** tenía las 17 grabaciones pero seguía en `pending`; el **16** estaba
+  vacío siendo obligatorio. Los dos quedaron `complete`.
+- **Nota de operación:** esta sesión se topó repetidamente con el guardián de repetición de Hermes (modelo pequeño +
+  contexto muy largo); las respuestas largas se truncaban. Respuestas cortas y `/model` más grande si vuelve a pasar.
