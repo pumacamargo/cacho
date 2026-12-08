@@ -294,8 +294,14 @@ sobre fondo crema. Es el formato de los casos 02 y 03 (ver `desmenuzado.md` de c
   **dibujar carácter por carácter**, por columna, de derecha a izquierda (ojo con 、。「」 y con el
   centrado del bloque).
 - **La fuente la define Arturo, no el molde**: aunque la referencia use **mincho**, para lo
-  nuestro va **la fuente definida del proyecto** (`Noto Sans CJK JP`, **gothic**). Dijo
-  explícitamente que la mincho "no es la fuente que definimos" (2026-11-26).
+  nuestro va **la fuente definida del proyecto** (`Noto Sans CJK JP`, **gothic**,
+  `NotoSansCJK-Bold.ttc` index 0). Dijo explícitamente que la mincho "no es la fuente que
+  definimos" (2026-11-26).
+- **Vale para TODOS los formatos, incluido el de frase/retrato (Motto).** El **mincho no se usa
+  en ninguna lámina**: aunque el molde de frase con retrato B/N lo traiga —y su compositor
+  `build_frase_retrato.py` lo use por defecto— el **cuerpo de la frase y el rótulo van en
+  gothic**. Arturo lo volvió a corregir el **2026-12-08** al ver un set compuesto en
+  `NotoSerifCJK`. Solo el **número de orden** puede ir en serif discreto (Liberation Serif Bold).
 - **El fondo puede ser una FOTO propia** (no solo el crema): el renderizador acepta foto y
   entonces el texto va **en claro con sombra**. El C03 usó el **papel arrugado en B/N** que mandó
   Arturo (`fondos/fondo-papel-negro.jpg`), recortado a 1180×1574 y oscurecido ×0.86.
