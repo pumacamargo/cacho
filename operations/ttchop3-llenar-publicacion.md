@@ -268,6 +268,18 @@ los que traen shot asignado, no solo el total. Resultado del 2026-12-08: `34_pec
 264 MB** (tomas 3–7 con A/B/C) a «Rasuradora 2 en 1»; `33_pelapapas` → **19 videos / 320 MB** (tomas 5–9 con
 A/B/C) a «Mini rasuradora»; 17/17 y 19/19 URLs vivas.
 
+**SEGUNDA TRAMPA (2026-12-08): `duration` en `null` rompe el PATCH.** Al corregir el shot con un PATCH que
+releía el documento, `duration` venía de un `nullValue` y se reescribió como `{doubleValue: null}`: Firestore
+responde **400 «Cannot convert firestore.v1.Value with type unset»** — y si se escribe `nullValue`, la
+duración se pierde. **Nunca reescribas un campo leyéndolo sin comprobar su tipo**: para las duraciones, usa
+los valores reales (los de `ffprobe`) y escribe `{doubleValue: <número>}`. Lo mismo con `size` (entero) y con
+cualquier campo que pueda faltar: ponle su valor por defecto explícito antes de mandarlo.
+
+**El módulo 7 se llena con el código de la app.** `mappingRows(project, [])` + `mappingFromRows(rows)`
+(ambas en `src/lib/recordings.js`) arman **una fila por grabación** con su `shot`, su `finalName` (el nombre
+del archivo) y `approvedBy`/`corrections` vacíos. No lo escribas a mano ni inventes las filas: el widget hace
+exactamente eso al abrirse (`Seed mapping once from what module 5 offers`).
+
 ## Módulo 13: el comando de ffmpeg (2026-12-08)
 
 El módulo 13 guarda ahora **el comando de ffmpeg con el que se hizo el video**, en el campo `command`

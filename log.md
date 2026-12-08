@@ -1282,4 +1282,13 @@ arreglo, sin resubir archivos). Quedan **6 archivos sin número** (nombres sin l
 - **Módulo 13: campo nuevo `command`** (el comando de ffmpeg con el que se hizo el video), texto multilínea
 guardado **tal cual**, etiquetas en los tres idiomas. Lo pidió así: **solo el campo**, sin botón de
 copiar ni nombre de receta. Commits `3187776` y `d89f29e`, pusheados; el módulo mide **246.5 px**.
+- **Las dos publicaciones quedaron completas y correctas** (lo pidió él: «puedes modificarlas para que todo
+  esté correcto»): se les puso el **número de toma** a los 6 archivos cuyo nombre no trae letra (`01`–`04` del
+  33 y `01`/`02` del 34: el número que el nombre sí declara, sin variante) y se llenó el **módulo 7** con
+  `mappingRows`+`mappingFromRows` de la app (una fila por grabación con su toma y su `finalName`). Resultado:
+  34 → 17/17 con número, duración y URL viva, y 17 filas en el 7; 33 → 19/19 y 19 filas.
+- **Trampa nueva:** al reescribir con PATCH una grabación cuya `duration` venía de un `nullValue`, Firestore
+  responde **400 «Value with type unset»** (y escribirlo como `nullValue` pierde la duración). Se corrigió con
+  las duraciones **reales** medidas por `ffprobe` (16 estaban en null). Documentado en
+  [[ttchop3-llenar-publicacion]].
 - **Sin créditos y sin publicar en TikTok.**
