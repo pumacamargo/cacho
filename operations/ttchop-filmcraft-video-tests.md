@@ -134,6 +134,31 @@ manual que 29A: **proyecto local** `D:\staging\filmcraft-30\30carpet-final.fcpro
 - QA: `offlineMedia: []`, 1149 cuadros exactos, SSIM medio **0.98611**, voz correlación 0.999863 / SNR 35.63 dB.
   **Reapertura GUI pendiente** (la hace Arturo). Sin publicación.
 
+### `31_elcapitanc1_7716304472443473159` (caso 36, Hamaca Shop) — proyecto FilmCraft (2026-12-08)
+
+Caso **36** (ttchop3 `cid Fbf0gEmVBtRtNbe6NP6M`, publicación `tiktok-7716304472443473159`, producto
+Hamaca Shop), reconstruido del montaje aprobado `caso36_con_rotulos2.mp4` (1080×1920, 30 fps,
+**756 frames, 25.217 s**) con el flujo 19/20: **proyecto local** `D:\staging\filmcraft-caso36\caso36_hamaca.fcproj`
++ **portable relinkeado a `P:`** autocontenido, `README.md`, `source-media-manifest.json` y **MP4 de
+verificación**, en `\\100.91.254.118\Projects\Tiktok\hamaca\edits\31_elcapitanc1_7716304472443473159\filmcraft-20261208\`.
+
+- **7 cortes** escalonados 3/2/2 en V1–V3 (**shot 1 a 1.5×** vía `clip.speedDuration speed:150`), los **2
+  parches del gag** del torso en V4, los **10 rótulos** (texto nativo) en V5 y la voz en A1 → **5 pistas de
+  video + 1 de audio**. Brutos 1280×720 importados **crudos** (FilmCraft respeta `rotation=-90`) y encuadre
+  con `clip.fitToFrame` (escala 150 %). Cortes/velocidad como **propiedades de clip**, no pre-aplicados.
+- Portable: **10 rutas `P:`, 0 `D:`**. SHA-256: portable `7E5B14CA…`, local `0BA40521…`; `caso36_filmcraft.mp4`
+  (verificación, 756 frames, 25.218 s, audio del montaje **remuxeado bit-exacto** — MD5 del stream de audio
+  idéntico al del montaje) `3143C7B3…`; export crudo de FilmCraft `caso36_filmcraft_export.mp4`
+  (AAC 48 kHz estéreo) `AA9285ED…`. `offlineMedia: []`. PSNR por frame 22–27 dB vs el montaje.
+  Los 7 brutos entregados coinciden por SHA-256 con los del NAS. **Reapertura GUI pendiente** (la hace Arturo).
+- **Pitfalls nuevos (2026-12-08):** (a) `clip.speedDuration` con `ripple:true` **corre los clips siguientes**
+  y deja un hueco al final (la duración de la secuencia no cambia) → usar `ripple:false` y colocar cada clip
+  en su frame absoluto. (b) FilmCraft **pisa a la baja** la duración del clip al aplicar velocidad (136
+  frames de fuente ÷ 1.5 → 90, no 91) → ajustar la `duration` de origen ±1 frame para clavar el número de
+  frames de salida. (c) Los parches (imágenes 440×409 **sin alfa**) se colocan con
+  `effects.setParam {effect:"motion", param:"position"}`: la `position` es el **centro** y el `anchor` es el
+  centro de la imagen, así que para dejarla en la esquina (328, 920) hay que poner la posición en (548, 1124.5).
+
 ## 1. Producer vigente (referencia; no ejecutar para un pedido manual)
 
 Código inspeccionado en `vps-projects:/root/projects/ttchop`: `ttchop-bot` commit `706529b` (`modules/producer/index.js`, `modules/delivery/index.js`) y `ttchop-server` commit `d45332a` (`routes/collage.js`, `scripts/collage_builder.py`). Confirma los commits antes de reutilizar estos detalles. Esta ruta no llama a FilmCraft: usa generación de receta y FFmpeg/Python.
