@@ -1319,3 +1319,20 @@ caso lo cubre.
 - **Pitfall del registro:** el módulo 12 valida `imageModel` contra una **lista cerrada** (`project.js` →
   `model-preference.js`); un texto libre como «seedream-v4 (fondo) + composición local» **revienta con «Invalid
   image model»**. Va solo el id del modelo (`seedream-v4`); el detalle del flujo se cuenta en el módulo 13.
+
+## 2026-12-08 — Caso 36: parches de torso con IA (gag del six-pack)
+
+- Referencia `@elcapitanc1` `7716304472443473159` (Hamaca Shop). El original lleva **parche en el torso**: pecho
+  peludo real hasta 1.4 s y un parche **liso** de 1.45 s al final del shot 1 (se le nota el borde y el tono).
+- **Shot 1 a 1.5x** por orden de Arturo: misma duración (91 cuadros = 3.033 s), **audio sin tocar**, entra más
+  metraje del bruto (1.50-6.05 s del `01.mp4`). Regla: se acelera el video; el audio y la duración no cambian.
+- **Gag pedido por Arturo**: en vez de pecho peludo -> liso, un **torso de culturista con six-pack**, primero
+  **con pelo** y luego **liso**. Generado con `google/nano-banana-edit` (kie.ai, 4 créditos por imagen).
+- Imágenes: 7 generadas (28 créditos). Hubo que subir el pelo dos veces ("más pelo", "más pelo todavía") hasta
+  que se viera **abundante y obvio** a simple vista.
+- **Errores corregidos** (nuevo runbook de skill `references/parches-torso-ia.md`): la IA **no respeta el encuadre**;
+  el recorte generoso se llevaba **el brazo y la maceta**; el recorte incluía el **cuello** de la IA y tapaba la
+  barbilla; el parche iba **corrido a la izquierda**; la piel salía **más rosada**. Se mide el torso **por color**
+  (máscara roja de la sudadera) y se revisa en **cuadros grandes** (a 270 px el desalineado no se ve).
+- Montaje completo: 1080x1920, 30 fps, **755 cuadros**, **25.194 s**, 14.3 MB, audio media -18.3 dB pico -1.2 dB.
+- ttchop3: módulos **11** (parches, con imágenes y coordenadas) y **13** (montaje) registrados; completos 2,3,4,6,7,8,9,11,13.
