@@ -1292,3 +1292,30 @@ copiar ni nombre de receta. Commits `3187776` y `d89f29e`, pusheados; el módulo
   las duraciones **reales** medidas por `ffprobe` (16 estaban en null). Documentado en
   [[ttchop3-llenar-publicacion]].
 - **Sin créditos y sin publicar en TikTok.**
+
+## [2026-12-08] create | Hamaca Azul: carrusel «田中角栄の言葉 — 心に残る10の教え» (molde @mottoapp/7609607817661517074)
+
+Carrusel de Hamaca Azul pedido por Arturo («ahora uno para hamaca azul»). Referencia elegida por Popular y
+cruzada con la blacklist: `7609607817661517074` (**1 703 914 vistas · 97 981 ❤ · 131 💬**) — la primera libre;
+las **8** de arriba ya estaban en la blacklist de 12. Bajada con SnapTik desde el Chromium del Pi (**sin
+captcha**, ya resuelto). El canal ya tenía un placeholder vacío «Frases de Kakuei Tanaka» (0 láminas): este
+caso lo cubre.
+
+- **Caso:** `desmenuzados-carrusel/hamaca-7609607817661517074/` — molde de **11 láminas** (960×1280): **10 citas
+  de 田中角栄** sobre **una sola foto B/N** de él, con **texto HORIZONTAL** en serif (mincho), la atribución
+  「田中角栄（元内閣総理大臣）」 debajo y el crédito de fuente al pie; la lámina 11 es el **anuncio de su app**
+  (se ignora). **Ojo:** este molde **no** es tategaki como el del caso anterior — hay que medirlo, no suponerlo.
+- **Contenido propio:** las mismas 10 citas (son citas atribuidas) + **fondo nuevo** + **CTA propio** en la 11.
+  **11 láminas** entregadas por Telegram **1202-1212** (JPG q88, foto inline). **Sin publicar.**
+- **Generación:** **0 créditos de IA para las láminas** — un solo fondo B/N con `seedream-v4`
+  (**3 candidatas × 5 = 15 créditos**; elegida **A_daikoro_asa**, una cocina tradicional al amanecer, distinta
+  de los tres fondos anteriores del canal) y las **11 láminas compuestas localmente** con PIL
+  (`build_tanaka.py`, Noto Serif CJK).
+- **Sombra del texto reforzada** a pedido de Arturo («ponle una sombra al texto más fuerte»): el builder pasó de
+  una sombra simple a **dos pasadas** (halo amplio blur 20 + borde duro blur 3). 0 créditos y las 11 se
+  recomprimieron y se reenviaron.
+- **Registro en ttchop3:** publicación **`clpDK5uZGLzG4xvucu9F`** (`idea`, cercanía 95 %), módulos
+  1,2,3,4,8,12,13,14,15. **Blacklist:** `@mottoapp` pasó de **12 → 13** entradas (`7609607817661517074`).
+- **Pitfall del registro:** el módulo 12 valida `imageModel` contra una **lista cerrada** (`project.js` →
+  `model-preference.js`); un texto libre como «seedream-v4 (fondo) + composición local» **revienta con «Invalid
+  image model»**. Va solo el id del modelo (`seedream-v4`); el detalle del flujo se cuenta en el módulo 13.
