@@ -1108,6 +1108,15 @@ Nota de ops: el token de Firebase del VPS estaba caducado (HTTP 401) y se refres
 - **Corregido** en [[creator-search-insights-acceso]] §Responder comentarios (el «View reply» que se vio el
   12-06 no persiste) y en la skill `ttchop-content-ops/references/celular-tiktok-adb.md`.
 - **Pendientes reales (los posteriores al 12-06):** Shoroz jutt (7 h), maachin (15 h), Asam Alrshed (18 h) y
-  カズ (1 d) — cuatro, no diez. No se respondió nada: espera la aprobación de los textos.
+  カズ (1 d) — cuatro, no diez.
+- **Respondidas 2** con aprobación de Arturo, con `tools/celular-tiktok/reply_one.sh` (el script oficial):
+  **Shoroz jutt** → 「ありがとうございます😊 また読んでもらえたら嬉しいです。」 y **maachin** →
+  「その気持ち、すごく分かります。少しでも心が軽くなる言葉があれば嬉しいです。」. El campo se leyó antes
+  de enviar en las dos, el teclado de Samsung quedó devuelto y **se verificó en el hilo del post** (las dos
+  respuestas visibles bajo su comentario, «58s ago»). Quedan sin responder Asam Alrshed y カズ (solo emojis).
+- **Trampa medida:** el `reply_one.sh` devolvió `NOFOUND` la primera vez porque `uiautomator dump` falló con
+  **«could not get idle state»** (la pantalla estaba en un post, animando) y el script leyó un dump que no
+  existía. Se arregla dejando la lista de comentarios abierta y repitiendo. El «View reply» **sí** aparece en
+  la lista justo después de enviar y luego se desvanece: sirve para lo recién mandado, no para el estado viejo.
 - **Detalle del dispositivo:** apareció un diálogo de permiso de **contactos** al abrir la app; se descartó
   con «Don't allow» (no se conceden permisos nuevos). No se tocó Like/Reply/Follow ni «Save login».
