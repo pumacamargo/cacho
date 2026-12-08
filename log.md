@@ -1588,3 +1588,28 @@ y también todos los videos se debería reproducir su video o gif en el thumbnai
   el `Content-Type` de la parte (`application/octet-stream`) difiera del metadata (`image/png`) — hay que poner el
   mismo MIME en la parte.
 - **Entregado** por Telegram (11 JPEG q92, msj **1381-1391**) + título y descripción larga. **Sin publicar.**
+
+## [2026-12-09] deliver | Carrusel de Totocha «Señales de que tu autoestima por fin está cambiando» — tema propio, 7 láminas entregadas
+
+- **Desbloqueo:** el dominio `kie.ai` sigue en **`client hold`** (sin NS); se aplicó el **workaround oficial** de
+  Kie: líneas en `/etc/hosts` de **vps-projects** → `104.18.4.14` para `kie.ai`, `www`, `api`, `docs` y
+  `platform` (respaldo `/etc/hosts.bak-kie`). Verificado: `api.kie.ai` resuelve y el HTTPS responde.
+  **Quitar esas líneas cuando Kie anuncie la restauración.**
+- **Qué es:** carrusel de **tema propio** (no recrea ninguna referencia; se decidió así porque el Pi estaba caído
+  en ese momento). **7 láminas**: portada + 5 señales + cierre CTA, español de México, sin firma, insignia
+  **«N / 7»** al 0.89.
+- **Generación:** `nano-banana-2` (`imageTextMode: complete`) con la identidad del canal `7TLUfw9lTfP7PYVUj4ID`
+  leída fresca; las referencias de layout son **nuestras propias láminas** del caso anterior
+  (`totocha-7715693545528577301`). **132 créditos** en total: 84 de las 7 láminas + 48 de reintentos —
+  la **6** quedó atorada en `waiting` >5 min (incidente de Kie) y se relanzó; la **4** y la **5** salieron con un
+  **titular inventado** y la **6** con un **subtítulo inventado** («energía femenina oscura») → regeneradas.
+- **Pitfall nuevo (a la skill):** el molde de **panel** (título + cuerpo) invita al modelo a **inventar titulares**
+  que no pedimos; se corrige añadiendo al prompt «no headline, no title, no subtitle, no label, no caption»
+  (variante `gen_slide2.py`). Revisar **cada** lámina con visión a tamaño completo antes de numerar: en la hoja
+  reducida el texto inventado se ve como si fuera parte del diseño.
+- **Entregado por Telegram como DOCUMENTOS** (sin recompresión): `message_id` **8795–8801** (7/7 con `ok: true`).
+  Caso en `/root/desmenuzados-carrusel/totocha-senales-autoestima/` (`ia/`, `final/`, `texto_slide01..07.txt`,
+  `slides_ref/`); copia de trabajo en vps-projects `/root/tot_caso/`.
+- **Pendiente:** registrarlo como **publicación en ttchop3**. Es un carrusel **sin post de referencia**, así que
+  **la blacklist no aplica** y el módulo 3 (referencia) se queda sin fuente: si Arturo lo quiere en la app, hay
+  que decidir qué se pone ahí.
