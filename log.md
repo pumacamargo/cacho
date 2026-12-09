@@ -1847,3 +1847,43 @@ identificar la original).
   `-ss` **antes** de `-i` devolvió un cuadro equivocado (el «verde» que reporté y no existía).
 - **Pendiente de Arturo:** el volumen (la referencia va más fuerte: medio −10.9 dB contra −15.2 dB), si quiere
   los rótulos/CTA del final (la referencia no los trae) y la publicación (él publica a mano).
+
+### caso 41_xbx | Ajuste del gancho (v2, 2026-12-09)
+
+Arturo corrigió sobre el shot 1: **el orden de las tarjetas y sus tiempos**. Quedó así (y así se pasó al
+montaje completo): **0.45 s** la de arriba-izquierda, **1.50 s** la de arriba-derecha, **3.00 s** la de
+abajo-centro, las tres hasta que cambia el shot (6.14 s). Antes entraban las tres juntas en 0.4 s.
+Lección: **el gancho se revisa primero suelto** (solo el shot 1) y hasta que él da el visto bueno no se
+rehace el video completo — así se iteró tres veces en minutos en lugar de re-renderizar 958 cuadros cada vez.
+Entregado `41_xbx_final_v2.mp4` (958 cuadros · 31.933 s · 37 057 008 B) y registrado en los módulos 11-14.
+
+## [2026-12-09] caso 42_rasuradora_2en1 | variante B (mini rasuradora corporal) · Hamaca Shop
+
+- **Referencia:** @elcapitanc1 · `771659291690226817` (rasuradora 2 en 1). **Canal:** Hamaca Shop
+  (`Fbf0gEmVBtRtNbe6NP6M`), publicación `tiktok-7716592916902268178`. **Producto B:** `prod_c6ftp5t`
+  (Enchenal Lab ボディシェーバー メンズ 3in1 · 極小ヘッド · 2.9K vendidas · 4.3★ · 124 reseñas · 3,730 円).
+- **Material:** 8 tomas del NAS (`42_rasuradora_2en1/input/recordings`, subcarpeta `B/`). Mapeo por **orden de
+  creación**: el suelto `20261208_222522` = shot 1; `B1…B7` (`…222805 …222924`) = shots 2…8.
+- **Voz:** PumaVoice01, **una sola toma continua** (caso multiproducto) de 45.244 s @1.0× → `atempo=1.25`
+  (36.18 s) para el montaje. Guion 42B de 15 enunciados (original y adaptación en español, aprobados).
+- **Montaje:** `collage_builder.py` con `recipe.json` (8 clips) → `42B_edit.mp4` 1080×1920 · 30 fps · **1085
+  cuadros · 36.15 s**, audio sin truncar.
+- **Overlays** (mismo render de `caption-overlay`): 15 captions; **banda roja「偽物に注意」**; **3 tarjetas del
+  gancho** (del listado del producto, `modelSheetUrls`) alineadas al dedo; **panels** de reseñas (★4.3 · 124件)
+  y vendedor (Enchenal Lab · 公式); tag CTA 「リンクは / 画面下」 + flecha + descargo; portada del cuadro 1084.
+- **Gancho — tarjetas alineadas al DEDO (lo nuevo):** el dedo va arriba-izq (0.1–0.8 s), arriba-der (1.7–2.6 s)
+  y abajo (2.9–4.5 s) → tarjeta 1 `x=40 y=90` start **0.15**, tarjeta 2 `x=740 y=90` start **1.70**, tarjeta 3
+  `x=390 y=1180` start **2.90**; banda subida a `centerY 950` para no encimarse. Verificado con stills
+  (`remotion still --frame=N`) antes del render. **Regla y procedimiento reproducibles** documentados en
+  `operations/recrear-video-creadores-edits.md` §«Las tarjetas del gancho van donde apunta el dedo» (commit
+  `ec4f494`) y en el skill `ttchop-content-ops/references/photo-overlays.md`.
+- **Entrega:** `42B_final.mp4` 1080×1920 · 30 fps · 1085 cuadros · 36.167 s · audio copiado del máster
+  (pico −0.8 dB, decode OK); preview 540 y shot 1 suelto (`42B_shot1.mp4`, 4.6 s). Portada `42B_cover.png`.
+- **Título/hashtags entregados:** 「それ、偽物かも。全身用ボディシェーバーを買う前にチェックしたい3つのポイント」
+  + `#ボディシェーバー` `#偽物注意` `#買う前にチェック` `#ムダ毛処理` `#TikTokショップ`.
+- **Trampa nueva — temp compartido del builder:** `collage_builder.py` usa `/media/collage_temp` **hardcodeado**
+  y **borra la carpeta al terminar**. Dos corridas a la vez (p. ej. la mía y el video de Gyro Ball) se destruyen:
+  la primera que acaba se lleva el temp y la otra muere con «No such file or directory» (o sale mezclada). Antes
+  de lanzar, comprueba que no haya otra corrida **de python** (`ps -eo comm,args | awk '$1 ~ /python/ && /collage_builder/'`)
+  — ojo: un `grep` sobre tu propio comando se cuenta a sí mismo y da falsos positivos.
+- **Pendiente:** aprobación de Arturo del máster y la publicación (él publica a mano).
