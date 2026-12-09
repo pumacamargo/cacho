@@ -1692,6 +1692,31 @@ SKILL.md `ttchop-content-ops` a Cacho). El skill quedó como índice puro; esto 
   Reporte: `Yesterday (12/08)` en horario de Kalodata (EE.UU.), orden `Item Sold · High to Low`; captura en
   `/root/kalodata/2026-12-08_videos-item-sold.jpg` (enviada por Telegram, `message_id` 8830).
 
+## [2026-12-08] ops | Grabaciones del NAS al módulo 5: casos 40, 41 y 42 (56 clips, 612 MB)
+
+Arturo dio el destino de cada caso nuevo: **40_dobleCabezal → `tiktok-7715482989517458695`** (Rasuradora eléctrica
+de doble cabezal), **41_xbx → publicación nueva** `tiktok-7714187206834900232` (el desmenuzado ya publicado
+`32_gyro-ball-elcapitanc1_mx`), **42_rasuradora_2en1 → `tiktok-7716592916902268178`** (Rasuradora 2 en 1: cómo
+identificar la original).
+
+- **Las subidas se hicieron DESDE EL PI, no desde el VPS.** Medido: el VPS lee el NAS a **0.28 MB/s**; el Pi
+  (NAS montado en `/mnt/nas`) lee a **15 MB/s** y sube a Google a ~2.8 MB/s. Los 612 MB quedaron en minutos.
+  El Pi había quedado offline por un reinicio (el montaje no sobrevive): se volvió a montar con `/root/.smbcreds`.
+- **Herramientas nuevas, reutilizables:** `subir_grabaciones.py <caso> <pubId>` (en el Pi: ffprobe + subida a
+  `modules/5/<uuid>.mp4` + manifiesto `.jsonl`) y `modulo5.mjs <pubId> <manifiesto>` (escribe el módulo 5 con la
+  forma de la app y, si toca, `multiproduct: true` en el 3).
+- **Trampa medida:** la URL de descarga necesita los `/` **codificados** (`quote(path, safe='')`). Con barras
+  literales el archivo se sube bien pero su URL responde **400 «Invalid HTTP method/URL pair»** — parecía que la
+  subida entera había fallado cuando los 23 objetos estaban completos. Corregido el manifiesto y el script.
+- **Resultado verificado** (petición `Range: bytes=0-0` de cada URL, cotejando tamaño):
+  **40 → 23 grabaciones** (series A:7 · B:8 · C:8) · **41 → 11** (sin series) · **42 → 22** (1 de raíz + A:7 · B:7 ·
+  C:7); las tres con el módulo 5 en `complete` y **56/56 URLs vivas**. 40 y 42 quedaron marcadas como
+  **multiproducto** (A/B/C son tres productos).
+- **Pendiente de él:** los nombres de los productos de cada serie (van como `variant` A/B/C y el **tag del
+  producto quedó vacío**); y si quiere, bajo la referencia de la Gyro Ball para llenar el módulo 2 del caso 41
+  (hoy solo tiene el desmenuzado y su enlace).
+- Las grabaciones del NAS son **horizontales** (1280×720), como las de casos anteriores.
+
 ## [2026-12-09] deliver | Kalodata: reporte de ayer + bajada de los 6 videos (y se corrige la receta de bajada)
 
 - **Reporte** (`/video`, `Yesterday (12/08)` en horario de Kalodata, orden **Item Sold ↓**): imagen con la tabla
@@ -1712,3 +1737,50 @@ SKILL.md `ttchop-content-ops` a Cacho). El skill quedó como índice puro; esto 
 - Herramientas nuevas en `vps-tools:/root/tiktok-tools/`: `kalodata_final.py` (reporte: fecha → orden `Item Sold`
   → **vista de lista** → captura + filas) y `kalodata_bajar4.py` (bajada con la UI actual). El Chromium del Pi
   estaba **apagado** y se levantó con el comando del runbook; la ventana se dejó abierta (ahí vive la sesión).
+
+### Tags de producto en los shavers (A/B/C) — dictados por Arturo
+
+- **A** = `Enchenal Lab メンズシェーバー 往復式 1枚刃 … 0.05mm極薄メッシュ …` · **B** = `Enchenal Lab
+  ボディシェーバー メンズ … 3in1 …` · **C** = `Enchenal Lab 電動シェーバー 男女兼用 …` — nombres completos, tal
+  cual los dictó, en el `tag` de cada grabación con esa variante.
+- **Aplicado y verificado por relectura** en las cuatro publicaciones con series: caso 33 (15), caso 36 (15),
+  caso 40 (23) y caso 42 (21). Las grabaciones **sin** variante conservan su tag (las cuatro «pelapapas (prop
+  blanco)» del caso 33) o quedan vacías (caso 42, la suelta de raíz).
+- **El campo del tag ahora aguanta el título completo** (hasta 300 caracteres) y el chip se recorta con puntos
+  suspensivos, con el texto íntegro en el `title` — el mismo criterio que los títulos de producto en la app.
+  Commit `9a6f40d`, pusheado y **deploy verificado por md5** (tests 197/0).
+- Documentado en las skills de los agentes: los tres nombres canónicos de A/B/C en los videos de shavers.
+
+### Caso 41 (Gyro Ball): le faltaba el módulo 2 y la tarjeta salía en blanco
+
+- **Diagnóstico:** la publicación nueva sólo tenía el desmenuzado (módulo 4) y las 11 grabaciones (5). El módulo
+  2 —la copia de la referencia— estaba **vacío**, y `publicationThumb` no miraba los cuadros de las tomas del 4:
+  la tarjeta salía sin portada aunque hubiera media. Eran dos huecos distintos.
+- **Arreglo de datos:** descargué la referencia con el Pi (`bajar_video3.py`, playAddr, sin captcha; **576×1024 ·
+  32.135 s**, la misma duración que publica el listado) y llené el módulo 2 + carátula + preview, con las rutas
+  que ya usa la app (`media/<id>.mp4`, `media/poster/poster.jpg`, `media/preview/preview.mp4`). Módulos 2/3/4/5
+  completos; las tres URLs verificadas por `Range`.
+- **Arreglo de app:** los cuadros de las tomas del módulo 4 entraron como nivel de portada (commit `a158f8b`,
+  pusheado y **deploy verificado por md5**, tests 197/0). Corriendo la función real contra los datos reales del
+  canal: **0 de 8** tarjetas sin portada (antes, la del Gyro Ball).
+
+### Tres grupos en la vista del canal: desmenuzados, grabados y terminados
+
+- Arturo pidió partir la separación de dos grupos en **tres etapas** (2026-12-08): **1 Desmenuzados** (aún sin
+  grabaciones) · **2 Grabados** (con grabaciones del módulo 5, sin cerrar) · **3 Terminados** (media y copy).
+- `publicationStage()` + `publicationGroups()` en `src/lib/publication-grid.js`; lo **terminado manda** aunque
+  tenga grabaciones, y una grabación **sin URL** no convierte el caso en grabado (una entrada vacía del módulo 5
+  no debe moverlo de etapa). Rótulos nuevos en los tres idiomas de la app.
+- **Corrida contra los datos reales del canal Hamaca Shop** (función real, 8 publicaciones):
+  Desmenuzados · 3 · Grabados · 3 (Gyro Ball 11 grabaciones, doble cabezal 23, rasuradora 2 en 1 original 22) ·
+  Terminados · 2. Las ocho con portada.
+- Commit `e2ce0b3`, pusheado y **deploy verificado por md5** (tests 198/0).
+
+## [2026-12-09] Comentarios de @hamaca.azul — lote respondido
+
+- Se respondieron **28 comentarios** pendientes del post desde el celular por adb, con textos amables
+  aprobados por Arturo (japonés + traducción), en **ritmo humano** (pausas aleatorias entre respuestas).
+- Verificado en vivo: todas las filas del hilo quedaron en **View reply**; la única entrada con «Reply» es un
+  aviso de actividad de TikTok («X commented on your post…»), que no es un comentario.
+- Pitfalls documentados en `creator-search-insights-acceso.md`: nombre exacto del autor, fila al borde
+  inferior ⇒ `NOBTN`, lista cambiante entre pasadas, y verificar leyendo el botón (no el log del script).

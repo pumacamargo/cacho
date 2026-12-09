@@ -215,6 +215,27 @@ los 4 pendientes de esa cuenta (Shoroz jutt, maachin, Asam Alrshed y カズ), to
 - `https://www.tiktok.com/creator-academy/article/finding-creator-search-insights`
   (incluye la ruta por TikTok Studio y la lista de países)
 
+## Pitfalls al responder en lote (medidos 2026-12-09, @hamaca.azul)
+
+- **El nombre del autor debe ser EXACTO.** El emparejado es por el texto de la fila: si el nombre real difiere
+  del que crees, el comentario se salta. Casos reales: `🌸くるリコシェ🌷` NO es «ぷるるコシェ»; `ちえぴ` NO
+  es «ちえび»; `user699872929371` aparece sin «博美». Antes de responder, **dump y copia el nombre tal cual**
+  (emoji incluidos); no lo escribas de memoria.
+- **Fila al borde inferior ⇒ `NOBTN`.** El botón Reply está DEBAJO de la fila; si la fila queda pegada al borde
+  inferior, el botón está fuera de pantalla y `reply_one.sh` devuelve `NOBTN`. Antes de responder, asegura que
+  la fila esté bien dentro de la pantalla (si su `y` > ~1150, subirla un poco).
+- **La lista cambia entre pasadas.** Un comentario puede aparecer y desaparecer (p. ej. `つぶあん`): no
+  concluyas «no está» con una sola lectura; **relee la lista completa** (recorrido de arriba abajo) antes de
+  cerrar el lote.
+- **Recorrido robusto:** subir al inicio y bajar en pasos pequeños, verificando por `dump`. Un `NO ENCONTRADO`
+  casi siempre es nombre mal escrito o fila fuera de sitio, no «TikTok no deja».
+- **No todo lo que sale en Comments es un comentario:** hay avisos de actividad («X commented on your post.
+  You now have N comments.») que no se responden.
+- **Al terminar, verifica leyendo el botón de cada fila** («View reply» = respondido), no el log del script.
+  La asociación fila↔botón falla en los bordes de pantalla: confirma con captura cuando dudes.
+- **Ritmo humano:** pausas aleatorias entre respuestas (≈30-110 s, y una larga cada ~8) y el IME helper se
+  cambia una sola vez por lote; al final se devuelve el teclado de Samsung. Evita ráfagas que parezcan bot.
+
 ## Relacionado
 
 - [[hardware-celular-android]] — la ficha del teléfono (modelo y cómo se alcanza).
