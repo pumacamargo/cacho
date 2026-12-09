@@ -1,7 +1,7 @@
 ---
 title: Acceso a Creator Search Insights (TikTok en el celular)
 created: 2026-12-02
-updated: 2026-12-06
+updated: 2026-12-09
 type: runbook
 tags: [tiktok, celular, adb, research, runbook]
 status: active
@@ -208,6 +208,34 @@ qué texto se respondió cada uno) se anota en la **bitácora** (`log.md`) el d�
 comentarios de **@hamaca.azul** es tarea diaria en ttchop3:
 `channels/myBVTyPzu5Z5Rg0OKyOg/tasks/review-comments`, momento **mañana**. El 2026-12-08 quedaron respondidos
 los 4 pendientes de esa cuenta (Shoroz jutt, maachin, Asam Alrshed y カズ), todos verificados en el hilo del post.
+
+## Cambiar de cuenta (Switch account) — verificado 2026-12-09
+
+El teléfono trae **dos cuentas de TikTok con sesión abierta**: **`hamaca.azul`** y **`hamaca.shop`**
+(**Totocha NO tiene sesión aquí**). Se cambia sin salir de la app:
+
+1. Ir a la pestaña **Profile** (barra inferior, `(650,1476)`).
+2. Tocar el **nombre de la cuenta** en la barra superior (centro, ≈`(360,124)` — el nombre que
+   aparece arriba del perfil; p. ej. `人生の知恵` cuando la activa es `hamaca.azul`). **Eso** abre el
+   bottom sheet **«Switch account»**. **No está en el menú ☰**: ese trae Wallet, Creator Search
+   Insights, Settings… pero **ningún** selector de cuenta.
+3. El sheet lista cada cuenta por su **@handle**; la **activa lleva una palomita** (`Checkmark`) y un
+   renglón puede traer un número = notificaciones sin ver. Cerrar con la **X** (`Close`) para no
+   cambiar nada. Renglones medidos el 2026-12-09: `hamaca.azul [0,1090][720,1225]` ·
+   `hamaca.shop [0,1225][720,1360]` · **Add account** abajo.
+4. **Cambiar** = tocar el renglón de la cuenta destino (centro ≈ `(360,1292)` para el segundo
+   renglón). La app **recarga sola** (pasa por `SplashActivity`) y aterriza en el feed/perfil de esa
+   cuenta; confirmar con `uiautomator`/captura cuál quedó activa (el `@handle` se lee en **Profile**).
+
+Notas:
+
+- El sheet es un `Bottom sheet` y **sí expone nodos a `uiautomator`** (`text="Switch account"`,
+  `content-desc="hamaca.azul"`, `content-desc="hamaca.shop"`, `Checkmark`, `Close`, `Add account`),
+  así que la lista de cuentas se lee sin OCR.
+- Las **coordenadas de los renglones dependen del número de cuentas**: medirlas con un `dump` fresco
+  antes de tocar (no reutilizar las de aquí a ciegas).
+- **Dejar constancia de en qué cuenta queda la sesión** al terminar: el 2026-12-09 quedó en
+  `hamaca.shop`. Arturo la quiere donde la necesite; no cambiarla sin motivo.
 
 ## Enlaces de la documentación oficial
 

@@ -1,7 +1,7 @@
 ---
 title: Celular Android
 created: 2026-10-10
-updated: 2026-12-02
+updated: 2026-12-09
 type: entity
 tags: [infra]
 status: active
@@ -35,6 +35,10 @@ Celular Android de Arturo, parte del inventario para proyectos.
 
 Dispositivo móvil para proyectos: consulta de TikTok (Creator Search Insights) y capturas.
 Parte del inventario: [[hardware-inventario]]. Relacionado a [[arturo]].
+
+**Cuentas de TikTok con sesión en el teléfono (2026-12-09):** `hamaca.azul` y `hamaca.shop`;
+**Totocha no tiene sesión aquí**. Cómo verlas y cambiar de cuenta: [[creator-search-insights-acceso]]
+§«Cambiar de cuenta (Switch account)».
 
 ## Pendiente
 

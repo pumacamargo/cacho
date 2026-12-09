@@ -1968,3 +1968,20 @@ Entregado `41_xbx_final_v2.mp4` (958 cuadros · 31.933 s · 37 057 008 B) y regi
 - **Entregado** por Telegram (6 JPG q90 comprimidos) + título y descripción larga. **Sin publicar** (publica Arturo).
 - Caso: `/root/desmenuzados-carrusel/hamaca-azul-7486032353341476103/` (slides del molde, `desmenuzado.md`, `guion_es.md`,
   `fondos/`, `ai/manifest_fondo.json`, `final/`, `final_jpg/`).
+
+
+## [2026-12-09] docs | Cambiar de cuenta de TikTok en el celular (Switch account) — runbook
+
+- **Pregunta de Arturo:** «¿qué usuarios de TikTok hay en el celular?» y luego «documenta cómo cambiaste de cuenta
+  por si algún agente no sabe en el futuro».
+- **Verificado en el dispositivo** (Samsung `SC-53F`, serial `RFGL42NBSHB`, por USB al Pi 5 `100.117.79.114`): hay
+  **2 cuentas con sesión abierta** — **`hamaca.azul`** (activa, perfil `人生の知恵`) y **`hamaca.shop`** (con 7 de
+  notificación). **Totocha NO tiene sesión aquí.**
+- **Mecanismo (lo que no era obvio):** el selector de cuentas **NO está en el menú ☰** (Wallet, Creator Search
+  Insights, Settings…). Se abre tocando **el nombre de la cuenta en la barra superior del perfil** (≈`(360,124)`),
+  que lanza el bottom sheet **«Switch account»**; ahí cada cuenta sale por su `@handle`, la activa con `Checkmark`,
+  y tocar el renglón destino (`hamaca.shop` ≈`(360,1292)`) cambia la sesión (la app recarga por `SplashActivity`).
+- **Verificación:** sheet leído por `uiautomator` (`text="Switch account"`, `content-desc="hamaca.azul"`/`"hamaca.shop"`);
+  cambio confirmado leyendo el `@handle` en la pestaña Profile tras la recarga. La sesión **quedó en `hamaca.shop`**.
+- **Documentado en** [[creator-search-insights-acceso]] §«Cambiar de cuenta (Switch account)» (nuevo). Relacionado:
+  [[hardware-celular-android]], [[cuentas-tiktok-shop-affiliate]].
