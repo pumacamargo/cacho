@@ -1784,3 +1784,35 @@ identificar la original).
   aviso de actividad de TikTok («X commented on your post…»), que no es un comentario.
 - Pitfalls documentados en `creator-search-insights-acceso.md`: nombre exacto del autor, fila al borde
   inferior ⇒ `NOBTN`, lista cambiante entre pasadas, y verificar leyendo el botón (no el log del script).
+
+## [2026-12-09] regla | Nunca se revisa un producto en el navegador (la ficha ya está scrapeada)
+
+- Al preparar el video de los **lentes AR XREAL xbx a01+** (caso `41_xbx`), para los números de la ficha
+  (vendidos, reseñas, calificación, vendedor) abrí el **PDP en el Chromium del Pi**
+  (`shop.tiktok.com/jp/pdp/1736405219281372416`) — **error**: la página contestó `Security Check`
+  («Drag the puzzle piece into place»), es decir una verificación de TikTok.
+- **Lo que sí se hizo bien:** detectarla, **cerrar la pestaña y detener todo** (sin refresh, sin resolverla, sin
+  tocar cookies ni el perfil) y **avisarle a Arturo de inmediato** con cuenta, URL, qué estaba haciendo y la
+  evidencia.
+- **Regla de Arturo (textual):** *«nunca se revisa un producto en el browser, la información ya está
+  scrapeada»*. Los datos del listado están en **ttchop3**: `users/{uid}/channels/{cid}/products/{productId}`
+  (`name` con las especificaciones —peso, resolución, compatibilidad—, `price`, `image`, `url`); y para casos
+  viejos el scrape del PDP (vendidos/reseñas/vendedor) está en **ttchop2 → `products.description`**. El XREAL
+  **no está en el catálogo de ttchop2** (20 productos, ninguno coincide): de esa ficha solo existe lo guardado
+  en ttchop3 el 7-dic.
+- Documentado en [[tiktok-captcha-regla]] (sección nueva «NUNCA se revisa un producto en el navegador») y en
+  las skills de los agentes (`ttchop3-app-ops` y las reglas por canal de los perfiles de video).
+
+## [2026-12-09] docs | Convención de voz para ttchop3 vs ttchop_bot (aclarada por Arturo)
+
+- Arturo aclaró la separación que faltaba en la doc:
+  - **ttchop3** (videos de TikTok de Hamaca Shop hechos a mano): **PumaVoice01**, **una sola toma continua** de
+    todo el guion, y después **`atempo=1.25×`**; **otra velocidad SOLO si él la pide**.
+  - **ttchop_bot** (pipeline automático): **por línea**, `atempo` 1.4/1.5, y **sí** se permiten otras voces
+    (**Charon / Announcer**).
+- Añadida la nota de «dos convenciones» al **§4** de `operations/recrear-video-creadores-edits.md` y corregido
+  `operations/voz-personaje-kie.md` (decía «generada con `tts_lines.mjs`» → **una sola toma continua**).
+- El reference del skill `ttchop-content-ops` (`announcer-voz-y-overlays.md`) **ya traía** la regla de ttchop3.
+- Contexto del error: en el caso 42 (`42_rasuradora_2en1`, variante B) se generó la voz **por línea** (15 mp3)
+  siguiendo el §4 —que describe el flujo del bot— y además se mandó **una sola velocidad** en vez de aplicar
+  1.25×; ambos corregidos.

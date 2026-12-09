@@ -13,7 +13,8 @@ related: [traduccion-video-pumasvoice-sincronizada, ttchop-video-generation]
 
 > ⚠️ **Esta página es de la voz de PERSONAJE, no la de los videos de producto.** Los videos de producto
 > (Hamaca Shop, la serie de afeitadoras, etc.) van con **PumaVoice01** (`ve7BOdejheJbgrBriBx4`, `eleven_v3`)
-> **a 1.25×**, generada con `tts_lines.mjs` — mira la bitácora del último video entregado antes de elegir voz.
+> **a 1.25×**, en **una sola toma continua** (ElevenLabs directo, **no** `tts_lines.mjs`, que es por línea) —
+> mira la bitácora del último video entregado antes de elegir voz.
 > Charon **solo** se usa cuando Arturo dice «la nueva voz». Leer esta página como si fuera la de los videos
 > de producto hizo generar una voz equivocada el 2026-12-08 (1.04 créditos de kie perdidos).
 

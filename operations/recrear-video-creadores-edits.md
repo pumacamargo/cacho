@@ -231,6 +231,12 @@ Pitfalls:
 
 ## 4. Generar los audios
 
+> **DOS CONVENCIONES — no confundirlas.** **ttchop3** (los videos de TikTok de Hamaca Shop que se hacen a
+> mano): **PumaVoice01**, **una sola toma continua**, **`atempo=1.25×`** (otra velocidad **solo si Arturo la
+> pide**). **ttchop_bot** (el pipeline automático): **por línea**, `atempo` 1.4/1.5, y **sí** se permiten otras
+> voces (**Charon / Announcer**). Lo que sigue en esta sección describe el flujo **ttchop_bot**; para un video
+> de ttchop3 aplica la convención de arriba.
+
 - Voz **PumaVoice01** (`ve7BOdejheJbgrBriBx4`) y los **defaults del server**
   (`eleven_v3`, `mp3_44100_128`, `speed 0.5`), una toma por línea.
 - **La otra voz del catálogo es la Announcer JP**: `gU0LNdkMOQCOrPrwtbee` (modelo `eleven_v3`) — la que
