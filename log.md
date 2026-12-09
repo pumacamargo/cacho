@@ -1946,3 +1946,25 @@ Entregado `41_xbx_final_v2.mp4` (958 cuadros · 31.933 s · 37 057 008 B) y regi
 - **Preferencia de Arturo (a su perfil):** no pedirle decisiones de contenido (posición de rótulos, estilo de
   subtítulo, granularidad) — la convención está documentada y hay videos de referencia: decidirlo y preguntar
   solo si algo cambia el entregable.
+
+
+## [2026-12-09] create | Hamaca Azul: carrusel «心に残った、大切にしたい5つの言葉» (molde @mottoapp/7486032353341476103)
+
+- **Selección:** leído `@mottoapp` **en orden Popular** (21 posts, tras pasarme Arturo el captcha) y cruzado con la
+  blacklist del canal (**13**): las **12** más vistas ya estaban dentro → **primera libre: `7486032353341476103` (82.8K)**,
+  un carrusel de **5 frases de fuentes distintas** (作者不明・アドラー・ドクター・スース・森絵都・「ライオン」より) + **anuncio de la app Motto**.
+  Bajado con SnapTik desde el Chromium del Pi (6/6 láminas, md5 únicos, 1080×1440).
+- **Molde medido (no supuesto):** texto **horizontal** blanco centrado con sombra, tinta ≈40 px (cuerpo ≈52), paso ≈79 px,
+  bloque a **0.50** de la altura, **una foto por lámina**, pie = atribución a persona real (+ `引用元` en la 4.ª),
+  **sin número de orden ni etiqueta de categoría**.
+- **Recreación (contenido propio):** 5 frases **reescritas** + **CTA propio** = **6 láminas**; **un solo fondo nuevo**
+  (B/N candid: señor mayor japonés de espaldas en un muelle de madera al amanecer, distinto de los fondos previos de la
+  cuenta), etiqueta 「大切にしたい言葉」 al pie, «N / 6» arriba a la derecha, **sin firma** y **sin atribuir frases a
+  personas reales**. Fuente gothic (`Noto Sans CJK JP` Bold). Coste: **5 créditos** (1 fondo, `seedream-v4`,
+  `taskId 5c5eaf6726bd1f12d5bff4eff49f923e`).
+- **ttchop3:** publicación **`qcFL07rAOnYm8qzJHT4A`**, módulos **1, 2, 3, 4, 8, 12, 13, 14, 15** `complete`, 6 láminas,
+  `published: false`, cover puesto; **13 URLs de media verificadas** con su MIME.
+- **Blacklist (paso 2):** `@mottoapp` **13 → 14** (`7486032353341476103`, «ya lo hicimos»), `url`/`platform` intactos.
+- **Entregado** por Telegram (6 JPG q90 comprimidos) + título y descripción larga. **Sin publicar** (publica Arturo).
+- Caso: `/root/desmenuzados-carrusel/hamaca-azul-7486032353341476103/` (slides del molde, `desmenuzado.md`, `guion_es.md`,
+  `fondos/`, `ai/manifest_fondo.json`, `final/`, `final_jpg/`).
