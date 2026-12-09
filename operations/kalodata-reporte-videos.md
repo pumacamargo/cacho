@@ -1,7 +1,7 @@
 ---
 title: Reporte diario — videos con más productos vendidos (Kalodata)
 created: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-09
 type: runbook
 tags: [kalodata, tiktok-shop, runbook, diario, reporte]
 status: active
@@ -66,6 +66,12 @@ ascendente: dar **otro clic**.
 3. **Los números clave por video**: unidades vendidas · ingresos · vistas · **GPM** (rentabilidad por
    mil vistas) · y si aplica, Ad CPA / Ad View Ratio
 4. **Una lectura corta**: qué patrón se ve (p. ej. creadores con pocos seguidores y muchas ventas)
+5. **Los videos descargados** (los mismos N, sin marca de agua) — **SIN PREGUNTAR.** Regla de Arturo
+   (2026-12-09): *«cuando te pida los videos no me preguntes si quiero los videos, solo mándalos»*. Si
+   pide el reporte o «los videos», el entregable **incluye** los MP4 bajados y mandados en orden, no una
+   pregunta de si los quiero bajar. (Bajada: bucle de `references/cdp-y-filtros.md`; nombrar
+   `videoN_<vendidos>.mp4`.)
+
 
 ## Pitfalls
 
@@ -74,6 +80,14 @@ ascendente: dar **otro clic**.
 - **No cerrar la ventana de Chromium del Pi** (ahí vive la sesión).
 - El popup de anuncios de Kalodata puede tapar la tabla: cerrarlo (a veces basta `Escape`).
 - La cabecera **Item Sold** aparece duplicada en el DOM: usar la última coincidencia.
+- **La tabla sale por defecto en vista de TARJETAS y ahí NO se ve Item Sold.** Hay que cambiar a **vista de
+  lista**: el conmutador es `span[class*="view-mode-segmented"]` y sus dos opciones son
+  `div[data-slot="tabs-trigger"]` — se clica la que tiene **`data-active="false"`** (medido 2026-12-09). Sin
+  ese cambio no hay columna de unidades y el entregable queda sin vendidos.
+- **El orden por Item Sold se pone con el DESPLEGABLE, no con la cabecera.** En tarjetas no hay cabecera: se
+  clica el botón de orden (el que dice p. ej. `Revenue · High to Low`, arriba a la derecha) y ahí aparece la
+  opción `Item Sold`; luego el botón muestra `Item Sold · High to Low`. (La cabecera solo existe en la vista de
+  lista.)
 
 ## Ejemplo de salida (2026-12-02, datos de ayer 12/01)
 

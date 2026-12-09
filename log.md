@@ -1673,3 +1673,21 @@ SKILL.md `ttchop-content-ops` a Cacho). El skill quedó como índice puro; esto 
   `SCHEMA.md` (`[runbook, pipeline]`, sin tags inventados).
 - **Nota:** el ` M log.md` previo (20 líneas, entrada «[2026-12-08] create | ttchop3: video multiproducto y
   tag de producto por video») **no era de este trabajo** —se dejó intacto y se commitea junto con esta entrada.
+
+## [2026-12-09] docs | Regla: los videos de Kalodata se bajan y se mandan SIN preguntar
+
+- Arturo: *«cuando te pida los videos no me preguntes si quiero los videos, solo mándalos y documenta esto
+  para el futuro»* — dicho después de que el reporte de Kalodata de hoy cerrara con la pregunta «¿quieres que
+  baje los videos?».
+- Añadido el punto **5** al «Entregable» de `operations/kalodata-reporte-videos.md` (`updated: 2026-12-09`):
+  el reporte **incluye los videos descargados** (sin marca de agua, mandados en orden); si pide el reporte o
+  «los videos», no se pregunta si los quiere.
+- **Pitfall medido hoy, documentado en la misma página:** la tabla sale por defecto en **vista de TARJETAS** y
+  ahí **no hay columna Item Sold**; para el entregable hay que cambiar a **vista de lista** (conmutador
+  `span[class*="view-mode-segmented"]`, se clica la opción `div[data-slot="tabs-trigger"]` con
+  `data-active="false"`) y poner el orden con el **desplegable** (`Revenue · High to Low` → `Item Sold`), no
+  con la cabecera.
+- **Operación del día:** el Pi tenía el **Chromium apagado** (`pgrep`=0, puerto 9222 cerrado) y se levantó con
+  el comando exacto del runbook; el **filtro de fecha se reaplica en cada corrida** (se resetea al recargar).
+  Reporte: `Yesterday (12/08)` en horario de Kalodata (EE.UU.), orden `Item Sold · High to Low`; captura en
+  `/root/kalodata/2026-12-08_videos-item-sold.jpg` (enviada por Telegram, `message_id` 8830).
