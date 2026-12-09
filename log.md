@@ -1887,3 +1887,62 @@ Entregado `41_xbx_final_v2.mp4` (958 cuadros · 31.933 s · 37 057 008 B) y regi
   de lanzar, comprueba que no haya otra corrida **de python** (`ps -eo comm,args | awk '$1 ~ /python/ && /collage_builder/'`)
   — ojo: un `grep` sobre tu propio comando se cuenta a sí mismo y da falsos positivos.
 - **Pendiente:** aprobación de Arturo del máster y la publicación (él publica a mano).
+
+## [2026-12-09] video | Caso del doble cabezal (@elcapitanc1 `7715482989517458695`) — producto A, cerrado en ttchop3
+
+- **Publicación** `tiktok-7715482989517458695` (Hamaca Shop, multiproducto A/B/C). **Producto A** = `prod_hli50yi`
+  (Enchenal Lab メンズシェーバー 往復式 1枚刃). Guion aprobado (devolución fingida: no la devuelve porque sea mala,
+  sino porque la compró a precio de lista y ese día salió en oferta). **Voz PumaVoice01 JP a 1.25×** (24.74 s de
+  voz; 25.6 s con pausas de 0.25 s), 8 tomas armadas de los **7 clips de la serie A**.
+- **Montaje** con FFmpeg: 1080×1920 · 30 fps · **771 cuadros · 25.701 s · 18,293,559 B** (SHA-256
+  `da3b7b09e2aaf3a3febc60333948e9c9d75acfe13793a9d80ebe567e23b626a1`), rótulos quemados con la convención y
+  portada estándar en el último cuadro (`gen_portada_estandar.py`).
+- **Error propio corregido (rótulos):** el primer render salió con la píldora en **`centerY 1050`** (el sitio de
+  los subtítulos de la REFERENCIA), `fontSize 52` y un titular inventado, porque en el brief escribí «reproduce el
+  estilo de subtítulos de la referencia» en vez de pasar las cifras. Rehecho a **`centerY 505`** · fontSize 48 ·
+  padX 26 · padY 16, con tag 「カートは / 画面下」 + flecha roja + descargo en el CTA y la portada estándar.
+- **Peso:** el primer render salió a **14.14 Mbps / 45.4 MB** por la pasada de rótulos a **`-crf 17`**; recodificado
+  a **CRF 23** → 18.0 MB (SSIM 0.9885) y así se entregó (el de 45 MB quedó en `origenes/`).
+- **ttchop3 cerrado:** módulos **2, 3, 4, 5, 6, 8, 9, 11, 12, 13, 14, 15 y 16** `complete`; pendientes 1, 7, 10
+  (el video no lleva música: se deja vacío y anotado) y 17. El **15 (copy) quedó como PROPUESTA**:
+  「返品する理由は商品じゃない。定価で買った日にセールになってた」 + `#電動シェーバー #メンズシェーバー #髭剃り #TikTokショップ`.
+  `coverUrl` y `previewUrl` colocados. **Sin publicar** (Arturo publica a mano).
+
+## [2026-12-09] create | Desmenuzado de @elcapitanc1 `7677875555370339605` (rasuradora 2 en 1: cuál es la falsa) — hosting `40_rasuradora-2en1-falsa-elcapitanc1_mx`
+
+- Referencia de **25.967 s** · 1080×1920 · 30 fps · HEVC+AAC (4,682,366 B). **6 tomas** (cortes 3.767 · 6.300 ·
+  10.933 · 16.167 · 22.200). **El detector de escena del toolkit (scene>0.27) marcó 5 y se comió el corte de
+  22.200 s**, que sí es pico máximo en la diferencia de fotogramas: se corroboró con diferencia a 5 fps + las
+  frases del ASR (faster-whisper `small`, audio es-MX).
+- Guion: «esta es falsa… la original es la del carrito naranja… un cabezal para los pelos largos y el otro para
+  dejarlos con un acabado tipo láser…», con el **gag del chile jalapeño** (junta el cabezal con el chile como si
+  lo rasurara). Ventas, reseñas y «envío gratis» = afirmaciones del creador, no verificadas.
+- **Página publicada** (6 GIF a 180 px/6 fps/64 col, validados con Pillow; GIFs primero e `index.html` al final;
+  SHA-256 releído por FTPS): `creators-research/40_rasuradora-2en1-falsa-elcapitanc1_mx/index.html`. La raíz de
+  `vps2` no admite archivos sueltos. Alta en el **Dashboard Central** («Desmenuzados de video», 25 entradas) con
+  `CASOS`/`PRINCIPAL` de `build_dashboard.py` + `build_central.py`.
+- **ttchop3:** publicación `tiktok-7677875555370339605` con módulos **2, 3 y 4** `complete` (6 tomas, 8 líneas);
+  el MP4 remoto tiene el **mismo SHA-256 que el local** (`a60dc25b…9e440`). Assets en
+  `vps-projects:/root/ttchop3-assets-42/`. Sin publicar en TikTok; **blacklist intacta** (los desmenuzados de
+  video no se blacklisteán).
+- **Numeración:** la carpeta del **hosting** es `40_…` (serie de `CASOS`) y **no** la serie del NAS (`edits/`),
+  donde ya hay un `42_rasuradora_2en1` de otro encargo — no confundirlos.
+
+## [2026-12-09] docs | Correcciones aprendidas hoy (entrega, rótulos, CRF y desmenuzado)
+
+- **Entrega de media:** el video va **como media** (`sendVideo`), no como documento. El `--doc` salió de un
+  diagnóstico equivocado mío («llegaron mal los videos» no era la recompresión de Telegram) y Arturo lo corrigió.
+  Documentado en [[entrega-de-videos-telegram]] (commit `2a45e28`) y en el SKILL de `ttchop-content-ops`.
+- **Rótulos = convención CON CIFRAS, no «como la referencia»:** la píldora va en **`centerY 505`** (el `1660` de
+  `19_dualshaver` es la EXCEPCIÓN de ese caso, que lleva banda de advertencia + paneles + fotos), fontSize 48,
+  padX 26, padY 16, radiusRatio 0.42, frase-clave de 4-10 caracteres por línea del guion. Al delegar un montaje
+  se pasan los números; pedir «reproduce el estilo de la referencia» fue lo que la dejó en 1050.
+- **CRF:** fijar `-crf` en TODAS las pasadas (base y rótulos). `-crf 17` sobre brutos 720p escalados a 1080×1920
+  da 14 Mbps / 45 MB para 25 s; `23` deja 18 MB sin diferencia visible.
+- **Desmenuzado: leer completo antes de arrancar.** Añadí al inicio de
+  `registro-ttchop3-desmenuzado-video.md` la sección «Antes de empezar: lee esto COMPLETO» con
+  `creators-research-video-breakdown.md` + la skill `ttchop-hosting-dashboards`, la ruta `creators-research/<caso>/`,
+  el alta en el Central, el orden de subida, el `gifs=NN` y el 403 de `curl` sin User-Agent.
+- **Preferencia de Arturo (a su perfil):** no pedirle decisiones de contenido (posición de rótulos, estilo de
+  subtítulo, granularidad) — la convención está documentada y hay videos de referencia: decidirlo y preguntar
+  solo si algo cambia el entregable.
