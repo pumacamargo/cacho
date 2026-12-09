@@ -2025,3 +2025,28 @@ Entregado `41_xbx_final_v2.mp4` (958 cuadros · 31.933 s · 37 057 008 B) y regi
 - **2026-12-09 (más tarde):** Arturo eligió mandar ya el de las afeitadoras → **mensaje enviado a Enchenal Lab**
   con los **4 códigos** de #1–#4 (japonés, un solo mensaje, verificado en el hilo). Los de #5–#7 quedan para un
   seguimiento.
+
+
+## 2026-12-09 — C26 Totocha «5 cosas que ya no hago desde que empecé a quererme»
+Carrusel nuevo (no recreación). Retrato IA (nano-banana-2, biblia visual como referencia, 12 créditos) + composición local (serif blanco + acento fucsia), 7 láminas 1080×1440 numeradas «N/7». Entregado en Telegram 1850–1856. Borrador local, sin registrar en ttchop3; Arturo publica. Caso: `desmenuzados-carrusel/C26_totocha-quererme/`.
+
+
+## [2026-12-09] create | Hamaca Azul: carrusel «心が軽くなる心理学の10の話» (molde @mottoapp/7566582499250326791)
+
+- **Selección:** `@mottoapp` leído **en orden Popular** (21 posts) y cruzado con la blacklist del canal (**14**):
+  las **13** más vistas ya estaban → **primera libre: `7566582499250326791` (81.7K)**. Bajado con SnapTik desde el
+  Pi (11/11 láminas, md5 únicos, 1080×1440).
+- **Molde medido:** texto **horizontal** blanco centrado con sombra, tinta ≈45–50 px (cuerpo ≈60), paso ≈88 px,
+  bloque a **0.50**, **UNA sola foto repetida** en las 10 de contenido (cielo nocturno con ramas y luna),
+  etiqueta 「目からウロコの心理学」 al pie, **sin número** ni firma; la 11.ª es el **anuncio de la app Motto**.
+- **Recreación (contenido propio):** 10 consejos de psicología **reescritos con palabras propias** + **CTA propio** =
+  **11 láminas**; **un solo fondo nuevo** (B/N candid: señora mayor japonesa de espaldas tendiendo la ropa en el patio
+  de una casa vieja), etiqueta 「心が軽くなる心理学」, «N / 11» arriba a la derecha, **sin firma**.
+  **Ajuste de composición:** con el bloque al 50 % (lo medido en el molde) el texto tapaba la cabeza de la señora →
+  se bajó a **42 %**; se probaron velo/encuadre antes de fijar. Coste: **10 créditos** (2 fondos `seedream-v4`;
+  se eligió `B_patio_tendedero`, `A_bus_tarde` queda en `fondos/` como respaldo).
+- **ttchop3:** publicación **`QrjvowwdhYmMc1mBFcUZ`**, módulos **1, 2, 3, 4, 8, 12, 13, 14, 15** `complete`,
+  11 láminas, `published: false`, cover puesto; **23 URLs de media** verificadas con su MIME.
+- **Blacklist (paso 2):** `@mottoapp` **14 → 15** (`7566582499250326791`, «ya lo hicimos»), `url`/`platform` intactos.
+- **Entregado** por Telegram (11 JPG q90 comprimidos) + título y descripción larga. **Sin publicar** (publica Arturo).
+- Caso: `/root/desmenuzados-carrusel/hamaca-azul-7566582499250326791/`.
