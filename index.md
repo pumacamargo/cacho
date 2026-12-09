@@ -2,7 +2,7 @@
 
 > Catálogo de contenido. Toda página listada bajo su tipo con un resumen de una línea.
 > Léeme primero para encontrar páginas relevantes para cualquier consulta.
-> Last updated: 2026-12-09 | Total pages: 94
+> Last updated: 2026-12-09 | Total pages: 95
 
 ## Persona
 - [[arturo]] — perfil: biografía, carrera (rigger), ubicación, gustos y preferencias
@@ -59,6 +59,7 @@
 - [[recording-cuts]] — cortes por toma exact/copy, preflight sin sobrescritura, 12 tests y ffmpeg 9.1 portátil en la PC (NAS→PC→NAS sin copiar MP4 al VPS); código respaldado en `tools/recording-cuts/`, aceptación técnica y pendientes editoriales.
 - [[cuentas-tiktok-shop-affiliate]] — las cuentas de TikTok Shop affiliate: **hamaca shop** (principal; **todo el contenido hasta el 2026-11-26 es exclusivo de ella**), **hamaca azul** (secundaria, **nueva**, arranca desde cero con objetivo de **crecer seguidores primero** y vender después) y **totocha** (cuenta nueva de su mamá)
 - [[mensajes-a-marcas-tiktok]] — **plantillas de mensaje a las marcas** (TikTok Shop afiliado): el tono fan/casual sin presión, las reglas (no decir «hace unos días» porque el historial muestra que publica casi a diario; enviar en japonés) y los dos textos — primer contacto y segundo video
+- [[codigos-video-hamaca-shop]] — **códigos de video (ad authorization) de @hamaca.shop**: los «video codes» de los videos de los últimos 2 días con su tienda (XREAL Japan公式 / Enchenal Lab), cómo se sacan y cómo se llega a la tienda por el chat (☰ → «Message shop»)
 - [[blacklist-posts]] — **blacklist de posts por canal de referencia** (vive en ttchop3, `channels/{cid}/references/{refId}.blacklist`): **la regla de dos pasos** — revisarla antes de proponer una candidata y marcarla como «ya lo hicimos» cuando el post se hace o se publica —, el mecanismo, el `refId` de cada canal y el estado al 2026-12-06
 - [[nicho-cabello-tiktok]] — research de nicho para hamaca azul: extracción y agrupación de **56 temas** de Creator Search Insights (video del 2026-11-26); cabello concentra el **87 %** de la demanda y los 12 de los 15 primeros puestos; nicho elegido = **accesorios y herramientas de peinado** (pinzas 293K ▲1,000 %+, cabello ondulado 221K ▲1,000 %+), plan B bolsos/hogar, y las advertencias (mide demanda, no competencia)
 - [[creator-search-insights-acceso]] — **cómo abrir Creator Search Insights en el celular** (ruta oficial dentro de TikTok + la cadena VPS→Pi→adb, con los pitfalls: la herramienta es una vista híbrida que no expone nodos a `uiautomator`, y el diálogo «Save login» hay que cerrarlo antes de navegar). Incluye **cómo llegar al Inbox, a Activity y a Comments** por adb (coordenadas verificadas y el menú ▾ de Activity) y **cómo responder comentarios** en japonés con `ADB_INPUT_B64`

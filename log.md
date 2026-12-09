@@ -2006,3 +2006,19 @@ Entregado `41_xbx_final_v2.mp4` (958 cuadros · 31.933 s · 37 057 008 B) y regi
 - **Primer código sacado** (video ARグラス XREAL, ~5 h): `#eVylws1tkGao7TOz62VGQmfVF3MHZ6QysMRGz6mXo5PF0xbWluQJLfhIeGr7+I0=`.
 - **Estado:** autorización masiva de **hamaca.shop** ya estaba **encendida** (verificado en el Creator Center).
   La receta quedó también en el skill `tiktok-shop-affiliate`.
+
+
+## [2026-12-09] entrega | Códigos de video de hamaca.shop (5 de 8) + tiendas
+
+- **Petición de Arturo:** juntar **todos** los códigos de los videos de los últimos 2 días **con su tienda**, guardarlos y
+  después mandarlos en un solo mensaje.
+- **Página nueva** [[codigos-video-hamaca-shop]] con la tabla video → código → tienda. Recolectados **5 de 8**:
+  `#0` ARグラス XREAL (**XREAL Japan公式**) y `#1`–`#4` afeitadoras (**Enchenal Lab**, 1.1K+ seguidores / 69.2K+ vendidos).
+- **Tienda por video:** desde el video, tocar la **tarjeta del producto** → página del producto → tocar el **nombre de la
+  tienda** (arriba izq.) → página de la tienda → **☰** (arriba der., junto al carrito) → **«Message shop»**.
+- **Pitfalls medidos (por qué cuesta automatizarlo):** el **riel derecho cambia de x** (614 / 630 / 650) y el **botón
+  Share cambia de y** según el video; pegarle de más abre la barra **Promote** (que no se cierra con BACK ni relanzando —
+  hace falta `am force-stop`). La página **Ad settings** sí es estable (toggle `(620,1035)`, Authorize `(360,1348)`,
+  Save `(360,1350)`), y el **«Manage» del video code cambia de y** tras el scroll → hay que localizarlo por OCR/hOCR.
+- **Pendiente:** códigos de #5, #6 y #7 (y confirmar su tienda); luego **un mensaje por tienda** con todos sus códigos.
+- **Mensaje ya enviado:** solo **1** (a XREAL Japan公式, con el código de `#0`).
