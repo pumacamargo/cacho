@@ -25,13 +25,19 @@ users/{uid}/channels/{cid}/tasks/{tid}
   vuelve a estar pendiente al día siguiente y se puede marcar otra vez. No hay temporizador ni reset.
 - El shape es un **contrato** compartido con `firestore.rules`: toda escritura lleva los **cinco campos**.
 
-## Tareas vivas (leídas de la app el 2026-12-07)
+## Tareas vivas (leídas de la app el 2026-12-09)
 
 | Canal | Tareas |
 |---|---|
 | **Totocha** | Carrusel de la mañana (`morning`) · Carrusel de la tarde (`afternoon`) |
-| **Hamaca Azul** | Carrusel de la mañana (`morning`) · Carrusel de la tarde (`afternoon`) |
-| **Hamaca Shop** | Revisar los videos más vendidos en Kalodata · Editar y publicar video 1 · video 2 · video 3 · Tener listo un desmenuzado de 4 videos listos para grabar (todas `daily`) |
+| **Hamaca Azul** | Revisar los comentarios (`morning`) · Carrusel de la mañana (`morning`) · Carrusel de la tarde (`afternoon`) |
+| **Hamaca Shop** | `morning`: Buscar en Kalodata los mejores productos · Revisar los videos más vendidos en Kalodata. `afternoon`: Editar y publicar video 1/2/3 · Tener listo un desmenuzado de 4 videos. `evening`: Grabar video 1/2/3 |
+
+Los `id` de las tareas de Hamaca Shop: `kalodata-products`, `kalodata-top`, `publish-video-1/2/3`,
+`video-breakdown`, `record-1/2/3`.
+
+**Creada el 2026-12-09:** *Buscar en Kalodata los mejores productos* en Hamaca Shop (`morning`,
+`id=kalodata-products`) — la app permite editar el momento desde la pestaña Tareas.
 
 ## Cómo las marca un agente
 
