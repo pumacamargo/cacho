@@ -1691,3 +1691,24 @@ SKILL.md `ttchop-content-ops` a Cacho). El skill quedó como índice puro; esto 
   el comando exacto del runbook; el **filtro de fecha se reaplica en cada corrida** (se resetea al recargar).
   Reporte: `Yesterday (12/08)` en horario de Kalodata (EE.UU.), orden `Item Sold · High to Low`; captura en
   `/root/kalodata/2026-12-08_videos-item-sold.jpg` (enviada por Telegram, `message_id` 8830).
+
+## [2026-12-09] deliver | Kalodata: reporte de ayer + bajada de los 6 videos (y se corrige la receta de bajada)
+
+- **Reporte** (`/video`, `Yesterday (12/08)` en horario de Kalodata, orden **Item Sold ↓**): imagen con la tabla
+  en vista de lista (`message_id` 8830) + top 10 con títulos traducidos al español, unidades, ingresos, vistas,
+  GPM y datos de pauta (Ad CPA / View Ratio / ROAS).
+- **Bajados los 6 videos** del top (355 → 234 unidades) desde el Chromium del Pi y **entregados por Telegram
+  como video** (`message_id` **8843–8848**, los 6 `ok: true`). Verificados con `ffprobe`: **720×1280**, 30 fps,
+  H.264 + AAC, 25.4–90.2 s. Nombrados `videoN_<vendidos>.mp4` (fila + unidades) y guardados en
+  `/root/kalodata/2026-12-08/`. **Sin marca de agua ni handle** (revisado un fotograma).
+- **Corregida la receta de bajada en `operations/kalodata.md`:** la UI cambió — el botón **`Download` del detalle
+  ya descarga DIRECTO**: no aparece el submenú `Download`/`No Watermark` (medido: al clicar solo se añaden 3
+  nodos, ni por clic ni por hover). El archivo cae en **`/home/pi/Downloads/<ID>.mp4`** (si se repite,
+  `<ID> (1).mp4`) y **`Browser.setDownloadBehavior` → `downloadPath` no surte efecto**. Se conserva como
+  alternativa la **URL directa** del reproductor (`document.querySelector('video').src`). Esperas: ~14 s tras
+  abrir el detalle y ~20 s tras clicar.
+- **Regla ya documentada** (misma sesión) en `operations/kalodata-reporte-videos.md`: si Arturo pide «los
+  videos», **se bajan y se mandan sin preguntar**.
+- Herramientas nuevas en `vps-tools:/root/tiktok-tools/`: `kalodata_final.py` (reporte: fecha → orden `Item Sold`
+  → **vista de lista** → captura + filas) y `kalodata_bajar4.py` (bajada con la UI actual). El Chromium del Pi
+  estaba **apagado** y se levantó con el comando del runbook; la ventana se dejó abierta (ahí vive la sesión).

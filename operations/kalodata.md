@@ -1,7 +1,7 @@
 ---
 title: Kalodata — acceso, reporte diario, descarga de videos y publicación
 created: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-09
 type: runbook
 tags: [runbook, kalodata, tiktok, research, automatizacion, proceso]
 status: active
@@ -61,12 +61,20 @@ Pasos:
 1. **Cerrar cualquier popup** (Escape ×2). Si queda un popup encima, el clic cae sobre él.
 2. Localizar el ancestro con **`group/video`** del título de la fila y **clic real** en su centro.
 3. Se abre una **pestaña nueva**: `kalodata.com/video/detail?id=<ID>&language=en-US`.
-4. En esa pestaña, botón **`Download`** (arriba a la derecha del modal) → se despliega un submenú con **`Download`** y **`No Watermark`**.
-5. Elegir **`No Watermark`** (sin marca de agua, mejor para reutilizar).
-6. El archivo cae en el Pi. Fijar el destino antes con `Browser.setDownloadBehavior` → `downloadPath` (se usa `/tmp/kalo_dl`); el nombre es **`<ID>.mp4`**.
-7. Traerlo al VPS con `scp` y verificar con `ffprobe` (720×1280, ~19–33 s, H.264 + AAC).
+4. En esa pestaña, botón **`Download`** (arriba a la derecha del modal). **Ojo — la UI cambió (medido 2026-12-09):**
+   ya **NO despliega el submenú** con `Download` / `No Watermark`; el clic **descarga directo**. Al clicar solo se
+   añaden 3 nodos al DOM y no aparece ningún menú (ni por clic ni por hover).
+5. El archivo cae en la **carpeta de descargas del navegador** (`/home/pi/Downloads`) como **`<ID>.mp4`**; si se
+   repite la bajada queda como **`<ID> (1).mp4`**. Redirigir con `Browser.setDownloadBehavior` → `downloadPath`
+   **no surte efecto** en esta UI (probado: el archivo salió igual en `~/Downloads`), así que **leer de ahí**.
+6. **Alternativa verificada** (sin clicar nada): la página de detalle expone la **URL directa del MP4** en su
+   reproductor — `document.querySelector('video').src` → `https://live.kalocdn.com/video/<ID>.mp4?key=…&time=…`
+   (la firma **caduca**, hay que bajarlo al momento). Sirve igual con los **AD**.
+7. Traerlo al VPS con `scp` y verificar con `ffprobe` (720×1280, ~19–90 s, H.264 + AAC). **Sale limpio, sin marca
+   de agua ni handle** (revisado un fotograma el 2026-12-09).
 
-**Esperas que funcionan:** 14 s tras abrir el detalle y 20 s tras lanzar la descarga. Con menos, el modal no termina de cargar y el botón `Download` no aparece.
+**Esperas que funcionan:** 14 s tras abrir el detalle y ~20 s tras clicar `Download` (con menos, el modal no
+termina de cargar y el botón `Download` no aparece).
 
 **No se puede descargar:** los **carruseles** y los videos con pauta (**AD**). En esos el modal no trae `Download`.
 
