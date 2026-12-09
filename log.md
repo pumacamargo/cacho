@@ -1985,3 +1985,24 @@ Entregado `41_xbx_final_v2.mp4` (958 cuadros · 31.933 s · 37 057 008 B) y regi
   cambio confirmado leyendo el `@handle` en la pestaña Profile tras la recarga. La sesión **quedó en `hamaca.shop`**.
 - **Documentado en** [[creator-search-insights-acceso]] §«Cambiar de cuenta (Switch account)» (nuevo). Relacionado:
   [[hardware-celular-android]], [[cuentas-tiktok-shop-affiliate]].
+
+
+## [2026-12-09] runbook | Mensajes a las marcas + cómo sacar el código de video (TikTok Shop afiliado)
+
+- **Petición:** plantillas de mensaje a las marcas de los productos publicados, y «encontrar el código en los
+  videos» para ofrecérselo a la marca.
+- **Plantillas (nuevas):** página [[mensajes-a-marcas-tiktok]] con el tono pedido por Arturo (fan/usuario, casual,
+  sin presión) y las reglas: **no decir «hace unos días»** (el historial muestra que publica **casi a diario**),
+  ofrecer el código como opción con salida fácil, y **enviar en japonés**. Dos textos: primer contacto y segundo video.
+- **Ruta del código de video (verificada en el teléfono, hamaca.shop):** el «⋯» **no** está en el video; el
+  **Ad settings** vive en el **share sheet** → scroll horizontal de la **segunda fila** (Playback speed, Privacy
+  settings, Set as wallpaper, Share as GIF, **Ad settings**, Delete) → página **«Disclosure and ads setting»** →
+  **Ad authorization ON** → periodo (**365 días**, default) → **Authorize** → **Save** → bajar → **«Video code» →
+  Manage → Copy code**.
+- **Leer el código sin adivinar:** el portapapeles **no** se lee por adb (`cmd clipboard` no existe; `dumpsys
+  clipboard` vacío) → pegar el código en un **campo de texto** (lupa «Find related content» → chip de portapapeles)
+  y leerlo con **`uiautomator dump`** (el `EditText` sí expone el texto). **No** transcribir de la captura: hay
+  `0/O` y `1/I/l` que se confunden.
+- **Primer código sacado** (video ARグラス XREAL, ~5 h): `#eVylws1tkGao7TOz62VGQmfVF3MHZ6QysMRGz6mXo5PF0xbWluQJLfhIeGr7+I0=`.
+- **Estado:** autorización masiva de **hamaca.shop** ya estaba **encendida** (verificado en el Creator Center).
+  La receta quedó también en el skill `tiktok-shop-affiliate`.
