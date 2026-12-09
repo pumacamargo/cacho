@@ -54,3 +54,24 @@ junto al carrito) → **«Message shop»** → chat.
 
 - Cerrar los códigos de #5, #6 y #7 y confirmar su tienda.
 - Mandar **un mensaje por tienda** con todos sus códigos (no uno por video).
+
+## Nota (2026-12-10)
+
+La lista **Creator Center → Videos → Manage** (la que usa Arturo) solo trae **4 videos** — los que tienen
+producto enlazado — con su **fecha exacta** y un **⋯** por fila:
+
+| Fila | Video | Producto | Fecha | Código |
+| --- | --- | --- | --- | --- |
+| 1 | 偽物に注意… | ARグラス XREAL | Dec 9, 6:09 PM | ✅ |
+| 2 | それ、偽物かも… | 全身用ボディシェーバー | Dec 9, 5:00 PM | ✅ |
+| 3 | 返品する理由は商品じゃない… | 定価で買った… | Dec 9, 12:43 PM | ✅ |
+| 4 | 牛乳ひげと3本だけ… | シェーバー極小ヘッド | Dec 8, 9:16 PM | ✗ **no leído** (Arturo dijo dejarlo) |
+
+**Flujo nuevo (el que funciona):** Creator Center → **Videos** → **Manage** → tocar el **thumbnail** →
+se abre el video → **•••** (en el riel, justo debajo del guardado) → abre el share sheet → **scroll
+horizontal** → **Ad settings**. Ahí: Ad authorization → periodo → **Save** → bajar → **Video code →
+Manage → Copy code**.
+
+**Leer el código (sigue siendo el cuello de botella):** el único truco que funciona es pegar el código
+en un campo de texto y leerlo con `uiautomator dump`; el «Copy code» a veces **no** aplica (el
+portapapeles conserva el código anterior), y hay que verificarlo contra el código esperado.
