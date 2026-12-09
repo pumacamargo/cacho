@@ -944,6 +944,21 @@ punto de partida, **no** un valor universal — el material propio señala disti
 (`npx remotion still index.ts caption-overlay out.png --frame=N --props=props_42B.json`) antes del render
 completo: 4 stills cuestan segundos y evitan repetir un render de 4 minutos.
 
+**Procedimiento reproducible (lo que funcionó, paso a paso):**
+
+1. **Leer la doc antes de actuar** (esta sección + §«Copiar los overlays de la referencia» + `props19.json`).
+2. **Extraer el shot cuadro a cuadro de TU montaje ya armado** (no del bruto ni de la referencia): ~20
+   cuadros cada ~0.23 s (`ffmpeg -ss $t -i <BASE>.mp4 -frames:v 1 -vf scale=200:-1 sf_$i.jpg`) y montarlos en
+   una rejilla `hstack=5` × `vstack=4`. Abrirla con visión y anotar por cuadro hacia dónde apunta el dedo.
+   Repetir sobre el shot 1 de la referencia para ver el patrón buscado (las tarjetas **siguen al dedo**:
+   arriba cuando señala arriba, y bajan al pecho cuando señala abajo).
+3. **Traducir cada dirección a `x/y` a 1080×1920** y poner el `start` en el cuadro del señalamiento.
+4. **Verificar con stills** (`npx remotion still index.ts caption-overlay out.png --frame=N --props=…` para
+   los frames de cada tarjeta, montarlos en hoja y mirarlos) **antes** del render completo; ajustar y repetir.
+5. **Render final** + remux del AAC por copia (`-map 0:v -map 1:a -c:v copy -c:a copy`) + QA (duración,
+   cuadros, `volumedetect`, decode). Recortar el shot 1 aparte (`-t 4.6`) para mandarlo solo.
+6. **Documentar** el caso aquí y en el skill (`references/photo-overlays.md`).
+
 - **La referencia puede NO tener CTA.** El caso 41 no lleva etiqueta ni flecha al final (verificado en su
   último cuadro). Se reproduce igual y **se dice**; no se le añade el cierre de otro caso.
 - **Trampa de muestreo:** `-ss` **antes** de `-i` (búsqueda rápida) puede devolver **otro cuadro** — me dio un
