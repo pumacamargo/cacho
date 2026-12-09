@@ -1,7 +1,7 @@
 ---
 title: TikTok — captcha: es señal de peligro, detener todo y avisar
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-09
 type: operation
 tags: [ttchop, tiktok, seguridad, regla]
 status: active
@@ -98,3 +98,29 @@ reta a los perfiles leídos sin sesión ✗.
 2. **Subir a ttchop3 los 15 posts de Hamaca Azul** ✗ (ya leídos ✓: ids, títulos y likes; el más
    nuevo es `7716370544265809172`, 19 likes). **No toca TikTok** ✓ — son escrituras a Firestore ✓ —
    así que se puede hacer en cuanto él diga ✓. Totocha espera al captcha ✗.
+
+## NUNCA se revisa un producto en el navegador (2026-12-09) ⛔
+
+**Regla dura: la ficha de un producto NO se abre en ningún navegador.** Ni en el Chromium del Pi, ni
+con el perfil de Kalodata/TikTok, ni «solo para leer los números». **La información ya está scrapeada**
+y se lee de la base, no de la página.
+
+- **Dónde está la ficha (sin tocar TikTok):** en **ttchop3**, dentro del canal:
+  `users/{uid}/channels/{cid}/products/{productId}` — trae `name` (el título del vendedor, que ya
+  incluye las especificaciones: peso, resolución, compatibilidad…), `price`, `image`, `url`,
+  `productId`, `savedAt/savedBy` e `ideas`. Para un caso viejo, el scrape completo del PDP
+  (con vendidos, reseñas y vendedor dentro del HTML) vive en **ttchop2** → `products` campo
+  `description` (solo lectura, con `getDb('ttchop2')` desde ttchop-server; ver
+  [[ttchop-video-generation]]).
+- **Qué pasó el 2026-12-09 (el error que esta regla evita):** para los números de la ficha del
+  XREAL xbx a01+ (`shop.tiktok.com/jp/pdp/1736405219281372416`) se abrió el PDP en el Chromium del Pi
+  ✗ — la página contestó **`Security Check` / «Drag the puzzle piece into place»** ⛔, es decir una
+  verificación. El agente la detectó, **cerró la pestaña y se detuvo** ✓, sin refresh, sin resolverla y
+  sin tocar cookies ni el perfil ✓; se le avisó a Arturo de inmediato ✓. Los datos que buscaba
+  (vendidos, reseñas, calificación, vendedor) **no hacían falta**: el título guardado ya trae las
+  especificaciones y el resto se decide con lo que hay.
+- **Cómo se pidió (Arturo):** *«nunca se revisa un producto en el browser, la información ya está
+  scrapeada»*.
+- **Si falta un dato de la ficha:** se pide a Arturo o se usa lo que ya está guardado ✗ — **no** se
+  navega. Y si de verdad hay que leer una página del sitio, **eso es trabajo de la extensión/lector
+  autorizado con su sesión**, no de un agente abriendo pestañas a mano.

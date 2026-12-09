@@ -913,3 +913,46 @@ When Arturo asks to recreate one of a creator's videos with a paraphrased script
 
 ---
 
+### Copiar los overlays de la referencia: medirlos, no estimarlos (2026-12-09, caso 41_xbx)
+
+Antes de escribir los overlays de una recreación, **mide los de la referencia sobre sus propios cuadros**:
+extrae un cuadro cada 0.5 s (`fps=2`), móntalos en hojas de 16 con el segundo quemado y localiza cada
+overlay (tarjetas, paneles); después saca el cuadro exacto **a tamaño completo con una rejilla al 10 %**
+dibujada (`drawgrid=w=iw/10:h=ih/10`) y lee su caja en **porcentaje** del cuadro. En el caso 41 quedó así:
+3 tarjetas en x5–33/70–96 % (y12–36 %) y x32–68 % (y57–88 %) durante 0.4–5.2 s; panel de listado
+x17–84 % (y57–67 %) en 13.2–18.5 s y 18.9–23.9 s; rótulo con centro en **y 51 %** (979 px a 1080×1920).
+A 1080×1920 eso son cajas exactas que se pasan tal cual a los props (`productImages` con `x/y/w/h` y
+ventana, y `pill.centerY` para el rótulo).
+
+### Las tarjetas del gancho van donde apunta el dedo (2026-12-09, caso 42)
+
+Arturo lo repite seguido: las imágenes overlay que aparecen **cuando el presentador las está señalando**
+tienen que quedar **en la dirección en que apunta el dedo** y **en el cuadro en que las apunta**, no en una
+posición fija heredada del caso anterior. El gancho «esta es falsa» del caso 42 quedó así, medido cuadro a
+cuadro sobre el shot 1 ya montado (20 cuadros cada ~0.23 s):
+
+| Cuadro | Dedo | Tarjeta |
+|---|---|---|
+| 0.1–0.8 s | arriba-izquierda | `42b_img_1` · `x=40 y=90` · start **0.15** |
+| 1.7–2.6 s | arriba-derecha | `42b_img_3` · `x=740 y=90` · start **1.70** |
+| 2.9–4.5 s | abajo (pecho) | `42b_img_4` · `x=390 y=1180` · start **2.90** |
+
+Reglas que salieron de ahí: (1) el `start` de cada tarjeta cae en el **señalamiento**, no en el comienzo de
+su frase; (2) con una tarjeta abajo hay que **subir la `warningBand`** (se usó `centerY 950` en vez de 1150)
+para no encimarse; (3) el layout del precedente `props19` (`y=90`, `x=40/390/740`, `0.3/1.2/2.1 s`) es un
+punto de partida, **no** un valor universal — el material propio señala distinto. Verifica con stills
+(`npx remotion still index.ts caption-overlay out.png --frame=N --props=props_42B.json`) antes del render
+completo: 4 stills cuestan segundos y evitan repetir un render de 4 minutos.
+
+- **La referencia puede NO tener CTA.** El caso 41 no lleva etiqueta ni flecha al final (verificado en su
+  último cuadro). Se reproduce igual y **se dice**; no se le añade el cierre de otro caso.
+- **Trampa de muestreo:** `-ss` **antes** de `-i` (búsqueda rápida) puede devolver **otro cuadro** — me dio un
+  «verde» que no existía y casi me hizo reportar un cuadro malo del material. Para verificar y medir, `-ss`
+  **después** de `-i` (búsqueda exacta) o extraer con el filtro `trim`/`select`.
+- **Trampa de Pillow:** en esta versión, dibujar con relleno **semitransparente** sobre una imagen RGBA
+  (`ImageDraw.Draw(im, "RGBA")` + `fill=(255,255,255,18)`) **reemplaza** el píxel en vez de mezclarlo: dejó
+  las tres tarjetas del gancho **en blanco**. Se hace con `Image.alpha_composite` (o se omite el velo).
+- **Clips verticales por metadata:** un MP4 puede reportar 1280×720 en el contenedor y traer la rotación en
+  la matriz de la pista, así que **al decodificar sale 720×1280**. `ffprobe -show_entries stream=width,height`
+  **no** lo muestra: se comprueba extrayendo un cuadro y midiéndolo. En el caso 41 esto evitó el recorte
+  (no había pérdida) y corrigió un diagnóstico mío equivocado («tus grabaciones son horizontales»).

@@ -1816,3 +1816,34 @@ identificar la original).
 - Contexto del error: en el caso 42 (`42_rasuradora_2en1`, variante B) se generó la voz **por línea** (15 mp3)
   siguiendo el §4 —que describe el flujo del bot— y además se mandó **una sola velocidad** en vez de aplicar
   1.25×; ambos corregidos.
+
+## [2026-12-09] caso 41_xbx | Video de los lentes AR XREAL (recreación del formato de la Gyro Ball)
+
+- **Referencia:** @elcapitanc1 · `7714187206834900232` (Gyro Ball, 32.135 s · 576×1024 · es-MX), el desmenuzado
+  publicado `32_gyro-ball-elcapitanc1_mx`. **Producto:** XREAL xbx a01+ (ARグラス 62g · 147″ · 120Hz · HDR10),
+  ficha en ttchop3 `products/p_1736405219281372416`.
+- **Material:** 11 tomas del NAS (`41_xbx/input/recordings`), **verticales 720×1280 por metadata** (no hay
+  recorte; la primera lectura las dio por horizontales porque ffprobe no muestra la matriz de rotación con
+  `-show_entries stream=width,height`). Sin voz.
+- **Relación plano → toma** (11 tramos, cada toma una sola vez; ver `recipe_v3.json` y el manifiesto del caso):
+  1→03 · 2→08 · 3a→02 + 3b→10 · 4a→03 + 4b→04 · 5→07 · 6a→09 + 6b→11 · 7→01 · 8→06.
+  Dos POV a través del cristal (10 y 11) en los dos momentos donde se explica el producto y **separados entre
+  sí** (pidió Arturo que no fueran seguidos).
+- **Voz:** PumaVoice01, 8 tomas con `tts_lines.mjs`, **un solo `atempo` 1.137** para cuadrar con los 32.13 s de
+  la referencia → 31.97 s; sin pausas añadidas (la referencia habla continua).
+- **Overlays medidos, no estimados** (rejilla al 10 % sobre los cuadros de la referencia): 3 tarjetas con X roja
+  en x5–33/70–96 % (y12–36 %) y x32–68 % (y57–88 %) durante 0.4–5.2 s; panel de listado x17–84 % (y57–67 %)
+  en 13.2–18.5 s (especificaciones) y 18.9–23.9 s (vendedor); rótulo con centro en y 51 % (979 px). La
+  referencia **no lleva CTA ni flecha** al final: verificado y reproducido igual.
+- **Entrega:** `41_xbx_final_v1.mp4` 1080×1920 · 30 fps · 958 cuadros · 31.933 s · audio copiado del montaje
+  (sin `-shortest`) · pico −0.4 dB; portada `41_xbx_cover.png`. Todo en el NAS
+  `hamaca/edits/41_xbx/production/v1/` con su `MANIFEST_41_xbx.md` (mapeo, cajas y cadena reproducible).
+- **Registrado en ttchop3** (publicación `tiktok-7714187206834900232`): módulos 2-9 y 11-15 completos; quedan
+  1 (candidatos), 10 (música), 16 (URL) y 17 (métricas). 9/9 URLs de la media vivas (petición por rango).
+- **Trampas nuevas:** (1) la app exige **`data.path`** como salida de los módulos 11 y 12 (`hasOutput`), no basta
+  `render`/`portada` — el primer registro los rechazó con «Provide the module output»; (2) en esta versión de
+  Pillow, dibujar con relleno semitransparente sobre RGBA **reemplaza** el píxel en vez de mezclarlo: dejó las
+  tres tarjetas en blanco (se arregla con `alpha_composite`); (3) al medir la referencia, un muestreo con
+  `-ss` **antes** de `-i` devolvió un cuadro equivocado (el «verde» que reporté y no existía).
+- **Pendiente de Arturo:** el volumen (la referencia va más fuerte: medio −10.9 dB contra −15.2 dB), si quiere
+  los rótulos/CTA del final (la referencia no los trae) y la publicación (él publica a mano).
