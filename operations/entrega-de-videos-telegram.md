@@ -74,6 +74,11 @@ funciona, evita duplicar), pero **no** es garantía: si el video importa, se man
   degradar: la versión ligera (720×1280) es **sólo un respaldo** si el máster falla o si se pidió algo
   muy liviano. Mandar la ligera sin avisar se percibe como «se ve más cuadrado / peor», aunque el
   aspecto (9:16) sea idéntico.
+- **El video va SIEMPRE como media (`sendVideo`), nunca como documento.** El **2026-12-09** se interpretó un
+  «llegaron mal los videos» como problema de recompresión de Telegram y se empezaron a mandar con
+  `--doc`; Arturo lo corrigió ese mismo día: *«mándame bien el video, como media no como documento»*. El
+  documento **solo** si él lo pide («en documento»). El diagnóstico de «llegaron mal» era otro problema, no el
+  formato.
 - **Verifica el aspecto antes de culpar al archivo:** `ffprobe -select_streams v:0 -show_entries
   stream=width,height,sample_aspect_ratio,display_aspect_ratio` → un vertical correcto da `9:16` con
   `SAR 1:1`. Un `N/A` en SAR/DAR es normal (se deduce del ancho/alto).
@@ -86,6 +91,8 @@ funciona, evita duplicar), pero **no** es garantía: si el video importa, se man
 
 ## Changelog
 
+- **2026-12-09 — corrección: el video va como media, no como documento.** Se revierte el `--doc` para videos
+  («llegaron mal» no era el formato). Regla: `sendVideo` por defecto; documento solo si él lo pide.
 - **2026-11-26 — resolución.** Por defecto se manda el máster 1080×1920; la ligera 720×1280 es respaldo.
   Se documenta cómo verificar el aspecto (9:16, SAR 1:1) antes de atribuir un problema al archivo.
 - **2026-11-26 — creación.** Diagnóstico con evidencia (logs por perfil) y solución: envío directo por
