@@ -1,16 +1,16 @@
 ---
 title: Detalle operativo de content-ops (movido del skill)
-created: 2026-12-08
-updated: 2026-12-08
+created: 2026-12-09
+updated: 2026-12-09
 type: runbook
-tags: [runbook, content, ttchop, skill-detalle]
+tags: [runbook, pipeline]
 status: active
 related: [recrear-video-creadores-edits, ttchop-video-generation, estandar-thumbnail-video, acceso-nas-polaris]
 ---
 
 # Detalle operativo de content-ops
 
-> Bloques que vivían en el SKILL.md del skill `ttchop-content-ops` y se movieron aquí (2026-12-08) para dejar el skill como índice. **Esta es la fuente única del detalle**: kie.ai, overlays, motion graphics, NAS, thumbnail, describir shots, clasificación de encargos, pitfalls, entrega, FTP, scripts del caso y carrusel IA local.
+> Bloques que vivían en el SKILL.md del skill `ttchop-content-ops` y se movieron aquí (2026-12-08) para dejar el skill como índice. **Esta es la fuente única del detalle**: kie.ai, overlays, motion graphics, NAS, thumbnail, describir shots, clasificación de encargos, pitfalls, entrega, FTP, scripts del caso y carrusel IA local. Véase también [[recrear-video-creadores-edits]], [[montaje-video-en-pc]] y [[estandar-thumbnail-video]].
 
 ## Motion graphics: responsabilidad artística y pases
 

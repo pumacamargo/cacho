@@ -1,9 +1,9 @@
 ---
 title: Marco y reglas de content-ops (movido del skill)
-created: 2026-12-08
-updated: 2026-12-08
+created: 2026-12-09
+updated: 2026-12-09
 type: runbook
-tags: [runbook, content, ttchop, skill-marco]
+tags: [runbook, pipeline]
 status: active
 related: [ttchop-video-paths, recrear-video-creadores-edits, ttchop-content-detalle-operativo]
 ---
@@ -14,7 +14,7 @@ related: [ttchop-video-paths, recrear-video-creadores-edits, ttchop-content-deta
 
 ## Punto de entrada (leer primero)
 
-Antes de elegir cómo producir un video, mirar la página **`operations/ttchop-video-paths.md`** del wiki cacho: tabla de las vías (automática/Producer, manual con clips de TTChop2, recrear el video de un creador, FilmCraft como entorno alternativo, y el sub-caso sin catálogo), cuándo usar cada una y las piezas compartidas (`collage_builder`, composición `caption-overlay`, PumaVoice + helper de TTS, manifiestos por caso del NAS).
+Antes de elegir cómo producir un video, mirar la página **[[ttchop-video-paths]]** del wiki cacho: tabla de las vías (automática/Producer, manual con clips de TTChop2, recrear el video de un creador, FilmCraft como entorno alternativo, y el sub-caso sin catálogo), cuándo usar cada una y las piezas compartidas (`collage_builder`, composición `caption-overlay`, PumaVoice + helper de TTS, manifiestos por caso del NAS).
 
 
 ## Regla fija: alcance — «continúa» no es «siguiente»
@@ -33,6 +33,14 @@ aparcarlo o quitarlo.
 la hace Arturo por su cuenta. El entregable del agente termina en el archivo y en su carpeta del NAS. Si algo
 parece pedir publicación, recordar la regla y entregar los archivos; publicar páginas HTML en el FTP para
 revisión sí es trabajo del agente (eso no es TikTok), y nada de credenciales en el chat ni en los commits.
+
+
+## Regla fija: el chat con Arturo es SIEMPRE en español
+
+**El chat con Arturo va siempre en español.** El japonés aparece solo como **cita** —siempre con su
+traducción al lado— y como **texto de producción** (guion, overlays, títulos, disclaimers). Si un
+mensaje salió en otro idioma, reconocerlo en una línea y **reescribir el contenido completo en español**.
+Véase también [[correcciones-arturo]].
 
 
 ## When to Use
@@ -87,7 +95,7 @@ A content task is ready to hand off when the list basis and audience are clear, 
 
 Todo el detalle que antes vivía en este SKILL.md está en Cacho. **Léelo antes de actuar:**
 
-- **`operations/ttchop-content-detalle-operativo.md`** — el grueso movido: **kie.ai (video/imagen con IA)**, **overlays fieles a la referencia**, **motion graphics**, **varios videos en paralelo / carpetas NAS**, **cierre y thumbnail**, **retomar un caso / describir un shot**, **clasificación de encargos**, **Pitfalls**, **documentar una entrega**, **publicar páginas web/FTP**, **guardar los scripts del caso**, **carrusel IA local**.
+- **[[ttchop-content-detalle-operativo]]** (`operations/ttchop-content-detalle-operativo.md`) — el grueso movido: **kie.ai (video/imagen con IA)**, **overlays fieles a la referencia**, **motion graphics**, **varios videos en paralelo / carpetas NAS**, **cierre y thumbnail**, **retomar un caso / describir un shot**, **clasificación de encargos**, **Pitfalls**, **documentar una entrega**, **publicar páginas web/FTP**, **guardar los scripts del caso**, **carrusel IA local**.
 - **`operations/recrear-video-creadores-edits.md`** — recrear el video de un creador (y §«Detalle operativo del skill»).
 - **`operations/ttchop-video-generation.md`** — generación de video y §«Detalle de guiones y video».
 - **`operations/ttchop-video-paths.md`** — punto de entrada de las vías de video.

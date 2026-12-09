@@ -1,7 +1,7 @@
 ---
 title: Nicho de frases/reflexiones — hamaca azul
 created: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-09
 type: research
 tags: [tiktok, nicho, hamaca-azul]
 status: active
@@ -14,6 +14,16 @@ related: [creator-search-insights-acceso, cuentas-tiktok-shop-affiliate]
 > **Cuenta destino: hamaca azul (@hamaca.azul).** Estos datos son **solo de esta cuenta**.
 > No mezclar con **hamaca shop** (principal) ni con **totocha** (de su mamá) — ver
 > [[cuentas-tiktok-shop-affiliate]]. El research de cada cuenta vive aparte y con su nombre.
+
+## Hashtag prioritario de Hamaca Azul
+
+**Para Hamaca Azul, el «término prioritario» acordado se pone como _hashtag explícito_ en el bloque
+final del post, no solo en el título.** Se cruza el tema de la pieza con el término vigente de este
+research (`#無理しすぎない生き方のヒント` para piezas sobre aliviar la autoexigencia; `#心に刺さる名言`
+puede acompañarlo, no sustituirlo; `#人間関係` en relaciones; `#アドラー心理学` solo si es de Adler).
+Las métricas de Creator Search Insights miden el **término de búsqueda**, no el desempeño del hashtag.
+El término acordado para cada pieza manda; coteja el bloque final contra él —no solo contra el título—
+antes de entregar. Ver [[desmenuzado-carrusel]] y [[cuentas-tiktok-shop-affiliate]].
 
 Datos crudos: `raw/creator-search-insights-hamaca-azul-semillas-2026-12-02.md` (6 semillas japonesas
 buscadas dentro de Creator Search Insights el 2026-12-02).

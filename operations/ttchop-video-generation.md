@@ -192,11 +192,7 @@ y los tiempos de su secuencia se cuantizan a frames.
 
 ## Detalle de guiones y video (movido del skill `ttchop-content-ops`, 2026-12-08)
 
-> Bloques por tema (fotos/ficha, motion graphics, curso Gerardo Santiago, Vox, scripts con referencia, EffectCraft, FilmCraft, carruseles/Reddit) que vivían en el SKILL.md. Fuente única.
-
-# Detalle: «Procedure» (retirado del SKILL.md 2026-12-08)
-
-> Bloques por tema (fotos/ficha del producto, motion graphics, curso Gerardo Santiago, Vox, scripts con referencia, EffectCraft, FilmCraft, carruseles/Reddit) que vivían en el SKILL.md. Se movieron aquí para aligerar el SKILL.md; cada tema tiene además su runbook en Cacho.
+> Bloques por tema (fotos/ficha del producto, motion graphics, curso Gerardo Santiago, Vox, scripts con referencia, EffectCraft, FilmCraft, carruseles/Reddit) que vivían en el SKILL.md del skill `ttchop-content-ops`. Se movieron aquí para aligerar el SKILL.md; **esta página es su fuente única en Cacho**, y cada tema tiene además su runbook.
 
 ## Procedure
 

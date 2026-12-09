@@ -2,7 +2,7 @@
 
 > Catálogo de contenido. Toda página listada bajo su tipo con un resumen de una línea.
 > Léeme primero para encontrar páginas relevantes para cualquier consulta.
-> Last updated: 2026-12-05 | Total pages: 91
+> Last updated: 2026-12-09 | Total pages: 93
 
 ## Persona
 - [[arturo]] — perfil: biografía, carrera (rigger), ubicación, gustos y preferencias
@@ -100,6 +100,8 @@
 - [[voz-personaje-kie]] — voz **Charon** con Gemini TTS en kie.ai: receta exacta (`createTask` + sondeo + descarga), el `style` aprobado, jerarquía de voces (Charon → Announcer/Jessica/PumaVoice01) y reglas de gasto
 - [[entrega-de-videos-telegram]] — por qué a veces «no llega el video»: el tag `MEDIA:` puede no llegar al texto despachado; entrega verificable por `sendVideo` de la Bot API (`scripts/tg_send_video.py`), logs del gateway **por perfil** y formato ligero para el chat
 - [[tiktok-captcha-regla]] — captcha de TikTok: es señal de peligro, detener todo y avisar a Arturo ya
+- [[ttchop-content-marco-y-reglas]] — **marco y reglas fijas de content-ops** (movidas del skill `ttchop-content-ops`): alcance «continúa» ≠ «siguiente», **publicar no es trabajo del agente**, **el chat con Arturo es siempre en español**, When to Use, Product-video edit constraints y Verification
+- [[ttchop-content-detalle-operativo]] — **detalle operativo de content-ops** (movido del skill `ttchop-content-ops`): video/imagen con IA (kie.ai), overlays fieles a la referencia, motion graphics, varios videos/carpetas del NAS, cierre y thumbnail, describir un shot, clasificación de encargos, Pitfalls, documentar una entrega, publicar páginas/FTP, scripts del caso y carrusel IA local
 
 ## Repositorio
 - [[cacho]] — wiki versionada: aplicar documentación y código pedidos directamente en main; preservar autorización separada para producción/infra

@@ -1,7 +1,7 @@
 ---
 title: Carruseles de frases para hamaca azul (desmenuzar + recrear)
 created: 2026-11-26
-updated: 2026-12-04
+updated: 2026-12-09
 type: runbook
 tags: [runbook, proceso, negocio]
 status: active
@@ -23,6 +23,15 @@ es el método reutilizable, no el registro de un caso suelto.
 > [[recrear-video-creadores-edits]] y [[estudio-creadores-fuentes-datos]]); el de
 > carrusel es slide por slide, sin audio ni edición de video. Van en carpetas e
 > índices separados para que no se revuelvan.
+
+## Regla fija: el desmenuzado público (entrega directa al hosting)
+
+**Un desmenuzado público se entrega directo, sin pedir otra «luz verde»:** descarga → sube el **HTML+GIF
+al FTPS** → **verifica** la página (que abra y que los GIFs animen) → **regístralo en el Dashboard
+Central** → entrega el **enlace directo**. La única excepción es que Arturo pida **no publicar**: ahí no
+se sube. El **ZIP** de la referencia es material de **respaldo**, **no la fuente** — la fuente es la
+página publicada. Esta autorización NO se extiende a material privado, MP4 originales ni a publicar en
+TikTok. Detalle de hosting y Central: [[acceso-ftps-lemon-sushi]] y [[dashboards-hosting]].
 
 ## Dónde se guarda (separado del video)
 

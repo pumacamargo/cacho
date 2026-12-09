@@ -1589,6 +1589,26 @@ y también todos los videos se debería reproducir su video o gif en el thumbnai
   mismo MIME en la parte.
 - **Entregado** por Telegram (11 JPEG q92, msj **1381-1391**) + título y descripción larga. **Sin publicar.**
 
+## [2026-12-08] create | ttchop3: video multiproducto en el módulo 3 y tag de producto por video
+
+Pedido: *«quiero agregar un parámetro distintivo que es un video Multiproducto… con el mismo video base grabo 3
+productos diferentes. Y si pudiéramos agregar un tag en los videos así definimos qué video es de qué producto»*.
+
+- **Módulo 3: casilla `multiproduct`** («Video multiproducto») con su ayuda en los tres idiomas; el editor estrena
+  el **tipo de campo `boolean`** (`fields.js` + renderer en `Workspace.jsx`, ayuda desde `<clave>Help`).
+- **Tag del producto por video**: `tag` en cada entrada de `recordings[]` (campo en la fila del módulo 5, viaja en
+  `buildRecording`), chip discreto en la lista de grabaciones y en la tira de media; el ejemplo de `files[]` del
+  módulo 2 lo documenta.
+- **Datos marcados con lo que dice la bitácora**: `multiproduct: true` en el caso 33 (@chuyfinds, series A/B/C =
+  rasuradora negra `prod_hli50yi` / cabezal cromado / blanca, según la entrada del mismo día) y en el caso 36
+  (@elcapitanc1, tres productos). Las **19 grabaciones del caso 33 quedaron con su tag** (4 «pelapapas (prop
+  blanco)» + 5 + 5 + 5). Las del caso 36 se dejan sin tag: la bitácora no nombra esos productos.
+- **Dos pruebas que fijan la forma y hubo que actualizar en el mismo commit**: `tests/module-command.test.js`
+  (m13 con tres campos) y `tests/media.test.js` (claves del ejemplo de `files[]`, que ahora incluye `tag`).
+- Commit `4e0c0d8`, pusheado (`HEAD == origin/main`, árbol limpio), `npm test` **196 pass / 0 fail**,
+  `format:check` limpio y **deploy verificado por md5** con los textos «Video multiproducto» y «Tag del producto»
+  presentes en el bundle en vivo.
+
 ## [2026-12-09] deliver | Carrusel de Totocha «Señales de que tu autoestima por fin está cambiando» — tema propio, 7 láminas entregadas
 
 - **Desbloqueo:** el dominio `kie.ai` sigue en **`client hold`** (sin NS); se aplicó el **workaround oficial** de
@@ -1627,3 +1647,29 @@ y también todos los videos se debería reproducir su video o gif en el thumbnai
   en el caso y es el que se registra en ttchop3 (módulo 14). Changelog añadido.
 - Corregida la **contradicción** en la skill `ttchop-content-ops` (`references/carousel-image-workflow.md`), que
   decía lo opuesto («van como DOCUMENTO, no `--photo`»).
+
+## [2026-12-09] update | content-ops: aplicar los arreglos de la auditoría (restaurar reglas perdidas, dedupe, un solo H1)
+
+Consolidación pedida tras la **auditoría de `2ba8a32` / `05e7d19` / `155e834`** (mover el detalle del
+SKILL.md `ttchop-content-ops` a Cacho). El skill quedó como índice puro; esto cierra los huecos que dejó el traslado.
+
+- **(b.1) Contenido perdido restaurado** desde el backup del curator
+  (`ttchop_robot2/.curator_backups/blobs/113e47a1…`) y repartido **a su sitio** (no como blockquote suelto):
+  el **chat con Arturo siempre en español** → `ttchop-content-marco-y-reglas.md` (regla dura); **montaje:
+  9:16 a sangre / cortes por idea / mismo protagonista** → `montaje-video-en-pc.md`; **desmenuzado público:
+  FTPS HTML+GIF → verifica → Central → enlace directo, ZIP respaldo; no fuente** → `desmenuzado-carrusel.md`;
+  **hashtag prioritario de Hamaca Azul** → `nicho-frases-hamaca-azul.md`. Carrusel, Totocha y Video/ttchop3
+  ya estaban en el skill `references/reglas-por-canal.md` → **no se duplicaron**.
+- **(b.2) Doble H1:** bajados/fusionados en `recrear-video-creadores-edits.md` y `ttchop-video-generation.md`
+  (un solo H1 por página).
+- **(b.3) Línea basura** ` (paraphrase + voice assets)` borrada; **(b.4)** nota auto-referente eliminada y una
+  sola intro.
+- **(b.5) `index.md`:** añadidas `ttchop-content-detalle-operativo` y `ttchop-content-marco-y-reglas`
+  (91 → 93 páginas).
+- **(b.6) Wikilinks:** ≥2 `[[…]]` en el cuerpo de cada página nueva.
+- **(b.8) Dedupe** en `recrear-video-creadores-edits.md`: los props de `caption-overlay` y el bloque SAR
+  quedan **una sola vez** (quitados el bullet corto de SAR y los bullets duplicados de flecha/tipografía).
+- **(b.9)** `created`/`updated` de las 2 páginas nuevas → `2026-12-09`; tags alineados a la taxonomía de
+  `SCHEMA.md` (`[runbook, pipeline]`, sin tags inventados).
+- **Nota:** el ` M log.md` previo (20 líneas, entrada «[2026-12-08] create | ttchop3: video multiproducto y
+  tag de producto por video») **no era de este trabajo** —se dejó intacto y se commitea junto con esta entrada.

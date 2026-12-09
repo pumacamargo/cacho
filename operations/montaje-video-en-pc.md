@@ -1,7 +1,7 @@
 ---
 title: Montar videos en la PC (collage_builder en PumaDeskAsus)
 created: 2026-11-19
-updated: 2026-11-19
+updated: 2026-12-09
 type: runbook
 tags: [infra, video, runbook, nas, rendimiento]
 status: active
@@ -14,6 +14,15 @@ Camino para ejecutar `collage_builder.py` **en la PC de escritorio** en lugar de
 montaje es el cuello de botella. Medido y verificado el **2026-11-19**. Complementa
 [[recrear-video-creadores-edits]] §5 (montaje) y [[ttchop-video-paths]]; el acceso Windows está en
 [[acceso-remoto-pumadeskasus]] y el NAS en [[acceso-nas-polaris]].
+
+## Reglas fijas del montaje (no cambian)
+
+- **Encuadre y corte:** **9:16 a sangre** (pantalla completa, sin barras), **cortes por idea** (un corte
+  por idea, no por tiempo) y **el mismo protagonista** en todo el video.
+- **Sin relleno:** nada de relleno, **deformación**, animación de más ni **lip-sync**.
+- **Inserto al gesto real:** los insertos/imágenes entran **en el gesto real** del actor, no en un
+  instante arbitrario.
+- **Motion:** el **motor y la voz ya aprobados** antes de animar.
 
 ## Por qué (causa real, medida)
 
