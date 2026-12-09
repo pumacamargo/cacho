@@ -1,7 +1,7 @@
 ---
 title: Entrega de videos por Telegram (por qué a veces no llegan)
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-09
 type: runbook
 tags: [runbook, telegram, entrega, videos, ttchop, gateway]
 status: active
@@ -90,15 +90,24 @@ funciona, evita duplicar), pero **no** es garantía: si el video importa, se man
   Se documenta cómo verificar el aspecto (9:16, SAR 1:1) antes de atribuir un problema al archivo.
 - **2026-11-26 — creación.** Diagnóstico con evidencia (logs por perfil) y solución: envío directo por
   `sendVideo` con verificación `ok`/`message_id`.
+- **2026-12-09 — regla permanente de compresión.** Las **imágenes** al chat van **siempre** con compresión
+  moderada (JPG `quality=88–90`); antes la sección lo trataba como preferencia puntual («cuando lo pide») y un
+  set de carrusel se entregó como PNG de ~5 MB, que es justo lo que él no quiere.
 
-## Slides de un carrusel en el chat: con compresión moderada (preferencia de Arturo, 2026-12-08)
+## Imágenes al chat: SIEMPRE con compresión (regla permanente, Arturo)
 
-Cuando manda los slides de un carrusel al chat, **Arturo los quiere ligeros**, no PNG de ~5 MB. Lo pidió así:
-*«mándame los puros slides con un poco de compresión»*.
+**Toda imagen que se entregue al chat va con compresión moderada, por defecto — no solo cuando él lo pide.**
 
-- **Formato:** **JPG `quality=88`, `optimize=True`, `progressive=True`** — baja cada lámina de ~5 MB a
-  **~500 KB** (10× menos) sin diferencia visible a tamaño de chat.
-- **Envío:** con `--photo` (van **inline**, Telegram los recomprime un poco más) y **sin caption** cuando pide
-  «puros slides». El PNG original **se conserva** en el caso (`final_es_numerado/`) y es el que se registra en
-  ttchop3 (módulo 14); el JPG es solo para el chat.
-- **Cuándo usar documento:** solo si pide «en documento» o «sin recomprimir» (ahí va el PNG tal cual).
+- **Formato:** **JPG `quality=88–90`, `optimize=True`, `progressive=True`**, a la resolución nativa (no
+  achicar). Medido en el set de Totocha: cada lámina baja de **~5 MB (PNG) a 0.4–0.7 MB** (≈8× menos), sin
+  diferencia visible a tamaño de chat.
+- **Envío:** con **`--photo`** cuando son slides que quiere ver en el feed del chat (van **inline**) y **sin
+  caption** si pide «puros slides»; con un caption corto de orden si ayuda. Si él pide «en documento», mandar
+  el **JPG comprimido** como documento (no el PNG).
+- **El PNG original se conserva** en el caso (`final/`, `final_es_numerado/`…) y es el que se registra en
+  ttchop3 (módulo 14); el JPG es **solo para el chat**.
+- **Excepción única:** PNG tal cual (sin recomprimir) **solo si él lo pide explícitamente** («sin
+  recomprimir», «el PNG original»).
+- **Historial:** lo pidió primero el **2026-12-08** («mándame los puros slides con un poco de compresión») y lo
+  elevó a **regla permanente** el **2026-12-09** («documenta que siempre las mandes con compresión»), después
+  de recibir un set entregado como PNG de ~5 MB.

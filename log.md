@@ -1613,3 +1613,17 @@ y también todos los videos se debería reproducir su video o gif en el thumbnai
 - **Pendiente:** registrarlo como **publicación en ttchop3**. Es un carrusel **sin post de referencia**, así que
   **la blacklist no aplica** y el módulo 3 (referencia) se queda sin fuente: si Arturo lo quiere en la app, hay
   que decidir qué se pone ahí.
+
+## [2026-12-09] docs | Regla permanente: las imágenes al chat van SIEMPRE con compresión
+
+- Arturo: *«documenta en cacho que siempre las mandes con compresión»*, después de que un set de carrusel se le
+  entregara como PNG de ~5 MB (él ya lo había pedido el 2026-12-08: *«mándame los puros slides con un poco de
+  compresión»*).
+- Actualizada la página operativa `operations/entrega-de-videos-telegram.md` (§ «Imágenes al chat: SIEMPRE con
+  compresión», `updated: 2026-12-09`): pasa de **preferencia puntual** a **regla por defecto** → **JPG
+  `quality=88–90`, `optimize`, `progressive`** a resolución nativa (medido: ≈5 MB → 0.4–0.7 MB, ≈8× menos),
+  envío con **`--photo`** (inline) y **sin caption** si pide «puros slides»; como **documento** solo si lo pide, y
+  **comprimido** (no el PNG); PNG crudo **únicamente** si pide «sin recomprimir». El **PNG original se conserva**
+  en el caso y es el que se registra en ttchop3 (módulo 14). Changelog añadido.
+- Corregida la **contradicción** en la skill `ttchop-content-ops` (`references/carousel-image-workflow.md`), que
+  decía lo opuesto («van como DOCUMENTO, no `--photo`»).
