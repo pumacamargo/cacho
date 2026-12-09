@@ -218,7 +218,7 @@ los 4 pendientes de esa cuenta (Shoroz jutt, maachin, Asam Alrshed y カズ), to
 ## Pitfalls al responder en lote (medidos 2026-12-09, @hamaca.azul)
 
 - **El nombre del autor debe ser EXACTO.** El emparejado es por el texto de la fila: si el nombre real difiere
-  del que crees, el comentario se salta. Casos reales: `🌸くるリコシェ🌷` NO es «ぷるるコシェ»; `ちえぴ` NO
+  del que crees, el comentario se salta. Casos reales: `🌸くるリコシェ🍒` NO es «ぷるるコシェ»; `ちえぴ` NO
   es «ちえび»; `user699872929371` aparece sin «博美». Antes de responder, **dump y copia el nombre tal cual**
   (emoji incluidos); no lo escribas de memoria.
 - **Fila al borde inferior ⇒ `NOBTN`.** El botón Reply está DEBAJO de la fila; si la fila queda pegada al borde
