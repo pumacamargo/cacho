@@ -68,6 +68,19 @@ Versión mínima del segundo:
 > Hola equipo de **[Marca]** 👋 Soy [tu nombre] (@hamaca.shop), sigo subiendo videos de sus productos
 > casi a diario 😅 Les dejo otro código, solo por si quieren usarlo: **[CÓDIGO]**. ¡Gracias de nuevo!
 
+## Cómo llegar al vendedor (chat con la tienda) — verificado 2026-12-09
+
+El chat con el vendedor **no** está en la página del producto (su «⋯» solo trae View saved / Report /
+Help Center). La ruta:
+
+1. Abre el video → toca la **tarjeta del producto** → página del producto.
+2. Toca el **nombre de la tienda** (arriba, p.ej. «XREAL Japan公式») → página de la tienda.
+3. En la tienda, toca el **☰ (arriba a la derecha, a la izquierda del carrito)** → **«Message shop»**.
+4. Se abre el **chat con la tienda**; el campo «Send message…» está abajo. Ahí se manda el texto + el código.
+
+Ojo: el **☰ está ~x=525** y el **carrito ~x=580** (en 720 de ancho) — pegarle al de en medio abre el
+carrito. El **campo está a y≈1455** (no 1520). Enviar = la **flecha a la derecha** del campo.
+
 ## Relacionado
 
 - [[cuentas-tiktok-shop-affiliate]] — las cuentas (hamaca shop / hamaca azul / totocha).
