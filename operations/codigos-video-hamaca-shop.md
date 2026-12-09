@@ -41,6 +41,8 @@ Recolectados **5 de 8**. Falta cerrar los 3 más antiguos (la app mueve la UI y 
 - **XREAL Japan公式** — producto ARグラス. Ya se le mandó el primer mensaje (2026-12-09) con el
   código del video #0 (chat: producto → tienda → ☰ → Message shop).
 - **Enchenal Lab** — todas las afeitadoras (videos #1–#5). 1.1K+ seguidores, 69.2K+ vendidos.
+  **Mensaje enviado el 2026-12-09** con los **4 códigos** de #1–#4 (un solo mensaje, en japonés).
+  Los códigos de #5–#7 (cuando se saquen) van en un mensaje de seguimiento.
 
 ## Cómo se llegó a cada tienda
 

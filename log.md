@@ -2022,3 +2022,6 @@ Entregado `41_xbx_final_v2.mp4` (958 cuadros · 31.933 s · 37 057 008 B) y regi
   Save `(360,1350)`), y el **«Manage» del video code cambia de y** tras el scroll → hay que localizarlo por OCR/hOCR.
 - **Pendiente:** códigos de #5, #6 y #7 (y confirmar su tienda); luego **un mensaje por tienda** con todos sus códigos.
 - **Mensaje ya enviado:** solo **1** (a XREAL Japan公式, con el código de `#0`).
+- **2026-12-09 (más tarde):** Arturo eligió mandar ya el de las afeitadoras → **mensaje enviado a Enchenal Lab**
+  con los **4 códigos** de #1–#4 (japonés, un solo mensaje, verificado en el hilo). Los de #5–#7 quedan para un
+  seguimiento.
