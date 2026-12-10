@@ -36,20 +36,18 @@ multiplica el gasto. El agente **sólo entra si el paso falla**. Contexto del ga
   correcto es un **servicio systemd** que mantenga la sesión. Al reactivar el cron, este script
   ya no recrea la sesión cada vez. **Queda a decisión de Arturo.**
 
-## 2. Reporte diario de Kalodata — PROPUESTA (requiere su OK)
+## 2. Reporte diario de Kalodata — script LISTO (falta cablear el cron, requiere OK)
 
 Hoy se hace como **sesión de agente**. El scrape y el formateo son deterministas; la
-traducción de los títulos JP→ES **sí** necesita modelo. Diseño propuesto:
+traducción de los títulos JP→ES **sí** necesita modelo.
 
-1. `scripts/kalodata-report.sh` (sin LLM): abre el túnel CDP al Chromium del Pi
-   (`ssh -L 9222:localhost:9222 root@100.117.79.114`), aplica el filtro **Yesterday** y el
-   orden por **Item Sold**, captura la tabla y arma el entregable (imagen + CSV de filas).
-   Reutiliza el esqueleto CDP de `references/cdp-y-filtros.md` del skill
-   `kalodata-tiktok-shop-jp`; **no** reescribir desde cero.
-2. **`cronjob_manage` en modo `no_agent`** que corre ese script y entrega la imagen.
-3. El agente **sólo entra si el scrape falla** (o si se quiere la traducción al español de
-   los títulos, que es el único paso con IA).
-
-**Por qué no se construyó aún:** el envío va al **Telegram de Arturo** y el scrape depende de
-que su sesión de Kalodata siga viva; es un efecto externo de producción → se requiere su OK
-explícito antes de programarlo (regla TTC-41 / SCHEMA §9).
+- **`tools/kalodata-report/`** (hecho y probado): `kalodata-report.sh` + `scrape_video_yesterday.py`
+  no usan LLM. Abren el túnel CDP al Chromium del Pi, filtran **Yesterday**, ordenan por
+  **Item Sold**, cambian a vista de lista y guardan `top-videos.jpg` + `top-videos.json`.
+  **Verificado en vivo (2026-12-10):** `{"filtro":"Yesterday (12/09)","orden":"Item Sold · High to Low","filas":11}`.
+  Detalle y pitfalls: `tools/kalodata-report/README.md`.
+- **Pendiente (= pide OK):** crear el **`cronjob_manage` en modo `no_agent`** que corra ese
+  script y entregue el JPEG por Telegram. No se programó porque el envío va al **Telegram de
+  Arturo** (efecto externo de producción, SCHEMA §9 / TTC-41) y depende de que su sesión de
+  Kalodata siga viva. El agente **sólo entra si el scrape falla** (o si se quiere la
+  traducción al español de los títulos, el único paso con IA).
