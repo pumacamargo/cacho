@@ -2313,3 +2313,12 @@ Actualizado `name` + `modules.3.data.name` (coinciden, verificado por lectura de
 - **`check-telegram.sh` arreglado** (reutiliza la sesión tmux en vez de recrearla) y **propuesta** de
   cron sin LLM para el reporte diario de Kalodata → [[crons-sin-llm]]. El cron quedó **desactivado**
   (decisión previa); reactivarlo es de Arturo.
+
+## [2026-12-10] feat | Reporte diario de Kalodata SIN LLM (`tools/kalodata-report/`)
+
+- `kalodata-report.sh` + `scrape_video_yesterday.py`: abren el túnel CDP al Chromium del Pi,
+  filtran **Yesterday**, ordenan por **Item Sold**, cambian a vista de lista y guardan
+  `top-videos.jpg` + `top-videos.json`. **0 llamadas LLM.**
+- **Verificado en vivo:** `{"filtro":"Yesterday (12/09)","orden":"Item Sold · High to Low","filas":11}`.
+- **Falta (pide OK):** el `cronjob_manage` `no_agent` que lo corra y entregue el JPEG por
+  Telegram — efecto externo de producción. Ver [[crons-sin-llm]].
