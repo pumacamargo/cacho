@@ -2536,3 +2536,23 @@ Registrada la publicación `tiktok-7677875555370339605` («Rasuradora 2en1 — �
 - **Lección (va al skill):** la punta del dedo se mide **a tamaño completo**; en hojas reducidas el error es de 20–30 % del ancho
   y hace fallar la colocación entera.
 - Master v3 subido: módulos **13/14 = `38A_final_v3.mp4`**, **11** con la nota y las cajas medidas. `coverUrl`/`previewUrl` intactos.
+
+## [2026-12-10] corte | ttchop-server-ops (76 KB) partido a SKILL.md corto + references/
+
+- **Regla:** mismo corte que los 5 skills gordos — SKILL.md corto (trigger + flujo + reglas fijas + **una línea de
+  puntero por referencia**) y el detalle a `references/<tema>.md`, que se carga **solo al pedirse**. Se me había
+  escapado en el primer corte; existe en **los dos** perfiles y se aplicó a ambos (son copias separadas, sin enlace).
+  | Perfil | SKILL.md antes -> después |
+  | --- | --- |
+  | `ttchop_robot` | 76,168 B -> **5,273 B** |
+  | `ttchop_robot2` | 77,236 B -> **5,273 B** |
+- **Referencias nuevas** (9; ambas copias idénticas): `architecture.md`, `voiceover-and-audio.md`,
+  `analytics-sales-imports.md`, `carousel.md`, `product-promo-video.md`, `filmcraft-editing.md`, `deploy.md`,
+  `git-and-cleanup-ops.md`, `pitfalls.md`. `references/INDICE.md` creado. Las 4 referencias preexistentes
+  (`kieai-image-models`, `elevenlabs-voiceover`, `raw-asset-manual-collage`, `filmcraft-gui-verification`) **no se tocaron**.
+- **Verificación (filesystem, salida real):** 14/14 encabezados `##` originales presentes verbatim en el skill
+  (la sección FilmCraft se partió en `filmcraft-editing.md` + `deploy.md`, 100% preservada por línea); 14 punteros
+  `references/…` en SKILL.md, **0 sin resolver**; referencias preexistentes **sin encoger**; los dos perfiles
+  **idénticos** (`diff -r` limpio). Backup del SKILL.md original en el scratch de `developer_ds`.
+- **Nota:** los skills no están bajo git en vps-tools (`~/.hermes` no es repo) -> sin commit para ellos; el corte
+  vive en el disco. Documentado aquí en Cacho.
