@@ -2,7 +2,7 @@
 
 > Catálogo de contenido. Toda página listada bajo su tipo con un resumen de una línea.
 > Léeme primero para encontrar páginas relevantes para cualquier consulta.
-> Last updated: 2026-12-10 | Total pages: 101
+> Last updated: 2026-12-10 | Total pages: 102
 
 ## Persona
 - [[arturo]] — perfil: biografía, carrera (rigger), ubicación, gustos y preferencias
@@ -51,6 +51,7 @@
 - [[hermes-agentes]] — agentes persistentes de Hermes (research, developer, jr_developer, ttchop_robot)
 
 ## Operaciones
+- [[mapa-documentacion]] — **MAPA: dónde LEER y dónde ESCRIBIR** (para cualquier agente). Empieza aquí: el orden de lectura (skill → index → página → log → repo → doc de Hermes), la tabla de qué va dónde (procedimiento → skill · conocimiento → cacho · código → repo · producto → se enlaza), el estándar de documentación que exige Arturo, y la **regla de oro: búscalo antes de preguntarle** (casi siempre ya está escrito)
 - [[ttchop3-acceso-agentes]] — **cómo un agente obtiene acceso autorizado a ttchop3** en la cuenta de Arturo: el token del CLI de Firebase en vps-projects (no una contraseña), cómo refrescarlo, cómo habilitarlo en otro perfil y qué NO se hace
 - [[ttchop3-llenar-publicacion]] — **cómo un agente llena una publicación de ttchop3**: bajar la media (Chromium del Pi + SnapTik), subirla a Storage y llenar los módulos con el código de la app; con lo que NO funciona y la tabla de síntomas
 - [[ttchop3-tareas]] — **tareas de canal en ttchop3**: el checklist a mano que vive en `channels/{cid}/tasks/{tid}` (`title`, `slot` morning/afternoon/daily, `lastDoneAt`), por qué una diaria vuelve a estar pendiente al día siguiente, las tareas vivas por canal y cómo las marca un agente con el código del repo (toggle + lectura de vuelta)

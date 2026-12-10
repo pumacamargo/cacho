@@ -163,8 +163,14 @@ Procedimientos operativos paso a paso (cómo ejecutar cosas, cómo arreglar X).
 
 ```bash
 WIKI="/root/cacho"
+read_file "$WIKI/operations/mapa-documentacion.md"   # PRIMERO: dónde leer / dónde escribir
 read_file "$WIKI/SCHEMA.md"
 read_file "$WIKI/index.md"
 read_file "$WIKI/README.md"
 read_file "$WIKI/log.md"   # últimas 30 líneas
 ```
+
+**Regla de oro (Arturo):** antes de preguntarle algo, **búscalo** — casi siempre ya está documentado y
+bien explicado. Si de verdad no está, pregunta **y documenta la respuesta**. El detalle del reparto
+(procedimiento → skill · conocimiento → cacho · código → repo · producto → se enlaza) está en
+`operations/mapa-documentacion.md`.

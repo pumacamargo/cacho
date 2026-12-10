@@ -2170,6 +2170,22 @@ Arturo pidió un reporte de qué se puede automatizar para bajar el gasto de tok
   de sesión. **En curso al cerrar esta entrada.**
 - Página nueva: [[costo-tokens-ia]] (con el comando para re-medir).
 
+### Mapa de la documentación (pedido explícito de Arturo)
+
+Arturo: *«documenta bien dónde leer la documentación pero también dónde escribir, porque me pasa seguido que
+los agentes no saben ni dónde está la información. Y quiero ser muy exigente con su documentación: que esté
+muy bien explicada e indexada, y que **antes de preguntarme revisen la documentación**, porque muchas veces
+ahí viene bien explicado.»*
+
+- Página nueva **[[mapa-documentacion]]** (`operations/mapa-documentacion.md`): el orden de lectura (skill →
+  `index.md` → página → `log.md` → repo → doc de Hermes), la tabla de **qué va dónde** (procedimiento → skill ·
+  conocimiento → cacho · código → repo · producto → se enlaza), el **estándar de documentación** exigido, los
+  errores ya cometidos, y la **regla de oro: búscalo antes de preguntar; si no está, pregunta y documéntalo**.
+- Queda como **paso 0** en `README.md`, y `SCHEMA.md` la incluye en los comandos de orientación.
+- Regla de reparto explícita: **un SKILL.md lleno se PARTE** (`references/` por tema), no se vacía; lo que se
+  muda a cacho es lo que **dejó de ser procedimiento**. No se duplica: lo duplicado se desincroniza y se paga
+  dos veces.
+
 ### 2026-12-10 — Grabaciones del NAS subidas al módulo 5 de ttchop3 (43 y 44)
 - **43_shaver** (6 clips) → publicación `tiktok-7677875555370339605` («Rasuradora 2 en 1: cuál es la falsa»). Módulo 5 complete, 6 grabaciones, HEAD 200.
 - **44_shaver** (10 clips) → publicación `tiktok-7716596478952738066` («Rasuradora 2 en 1 (rosa)»). Módulo 5 complete, 10 grabaciones, HEAD 200.
