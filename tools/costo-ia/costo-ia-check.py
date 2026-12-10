@@ -302,6 +302,8 @@ def disco_lleno() -> list[str]:
         if len(partes) < 6:
             continue
         dispositivo, uso, punto = partes[0], partes[4], partes[5]
+        if not dispositivo.startswith("/dev/"):   # overlay/tmpfs/none no son discos propios
+            continue
         try:
             pct = int(uso.rstrip("%"))
         except ValueError:
