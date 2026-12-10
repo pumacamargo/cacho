@@ -2,7 +2,7 @@
 
 > Catálogo de contenido. Toda página listada bajo su tipo con un resumen de una línea.
 > Léeme primero para encontrar páginas relevantes para cualquier consulta.
-> Last updated: 2026-12-09 | Total pages: 95
+> Last updated: 2026-12-10 | Total pages: 100
 
 ## Persona
 - [[arturo]] — perfil: biografía, carrera (rigger), ubicación, gustos y preferencias
@@ -56,6 +56,7 @@
 - [[ttchop3-tareas]] — **tareas de canal en ttchop3**: el checklist a mano que vive en `channels/{cid}/tasks/{tid}` (`title`, `slot` morning/afternoon/daily, `lastDoneAt`), por qué una diaria vuelve a estar pendiente al día siguiente, las tareas vivas por canal y cómo las marca un agente con el código del repo (toggle + lectura de vuelta)
 - [[ttchop3-agente-en-la-app]] — **idea para después**: conectar un agente de Hermes a ttchop3 para pedirle cosas desde el browser y que las haga y las guarde (o consultarle). Sí se puede: las piezas que ya trae Hermes (API Server, Webhooks, Bot Mode), las tres formas de hacerlo, lo que haría falta y los frenos (nada de publicar, créditos solo con «sí», escribir solo en el canal del solicitante)
 - [[kalodata]] — Kalodata: acceso, reporte diario, descarga de videos y publicacion
+- [[navegador-pi-cdp]] — **navegador del Pi (Chromium)**: leer TikTok y bajar carruseles por CDP
 - [[recording-cuts]] — cortes por toma exact/copy, preflight sin sobrescritura, 12 tests y ffmpeg 9.1 portátil en la PC (NAS→PC→NAS sin copiar MP4 al VPS); código respaldado en `tools/recording-cuts/`, aceptación técnica y pendientes editoriales.
 - [[cuentas-tiktok-shop-affiliate]] — las cuentas de TikTok Shop affiliate: **hamaca shop** (principal; **todo el contenido hasta el 2026-11-26 es exclusivo de ella**), **hamaca azul** (secundaria, **nueva**, arranca desde cero con objetivo de **crecer seguidores primero** y vender después) y **totocha** (cuenta nueva de su mamá)
 - [[mensajes-a-marcas-tiktok]] — **plantillas de mensaje a las marcas** (TikTok Shop afiliado): el tono fan/casual sin presión, las reglas (no decir «hace unos días» porque el historial muestra que publica casi a diario; enviar en japonés) y los dos textos — primer contacto y segundo video
