@@ -2589,7 +2589,7 @@ Arturo corrigió: al definir el producto de una publicación de ttchop3 (módulo
 
 ## [2026-12-10] cierre | Caso 38A «Rasuradora 2en1 (rosa) — la vieja con bacterias» · publicación completa en ttchop3 y bitácora
 
-**Publicación**: `users/o5FEYE85OOfn6KRYBdGO6TIKPmy1/channels/myBVTyPzu5Z5Rg0OKyOg/publications/tiktok-7716596478952738066`
+**Publicación**: `users/o5FEYE85OOfn6KRYBdGO6TIKPmy1/channels/Fbf0gEmVBtRtNbe6NP6M/publications/tiktok-7716596478952738066`
 (Hamaca Shop) · **producto**: Enchenal Lab メンズシェーバー 往復式 1枚刃 (A, `prod_hli50yi`) · `published: false`.
 
 **Módulos: 15/17 `complete`** — 1 candidatas · 2 referencia · 3 organizar (ja) · 4 desmenuzado (10 tomas + HTML) ·
@@ -2616,3 +2616,28 @@ bit-exacto (volumen idéntico al base).
 **Correcciones de estándar de este día** (ya en el skill): la píldora va fija en `centerY 505` (no 1290/1560/1660/979) y la
 punta del dedo se mide a tamaño completo, no en hojas reducidas. Bitácora de este caso: entradas del 2026-12-10
 (guion+voz, edición por contenido, overlays, tarjetas medidas, banda de rótulos, cierre).
+
+
+## [2026-12-10] corrección | Segunda pasada sobre lo documentado hoy (lo encontró la supervisión)
+
+Arturo pidió una segunda pasada para verificar lo que documentaron los agentes que trabajaron en paralelo.
+**Resultado: 4 cosas mal, ya arregladas, y lo verificable del resto, correcto.**
+
+1. **Ruta de canal equivocada (arreglada arriba).** La entrada de cierre del caso 38A ponía
+   `channels/myBVTyPzu5Z5Rg0OKyOg` — que es **Hamaca Azul** — cuando la publicación vive en
+   **`Fbf0gEmVBtRtNbe6NP6M` (Hamaca Shop)**. Verificado contra Firestore: está en Hamaca Shop (8
+   publicaciones) y **no** en Hamaca Azul (9, sin ella). Corregido en la entrada.
+2. **El índice del log estaba 9 entradas atrás** (declaraba 176, había 185) → **regenerado** (186).
+   Causa de fondo: **nada obligaba a regenerarlo**; ahora el vigilante avisa si un índice se atrasa.
+3. **El conteo del `index.md`** decía 103 y eran 104 → corregido.
+4. **Una captura del supervisor (`sw4.png`) se coló en el repo**: su comando de captura corrió con el cwd
+   dentro del wiki y el `git add -A` de otro agente la barrió. Quitada.
+
+**Verificado correcto** (no solo leído): los módulos del caso 38A — dice **15/17 `complete`** y Firestore
+confirma **17 módulos, 15 en `complete`** (pendientes 10 y 17) ✓; el estándar **`centerY 505`** sí quedó
+escrito en las referencias del skill, con la medición y la lista de casos que lo hicieron mal ✓; y los
+«enlaces rotos» del wiki son 3 falsos positivos (`[[wikilink]]` dentro de texto que explica qué es).
+
+**Lo que sigue sin verificar (y por qué):** las afirmaciones **creativas** del caso 38A —guion v2, cortes por
+contenido, posición de las tarjetas— no se comprueban leyendo: hay que ver el video terminado contra la
+fuente. Eso es trabajo de revisión de video, no de documentación.
