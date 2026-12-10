@@ -39,6 +39,11 @@ Fuente de la lista: **Creator Center → Videos → Manage** (trae todos los vid
 
 ## Cómo se llega al código (flujo de Arturo, verificado)
 
+> **Automatizado:** `tools/tiktok-driver/tiktok-driver code <fila>` hace este flujo completo (el
+> flujo manual de abajo es la referencia). Ubica la fila **por su fecha** (no contando botones),
+> confirma el título y lee el código con AdbClipboard. Verificado en vivo 2026-12-10 con la fila 1
+> (video del 2026-12-09 18:09): devuelve el mismo código de la tabla de arriba.
+
 **Creator Center → Videos → Manage → tocar el thumbnail** del video → se abre el video →
 **•••** (en el riel derecho, justo **debajo del guardado**) → abre el share sheet → **scroll horizontal**
 hasta **Ad settings** → **Ad authorization** ON → periodo → **Authorize** → **Save** → bajar →
