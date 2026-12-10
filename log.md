@@ -2671,3 +2671,30 @@ TikTok devolvió el **captcha de slider** (cabecera OK — 284.2K seguidores —
 - **Blacklist:** no aplica (no se recreó ningún post de la referencia).
 - **Pitfall nuevo (módulo 3):** con contenido propio, `missingInputs` exige `referenceOrScript` → hay que
   pasar el **guion** en `modules[3].script`; el módulo 4 no se puede completar sin referencia.
+
+### 2026-12-10 — Totocha: carrusel de CONTENIDO PROPIO «5 señales de que estás más fuerte de lo que crees» (el perfil de referencia quedó con captcha)
+
+Arturo: *«hazme un carrusel de totocha, tienes permiso de hacerlo completo»*. El flujo de la cuenta es
+**desmenuzar → recrear** una candidata libre de `@atraccionfemenina`, pero **no se pudo leer el perfil**:
+TikTok devolvió el **captcha de slider** (cabecera OK — 2 430 seguidores — y cuadrícula vacía), el mismo
+que ya tenía el navegador del Pi. El agente **no resuelve captchas**: se avisa a Arturo y se aplica el
+**default documentado** (contenido propio con la identidad del canal).
+
+- **Caso:** `/root/desmenuzados-carrusel/totocha-mas-fuerte/` (ficha en `desmenuzado.md`).
+- **Pieza:** 7 láminas 1792×2400, generadas con **`nano-banana-2` en modo `complete`** (la IA hace la lámina
+  entera con el texto, regla del canal) leyendo la identidad **fresca** de Firestore y usando la **portada
+  aprobada del caso anterior (C26)** como IMAGE 1 de maqueta/tipografía. Portada + 5 señales + cierre con
+  **CTA propio** (seguir + like). Tema nuevo: autoestima/fortaleza (los de la serie eran energía femenina y
+  atracción). Coste: **120 créditos** (10 láminas a 12: 7 + 3 regeneradas).
+- **Tres defectos del modelo, corregidos en el prompt y ya en `scripts/gen_slide_ttchop3.py`:** copió el
+  **texto de IMAGE 1** (la portada del caso anterior) en una lámina; puso una lámina **TODO EN MAYÚSCULAS**;
+  y dibujó los **« »** del delimitador del prompt. Cláusulas añadidas: «do NOT reproduce ANY text that
+  appears inside IMAGE 1», «keep the EXACT letter case», «the « » marks are ONLY delimiters — never draw
+  them». Se ven **a tamaño completo**, no en la hoja de contacto.
+- **Entrega:** 7 JPG q90 con `--photo`, Telegram **9135–9141**, todos `ok: true` (`entrega_telegram.json`).
+- **ttchop3:** publicación **`ARmojy4isjZjHylUhB2Y`** («5 señales de que estás más fuerte de lo que crees»),
+  `published: false`, cover puesto, **7 URLs de media verificadas con su MIME**. Módulos `complete`:
+  **3, 8, 12, 13, 14, 15**; **1, 2 y 4 pendientes** (no hay post de referencia; el desglose vive en
+  `modules[4]` con datos y en el `desmenuzado.md` del caso). Módulo 14 reusa las **mismas** láminas del 12:
+  el número va dentro del texto, no hay pase de numeración.
+- **Blacklist:** no aplica (no se recreó ningún post de la referencia).
