@@ -2245,3 +2245,46 @@ Las 8 grabaciones de `45_shaver` (1280×720) se subieron al **módulo 5 de `tikt
 - **Republicado** (readback + SHA-256 OK): `/kalodata/productos.html` (287 685 B), CSV del día (11 880 B),
   31 thumbs, y **Central regenerado** (`central/index.html`, sha `0ba809f2…`).
 - Página: https://lemonsushi.com/uploads/vps2/kalodata/productos.html
+
+### 2026-12-10 — Renombradas 3 publicaciones (fáciles de identificar)
+- `tiktok-7677875555370339605` → «Rasuradora 2en1 — ¿Cuál es la FALSA? (el cabezal que no corta)»
+- `tiktok-7716596478952738066` → «Rasuradora 2en1 (rosa) — la vieja con bacterias»
+- `tiktok-7716592916902268178-copy` → «Rasuradora 2en1 — Cómo saber si es la ORIGINAL (copia)»
+Actualizado `name` + `modules.3.data.name` (coinciden, verificado por lectura de vuelta). Prefijo común «Rasuradora 2en1» para agrupar.
+
+
+## [2026-12-09] audit | Auditoría del reporte de productos (agente aparte) → veredicto «cumple a medias» y arreglos v2
+
+- **Pedido:** «manda el agente a auditar tu trabajo para saber si cumple el cometido: encontrar el mejor producto,
+  fácil de vender, que ya se vende mucho y con las mayores probabilidades de funcionar».
+- **Se despachó un subagente auditor** con los datos crudos, el CSV, el generador, la página y el encargo textual,
+  instruido para ser **adversarial** (intentar tumbar el #1 con los propios datos). **Veredicto: cumple a medias.**
+- **Hallazgos que resultaron ciertos (verificados por mí antes de aceptarlos):**
+  1. **El score v1 estaba mal construido para el objetivo:** `CCR × (u/creador)` = `sold·CCR/cread²` → divide dos
+     veces por creadores y **castiga el volumen absoluto**: metía al top-4 un producto de 525 u y 53k円 y dejaba
+     fuera Lindor (1.340 u, 5 M円). El #1 (cepillo de WC) era defendible en unidades pero el **peor del top en
+     economía** (8% de comisión ≈ 4.740円 por creador) y con **66% de sus ingresos venidos de video**.
+  2. **Comisión `n/d`** en dos productos (n=10 y n=15) — incluido el de mayor volumen: incoherencia que
+     desaconsejaba usarlo sin avisar.
+  3. **`Commission Rate < 10%` va contra el objetivo** de afiliado (deja fuera lo que mejor paga; el conjunto pasa
+     de 51 a 31) y **faltan** `Is Affiliate Product`, `Revenue Growth Rate` y `Product Rating`.
+  4. **El CSV servido por HTTP estaba viejo** (11.135 B) aunque el FTPS daba `readback=OK` del nuevo (12.417 B):
+     es **caché de Cloudflare** (`cf-cache-status: HIT`, `cache-control: max-age=14400`). Con `?v=2` servía el
+     bueno. **Regla nueva:** enlazar los estáticos con `?v=<hash del contenido>` (o nombre nuevo) y verificar por
+     HTTP, no solo por readback.
+- **Lo que NO era un defecto:** la «página del día» `2026-12-09.html` no se publica suelta: **vive embebida** en
+  `productos.html` (así funciona el flujo `build_kalodata.py`); el 404 era esperado. Y el filtro de unidades se
+  guarda como `200 ~ ∞` (lo normaliza Kalodata), así que un producto con 200 justos entra.
+- **Arreglos aplicados (v2, ya publicada):**
+  - **Score compuesto por percentiles:** `0.40·P(unidades) + 0.30·P(CCR) + 0.30·P(ingreso por creador)` — percentiles
+    0-100 sobre los 31 del día, sin doble conteo; si falta la comisión, el score sale marcado **parcial**.
+  - **Columnas nuevas:** `ingreso por creador` (comisión × precio medio × u/creador) y **% de ingresos que viene de
+    video** (señal de dependencia de pauta). Se conserva el score v1 y el original como referencia en el CSV.
+  - **Sección «La recomendación»** con el #1 y sus **riesgos** (economía, dependencia de video, pico de
+    crecimiento, recompra, competencia) y sección **«Qué NO dice este reporte»** (pauta vs orgánico, margen neto,
+    stock, saturación, redondeos de Kalodata, comisión n/d).
+  - **Top v2:** 1º n=10 aceite limpiador Skin Clear (1.950 u, 96 creadores, CCR 74%, ★4,9, comisión **n/d**) ·
+    2º n=14 cepillo de WC · 3º n=4 butter squishy · 4º n=23 Lindor (5 M円, antes fuera) · 5º n=3 squishies.
+    Coincide con el #1 que propuso el auditor.
+- **Pendiente de Arturo:** rehacer la consulta con `Commission Rate > 10%` + `Is Affiliate Product` +
+  `Revenue Growth Rate` + `Product Rating ≥ 4,3`, y si quiere el **top-3 a fondo** (stock, nº de videos, ad vs afiliado).

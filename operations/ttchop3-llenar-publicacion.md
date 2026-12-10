@@ -117,6 +117,11 @@ Los valores van **tipados**: `{stringValue}`, `{integerValue}`, `{booleanValue}`
 
 ## Reglas que no se negocian
 
+- **Renombrar al desmenuzar (regla de Arturo, 2026-12-10):** apenas una publicación queda **desmenuzada (módulo 4)**,
+  **cámbiale el nombre a algo fácil de identificar**: `tema corto — idea clave` (p. ej. «Rasuradora 2en1 — ¿Cuál es
+  la FALSA?»). **No** dejes el nombre automático «Referencia @creador · …» ni un «(caso XX_…)»: al desmenuzar ya
+  sabes de qué trata y el nombre debe decirlo de un vistazo. Cambia `name` **y** `modules.3.data.name` (que
+  coincidan).
 - **Blacklist:** antes de proponer una candidata, **revisar la blacklist del canal**; y **cuando un post se hace
   o se publica, agregarlo a esa blacklist** como `ya lo hicimos` (ver [[blacklist-posts]]).
 - **La media que Arturo pida descargar va SIEMPRE al Storage de ttchop3**, además del NAS.
