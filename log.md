@@ -2478,3 +2478,25 @@ Registrada la publicación `tiktok-7677875555370339605` («Rasuradora 2en1 — �
   ElevenLabs 6,203/138,732 caracteres). El **vigilante** (`costo-ia-check.py`, sin LLM) ahora imprime el bloque
   `GASTO IA — ElevenLabs + kie.ai`. Instrumentado en `ttchop-server/pipeline/{elevenlabs,kieai,iaGasto}.js`
   (commit `f8408d5`, **requiere reiniciar el servicio** — falta OK de Arturo). Detalle: [[costo-tokens-ia]].
+
+## [2026-12-10] corte | 5 skills gordos partidos a SKILL.md corto + references/
+
+- **Regla:** el SKILL.md queda corto (trigger + flujo + reglas fijas + **una línea de puntero por referencia**) y el
+  detalle va a `references/<tema>.md`, que se carga **solo al pedirse**. Aplicada a los 5 gordos (cargados a
+  diario por `ttchop_robot`/`ttchop_robot2`):
+  | Skill | SKILL.md antes → después |
+  | --- | --- |
+  | `ttchop-content-ops` (ttchop_robot) | 102 KB → **15 KB** (movidas «Recreating a creator-research video» y «Procedure» + 6 secciones medianas) |
+  | `ttchop3-app-ops` | 57 KB → **7 KB** (nuevos `references/`: datos-del-proyecto, especificaciones-fijadas, extension-de-chrome, su-cola-de-cambios, verificar-la-app) |
+  | `firebase-web-app` | 54 KB → **19 KB** (nuevos verify-deployed-app.md y pitfalls.md; el resto a module-views.md) |
+  | `remote-computer-operations` | 49 KB → **8 KB** (repartido en las referencias ya existentes + 4 nuevas) |
+  | `carousel-recreation` | 46 KB → **4 KB** (Fase 1, Fase 2, Montaje, Gates → 4 referencias nuevas) |
+- **Verificación:** chequeo de unión (cada encabezado `##` original sigue existiendo en el skill), punteros que
+  resuelven, y tamaños de las referencias preexistentes **sin encoger**. `INDICE.md` actualizado en cada uno.
+  **Ojo:** un clon partió mal `video-shot-overlays.md` (sobreescribió una copia de 8 KB en vez de anexar); se
+  restauró desde la copia idéntica de `ttchop_robot2` y se volvió a pegar el trozo movido (8024+3153 B). Lección
+  añadida al skill `hermes-agent-skill-authoring` (#11: al partir, «mover a references/X.md» = **anexar** si X.md
+  ya existe; verificar con unión + tamaños).
+- **Nota:** los skills **no están bajo git** en vps-tools (`~/.hermes` no es repo), así que no hay commit para
+  ellos; el corte vive en el disco. `skill_view` desde el perfil `developer_ds` no puede cargarlos (son de otros
+  perfiles), la verificación se hizo por filesystem.
