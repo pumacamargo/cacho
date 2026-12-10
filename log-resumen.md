@@ -1,6 +1,6 @@
 # Índice de log.md
 
-187 entradas · 2643 líneas · 284 KB. Cada línea es `L<n> · encabezado`; abrir el tramo con `read_file path="log.md" offset=<n>`.
+187 entradas · 2646 líneas · 284 KB. Cada línea es `L<n> · encabezado`; abrir el tramo con `read_file path="log.md" offset=<n>`.
 
 L1     ·   0KB · Wiki Log
 L10    ·   1KB ·   [2026-12-01] create | Carrusel C19 «刺さる名言 6選» (Hamaca Azul) — molde Motto, script al 95%
@@ -188,4 +188,4 @@ L2526  ·   1KB ·   [2026-12-10] overlays-fix-2 | Caso 38A — tarjetas del gan
 L2540  ·   2KB ·   [2026-12-10] corte | ttchop-server-ops (76 KB) partido a SKILL.md corto + references/
 L2564  ·   2KB ·   [2026-12-10] estándar | La banda de la píldora de rótulos es FIJA: `centerY 505` (corrección de un error repetido)
 L2590  ·   2KB ·   [2026-12-10] cierre | Caso 38A «Rasuradora 2en1 (rosa) — la vieja con bacterias» · publicación completa en ttchop3 y bitácora
-L2621  ·   1KB ·   [2026-12-10] corrección | Segunda pasada sobre lo documentado hoy (lo encontró la supervisión)
+L2621  ·   2KB ·   [2026-12-10] corrección | Segunda pasada sobre lo documentado hoy (lo encontró la supervisión)

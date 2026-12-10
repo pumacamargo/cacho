@@ -85,6 +85,51 @@ Pendiente de decisión: los 540 MB de volúmenes de Postiz
 
 Evidencia cruda de la auditoría: `/root/.hermes/cache/scratch/disk-audit/disk-report.md` (escaneo completo) y `Reporte-espacio-disco-vps.md` (resumen entregado). No se incorporaron al repositorio.
 
+## Segunda pasada (2026-12-10) — el "No space left" intermitente
+
+**Síntoma:** `ttchop_robot2` reportó `Error while filtering: No space left on device` varias veces el
+2026-12-10 entre 03:42 y 03:57, mientras renderizaba con ffmpeg, y lo describió como **intermitente**
+(«algo está llenando disco a ratos»). No es que falte siempre: el disco estaba al **80% (19 GB libres)** y un
+render escribe GBs temporales → choca; al irse el temporal, «se arregla solo».
+
+**Estado:** vps-tools `/dev/sda3` 96 GB, **73 GB usados / 19 GB libres (80%)**. Las otras máquinas sanas
+(vps-projects 58%, Pi 5 13%).
+
+**Consumidores medidos:**
+
+| Qué | Tamaño |
+| --- | --- |
+| `ttchop_robot/workspace` | **11 GB** — carpetas por caso (`23_shavers_A` 1.6G, `24_shavers_B` 927M, `22_shavers_C` 843M…) del 1-dic y más viejo |
+| Scratch de más de 24 h | **7.0 GB** en 73 carpetas |
+| Docker (`/var/lib/docker`) | 11 GB (overlay2 7.5G + volúmenes 2.9G) |
+| `/root/.cache` | 4 GB (huggingface 2.1G, pip 877M, whisper 464M ×2) |
+| `state.db` por perfil | 1.2 GB (ttchop_robot 631M, default 257M, developer_ds 219M) |
+
+### Causa raíz (el hallazgo)
+
+El podador de scratch de Hermes **corre por perfil, cuando ese perfil arranca una sesión**. Los logs de poda
+lo confirman: `ttchop_robot` (627 líneas) y `ttchop_robot2` (45) podan; **`jr_developer` y `developer_ds` NO
+tienen ni un log de poda** — y acumulaban **2.9 GB y 1.6 GB**. Tiene sentido: `jr_developer` vive en la
+suscripción ChatGPT y muere en 429 antes de llegar al podador. **La limpieza dependía de que el agente
+arrancara bien; cuando no arranca, la basura crece en silencio.**
+
+### Lo aplicado (2026-12-10, con OK de Arturo)
+
+1. **Podado el scratch de todos los perfiles** con la **función de poda de Hermes**
+   (`hermes_constants.prune_scratch_dir`, que reapea procesos y worktrees antes de borrar — no un `rm` a
+   mano): **7.04 GB → 0.99 GB (−6.05 GB)**. `jr_developer` 2985→0 MB, `developer_ds` 1595→355 MB,
+   `ttchop_robot2` 1510→422 MB, `ttchop_robot` 668→2 MB. Respetó las sesiones vivas.
+2. **Cachés de paquetes:** pip 877→616 MB, npm 934→365 MB (el builder de Docker ya estaba en 0).
+3. **Cron del sistema** para que no vuelva a depender de cada perfil:
+   `0 5 * * * /usr/bin/python3 /root/scripts/podar-scratch.py >> /root/scripts/podar-scratch.log 2>&1`
+   (respaldo del crontab en `crontab.backup-20261210-poda.txt`). Script: **`/root/scripts/podar-scratch.py`**
+   (trae `--dry-run`).
+4. **Pendiente (necesita el ojo de Arturo):** los **11 GB del `workspace`** de `ttchop_robot` — son
+   artefactos por caso; los originales están en el NAS, pero hay que confirmar cuáles casos ya están cerrados
+   antes de borrar.
+
+**Resultado:** disco **80% → 73%** (26 GB libres) y la causa cerrada.
+
 ## Reglas para futuras limpiezas
 
 - Ejecutar las limpiezas de caché/logs con autorización dentro de la misma conversación; **no borrar respaldos, volúmenes ni imágenes de servicios** sin autorización aparte.
