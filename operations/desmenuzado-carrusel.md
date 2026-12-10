@@ -134,6 +134,24 @@ Nada de script/recordings/video-editing: eso es del video.
   - **Deja tu like si te gusta este contenido** (en japonés: いいねで応援してください)
 - Entregar un carrusel **sin** ese slide es una **entrega incompleta**.
 
+## Regla del número de orden (TODO carrusel va NUMERADO) — 2026-12-10
+
+**Todos los carruseles llevan el número de orden «N / total» en cada lámina, salvo que Arturo diga lo
+contrario.** Palabras suyas: *«No están numerados… que todos los carruseles estén numerados»* — lo dijo al
+ver el carrusel de Totocha «5 señales de que estás más fuerte de lo que crees», que salió sin numerar
+porque el precedente del modo `complete` (C26) tampoco lo llevaba.
+
+- **Modo `background-only`** (Hamaca Azul; el texto se compone en local): el número se dibuja en el render
+  — arriba a la derecha en los formatos vertical/giro/retrato, abajo al centro en el horizontal.
+- **Modo `complete`** (Totocha; la IA genera la lámina **con** el texto): la IA **no** lo añade de forma
+  fiable, así que **se compone encima después de generar** con `numerar.py`
+  (`numerar.py <carpeta> <salida> <slug> [fy]`): píldora oscura con texto blanco, **abajo al centro a
+  fy ≈0.89**. El «N / total» **no** se le pide al modelo dentro del prompt.
+- **No sustituye a la numeración del copy:** si la lámina dice «1. …», «2. …» (las cinco señales), eso es el
+  contenido; la insignia «N / total» es el orden del carrusel y va **igual**.
+- Al registrar en ttchop3: el **módulo 14** lleva el set numerado y la **portada** (`coverUrl`) es la
+  lámina 1 **numerada**.
+
 ## Fase 2 — recrear con variación
 
 - Misma **estructura, ritmo y arco**; **contenido propio**: frases **reescritas** y

@@ -2698,3 +2698,28 @@ que ya tenía el navegador del Pi. El agente **no resuelve captchas**: se avisa 
   `modules[4]` con datos y en el `desmenuzado.md` del caso). Módulo 14 reusa las **mismas** láminas del 12:
   el número va dentro del texto, no hay pase de numeración.
 - **Blacklist:** no aplica (no se recreó ningún post de la referencia).
+
+### 2026-12-10 — Regla nueva: TODO carrusel va NUMERADO («N / total»), también en modo `complete`
+
+**Corrección de Arturo:** *«No están numerados… que todos los carruseles estén numerados»* — dicho al ver
+el carrusel de Totocha «5 señales de que estás más fuerte de lo que crees», que salió sin insignia de orden
+(seguí el precedente del C26 en modo `complete`, que tampoco la llevaba).
+
+- **Regla (en `operations/desmenuzado-carrusel.md`, §«Regla del número de orden»):** todos los carruseles
+  llevan «N / total» en cada lámina **salvo que él diga lo contrario**, y **no sustituye** a la numeración
+  del copy (una lámina puede decir «1. …» y llevar igual su «N / total»).
+- **Modo `background-only`:** el número se dibuja en el render (arriba a la derecha en vertical/giro/retrato;
+  abajo al centro en horizontal).
+- **Modo `complete` (Totocha):** la IA no lo añade de forma fiable → **se compone encima después** con
+  `numerar.py <carpeta> <salida> <slug> [fy]` (píldora oscura, texto blanco, abajo al centro a **fy ≈0.89**).
+  El «N / total» **no** se pide en el prompt del modelo.
+- **ttchop3:** el **módulo 14** lleva el set numerado y la **portada** (`coverUrl`) es la lámina 1 numerada.
+- **Aplicado al caso Totocha** (`/root/desmenuzados-carrusel/totocha-mas-fuerte/`): 7 láminas numeradas con
+  `tools/numerar.py complete complete_num mas_fuerte 0.89`, **reentregadas** (Telegram **9144–9150**), set
+  numerado subido a `numerados/`, módulo 14 y portada actualizados en la publicación `ARmojy4isjZjHylUhB2Y`
+  y 7/7 URLs con `image/png` verificado.
+- **Pitfall del uploader de Storage (visto aquí):** al subir con multipart y sin `contentType` en el
+  metadata, el objeto queda en `application/octet-stream` aunque sea PNG; hay que **PATCH del `contentType`
+  después** (como hace `ham_verificar.mjs`) o el archivo se sirve con el MIME equivocado. Y para no
+  duplicar objetos al re-ejecutar, el script debe **listar el prefijo y reutilizar la URL con token** del
+  objeto ya subido en vez de resubir (el token va en `metadata.firebaseStorageDownloadTokens`).
