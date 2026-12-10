@@ -94,11 +94,22 @@ def perfiles() -> dict:
 
 
 def archivos_gordos() -> list[tuple[int, str]]:
-    """Páginas del wiki y SKILL.md que pasaron del umbral (se leen caros)."""
+    """Páginas del wiki y SKILL.md que pasaron del umbral (se leen caros).
+
+    Se excluyen las bitácoras (`log.md` / `log-*.md`): son append-only **a propósito** y su costo ya se
+    evita leyendo `log-resumen.md`. Avisar de ellas sería llorar lobo en cada corrida.
+    """
     gordos = []
     for pat in ("/root/cacho/**/*.md", "/root/.hermes/skills/**/SKILL.md"):
         for f in glob.glob(pat, recursive=True):
             if "/.git/" in f:
+                continue
+            base = os.path.basename(f)
+            if base == "log.md" or (base.startswith("log-") and base.endswith(".md")):
+                continue
+            # Si ya tiene índice hermano (`<nombre>.indice.md`), el costo de leerlo ya está mitigado:
+            # no vale la pena avisar cada semana. Solo se avisa de lo que de verdad falta por partir.
+            if os.path.exists(f[:-3] + ".indice.md"):
                 continue
             kb = os.path.getsize(f) // 1024
             if kb >= UMBRAL_ARCHIVO_KB:
