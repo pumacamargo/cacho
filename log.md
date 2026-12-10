@@ -2027,6 +2027,25 @@ Entregado `41_xbx_final_v2.mp4` (958 cuadros · 31.933 s · 37 057 008 B) y regi
   seguimiento.
 
 
+## [2026-12-10] logro | Los 6 códigos de los últimos 2 días, y el portapapeles resuelto
+
+- **Se cerraron los 6 códigos** de los videos de hamaca.shop del Dec 8–9 (tabla completa en
+  [[codigos-video-hamaca-shop]]). La lista correcta es **Creator Center → Videos → Manage** (trae TODOS los
+  videos con su fecha exacta; scrollea hasta Nov 27) — en 2 días hay **6**, no 4.
+- **El «Copy code» de TikTok SÍ funciona.** Se probó con un **centinela** en el portapapeles
+  (`SENTINEL-XYZ` → tocar Copy code → el valor cambia al código). Los «fallos» previos eran aciertos
+  devolviendo un código **que ya teníamos**.
+- **El cuello de botella real era LEER el portapapeles.** Resuelto con **AdbClipboard**
+  (`ch.pete.adbclipboard` v3.2, APK de IzzyOnDroid) + `appops set … SYSTEM_ALERT_WINDOW allow`: la
+  ventanita flotante "ADB" lee el portapapeles a `/sdcard/Android/data/ch.pete.adbclipboard/files/clipboard.txt`.
+  Queda instalada en el teléfono de Arturo (desinstalable con `adb uninstall ch.pete.adbclipboard`).
+- **Pitfalls medidos:** el toque al thumbnail debe caer en el centro de la miniatura (entre filas no abre
+  el video); el **•••** está en el riel derecho **debajo del guardado**; el share sheet necesita **2 swipes**
+  horizontales para que «Ad settings» quede en x≈277.
+- **Enviado:** XREAL Japan公式 (código del video 1) y Enchenal Lab (códigos 2–5). **Falta mandar el 6**
+  (毛深い髪も, Dec 8 5:04 PM) a Enchenal Lab.
+
+
 ## 2026-12-09 — C26 Totocha «5 cosas que ya no hago desde que empecé a quererme»
 Carrusel nuevo (no recreación). Retrato IA (nano-banana-2, biblia visual como referencia, 12 créditos) + composición local (serif blanco + acento fucsia), 7 láminas 1080×1440 numeradas «N/7». Entregado en Telegram 1850–1856. Borrador local, sin registrar en ttchop3; Arturo publica. Caso: `desmenuzados-carrusel/C26_totocha-quererme/`.
 
@@ -2050,3 +2069,22 @@ Carrusel nuevo (no recreación). Retrato IA (nano-banana-2, biblia visual como r
 - **Blacklist (paso 2):** `@mottoapp` **14 → 15** (`7566582499250326791`, «ya lo hicimos»), `url`/`platform` intactos.
 - **Entregado** por Telegram (11 JPG q90 comprimidos) + título y descripción larga. **Sin publicar** (publica Arturo).
 - Caso: `/root/desmenuzados-carrusel/hamaca-azul-7566582499250326791/`.
+
+
+## 2026-12-09 — Error de proceso: carrusel Totocha C26 sin leer las condiciones del canal (ttchop3)
+Se generó el carrusel C26 «5 cosas que ya no hago…» **sin leer ttchop3**: se compuso el texto en local (flujo `background-only`) y el CTA pedía solo «seguir». El canal **Totocha** tiene **`imageTextMode: complete`** (la IA debe generar cada lámina con el texto) y **`concept`**: CTA **siempre** con las dos acciones (seguir + like). Ambos se violaron.
+Causa raíz documental: el paso «leer condiciones del canal en ttchop3 y dejar que `imageTextMode`/`concept` manden el flujo» no era gate obligatorio del runbook; solo aparecía resumido en una nota de desmenuzado.
+Corrección aplicada: gate obligatorio añadido en `ttchop-content-ops` (SKILL.md + references/carousel-image-workflow.md), `operations/ttchop-carousel-creation.md` y `operations/ttchop3-generar-imagenes-carrusel.md`.
+Estado de C26: **NO conforme** (borrador local); pendiente regenerar en modo `complete` (nano-banana-2, CTA seguir+like) si Arturo lo autoriza. Caso: `desmenuzados-carrusel/C26_totocha-quererme/`.
+
+### C26 Totocha — regenerado conforme (2026-12-10)
+Se rehízo en modo `complete` leyendo ttchop3: identidad (style/typography/colors) + biblia + portada como personaje; 7 láminas con serif blanca + fucsia itálica + subrayado; cierre CTA seguir+like. Regeneradas 2 y 4 por guillemets «» literales (el prompt los copió; corregido pidiendo render sin comillas). Entregadas comprimidas JPEG q92 (Telegram 1888–1894). 108 créditos totales. La versión local previa queda NO conforme.
+
+
+### 2026-12-10 — Reglas de entrega nuevas (documentadas)
+1) **Compresión:** TODA lámina se comprime ANTES de mandarla al chat — JPEG `quality=92` (`optimize`, `progressive`); q88 como foto inline si pide «un poco de compresión»; nunca el PNG crudo de varios MB (el PNG queda solo para el registro). Documentado en `ttchop-content-ops/references/carousel-image-workflow.md` y `operations/ttchop-carousel-creation.md`.
+2) **Copy:** el **título** va aparte en su bloque; la **descripción larga + hashtags** van JUNTOS en **UN solo bloque de código** (hashtags como última línea), para copiar de un jalón. Documentado en `references/entrega-de-copy.md`, `references/copy-de-publicacion.md` y `operations/desmenuzado-carrusel.md`.
+
+
+### 2026-12-10 — Tarea nueva en Hamaca Shop (ttchop3)
+Creada tarea `brand-messages` en el canal Hamaca Shop (`Fbf0gEmVBtRtNbe6NP6M`), `slot: evening` (noche): «Mandar mensajes a las marcas de los videos que hicimos en el día». 5 campos `{title,slot,lastDoneAt,createdAt,updatedAt}`, verificada por lectura de vuelta. Actualizado `operations/ttchop3-tareas.md`.
