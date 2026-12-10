@@ -53,6 +53,11 @@ traducción de los títulos JP→ES **sí** necesita modelo.
   (`tools/kalodata-report/tg_send_photo.py`, con verificación de `ok`+`message_id`), imprimiendo
   **una línea** de recibo que el cron entrega. **Cero tokens de LLM.**
   - **Probado en vivo (2026-12-10):** `KALODATA ENVIADO: Yesterday (12/09) · 11 filas` → foto entregada.
+  - **La LISTA y los VIDEOS (2026-12-10, corregido):** Arturo aclaró que necesita **las dos cosas** — la
+    lista sola no le sirve. El cron ahora, después de mandar el JPEG, corre **`kalodata-videos.sh 5`**
+    (baja los 5 videos del top y **los manda él mismo** con `tg_send_video.py`, verificando `ok`+`message_id`)
+    e incluye su resultado en la misma línea de recibo. Es el camino de [[crons-sin-llm]] §«bajar videos».
+    Sin LLM en ningún paso (el único paso con modelo, la traducción JP→ES, sigue fuera).
   - Si el scrape falla o sale CAPTCHA, **no envía** y sale con código ≠ 0 → el cron manda el aviso de error.
   - La **traducción JP→ES de los títulos sigue fuera**: es el único paso que necesita modelo. Si Arturo la
     quiere, se le agrega un paso de agente *después* del envío (el camino normal queda sin LLM).

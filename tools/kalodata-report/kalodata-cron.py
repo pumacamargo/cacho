@@ -64,8 +64,19 @@ def main() -> int:
     cap = caption(resumen.get("filtro", "?"), resumen.get("orden", "?"), filas)
     env = subprocess.run([sys.executable, SENDER, jpg, cap], capture_output=True, text=True, timeout=300)
     ok = "ok: True" in (env.stdout or "")
-    print(f"KALODATA {'ENVIADO' if ok else 'ERROR DE ENVÍO'}: {resumen.get('filtro','?')} · "
-          f"{len(filas) if filas else resumen.get('filas','?')} filas · {jpg}"
+
+    # Los VIDEOS del top (regla de Arturo: la lista Y los videos). Baja y manda sin preguntar.
+    videos = ""
+    try:
+        v = subprocess.run(["bash", os.path.join(TOOL, "kalodata-videos.sh"), "5"],
+                           capture_output=True, text=True, timeout=1500)
+        vlin = [l for l in (v.stdout or "").strip().splitlines() if l.strip().startswith("{")]
+        videos = vlin[-1] if vlin else f"rc={v.returncode}"
+    except subprocess.TimeoutExpired:
+        videos = "timeout bajando los videos"
+
+    print(f"KALODATA {'LISTA ENVIADA' if ok else 'ERROR DE ENVÍO'}: {resumen.get('filtro','?')} · "
+          f"{len(filas) if filas else resumen.get('filas','?')} filas · videos: {videos}"
           + ("" if ok else f" · {(env.stdout or env.stderr or '').strip()[:200]}"))
     return 0 if ok else 1
 
