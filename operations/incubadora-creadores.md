@@ -7,6 +7,7 @@ Comunidad/plataforma de formación de creadores de TikTok Shop de Arturo. Es un 
 
 | Para qué | URL |
 |---|---|
+| **El curso** («INCUBADORA CREADORES», 1k–5k USD/mes) | `https://app.incubadoracreadores.com/courses/products/5fe16589-bc9b-47c0-8002-0eaef617d54e?template_id=NeoClassic` |
 | **La página que Arturo usa** (grupo/comunidad) | `https://app.incubadoracreadores.com/communities/groups/incubadora-creadores/about` |
 | Panel principal (tras entrar) | `https://app.incubadoracreadores.com/dashboard` |
 | Login | `https://app.incubadoracreadores.com/login` |
