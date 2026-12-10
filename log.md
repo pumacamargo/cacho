@@ -2459,3 +2459,22 @@ Registrada la publicación `tiktok-7677875555370339605` («Rasuradora 2en1 — �
   `previewUrl` (clip de 3 s · 480 px · 15 fps) y `published: false`.
 - Artefactos: vps-projects `/root/work/38_rasuradora_A/` (`recipe_v4.json`, `mapeo.json`, `out/38A_final.mp4`, `out/38A_cover.png`,
   `out/38A_preview.mp4`, `props_38A.json` en `ttchop-post_templates/`), scripts `/root/cerrar38.mjs`, `/root/m7_38.mjs`.
+
+## [2026-12-10] corrida real + costo | Módulo 5 en real (publicación desechable) y libro de gasto de ElevenLabs + kie.ai
+
+- **Módulo 5 — primera corrida REAL que escribe** (antes solo en seco). Se creó una **publicación de prueba
+  desechable** en ttchop3 (Hamaca Shop, `390060ae-…`, nombre «TEST DESECHABLE module5 -test-module5») con el
+  código del repo (`scripts/project-action.mjs`, acción `createPublication`), se corrió
+  `scripts/module5-recordings.mjs --caso 43_shaver --channel Fbf0gEmVBtRtNbe6NP6M --publication <esa> --write`
+  → **6 clips · 62.8 MB · urls 6/6 (HTTP 206 con `Range: bytes=0-99`) · status=pending** (el módulo 4 de una
+  publicación nueva está vacío, así que no pasa a `complete`; esperado). Verificado con una lectura de vuelta
+  independiente. **La publicación se BORRÓ al terminar** (404 + 0 revisiones; Hamaca Shop vuelve a sus 8
+  publicaciones). El borrado usa el nuevo `ttchop3/scripts/publication-delete.mjs` (mismo modelo que
+  `src/lib/data.js#remove`; se NIEGA a borrar sin marca de prueba salvo `--force`). Commits `d72d96f` (ttchop3).
+- **Gasto de IA fuera de Hermes instrumentado** (las dos fugas invisibles): libro append-only
+  `/root/scripts/ia-gasto-ledger.jsonl`, una línea por llamada. **ElevenLabs** = real (`character-cost` × $0.08/1k;
+  verificado en vivo); **kie.ai** = real por tarea (`recordInfo.creditsConsumed`; verificado 5 créditos en 3 tareas)
+  + estimación de catálogo + **muestreo de saldos** de cuenta como red de seguridad (kie.ai 86.71 créditos;
+  ElevenLabs 6,203/138,732 caracteres). El **vigilante** (`costo-ia-check.py`, sin LLM) ahora imprime el bloque
+  `GASTO IA — ElevenLabs + kie.ai`. Instrumentado en `ttchop-server/pipeline/{elevenlabs,kieai,iaGasto}.js`
+  (commit `f8408d5`, **requiere reiniciar el servicio** — falta OK de Arturo). Detalle: [[costo-tokens-ia]].

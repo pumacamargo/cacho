@@ -99,8 +99,8 @@ principal. Las tres palancas reales:
    pipeline ttchop).
 3. **Resúmenes** para los archivos que se releen (`recrear-video-creadores-edits.md` y `log.md`) y
    partir los skills gigantes.
-4. **Instrumentar el gasto fuera de Hermes**: ElevenLabs (`eleven_v3`) y kie.ai (imágenes) gastan sin
-   registro en ninguna DB.
+4. **Instrumentar el gasto fuera de Hermes**: ✅ **hecho el 2026-12-10** — ver §«Gasto de IA fuera de
+   Hermes» más abajo (libro `ia-gasto-ledger.jsonl` + el vigilante lo lee).
 
 ## El vigilante (siempre midiendo, sin LLM)
 
@@ -116,3 +116,44 @@ Para que esto no se vuelva a degradar en silencio: **`/root/scripts/costo-ia-che
   token de LLM**. Ese es el patrón correcto para un vigilante: **mide y reporta; nunca cambia nada solo**
   (un agente que se auto-modifica rompe cosas en silencio — como los 6 despachos que murieron sin avisar).
 - Para verlo: `cronjob_manage action=list`.
+- **Desde el 2026-12-10 también lee el libro del gasto fuera de Hermes** (§siguiente): abre
+  `/root/scripts/ia-gasto-ledger.jsonl` (local) y, por `ssh`, el mismo archivo en **vps-projects**
+  (donde corre el pipeline y viven las llaves); suma ElevenLabs y kie.ai, y alerta si los saldos bajan
+  de umbral (kie.ai < 20 créditos · ElevenLabs < 20,000 caracteres disponibles).
+
+## Gasto de IA fuera de Hermes — ElevenLabs (`eleven_v3`) y kie.ai (2026-12-10)
+
+Las dos **fugas invisibles**: el TTS de ElevenLabs y la generación de kie.ai **no se medían en ninguna
+DB de Hermes** ni en ningún log de costo. Ahora se anotan en un **libro append-only**,
+`/root/scripts/ia-gasto-ledger.jsonl`, una línea JSON por llamada: `ts, host, servicio, modelo,
+operacion, unidades, unidad, costo_usd, fuente` (+ `task_id`/`voz` cuando aplica).
+
+- **Dónde se llaman de verdad** (las llaves `ELEVENLABS_API_KEY` y `KIEAI_API_KEY` viven SOLO en
+  `ttchop-server/.env`, en **vps-projects** — por eso TODA llamada real ocurre allí):
+  - **ElevenLabs** → `ttchop-server/pipeline/elevenlabs.js` (`textToSpeech` + `…WithTimestamps`; lo usa
+    `scripts/creators/tts/tts_lines.mjs`, el helper versionado que citan los casos como `/root/vox_full_images_v2`).
+  - **kie.ai** → `ttchop-server/pipeline/kieai.js` (`generateImage` para las **imágenes de carrusel** de
+    `carouselImages.js`; `generateVeo3`/`generateSeedance` para video). El precio de catálogo
+    (`creditsPerImage`) vive también en la app: `ttchop3/src/lib/model-preference.js`.
+- **Cómo se mide cada una (nada de cifras inventadas):**
+  - **ElevenLabs = real.** La respuesta trae la cabecera **`character-cost`** (caracteres facturados de
+    ESA llamada); el costo se deriva del precio público de Eleven v3 (**$0.08 / 1,000 caracteres**).
+    Verificado en vivo: `text="prueba"` → `character-cost=2` → `$0.00016`.
+  - **kie.ai = real por tarea.** `GET /jobs/recordInfo?taskId=…` trae **`data.creditsConsumed`** (créditos
+    que cobró la tarea); se anota al confirmar. Verificado en vivo con 3 tareas reales: `creditsConsumed=5`
+    (seedream-v4, coincide con el catálogo). En `generateImage` se anota además una **estimación** de
+    `creditsPerImage×n` por si la confirmación no llega; el libro **prefiere el número medido** por `task_id`.
+  - **kie.ai NO expone costo en USD** (cobra en créditos, sin tasa pública en el repo): se reporta en
+    **créditos** y el `costo_usd` queda `null` — se dice, no se inventa.
+  - **Red de seguridad:** `ttchop-server/scripts/ia-gasto-saldos.mjs` muestrea los saldos **a nivel
+    cuenta** (`GET /api/v1/chat/credit` de kie.ai y `GET /v1/user/subscription` de ElevenLabs) y los
+    anota como `operacion:"saldo"`. Restando dos muestras queda el gasto **real del intervalo**, pase por
+    donde pase (cubre scripts ad-hoc que peguen directo a la API sin pasar por el pipeline). Verificado:
+    kie.ai `86.71` créditos; ElevenLabs `6,203 / 138,732` caracteres.
+- **Se ve en el reporte:** el vigilante imprime un bloque `GASTO IA — ElevenLabs + kie.ai` con llamadas,
+  caracteres, USD (ElevenLabs), créditos (kie.ai), saldos y avisos.
+- **Requiere reiniciar `ttchop-server` para tomar efecto** (el pipeline es el que escribe). Falta el OK
+  de Arturo para el reinicio/despliegue. Mientras tanto, el libro ya mide con el muestreo de saldos.
+
+Respaldo del helper y del muestreador: `tools/costo-ia/` en este repo; los módulos del pipeline viven en
+el repo `ttchop-server` (commit `f8408d5`).
