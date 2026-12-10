@@ -102,6 +102,20 @@ principal. Las tres palancas reales:
 4. **Instrumentar el gasto fuera de Hermes**: ✅ **hecho el 2026-12-10** — ver §«Gasto de IA fuera de
    Hermes» más abajo (libro `ia-gasto-ledger.jsonl` + el vigilante lo lee).
 
+## Gasto fuera de Hermes (ElevenLabs + kie.ai) — Arturo lo ve él
+
+**Decisión de Arturo (2026-12-10):** *«lo externo como kie no te preocupes, eso yo lo veo»*. Así que **esta
+línea no se persigue**: no se reinicia `ttchop-server` para activar el libro en vivo, ni se cablea el cron del
+muestreador de saldos.
+
+- Lo que **sí** queda hecho y documentado por si algún día se quiere: el libro append-only
+  `/root/scripts/ia-gasto-ledger.jsonl`, el helper del pipeline (`iaGasto.js`) y el muestreador de saldos
+  (`ia-gasto-saldos.mjs`), respaldados en `tools/costo-ia/`. **La instrumentación del pipeline está
+  commiteada pero DORMIDA** (commit `f8408d5` en ttchop-server): solo escribiría el libro si alguien reinicia
+  el servicio. No molesta dejarla así.
+- El **vigilante** sí lee el libro si existe, y su bloque `GASTO IA — ElevenLabs + kie.ai` es informativo.
+- El foco de costo vuelve a lo que **sí** controlamos: llamadas × contexto (las palancas 1 y 2).
+
 ## El vigilante (siempre midiendo, sin LLM)
 
 Para que esto no se vuelva a degradar en silencio: **`/root/scripts/costo-ia-check.py`** (copia en
