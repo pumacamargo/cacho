@@ -116,6 +116,27 @@ muestreador de saldos.
 - El **vigilante** sí lee el libro si existe, y su bloque `GASTO IA — ElevenLabs + kie.ai` es informativo.
 - El foco de costo vuelve a lo que **sí** controlamos: llamadas × contexto (las palancas 1 y 2).
 
+## Skills: copias por perfil y la regla de editar en UNA sola
+
+Cada perfil tiene su **copia** de los skills (los perfiles se clonaron en momentos distintos), así que un
+cambio hecho en una sola copia deja a los agentes con **versiones distintas sin que nadie se entere**. De ahí
+salió el «clobber» del 2026-12-10 (un clon actuó sobre una copia mientras la otra existía al lado).
+
+**Decisión de Arturo (2026-12-10):** se quedan las copias, **con un chequeo** que avise si divergen.
+
+- **Regla de aquí en adelante:** un skill se edita en **UNA copia canónica** y **se copia a los demás
+  perfiles**. Nunca se edita dos veces a mano (así fue como `ttchop-content-ops` quedó en 16KB en un perfil y
+  12KB en el otro el mismo día).
+- **El vigilante** (`costo-ia-check.py`, lunes) compara por **contenido** las copias que existen en más de un
+  perfil y reporta **solo las divergencias NUEVAS**; las ya conocidas se cuentan en una línea.
+- **Base conocida y aceptada (2026-12-10, 11 skills):** `autonomous-ai-agents/computer-use`,
+  `autonomous-ai-agents/hermes-agent`, `creative/songwriting-and-ai-music`,
+  `research/git-backed-knowledge-wiki`, `software-development/hermes-agent-skill-authoring`,
+  `software-development/test-driven-development`, `ttchop-content-ops`, `ttchop-producer-ops`,
+  `ttchop-server-ops`, `ttchop-webapp-development`, `ttchop/ttchop-hosting-dashboards`.
+  **No se sincronizaron a propósito:** en varias la diferencia puede ser legítima (un perfil con su variante),
+  y sincronizar a lo bruto perdería eso. Quedan como aviso, para revisarlas cuando se toquen.
+
 ## El vigilante (siempre midiendo, sin LLM)
 
 Para que esto no se vuelva a degradar en silencio: **`/root/scripts/costo-ia-check.py`** (copia en

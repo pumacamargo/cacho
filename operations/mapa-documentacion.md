@@ -60,6 +60,10 @@ rg -i "lo que buscas" /root/scripts /root/tiktok-tools   # en los scripts
 **No dupliques.** Si el procedimiento está en el skill, la página de cacho **enlaza**, no lo repite: lo
 duplicado se desincroniza y se paga dos veces (se lee en los dos lados).
 
+**Ojo con las copias de skills:** cada perfil tiene su **copia** del skill (no hay enlace). Un skill se edita
+en **UNA copia canónica** y **se copia a los demás perfiles** — nunca dos veces a mano, o las copias divergen
+sin que nadie se entere (pasó el 2026-12-10). El vigilante del lunes avisa de las divergencias nuevas.
+
 ## Qué se le exige a la documentación (estándar de Arturo)
 
 1. **Que exista y sea encontrable**: toda página nueva entra a `index.md` con un resumen de **una línea**

@@ -32,6 +32,25 @@ UMBRAL_COSTO_DIA = 6.0        # USD por día (ventana de 24 h)
 UMBRAL_API_CALLS_DIA = 2500   # llamadas API por día
 UMBRAL_ARCHIVO_KB = 60        # KB: página/skill que se pasó de tamaño
 UMBRAL_SESION_MSGS = 200      # mensajes: sesión que se volvió gigante
+
+# Divergencias de skills ENTRE PERFILES ya conocidas y aceptadas (base 2026-12-10). Las copias por perfil
+# existen porque los perfiles se clonaron en momentos distintos; en varias la diferencia es legítima o
+# histórica. No se arreglan solas y no vale la pena listarlas cada semana: se cuentan, y el aviso queda
+# reservado para las NUEVAS. Regla de aquí en adelante: **un skill se edita en UNA copia canónica y se
+# copia a los demás perfiles** (ver operations/mapa-documentacion.md).
+DIVERGENCIAS_CONOCIDAS = {
+    "autonomous-ai-agents/computer-use",
+    "autonomous-ai-agents/hermes-agent",
+    "creative/songwriting-and-ai-music",
+    "research/git-backed-knowledge-wiki",
+    "software-development/hermes-agent-skill-authoring",
+    "software-development/test-driven-development",
+    "ttchop-content-ops",
+    "ttchop-producer-ops",
+    "ttchop-server-ops",
+    "ttchop-webapp-development",
+    "ttchop/ttchop-hosting-dashboards",
+}
 UMBRAL_KIE_CREDITOS = 20.0    # créditos restantes de kie.ai por debajo: ALERTA
 UMBRAL_ELEVEN_CHARS = 20000   # caracteres disponibles de ElevenLabs por debajo: ALERTA
 
@@ -267,6 +286,7 @@ def main() -> int:
     gordos = archivos_gordos()
     ia = gasto_ia()
     div = skills_divergentes()
+    div_nuevas = [l for l in div if l.split(":", 1)[0].strip() not in DIVERGENCIAS_CONOCIDAS]
     base = None
     if os.path.exists(BASE):
         try:
@@ -287,8 +307,8 @@ def main() -> int:
                        f"(el mayor: {gordos[0][1]} = {gordos[0][0]}KB)")
     if datos["sesiones_grandes"]:
         alertas.append(f"{len(datos['sesiones_grandes'])} sesión(es) con ≥{UMBRAL_SESION_MSGS} mensajes")
-    if div:
-        alertas.append(f"{len(div)} skill(s) con copias divergentes entre perfiles")
+    if div_nuevas:
+        alertas.append(f"{len(div_nuevas)} skill(s) con copias divergentes NUEVAS entre perfiles")
 
     # Alertas del libro de IA (ElevenLabs + kie.ai).
     if ia["kie_saldo"] and (ia["kie_saldo"][1] or 0) < UMBRAL_KIE_CREDITOS:
@@ -336,11 +356,22 @@ def main() -> int:
 
     # ── Skills con copias divergentes entre perfiles (aviso, no se arregla solo) ─
     # Silencioso si todo coincide (patrón vigilante); una línea por skill si no.
+    # Las divergencias ya conocidas (base 2026-12-10) no se listan: se cuentan. Solo las NUEVAS
+    # se listan y alertan — si no, el aviso llora lobo cada semana con las mismas de siempre.
     if div:
+        def _nombre(linea: str) -> str:
+            return linea.split(":", 1)[0].strip()
+
+        nuevas = [l for l in div if _nombre(l) not in DIVERGENCIAS_CONOCIDAS]
+        conocidas = len(div) - len(nuevas)
         print()
-        print(f"SKILLS DIVERGENTES entre perfiles ({len(div)}) — revisa cuál copia quedó atrás:")
-        for l in div:
-            print(f"  - {l}")
+        if nuevas:
+            print(f"SKILLS DIVERGENTES NUEVAS ({len(nuevas)}) — revisa cuál copia quedó atrás:")
+            for l in nuevas:
+                print(f"  - {l}")
+        if conocidas:
+            print(f"(+{conocidas} divergencia(s) ya conocidas y aceptadas — ver "
+                  f"operations/costo-tokens-ia.md)")
 
     print()
     if alertas:
