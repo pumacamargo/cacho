@@ -2169,3 +2169,32 @@ Arturo pidió un reporte de qué se puede automatizar para bajar el gasto de tok
   palancas: `tiktok-driver`, crons sin LLM, resúmenes de los archivos que se releen, y convenciones de higiene
   de sesión. **En curso al cerrar esta entrada.**
 - Página nueva: [[costo-tokens-ia]] (con el comando para re-medir).
+
+### 2026-12-10 — Grabaciones del NAS subidas al módulo 5 de ttchop3 (43 y 44)
+- **43_shaver** (6 clips) → publicación `tiktok-7677875555370339605` («Rasuradora 2 en 1: cuál es la falsa»). Módulo 5 complete, 6 grabaciones, HEAD 200.
+- **44_shaver** (10 clips) → publicación `tiktok-7716596478952738066` («Rasuradora 2 en 1 (rosa)»). Módulo 5 complete, 10 grabaciones, HEAD 200.
+- Descarga NAS→vps-tools por SMB directo (venv `course-stt-venv`), scp a vps-projects, subida a Storage + `moduleAction(…,5,…)` con la forma `{recordings:[{name,path,resolution,duration,size,variant,shot,tag,date}]}`. Pendiente 45 (aviso previo pedido por Arturo).
+
+
+## [2026-12-09] publish | Kalodata: reporte de productos en HTML publicado e indexado en el Dashboard Central
+
+- **Pedido:** «prepárame un reporte en html y me lo subes al ftp y lo indexas en el dashboard central» (sobre el análisis
+  de `/product` de la jornada anterior).
+- **Qué se publicó (FTPS, readback + SHA-256 OK):**
+  - **Categoría nueva `productos`**: `https://lemonsushi.com/uploads/vps2/kalodata/productos.html` (278 614 B) —
+    contenedor colapsable por día, siguiendo el flujo de `build_kalodata.py`.
+  - **Página del día**: `/root/central/kalodata/productos/2026-12-09.html` (272 KB, autónoma: CSS en línea y la
+    captura de la tabla embebida en base64), con los cuatro filtros, **la fórmula explicada** (descartada vs usada),
+    **top 12 en tarjetas**, **los 31 productos con todas las columnas**, la evidencia y la sección «si quieres…».
+  - **CSV público** con todas las columnas (JP + ES + calculadas): `…/kalodata/productos/2026-12-09_productos.csv`
+    (11 135 B, sha `6e715c31…`).
+  - **Central** regenerado (`build_central.py`, `central/index.html` sha `2510116…`) y **verificado en vivo**: el
+    grupo **Kalodata** ahora tiene 2 documentos — «Videos con productos más vendidos del día» y
+    **«Investigación de productos (qué se vende y quién lo mueve)»** → `/kalodata/productos.html`. HTTP 200 en los tres.
+- **Generador nuevo:** `/root/central/build_productos_dia.py` (JSON de la corrida → página del día; títulos en
+  español por índice; métricas `u/creador`, `creadores vendiendo`, `SCORE` y `score original`). Se registró la
+  categoría en `build_kalodata.py` (`TITULOS`/`SUBS`) y en `KALO_TITULOS` de `build_central.py`.
+- **Pitfall (al generar HTML):** la plantilla con `%` rompe con el CSS/`%` del contenido (`ValueError: unsupported
+  format character`): usar **placeholders `@@TOKEN@@` + `.replace()`**, no `%`. Y las tildes se perdieron en la
+  primera pasada por lo mismo: **escribir el español con acentos desde el inicio** (la página quedó «Investigacion»/
+  «formula» sin ellas y hubo que regenerar y republicar).

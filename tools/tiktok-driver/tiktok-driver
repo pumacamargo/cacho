@@ -1,0 +1,619 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""tiktok-driver — flujos de TikTok en el celular de Arturo (VPS -> Pi 5 -> adb).
+
+Consolida en UN solo script lo que antes eran varios sueltos (getcode8.py, dorow.sh,
+dorow2.sh, findh.py, scanmanage.sh en el scratch + list_comments.py / reply_*.sh del
+repo) y la receta de `tiktok-shop-affiliate` y `remote-computer-operations`.
+
+REGLA DE ORO: cada subcomando imprime UNA línea (o un JSON chico). Nunca se vuelca a
+stdout un `uiautomator dump` ni una captura cruda: se filtran dentro del script. Así el
+agente que lo invoca no reinyecta KBs de contexto en cada turno (era el 54% del gasto).
+
+Topología:  vps-tools  --SSH/Tailscale-->  Pi 5 (pi@100.117.79.114)  --USB-->  Samsung SC-53F
+El adb vive en el Pi; este script corre en el VPS y entra por SSH.
+
+Uso:
+    tiktok-driver devices                     # ¿está el teléfono? (1 línea)
+    tiktok-driver list [--days N] [--limit N] # videos publicados (JSONL: fecha+título)
+    tiktok-driver code <fila> [--dry-run]     # saca el código de video de la fila N
+    tiktok-driver accounts                    # lista las cuentas con sesión (lectura)
+    tiktok-driver switch <handle>             # cambia de cuenta (acción)
+    tiktok-driver comments [--pending]        # comentarios de la vista Comments
+    tiktok-driver reply <autor> <texto>       # responde UN comentario
+
+Entorno (opcional):
+    TIKTOK_PI_HOST   host SSH del Pi   (default pi@100.117.79.114)
+    TIKTOK_SERIAL    serial adb        (default RFGL42NBSHB)
+    TIKTOK_OCR_LANG  idiomas tesseract (default "eng+jpn")
+"""
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import time
+
+PI_HOST = os.environ.get("TIKTOK_PI_HOST", "pi@100.117.79.114")
+SERIAL = os.environ.get("TIKTOK_SERIAL", "RFGL42NBSHB")
+OCR_LANG = os.environ.get("TIKTOK_OCR_LANG", "eng+jpn")
+PKG = "com.zhiliaoapp.musically"
+
+# --- coordenadas verificadas de la cadena de navegación (720x1600) --------------
+COORD = {
+    "profile_tab":      (650, 1480),   # barra inferior -> Profile
+    "creator_row":      (360, 800),    # Profile -> fila "TikTok Shop for Creator"
+    "cc_videos_nav":    (450, 1490),   # Creator Center -> nav inferior "Videos"
+    "cc_manage_tab":    (364, 200),    # Videos -> pestaña "Manage"
+    "inbox_tab":        (504, 1476),   # barra inferior -> Inbox
+    "activity_row":     (318, 787),    # Inbox -> "Activity & new followers"
+    "activity_menu":    (300, 108),    # Activity -> menú ▾
+    "comments_item":    (150, 394),    # menú ▾ -> Comments
+    "thumb_x":          90,            # x del centro de la miniatura en la lista Manage
+}
+
+BOUNDS_RE = re.compile(r"bbox (\d+) (\d+) (\d+) (\d+); x_wconf (\d+)'>([^<]*)")
+DATE_RE = re.compile(
+    r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{1,2},\s*\d{4},?\s*\d{1,2}:\d{2}\s*(?:AM|PM)?",
+    re.I)
+MONTHS = {m: i + 1 for i, m in enumerate(
+    ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
+
+
+def die(msg, code=1):
+    print(f"ERROR: {msg}", file=sys.stderr)
+    sys.exit(code)
+
+
+# ------------------------------------------------------------------ transporte
+def _ssh(cmd, timeout=90, binary_out=None):
+    argv = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", PI_HOST, cmd]
+    if binary_out is not None:
+        with open(binary_out, "wb") as f:
+            return subprocess.run(argv, stdout=f, stderr=subprocess.DEVNULL, timeout=timeout)
+    return subprocess.run(argv, capture_output=True, text=True, stdin=subprocess.DEVNULL,
+                          timeout=timeout)
+
+
+def adb(args, timeout=90):
+    r = _ssh(f"adb -s {SERIAL} {args}", timeout)
+    return (r.stdout or "") if hasattr(r, "stdout") else ""
+
+
+def adb_bin(args_shell, out_path, timeout=90):
+    """adb exec-out ... > out_path (binario). Captura en su PROPIA llamada: nunca mezclar."""
+    _ssh(f"adb -s {SERIAL} {args_shell}", timeout, binary_out=out_path)
+    return out_path
+
+
+def tap(x, y):
+    adb(f"shell input tap {int(x)} {int(y)}")
+
+
+def tapf(name):
+    tap(*COORD[name])
+
+
+def swipe(x1, y1, x2, y2, ms=500):
+    adb(f"shell input swipe {int(x1)} {int(y1)} {int(x2)} {int(y2)} {int(ms)}")
+
+
+def key(code):
+    adb(f"shell input keyevent {code}")
+
+
+def focus():
+    m = re.search(r"mCurrentFocus=Window\{[^ ]+ u0 ([^}]+)\}", adb("shell dumpsys window | grep -i mCurrentFocus"))
+    return m.group(1) if m else "?"
+
+
+def dump():
+    adb("shell rm -f /sdcard/td.xml")
+    adb("shell uiautomator dump /sdcard/td.xml")
+    return adb("shell cat /sdcard/td.xml")
+
+
+# ------------------------------------------------------------------------ OCR
+_scratch = tempfile.mkdtemp(prefix="tiktok-driver-")
+
+
+def shot(name="s"):
+    return adb_bin("exec-out screencap -p", os.path.join(_scratch, f"{name}.png"))
+
+
+def ocr_text(img):
+    return subprocess.run(["tesseract", img, "stdout", "-l", OCR_LANG],
+                          capture_output=True, text=True).stdout
+
+
+def ocr_words(img, minconf=45):
+    out = subprocess.run(["tesseract", img, "stdout", "-l", OCR_LANG, "hocr"],
+                         capture_output=True, text=True).stdout
+    words = []
+    for m in BOUNDS_RE.finditer(out):
+        l, t, r, b, c, txt = (int(m.group(1)), int(m.group(2)), int(m.group(3)),
+                              int(m.group(4)), int(m.group(5)), m.group(6))
+        txt = txt.strip()
+        if txt and c >= minconf:
+            words.append(((l + r) // 2, (t + b) // 2, txt))
+    return words
+
+
+def ocr_lines(img, minconf=45):
+    words = ocr_words(img, minconf)
+    lines = []
+    for x, y, t in sorted(words, key=lambda w: (w[1], w[0])):
+        if lines and abs(lines[-1][1] - y) <= 22:
+            cx, cy, txt = lines[-1]
+            lines[-1] = (x if not txt else (cx + x) // 2, (cy + y) // 2, (txt + " " + t).strip())
+        else:
+            lines.append((x, y, t))
+    return lines
+
+
+def find_y(img, pattern, minconf=45):
+    """Devuelve la y del primer renglón (agrupado del hOCR) que case con `pattern`."""
+    hits = [y for x, y, t in ocr_lines(img, minconf) if re.search(pattern, t, re.I)]
+    return min(hits) if hits else None
+
+
+# ------------------------------------------------------------------ navegación
+def dismiss_dialog():
+    """Cierra 'Save login for next time?' con 'Not now' (NUNCA 'Save login')."""
+    xml = dump()
+    for line in xml.split("<"):
+        if re.search(r'text="Not now"', line, re.I) or re.search(r'text="Not Now"', line):
+            b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', line)
+            if b:
+                tap((int(b.group(1)) + int(b.group(3))) // 2, (int(b.group(2)) + int(b.group(4))) // 2)
+                time.sleep(1.5)
+                return True
+    return False
+
+
+def relaunch():
+    adb(f"shell am force-stop {PKG}")
+    time.sleep(2)
+    adb(f"shell monkey -p {PKG} -c android.intent.category.LAUNCHER 1")
+    time.sleep(9)
+
+
+def goto_profile():
+    # llegar a Profile desde cualquier estado: tocar la pestaña; si no estamos en el
+    # perfil (pantallas apiladas / vistas híbridas no tienen la barra inferior), relanzar.
+    tapf("profile_tab")
+    time.sleep(4)
+    txt = ocr_text(shot("p"))
+    if not re.search(r"Followers|Following", txt):
+        relaunch()
+        tapf("profile_tab")
+        time.sleep(5)
+    dismiss_dialog()
+
+
+def goto_manage():
+    """Perfil -> TikTok Shop for Creator -> Videos -> Manage. Devuelve True si llegó."""
+    goto_profile()
+    # fila 'TikTok Shop for Creator'
+    img = shot("profile")
+    y = find_y(img, r"TikTok.*Creator")
+    tap(360, y) if y else tapf("creator_row")
+    time.sleep(9)
+    dismiss_dialog()
+    # nav inferior 'Videos' dentro del Creator Center (vista híbrida -> OCR)
+    img = shot("cc")
+    vys = [y for x, y, t in ocr_lines(img) if "video" in t.lower() and y > 1300]
+    tap(450, max(vys)) if vys else tapf("cc_videos_nav")
+    time.sleep(8)
+    # pestaña 'Manage'
+    img = shot("videos")
+    mys = [y for x, y, t in ocr_lines(img) if "manage" in t.lower() and y < 500]
+    tap(364, min(mys)) if mys else tapf("cc_manage_tab")
+    time.sleep(8)
+    return True
+
+
+def scroll_tail(n=1, y1=1300, y2=560):
+    for _ in range(n):
+        swipe(360, y1, 360, y2, 500)
+        time.sleep(3)
+
+
+# ---------------------------------------------------------------- subcomandos
+def cmd_devices(a):
+    out = adb("devices -l")
+    line = next((l for l in out.splitlines() if SERIAL in l), None)
+    print(line.strip() if line else f"OFFLINE: {SERIAL} no aparece en adb devices")
+    return 0 if line else 3
+
+
+def cmd_list(a):
+    """Videos publicados en el Creator Center -> Videos -> Manage (fecha + título)."""
+    goto_manage()
+    rows, seen = [], set()
+    for _ in range(a.pages):
+        img = shot("mg")
+        txt = ocr_text(img)
+        lines = [l.strip() for l in txt.splitlines() if l.strip()]
+        for i, l in enumerate(lines):
+            m = DATE_RE.search(l)
+            if not m:
+                continue
+            # título = última línea no-fecha arriba de la fecha
+            title = ""
+            for j in range(i - 1, max(-1, i - 4), -1):
+                cand = lines[j]
+                if DATE_RE.search(cand) or re.search(r"View details|Needs attention|Manage|Cre", cand, re.I):
+                    break
+                title = cand
+                break
+            key_ = (m.group(0), title)
+            if key_ in seen:
+                continue
+            seen.add(key_)
+            title = re.sub(r"(?<=[^\x00-\x7f])\s+(?=[^\x00-\x7f])", "", title)
+            d = m.group(0)
+            mon, day, yr = re.search(r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2}),\s*(\d{4})", d, re.I).groups()
+            tm = re.search(r"(\d{1,2}):(\d{2})\s*(AM|PM)?", d, re.I)
+            hh = int(tm.group(1)) if tm else 0
+            ap = (tm.group(3) or "").upper() if tm else ""
+            if ap == "PM" and hh != 12:
+                hh += 12
+            if ap == "AM" and hh == 12:
+                hh = 0
+            iso = f"{yr}-{MONTHS[mon.lower()]:02d}-{int(day):02d} {hh:02d}:{int(tm.group(2)) if tm else 0:02d}"
+            rows.append({"date": iso, "title": title})
+        scroll_tail()
+    # filtro por días
+    if a.days:
+        import datetime
+        cut = (datetime.date.today() - datetime.timedelta(days=a.days)).isoformat()
+        rows = [r for r in rows if r["date"][:10] >= cut]
+    rows.sort(key=lambda r: r["date"], reverse=True)
+    if a.limit:
+        rows = rows[:a.limit]
+    for r in rows:
+        print(json.dumps(r, ensure_ascii=False))
+    print(f"# {len(rows)} videos", file=sys.stderr)
+    return 0
+
+
+def cmd_code(a):
+    """Saca el código de video (ad authorization) de la fila N de la lista Manage."""
+    goto_manage()
+    # localizar la y de la N-ésima fila por el botón 'View details'
+    y_btn = None
+    for _ in range(a.pages):
+        img = shot("row")
+        ys = sorted(y for x, y, t in ocr_words(img) if re.search(r"View details", t, re.I))
+        if len(ys) >= a.fila:
+            y_btn = ys[a.fila - 1]
+            break
+        a.fila -= len(ys)
+        a.pages -= 1
+        scroll_tail()
+    if y_btn is None:
+        die(f"no localicé la fila {a.fila} en la lista Manage (¿lista más corta de lo esperado?)")
+    thumb_y = y_btn - 96
+    return _code_from_thumb(thumb_y, a.dry_run)
+
+
+def _code_from_thumb(ty, dry):
+    """Ported de getcode8.py: de la miniatura al código, leyendo con AdbClipboard."""
+    def readclip():
+        img = shot("overlay")
+        f = None
+        for x, y, t in ocr_words(img, 30):
+            if re.search(r"ADB", t):
+                f = (x, y)
+                break
+        tap(*(f if f else (96, 236)))
+        time.sleep(3)
+        return adb("shell cat /sdcard/Android/data/ch.pete.adbclipboard/files/clipboard.txt").strip()
+
+    tap(COORD["thumb_x"], ty)
+    time.sleep(8)
+    shot("video")
+    tap(657, 1245)               # "..." del riel derecho
+    time.sleep(5)
+    img = shot("dots")
+    if not re.search(r"Analytics", ocr_text(img), re.I):
+        tap(657, 1290)
+        time.sleep(5)
+        img = shot("dots2")
+    # buscar 'Ad settings' haciendo scroll horizontal en el share sheet
+    h = None
+    for i in range(3):
+        swipe(660, 1480, 120, 1480, 500)
+        time.sleep(3)
+        h = find_y(shot(f"sheet{i}"), r"Ad settings")
+        if h:
+            break
+    if not h:
+        die("no encontré 'Ad settings' (¿la fila cambió de y? confirmar pantalla)")
+    # Ad settings vive a la derecha tras el scroll: localizarlo por OCR sobre su propia captura
+    img = shot("sheet")
+    cand = [(x, y) for x, y, t in ocr_words(img) if re.search(r"Ad settings", t, re.I)]
+    ax, ay = max(cand) if cand else (277, h)
+    tap(ax, ay)
+    time.sleep(7)
+    img = shot("ads")
+    if not re.search(r"Disclosure", ocr_text(img), re.I):
+        die("no abrió la página 'Disclosure and ads setting'")
+    if not re.search(r"Authorization lasts", ocr_text(img), re.I):
+        if dry:
+            print("DRY-RUN: (haría) activar Ad authorization + periodo + Save")
+        else:
+            tap(620, 1035)
+            time.sleep(4)
+            if re.search(r"available period", ocr_text(shot("period")), re.I):
+                tap(360, 1348)
+                time.sleep(5)
+            tap(360, 1350)
+            time.sleep(5)
+            if re.search(r"Unsaved changes", ocr_text(shot("saved")), re.I):
+                tap(360, 796)
+                time.sleep(5)
+    # Video code -> Manage -> Copy code
+    m = None
+    for i in range(4):
+        m = find_y(shot(f"sc{i}"), r"Manage")
+        if m:
+            break
+        swipe(360, 1200, 360, 650)
+        time.sleep(3)
+    if not m:
+        die("no encontré 'Manage' (Video code) tras el scroll")
+    tap(*next(((x, y) for x, y, t in ocr_words(shot("mng")) if re.search(r"Manage", t, re.I)), (360, m)))
+    time.sleep(4)
+    cimg = shot("manage")
+    c = next(((x, y) for x, y, t in ocr_words(cimg) if re.search(r"Copy code|^Copy$", t, re.I)), None)
+    if not c:
+        die("no encontré 'Copy code'")
+    tap(*c)
+    time.sleep(4)
+    print(f"CODE: {readclip()}")
+    return 0
+
+
+def open_switch_sheet():
+    """Perfil -> toca el nombre de la cuenta (arriba) -> hoja bottom 'Switch account'."""
+    goto_profile()
+    xml = dump()
+    hy = None
+    for line in xml.split("<"):
+        tx = re.search(r'text="@([^"]+)"', line)
+        b = re.search(r'bounds="\[(\d+),(\d+)\]', line)
+        if tx and b:
+            hy = int(b.group(2))
+            break
+    tap(150, (hy - 72) if hy else 193)
+    time.sleep(4)
+
+
+def cmd_accounts(a):
+    """Lista las cuentas con sesión (Switch account) — SOLO LECTURA."""
+    open_switch_sheet()
+    xml = dump()
+    accounts = []
+    for line in xml.split("<"):
+        cd = re.search(r'content-desc="([^"]*)"', line)
+        if not cd:
+            continue
+        v = cd.group(1)
+        if re.fullmatch(r"@?[A-Za-z0-9._]{2,30}", v) and v.lower() not in ("checkmark", "close", "add account"):
+            accounts.append(v.lstrip("@"))
+    for acc in dict.fromkeys(accounts):
+        print(acc)
+    print("# (lee la hoja 'Switch account'; no cambia nada)", file=sys.stderr)
+    return 0
+
+
+def cmd_switch(a):
+    open_switch_sheet()
+    target = a.handle.lstrip("@")
+    img = shot("sw")
+    hit = next(((x, y) for x, y, t in ocr_words(img) if target.lower() in t.lower()), None)
+    if not hit:
+        for line in dump().split("<"):
+            cd = re.search(r'content-desc="([^"]*)"', line)
+            b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', line)
+            if cd and b and target.lower() in cd.group(1).lower():
+                hit = ((int(b.group(1)) + int(b.group(3))) // 2, (int(b.group(2)) + int(b.group(4))) // 2)
+                break
+    if not hit:
+        die(f"no encontré la cuenta {target} en la hoja 'Switch account'")
+    tap(*hit)
+    time.sleep(10)
+    print(f"SWITCHED: {target} (confirmar el @handle en Profile)")
+    return 0
+
+
+def cmd_comments(a):
+    """Comentarios de la vista Comments (Inbox -> Activity -> menú ▾ -> Comments)."""
+    goto_comments()
+    rows = _collect_comments()
+    pend = [r for r in rows if r["state"] == "PENDIENTE"]
+    for r in (pend if a.pending else rows):
+        print("[%-10s] %s — %s" % (r["state"], r["author"], r["comment"]))
+    print(f"# TOTAL {len(rows)} | PENDIENTES {len(pend)}", file=sys.stderr)
+    return 0
+
+
+def goto_comments():
+    relaunch()
+    tapf("inbox_tab")
+    time.sleep(6)
+    dismiss_dialog()
+    img = shot("inbox")
+    y = find_y(img, r"Activity & new followers") or find_y(img, r"new followers")
+    tap(318, y) if y else tapf("activity_row")
+    time.sleep(7)
+    tapf("activity_menu")
+    time.sleep(3)
+    img = shot("menu")
+    cy = find_y(img, r"^Comments$")
+    tap(150, cy) if cy else tapf("comments_item")
+    time.sleep(6)
+
+
+AUTHOR_RE = re.compile("\u2068(.*?)\u2069")
+BTN_RE = re.compile(r"^@\d+$")
+
+
+def _collect_comments(max_steps=30):
+    import xml.etree.ElementTree as ET
+    swipe(360, 480, 360, 1300, 150)  # subir al inicio
+    time.sleep(1.2)
+    seen, order, stale = {}, [], 0
+    for _ in range(max_steps):
+        xml = dump()
+        nuevos = 0
+        try:
+            root = ET.fromstring(xml) if "<node" in xml else None
+        except ET.ParseError:
+            root = None
+        if root is not None:
+            parent = {c: p for p in root.iter("node") for c in p}
+            for node in root.iter("node"):
+                t = node.get("text") or ""
+                if "commented:" not in t or "commented on your post" in t:
+                    continue
+                m = AUTHOR_RE.search(t)
+                if not m:
+                    continue
+                author = m.group(1)
+                comment = t.split("commented:", 1)[1].split("\u200e", 1)[0].strip()
+                state = None
+                cont = parent.get(node)
+                if cont is not None:
+                    for d in cont.iter("node"):
+                        if not BTN_RE.match(d.get("content-desc") or ""):
+                            continue
+                        for sub in d.iter("node"):
+                            s = (sub.get("text") or "").strip()
+                            if s in ("Reply", "View reply"):
+                                state = "PENDIENTE" if s == "Reply" else "RESPONDIDO"
+                        break
+                k = (author, comment)
+                if k not in seen:
+                    seen[k] = {"author": author, "comment": comment, "state": state or "?"}
+                    order.append(k)
+                    nuevos += 1
+                elif seen[k]["state"] == "?" and state:
+                    seen[k]["state"] = "PENDIENTE" if state == "Reply" else "RESPONDIDO"
+        stale = stale + 1 if nuevos == 0 else 0
+        if stale >= 3:
+            break
+        swipe(360, 1300, 360, 520, 650)
+        time.sleep(1.0)
+    return [seen[k] for k in order]
+
+
+def cmd_reply(a):
+    """Responde UN comentario (deja la lista Comments abierta si no lo está)."""
+    goto_comments()
+    target = a.author
+    # teclado helper ANTES de abrir el cuadro
+    adb("shell ime set com.android.adbkeyboard/.AdbIME")
+    time.sleep(2)
+
+    def locate(mode):
+        xml = dump()
+        rows = []
+        for line in xml.split("<"):
+            b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', line)
+            if not b:
+                continue
+            t = re.search(r'text="([^"]*)"', line)
+            c = re.search(r'content-desc="([^"]*)"', line)
+            rows.append(((t.group(1) if t else ""), (c.group(1) if c else ""),
+                         int(b.group(1)), int(b.group(2)), int(b.group(3)), int(b.group(4))))
+        ys = [r[3] for r in rows if target in r[0] and "commented:" in r[0]]
+        if mode == "y":
+            return min(ys) if ys else None
+        if not ys:
+            return "NOFOUND"
+        y0 = min(ys)
+        cands = [r for r in rows if re.match(r"^@\d+$", r[1]) and 0 < r[3] - y0 < 220]
+        if not cands:
+            return "NOBTN"
+        c = min(cands, key=lambda r: r[3] - y0)
+        return ((c[2] + c[4]) // 2, (c[3] + c[5]) // 2)
+
+    y = locate("y")
+    if y is None:
+        die(f"NOFOUND: no ubiqué la fila de [{target}]")
+    if y > 1150:
+        swipe(360, 1300, 360, 900, 400)
+        time.sleep(1.5)
+    pt = locate("btn")
+    if pt in ("NOFOUND", "NOBTN"):
+        die(f"SKIP: no ubiqué el botón Reply de [{target}] ({pt})")
+    tap(*pt)
+    time.sleep(5)
+    tap(403, 760)
+    time.sleep(3)
+    import base64
+    b64 = base64.b64encode(a.texto.encode()).decode()
+    adb(f'shell am broadcast -a ADB_INPUT_B64 --es msg "{b64}"')
+    time.sleep(4)
+    xml = dump()
+    field = ""
+    for line in xml.split("<"):
+        if "EditText" in line:
+            m = re.search(r'text="([^"]*)"', line)
+            field = m.group(1) if m else ""
+            break
+    head = a.texto[:9]
+    if head and head in (field or ""):
+        tap(648, 882)
+        time.sleep(6)
+        print(f"ENVIADO [{target}]")
+    else:
+        die(f"NO ENVIADO: el campo no tiene el texto esperado [{target}]")
+    adb("shell ime set com.samsung.android.honeyboard/.service.HoneyBoardService")
+    return 0
+
+
+# ----------------------------------------------------------------------- main
+def main():
+    ap = argparse.ArgumentParser(prog="tiktok-driver", description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    sub.add_parser("devices", help="¿está el teléfono en la cadena adb?").set_defaults(fn=cmd_devices)
+
+    p = sub.add_parser("list", help="videos publicados (JSONL: fecha+título)")
+    p.add_argument("--days", type=int, default=2, help="solo los últimos N días (0 = todos)")
+    p.add_argument("--limit", type=int, default=0)
+    p.add_argument("--pages", type=int, default=6, help="cuántos pantallazos de scroll recorrer")
+    p.set_defaults(fn=cmd_list)
+
+    p = sub.add_parser("code", help="código de video de la fila N de la lista Manage")
+    p.add_argument("fila", type=int)
+    p.add_argument("--dry-run", action="store_true", help="no toca ad authorization")
+    p.add_argument("--pages", type=int, default=6)
+    p.set_defaults(fn=cmd_code)
+
+    sub.add_parser("accounts", help="cuentas con sesión (lectura)").set_defaults(fn=cmd_accounts)
+    p = sub.add_parser("switch", help="cambia de cuenta")
+    p.add_argument("handle")
+    p.set_defaults(fn=cmd_switch)
+
+    p = sub.add_parser("comments", help="comentarios de la vista Comments")
+    p.add_argument("--pending", action="store_true")
+    p.set_defaults(fn=cmd_comments)
+
+    p = sub.add_parser("reply", help="responde UN comentario")
+    p.add_argument("author")
+    p.add_argument("texto")
+    p.set_defaults(fn=cmd_reply)
+
+    a = ap.parse_args()
+    sys.exit(a.fn(a))
+
+
+if __name__ == "__main__":
+    main()
