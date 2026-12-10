@@ -2366,3 +2366,23 @@ Actualizado `name` + `modules.3.data.name` (coinciden, verificado por lectura de
   punteros en el SKILL.md. Ese skill lo usan `ttchop_robot`/`ttchop_robot2` a diario; decide Arturo.
 - **Lección:** los offsets de un índice se rompen al insertar líneas arriba → **siempre regenerar** con
   `scripts/indice-md.py` después de editar el archivo indexado (nunca editar el índice a mano).
+
+
+## [2026-12-10] guion+voz | Caso «Rasuradora 2en1 (rosa) — la vieja con bacterias» (ttchop3 `tiktok-7716596478952738066`, canal Hamaca Shop)
+
+- **Producto:** Arturo identificó el producto A — Enchenal Lab メンズシェーバー 往復式 1枚刃 (prod_hli50yi; en
+  ttchop3 hay 2 entradas del mismo PDP: `p_a2snf4dp7` ¥2,248 con ficha y `p_yk4f7lzis` ¥2,698 marcada «top»).
+  Las **10 grabaciones** quedaron taggeadas con ese producto.
+- **Guion v1 entregado estaba MAL** (error propio, señalado por Arturo): lo escribí **reescrito** y sin el
+  original. La regla es **clon traducido** (Cacho `recrear-video-creadores-edits.md` §3a) y la entrega es
+  **pares `Original → Adaptación`, en español, enunciado por enunciado** (§3c + `references/recreated-video-montage-and-captions.md`).
+  Se añadió esa **puerta del guion** al encabezado del skill `ttchop-content-ops` para que se lea antes de escribir.
+- **Original** = el ASR del propio desmenuzado del caso `38_rasuradora-2en1-rosa-elcapitanc1_mx` (NO se re-transcribió).
+- **v2 aprobada** («si dale», 2026-12-10): 10 enunciados = 10 tomas, casi literal; 5 cambios mínimos justificados
+  (sin «dos en uno», sin vello corporal, sin segundo cabezal, sin descuento ni escasez) y 2 excepciones marcadas
+  («bacterias» y el ángulo corporal, que sería el producto B). `approvedVersion: v2` en el módulo 8.
+- **Voz:** sintetizada con el request EXACTO de `pipeline/elevenlabs.js` (voz `ve7BOdejheJbgrBriBx4` = **PumaVoice01**,
+  `eleven_v3`, speed 0.5) + `with-timestamps` → guardado el **alignment** (243 caracteres) para los captions.
+  Base 37.15 s; variantes `atempo` **1.25× = 29.73 s** (encaja en el molde de 30.0 s) y **1.5× = 24.79 s**.
+  Las tres enviadas al chat por `tg_send.py` (ids 9037/9038/9039); **pendiente que Arturo elija la velocidad**.
+- Artefactos en vps-projects: `/root/guion_aprobado.txt`, `/root/pink_voz/{base,v100,v125,v150}.mp3`, `alignment.json`.
