@@ -2644,3 +2644,30 @@ fuente. Eso es trabajo de revisión de video, no de documentación.
 
 ### 2026-12-10 — Copia 45 armada (gancho por Remotion con fotos del producto)
 Se armó el video de la copia `tiktok-7716592916902268178-copy` (8 grabaciones, voz continua PumaVoice01 1.25×, `caption-overlay`). Procedimiento y pitfalls en el skill `ttchop-content-ops/references/video-shot-overlays.md` §«Gancho 'esta es falsa': tarjetas señaladas».
+
+### 2026-12-10 — Hamaca Azul: carrusel de CONTENIDO PROPIO «嫌われるのが怖い人のための10の言葉» (el perfil de referencia quedó con captcha)
+
+Arturo: *«hazme un carrusel de hamaca azul, tienes permiso de hacerlo completo»*. El flujo normal de la
+cuenta es **desmenuzar → recrear** una candidata libre de `@mottoapp`, pero **no se pudo leer el perfil**:
+TikTok devolvió el **captcha de slider** (cabecera OK — 284.2K seguidores — y cuadrícula vacía). El agente
+**no resuelve captchas**: se avisa a Arturo y, con el insumo faltante, se aplica el **default documentado**
+(contenido propio con la identidad del canal). Evidencia: `captcha_now.jpg` (2026-12-10, scratch) y
+`captcha_mottoapp.jpg` (2026-12-09).
+
+- **Caso:** `/root/desmenuzados-carrusel/hamaca-azul-kirawareru-kowai/` (ficha en `desmenuzado.md`).
+- **Pieza:** 11 láminas 1080×1440, **un solo fondo B/N nuevo** (`B_santuario_mediodia`: señor mayor japonés
+  de perfil en las escaleras de un santuario de barrio al mediodía, dando migas a los gorriones), texto
+  horizontal gothic 58 px centrado a **0.62** de la altura, etiqueta 「嫌われるのが怖い人のための言葉」,
+  «N / 11» arriba a la derecha, **sin firma**, **CTA propio** (suscribirse + like). 10 frases nuevas sobre
+  el miedo a caer mal. Coste: **10 créditos** (2 fondos `seedream-v4`; el otro, `A_mercado_amanecer`, queda
+  guardado como respaldo — se descartó porque la IA dejó etiquetas de precio en los estantes).
+- **Encuadre elegido mirando, no copiado:** hoja de 4 variantes de la lámina 5 (`pruebas_pos.jpg`).
+- **Entrega:** 11 JPG q89 con `--photo`, Telegram **9119–9129**, todos `ok: true` (`entrega_telegram.json`).
+- **ttchop3:** publicación **`SXil7zuUiQOQF0LpQuce`** («人生の知恵 · 嫌われるのが怖い人のための言葉»),
+  `published: false`, cover puesto, **13 URLs de media verificadas con su MIME**. Módulos `complete`:
+  **3, 8, 12, 13, 14, 15**; **1, 2 y 4 quedan pendientes** porque **no hay post de referencia** — el
+  desglose de las láminas vive en el `desmenuzado.md` del caso (el gate de la app exige `reference` para
+  el módulo 4: `missingInputs` → `reference`).
+- **Blacklist:** no aplica (no se recreó ningún post de la referencia).
+- **Pitfall nuevo (módulo 3):** con contenido propio, `missingInputs` exige `referenceOrScript` → hay que
+  pasar el **guion** en `modules[3].script`; el módulo 4 no se puede completar sin referencia.
