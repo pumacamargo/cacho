@@ -59,6 +59,19 @@ De la fila N (miniatura) al código de video, leyendo el portapapeles con la app
 navegación sin tocar el estado de la cuenta). Sin `--dry-run` genera/copia el código como el flujo
 aprobado de Arturo.
 
+La fila se ubica **por su FECHA** (no contando botones), y antes de abrirla se **confirma el
+título** contra el de `list`; así es imposible devolver el código de otro video. La lista se sube
+al tope primero y se recorre con el **scroll lento** (`scroll_list`, sin *fling*). Si el anclaje por
+fecha falla queda un respaldo que cuenta botones «View details» con el mismo scroll lento.
+
+Verificado en vivo (2026-12-10) contra el código registrado del video 2026-12-09 18:09 (AR グラス):
+
+```
+$ tiktok-driver code 1
+# fila 1 anclada por FECHA: 2026-12-09 18:09 — に 偽物 注意 。AR グ ラス を 買う 前 に 見 る 2 つ #.…
+CODE: #eVylws1tkGao7TOz62VGQmfVF3MHZ6QysMRGz6mXo5PF0xbWluQJLfhIeGr7+I0=
+```
+
 ### `accounts` / `switch`
 
 Lee la hoja **Switch account** (toca el nombre de la cuenta en la barra superior del perfil).
@@ -78,6 +91,14 @@ de en cuál quedó (confirmar el `@handle` en Profile).
   `scroll_list()` (300 px / 700 ms → ~347 px reales): cada fila entra en ≥2 capturas. Si cambias el scroll,
   **vuelve a medir** que el avance real por paso sea < alto visible.
 - **Captchas: avisar y parar** (no resolver). **Nunca tocar «Save login»** (cerrar con «Not now»).
+- **El OCR del hOCR parte las frases y mete `lang=`.** `View details` llega como DOS palabras
+  (`View`, `details`) y las palabras en inglés (todas las fechas `Dec 9, 2026, 6:09 PM`) llevan
+  `lang='eng'` en el `title` del span. Por eso: (1) `BOUNDS_RE` tolera ese atributo, y (2) se busca
+  `View\s*details` sobre los **renglones agrupados** (`ocr_lines`), nunca palabra por palabra. Buscar
+  la frase en una sola palabra devolvía 0 coincidencias — la causa raíz del viejo «no localicé la fila N».
+- **La fila de etiquetas del share sheet (`Ad settings`, `Delete`, …) sale desordenada** en el OCR
+  (`Share Ad See ads Add to as settings Delete`); ubicar `Ad settings` emparejando `Ad` + `settings`
+  en el mismo renglón, no buscando la frase.
 - Cambios en el dispositivo de Arturo (AdbClipboard, IME ayudante) se **restauran** al terminar.
 
 ## Nota sobre `tools/celular-tiktok/`

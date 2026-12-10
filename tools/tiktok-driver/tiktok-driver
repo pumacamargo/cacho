@@ -54,7 +54,9 @@ COORD = {
     "thumb_x":          90,            # x del centro de la miniatura en la lista Manage
 }
 
-BOUNDS_RE = re.compile(r"bbox (\d+) (\d+) (\d+) (\d+); x_wconf (\d+)'>([^<]*)")
+# ojo: tesseract agrega `lang='eng'` ALGUNOS word-spans y no otros; sin tolerarlo, las
+# palabras en inglés (p. ej. TODAS las fechas «Dec 9, 2026, 6:09 PM») se descartaban del hOCR.
+BOUNDS_RE = re.compile(r"bbox (\d+) (\d+) (\d+) (\d+); x_wconf (\d+)'[^>]*>([^<]*)")
 DATE_RE = re.compile(
     r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{1,2},\s*\d{4},?\s*\d{1,2}:\d{2}\s*(?:AM|PM)?",
     re.I)
@@ -212,17 +214,11 @@ def goto_manage():
     return True
 
 
-def scroll_tail(n=1, y1=1300, y2=560):
-    for _ in range(n):
-        swipe(360, y1, 360, y2, 500)
-        time.sleep(3)
-
-
-# --- scroll SUAVE para la lista Manage (cmd_list) -----------------------------
-# El swipe rápido de scroll_tail (740px en 500ms ~ 1480px/s) dispara *fling*: la lista
-# avanzaba ~1180px reales por captura, más que el alto visible (~1080px), así que una
-# fila caía siempre detrás del encabezado fijo y se perdía (medido: el video de
-# 2026-12-08 18:09 nunca aparecía). Un swipe lento y corto no hace fling: medido ~347px
+# --- scroll SUAVE para la lista Manage (cmd_list / cmd_code) ------------------
+# NO usar un swipe rápido (~1480px/s): dispara *fling* y la lista avanza ~1180px reales
+# por captura, más que el alto visible (~1080px), así que una fila cae siempre detrás del
+# encabezado fijo y se pierde (medido: el video de 2026-12-08 18:09 nunca aparecía, y por
+# eso `code <fila>` contaba mal). Un swipe lento y corto no hace fling: medido ~347px
 # reales por paso, muy por debajo del alto visible -> cada fila entra en >=2 capturas.
 LIST_STEP_PX = 300
 LIST_STEP_MS = 700
@@ -231,6 +227,23 @@ LIST_STEP_MS = 700
 def scroll_list():
     swipe(360, 1200, 360, 1200 - LIST_STEP_PX, LIST_STEP_MS)
     time.sleep(2.5)
+
+
+def scroll_to_top(newest_date=None, max_steps=15):
+    """Sube la lista Manage al tope. Nunca se fía de la posición de una corrida previa.
+
+    Si se le da `newest_date` (la fecha más reciente de la lista), para cuando esa fila
+    vuelve a verse estamos —por definición— en el tope (no hay nada más nuevo arriba).
+    Subir con fling es inocuo: aquí no hace falta precisión, solo llegar; el *fling* solo
+    era problema al CONTAR filas hacia abajo.
+    """
+    for _ in range(max_steps):
+        img = shot("top")
+        if any(iso == newest_date for _y, iso, _raw in _date_lines(img)):
+            return True
+        swipe(360, 640, 360, 1420, 350)
+        time.sleep(1.3)
+    return newest_date is None
 
 
 # ---------------------------------------------------------------- subcomandos
@@ -263,13 +276,15 @@ def _jp_score(s):
     return sum(1 for ch in s if "\u3040" <= ch <= "\u30ff" or "\u4e00" <= ch <= "\u9fff")
 
 
-def cmd_list(a):
-    """Videos publicados en el Creator Center -> Videos -> Manage (fecha + título)."""
-    goto_manage()
-    # una fila = una fecha exacta (minuto). Se deduplica por fecha, no por (fecha,título):
-    # el OCR varía el título entre capturas y produciría duplicados de la MISMA fila.
+def _collect_manage_rows(pages, need=None):
+    """Videos de Manage (fecha + título), recorrida con el scroll LENTO.
+
+    Una fila = una fecha exacta (minuto). Se deduplica por fecha, no por (fecha,título):
+    el OCR varía el título entre capturas y produciría duplicados de la MISMA fila.
+    `need`: detenerse al juntar estos renglones (para `code <fila>` no hace falta todo).
+    """
     bydate = {}
-    for _ in range(a.pages):
+    for _ in range(pages):
         img = shot("mg")
         txt = ocr_text(img)
         lines = [l.strip() for l in txt.splitlines() if l.strip()]
@@ -293,14 +308,23 @@ def cmd_list(a):
             # más caracteres japoneses (descarta líneas basura tipo hashtags/overlays latinos)
             if _jp_score(title) > _jp_score(bydate.get(iso, "")):
                 bydate[iso] = title
+        if need and len(bydate) >= need:
+            break
         scroll_list()
     rows = [{"date": d, "title": t} for d, t in bydate.items()]
+    rows.sort(key=lambda r: r["date"], reverse=True)
+    return rows
+
+
+def cmd_list(a):
+    """Videos publicados en el Creator Center -> Videos -> Manage (fecha + título)."""
+    goto_manage()
+    rows = _collect_manage_rows(a.pages)
     # filtro por días
     if a.days:
         import datetime
         cut = (datetime.date.today() - datetime.timedelta(days=a.days)).isoformat()
         rows = [r for r in rows if r["date"][:10] >= cut]
-    rows.sort(key=lambda r: r["date"], reverse=True)
     if a.limit:
         rows = rows[:a.limit]
     for r in rows:
@@ -309,24 +333,142 @@ def cmd_list(a):
     return 0
 
 
+def _jp_chars(s):
+    return {ch for ch in s if "\u3040" <= ch <= "\u30ff" or "\u4e00" <= ch <= "\u9fff"}
+
+
+def _title_similar(a, b):
+    """Solapamiento (Jaccard acotado) de los caracteres japoneses de dos títulos (None si no aplica)."""
+    sa, sb = _jp_chars(a), _jp_chars(b)
+    if not sa or not sb:
+        return None
+    return len(sa & sb) / min(len(sa), len(sb))
+
+
+MONTH_WORD_RE = re.compile(
+    r"^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)$", re.I)
+
+
+def _date_lines(img):
+    """Líneas de fecha VISIBLES: [(y, iso, raw)]. Ancla en la palabra del mes («Dec») y
+    rearma la fecha con las palabras a ±15px (el OCR de hOCR mezcla el título y los rótulos
+    de la miniatura con la fecha si se agrupa por líneas anchas, así que aquí se ciñe)."""
+    words = ocr_words(img)
+    out = []
+    for mx, my, mt in words:
+        if not MONTH_WORD_RE.match(mt.strip()):
+            continue
+        near = sorted([(x, t) for x, y, t in words if abs(y - my) <= 15], key=lambda w: w[0])
+        raw = " ".join(t for x, t in near).strip()
+        m = DATE_RE.search(raw)
+        if not m:
+            continue
+        iso = _iso_from_date(m.group(0))
+        if iso:
+            out.append((my, iso, raw))
+    out.sort()
+    return out
+
+
+def _locate_row_by_date(img, target_date):
+    """Localiza la fila cuya FECHA == target_date. Devuelve (y_date, y_title, title) o None."""
+    words = ocr_words(img)
+    for y_date, iso, _raw in _date_lines(img):
+        if iso != target_date:
+            continue
+        # el título son las palabras de la banda inmediatamente arriba de la fecha
+        band = sorted([(x, t) for x, y, t in words if y_date - 72 <= y <= y_date - 24],
+                      key=lambda w: w[0])
+        title = " ".join(t for x, t in band).strip()
+        return y_date, (min((y for x, y, t in words if y_date - 72 <= y <= y_date - 24),
+                            default=None)), title
+    return None
+
+
+def _row_view_details_y(img, y_date):
+    """y del botón 'View details' de la MISMA fila (el primero por debajo de la fecha).
+
+    OJO: hOCR parte el botón en DOS palabras («View» y «details»), así que hay que buscar
+    sobre los renglones agrupados (ocr_lines), no sobre palabra por palabra. Buscar
+    'View details' en una sola palabra NUNCA casaba -> por eso el conteo daba 0 y `code`
+    moría con «no localicé la fila N».
+    """
+    ys = sorted(y for x, y, t in ocr_lines(img) if re.search(r"View\s*details", t, re.I))
+    below = [y for y in ys if y > y_date]
+    return min(below) if below else None
+
+
+def _locate_by_buttons(fila, pages):
+    """RESPALDO si no se puede anclar por fecha: cuenta botones 'View details' con el
+    MISMO scroll lento (scroll_list, sin fling) para no desfasar el índice."""
+    remaining = fila
+    for _ in range(pages + 2):
+        img = shot("btn")
+        ys = sorted(y for x, y, t in ocr_lines(img) if re.search(r"View\s*details", t, re.I))
+        if len(ys) >= remaining:
+            return ys[remaining - 1] - 96   # offset probado: botón -> centro de la miniatura
+        remaining -= len(ys)
+        scroll_list()
+    return None
+
+
 def cmd_code(a):
-    """Saca el código de video (ad authorization) de la fila N de la lista Manage."""
+    """Código de video (ad authorization) de la fila N de la lista Manage.
+
+    La fila se identifica por su FECHA (no contando botones) y se confirma el título antes
+    de abrirla, para que sea imposible devolver el código de otro video. La lista se sube al
+    tope primero y se recorre con el scroll lento de `list` (sin fling).
+    """
     goto_manage()
-    # localizar la y de la N-ésima fila por el botón 'View details'
-    y_btn = None
-    for _ in range(a.pages):
+    rows = _collect_manage_rows(a.pages, need=a.fila)
+    if not rows:
+        die("la lista Manage no devolvió ninguna fila (¿pantalla rara? reintenta)")
+    if a.fila > len(rows):
+        die(f"la lista Manage solo tiene {len(rows)} fila(s) legibles; pediste la {a.fila}")
+    target = rows[a.fila - 1]
+    if not scroll_to_top(rows[0]["date"]):
+        die("no pude subir la lista Manage al tope")
+    thumb_y = None
+    for _ in range(a.pages + 2):
         img = shot("row")
-        ys = sorted(y for x, y, t in ocr_words(img) if re.search(r"View details", t, re.I))
-        if len(ys) >= a.fila:
-            y_btn = ys[a.fila - 1]
+        loc = _locate_row_by_date(img, target["date"])
+        if loc:
+            y_date, y_title, title_seen = loc
+            sim = _title_similar(title_seen, target["title"])
+            if sim is not None and sim < 0.5:
+                die(f"la fila {a.fila} ({target['date']}) no cuadra: título visto "
+                    f"'{title_seen}' vs esperado '{target['title']}' (sim={sim:.2f})")
+            if _row_view_details_y(img, y_date) is None:
+                die(f"la fila {a.fila} ({target['date']}) no muestra 'View details'")
+            thumb_y = y_date + 54        # centro de la miniatura respecto a la línea de fecha
+            print(f"# fila {a.fila} anclada por FECHA: {target['date']} — {title_seen}",
+                  file=sys.stderr)
             break
-        a.fila -= len(ys)
-        a.pages -= 1
-        scroll_tail()
-    if y_btn is None:
-        die(f"no localicé la fila {a.fila} en la lista Manage (¿lista más corta de lo esperado?)")
-    thumb_y = y_btn - 96
+        scroll_list()
+    if thumb_y is None:
+        print("# aviso: no pude anclar por fecha; uso conteo de botones (scroll lento)",
+              file=sys.stderr)
+        thumb_y = _locate_by_buttons(a.fila, a.pages)
+        if thumb_y is None:
+            die(f"no localicé la fila {a.fila} en la lista Manage (¿lista más corta de lo esperado?)")
     return _code_from_thumb(thumb_y, a.dry_run)
+
+
+def _ad_settings_xy(img):
+    """Ubica el ítem «Ad settings» del share sheet. El OCR de esa fila de etiquetas sale
+    desordenado («Share Ad See ads Add to as settings Delete»), así que en vez de buscar la
+    frase se empareja la palabra «Ad» con «settings» en el mismo renglón (a su derecha)."""
+    words = ocr_words(img, 30)
+    for ax, ay, _t in words:
+        if not re.fullmatch(r"ad", _t.strip(), re.I):
+            continue
+        sib = [w for w in words
+               if re.match(r"sett", w[2].strip(), re.I) and abs(w[1] - ay) <= 18
+               and 0 < w[0] - ax < 160]
+        if sib:
+            sx = min(sib, key=lambda w: abs(w[0] - ax))[0]
+            return ((ax + sx) // 2, ay)
+    return None
 
 
 def _code_from_thumb(ty, dry):
@@ -353,20 +495,16 @@ def _code_from_thumb(ty, dry):
         time.sleep(5)
         img = shot("dots2")
     # buscar 'Ad settings' haciendo scroll horizontal en el share sheet
-    h = None
+    target_xy = None
     for i in range(3):
         swipe(660, 1480, 120, 1480, 500)
         time.sleep(3)
-        h = find_y(shot(f"sheet{i}"), r"Ad settings")
-        if h:
+        target_xy = _ad_settings_xy(shot(f"sheet{i}"))
+        if target_xy:
             break
-    if not h:
+    if not target_xy:
         die("no encontré 'Ad settings' (¿la fila cambió de y? confirmar pantalla)")
-    # Ad settings vive a la derecha tras el scroll: localizarlo por OCR sobre su propia captura
-    img = shot("sheet")
-    cand = [(x, y) for x, y, t in ocr_words(img) if re.search(r"Ad settings", t, re.I)]
-    ax, ay = max(cand) if cand else (277, h)
-    tap(ax, ay)
+    tap(*target_xy)
     time.sleep(7)
     img = shot("ads")
     if not re.search(r"Disclosure", ocr_text(img), re.I):
