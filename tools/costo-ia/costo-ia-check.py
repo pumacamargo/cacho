@@ -296,15 +296,19 @@ def disco_lleno() -> list[str]:
                                 capture_output=True, text=True, timeout=30).stdout
     except Exception:
         return avisos
+    vistos = set()   # un dispositivo puede estar montado muchas veces (las capas de Docker repiten /dev/sda3)
     for linea in salida.splitlines()[1:]:
         partes = linea.split()
         if len(partes) < 6:
             continue
-        uso, punto = partes[4], partes[5]
+        dispositivo, uso, punto = partes[0], partes[4], partes[5]
         try:
             pct = int(uso.rstrip("%"))
         except ValueError:
             continue
+        if dispositivo in vistos:
+            continue
+        vistos.add(dispositivo)
         if pct >= UMBRAL_DISCO_PCT:
             avisos.append(f"{punto} al {pct}% ({partes[3]} libres de {partes[1]})")
     return avisos
