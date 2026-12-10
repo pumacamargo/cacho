@@ -1,13 +1,21 @@
 ---
 title: Recrear un video de creador (tiktok/hamaca/edits)
 created: 2026-11-01
-updated: 2026-12-02
+updated: 2026-12-10
 type: runbook
 tags: [runbook, almacen, red, tailscale, pipeline]
 status: active
 confidence: high
 related: [estudio-creadores-fuentes-datos, acceso-nas-polaris, ttchop-raw-asset-manual-edit, ttchop-video-generation]
 ---
+
+> **ARCHIVO GRANDE (~123 KB): NO lo leas completo — se lee por TRAMOS con `offset`.**
+> Índice (una línea por sección + su nº de línea): `operations/recrear-video-creadores-edits.indice.md`.
+> Flujo: `read_file` del índice → abrir solo el tramo que necesites con
+> `read_file path="operations/recrear-video-creadores-edits.md" offset=<L>`.
+> Si editas este archivo, **regenera el índice** (no lo edites a mano):
+> `python3 scripts/indice-md.py operations/recrear-video-creadores-edits.md --max-level 3 --out operations/recrear-video-creadores-edits.indice.md`.
+> (Este archivo fue el más caro del repo: ~88 lecturas completas ≈ 11 MB de contexto.)
 
 > **Vía / punto de entrada:** [[ttchop-video-paths]] — cuál de las vías usar y qué comparten.
 

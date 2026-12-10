@@ -72,6 +72,11 @@ de en cuál quedó (confirmar el `@handle` en Profile).
 - **Vistas híbridas (`SparkActivity`): cero nodos a `uiautomator`.** El Creator Center sólo se
   lee **captura + OCR (hOCR) + toque por coordenadas**; por eso el driver usa `tesseract`.
 - **Nunca volcar crudo a stdout:** capturas y dumps se filtran dentro del script.
+- **El scroll de la lista va lento y corto (sin *fling*).** Un `input swipe` rápido (740 px / 500 ms ≈
+  1480 px/s) dispara inercia: la lista avanza ~1180 px reales, **más que el alto visible**, y la fila que
+  cae detrás del encabezado fijo se pierde (se medía 1 fila perdida por corrida). Por eso `list` usa
+  `scroll_list()` (300 px / 700 ms → ~347 px reales): cada fila entra en ≥2 capturas. Si cambias el scroll,
+  **vuelve a medir** que el avance real por paso sea < alto visible.
 - **Captchas: avisar y parar** (no resolver). **Nunca tocar «Save login»** (cerrar con «Not now»).
 - Cambios en el dispositivo de Arturo (AdbClipboard, IME ayudante) se **restauran** al terminar.
 

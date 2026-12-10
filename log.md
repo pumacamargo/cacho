@@ -2346,3 +2346,23 @@ Actualizado `name` + `modules.3.data.name` (coinciden, verificado por lectura de
 - **Verificado en vivo:** `{"filtro":"Yesterday (12/09)","orden":"Item Sold · High to Low","filas":11}`.
 - **Falta (pide OK):** el `cronjob_manage` `no_agent` que lo corra y entregue el JPEG por
   Telegram — efecto externo de producción. Ver [[crons-sin-llm]].
+
+## [2026-12-10] fix | `tiktok-driver list` ya no pierde filas + nota de lectura por tramos al archivo más caro
+
+- **Bug corregido en `tools/tiktok-driver/` (`list`):** el swipe de `scroll_tail` (740 px en 500 ms ≈ 1480 px/s)
+  disparaba **fling** — la lista avanzaba ~1180 px reales por captura, más que el alto visible (~1080 px), así que
+  una fila caía siempre detrás del encabezado fijo y se perdía. Se añadió un scroll suave propio de la lista
+  (`scroll_list`: 300 px en 700 ms → ~347 px reales, sin fling) y se subió el default de `--pages` a 10. La dedupe
+  ahora es por **fecha** (antes fecha+título, que duplicaba/descartaba mal) y el título se elige por contenido
+  japonés (descarta líneas basura del OCR).
+- **Verificado en vivo** (SC-53F vía Pi 5): `list --days 2` → **6 videos**, incluida la que faltaba
+  `2026-12-08 18:09 · «0.05mm極薄メッシュで肌にやさしい小型シ…»` (antes salían 5). Títulos = aproximados por OCR.
+- **`operations/recrear-video-creadores-edits.md` (123 KB, ~88 lecturas completas ≈ 11 MB):** ya tenía su índice
+  (`operations/recrear-video-creadores-edits.indice.md`, 42 entradas); se le añadió **arriba la nota de leer por
+  tramos con `offset`** + el comando para regenerar el índice, y se enlazó en `index.md`. Índice regenerado tras el
+  cambio. **Propuesta de corte en páginas por tema** dejada para Arturo (no aplicada).
+- **Propuesta (NO aplicada)** para `ttchop-content-ops/SKILL.md` (100 KB): partir las dos secciones gordas
+  —«Recreating a creator-research video» (34 KB) y «Procedure» (23 KB)— a `references/`, dejar reglas fijas y
+  punteros en el SKILL.md. Ese skill lo usan `ttchop_robot`/`ttchop_robot2` a diario; decide Arturo.
+- **Lección:** los offsets de un índice se rompen al insertar líneas arriba → **siempre regenerar** con
+  `scripts/indice-md.py` después de editar el archivo indexado (nunca editar el índice a mano).

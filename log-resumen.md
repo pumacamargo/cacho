@@ -1,6 +1,6 @@
 # Índice de log.md
 
-173 entradas · 2298 líneas · 253 KB. Cada línea es `L<n> · encabezado`; abrir el tramo con `read_file path="log.md" offset=<n>`.
+176 entradas · 2368 líneas · 259 KB. Cada línea es `L<n> · encabezado`; abrir el tramo con `read_file path="log.md" offset=<n>`.
 
 L1     ·   0KB · Wiki Log
 L10    ·   1KB ·   [2026-12-01] create | Carrusel C19 «刺さる名言 6選» (Hamaca Azul) — molde Motto, script al 95%
@@ -171,7 +171,10 @@ L2051  ·   0KB ·   2026-12-09 — C26 Totocha «5 cosas que ya no hago desde q
 L2055  ·   1KB ·   [2026-12-09] create | Hamaca Azul: carrusel «心が軽くなる心理学の10の話» (molde @mottoapp/7566582499250326791)
 L2076  ·   3KB ·   2026-12-09 — Error de proceso: carrusel Totocha C26 sin leer las condiciones del canal (ttchop3)
 L2101  ·   3KB ·   [2026-12-09] create | Kalodata /product: filtros de Arturo (Item Sold/Creator Number/Commission Rate), 50 por página y análisis de fórmula
-L2144  ·   4KB ·   [2026-12-10] ops | Auditoría del gasto de tokens de IA + los primeros arreglos
-L2195  ·   2KB ·   [2026-12-09] publish | Kalodata: reporte de productos en HTML publicado e indexado en el Dashboard Central
-L2225  ·   2KB ·   [2026-12-09] fix | Reporte de productos: la tabla salía rota en móvil y sin thumbnails
-L2256  ·   3KB ·   [2026-12-09] audit | Auditoría del reporte de productos (agente aparte) → veredicto «cumple a medias» y arreglos v2
+L2144  ·   5KB ·   [2026-12-10] ops | Auditoría del gasto de tokens de IA + los primeros arreglos
+L2219  ·   2KB ·   [2026-12-09] publish | Kalodata: reporte de productos en HTML publicado e indexado en el Dashboard Central
+L2249  ·   2KB ·   [2026-12-09] fix | Reporte de productos: la tabla salía rota en móvil y sin thumbnails
+L2280  ·   3KB ·   [2026-12-09] audit | Auditoría del reporte de productos (agente aparte) → veredicto «cumple a medias» y arreglos v2
+L2324  ·   1KB ·   [2026-12-10] feat | `tiktok-driver` (flujos del celular en 1 línea) + resúmenes de los archivos que más se releen
+L2341  ·   0KB ·   [2026-12-10] feat | Reporte diario de Kalodata SIN LLM (`tools/kalodata-report/`)
+L2350  ·   1KB ·   [2026-12-10] fix | `tiktok-driver list` ya no pierde filas + nota de lectura por tramos al archivo más caro

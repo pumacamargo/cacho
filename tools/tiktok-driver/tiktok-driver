@@ -218,6 +218,21 @@ def scroll_tail(n=1, y1=1300, y2=560):
         time.sleep(3)
 
 
+# --- scroll SUAVE para la lista Manage (cmd_list) -----------------------------
+# El swipe rápido de scroll_tail (740px en 500ms ~ 1480px/s) dispara *fling*: la lista
+# avanzaba ~1180px reales por captura, más que el alto visible (~1080px), así que una
+# fila caía siempre detrás del encabezado fijo y se perdía (medido: el video de
+# 2026-12-08 18:09 nunca aparecía). Un swipe lento y corto no hace fling: medido ~347px
+# reales por paso, muy por debajo del alto visible -> cada fila entra en >=2 capturas.
+LIST_STEP_PX = 300
+LIST_STEP_MS = 700
+
+
+def scroll_list():
+    swipe(360, 1200, 360, 1200 - LIST_STEP_PX, LIST_STEP_MS)
+    time.sleep(2.5)
+
+
 # ---------------------------------------------------------------- subcomandos
 def cmd_devices(a):
     out = adb("devices -l")
@@ -226,10 +241,34 @@ def cmd_devices(a):
     return 0 if line else 3
 
 
+def _iso_from_date(d):
+    """'Dec 8, 2026, 6:09 PM' -> '2026-12-08 18:09' (None si no parsea)."""
+    md = re.search(r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2}),\s*(\d{4})", d, re.I)
+    if not md:
+        return None
+    mon, day, yr = md.groups()
+    tm = re.search(r"(\d{1,2}):(\d{2})\s*(AM|PM)?", d, re.I)
+    hh = int(tm.group(1)) if tm else 0
+    mm = int(tm.group(2)) if tm else 0
+    ap = (tm.group(3) or "").upper() if tm else ""
+    if ap == "PM" and hh != 12:
+        hh += 12
+    if ap == "AM" and hh == 12:
+        hh = 0
+    return f"{yr}-{MONTHS[mon.lower()]:02d}-{int(day):02d} {hh:02d}:{mm:02d}"
+
+
+def _jp_score(s):
+    """Cuántos caracteres japoneses (kanji/kana) tiene la línea — proxy de 'es el título'."""
+    return sum(1 for ch in s if "\u3040" <= ch <= "\u30ff" or "\u4e00" <= ch <= "\u9fff")
+
+
 def cmd_list(a):
     """Videos publicados en el Creator Center -> Videos -> Manage (fecha + título)."""
     goto_manage()
-    rows, seen = [], set()
+    # una fila = una fecha exacta (minuto). Se deduplica por fecha, no por (fecha,título):
+    # el OCR varía el título entre capturas y produciría duplicados de la MISMA fila.
+    bydate = {}
     for _ in range(a.pages):
         img = shot("mg")
         txt = ocr_text(img)
@@ -246,23 +285,16 @@ def cmd_list(a):
                     break
                 title = cand
                 break
-            key_ = (m.group(0), title)
-            if key_ in seen:
+            title = re.sub(r"(?<=[^\x00-\x7f])\s+(?=[^\x00-\x7f])", "", title).strip()
+            iso = _iso_from_date(m.group(0))
+            if iso is None:
                 continue
-            seen.add(key_)
-            title = re.sub(r"(?<=[^\x00-\x7f])\s+(?=[^\x00-\x7f])", "", title)
-            d = m.group(0)
-            mon, day, yr = re.search(r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2}),\s*(\d{4})", d, re.I).groups()
-            tm = re.search(r"(\d{1,2}):(\d{2})\s*(AM|PM)?", d, re.I)
-            hh = int(tm.group(1)) if tm else 0
-            ap = (tm.group(3) or "").upper() if tm else ""
-            if ap == "PM" and hh != 12:
-                hh += 12
-            if ap == "AM" and hh == 12:
-                hh = 0
-            iso = f"{yr}-{MONTHS[mon.lower()]:02d}-{int(day):02d} {hh:02d}:{int(tm.group(2)) if tm else 0:02d}"
-            rows.append({"date": iso, "title": title})
-        scroll_tail()
+            # el OCR lee distinto el título en cada captura: quedarse con la variante con
+            # más caracteres japoneses (descarta líneas basura tipo hashtags/overlays latinos)
+            if _jp_score(title) > _jp_score(bydate.get(iso, "")):
+                bydate[iso] = title
+        scroll_list()
+    rows = [{"date": d, "title": t} for d, t in bydate.items()]
     # filtro por días
     if a.days:
         import datetime
@@ -585,7 +617,7 @@ def main():
     p = sub.add_parser("list", help="videos publicados (JSONL: fecha+título)")
     p.add_argument("--days", type=int, default=2, help="solo los últimos N días (0 = todos)")
     p.add_argument("--limit", type=int, default=0)
-    p.add_argument("--pages", type=int, default=6, help="cuántos pantallazos de scroll recorrer")
+    p.add_argument("--pages", type=int, default=10, help="cuántos pantallazos de scroll recorrer")
     p.set_defaults(fn=cmd_list)
 
     p = sub.add_parser("code", help="código de video de la fila N de la lista Manage")
