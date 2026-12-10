@@ -187,6 +187,32 @@ que «el VNC no conecta» — cuando el problema es que no hay CPU.
 viejo). El **RealVNC (`vncserver-x11`) sigue activo pero ya NO escucha en 5901** — si un visor apunta a
 `display :1`, falla. Direcciones: `192.168.0.11:5900` (casa) o `100.117.79.114:5900` (Tailscale).
 
+### NUNCA capturar la pantalla con el editor de credenciales abierto
+
+Regla dura, aprendida el 2026-12-10 **a costa de exponer dos contraseñas** (Kalodata e incubadora): con
+`/home/pi/credenciales.txt` abierto en un editor, **una captura de pantalla mete las contraseñas en el
+contexto del agente y en el historial de la conversación** — y eso **no se deshace borrando el archivo**.
+Medidas que quedaron:
+
+- **Verificar por URL, no por captura.** Para saber si una sesión vive, basta
+  `curl -s http://127.0.0.1:9222/json/list` y mirar a dónde quedó la pestaña. No hace falta ver la pantalla.
+- Si hay que capturar, **cerrar antes el editor** (o comprobar que no está a la vista).
+- **Si una contraseña llega a una captura: rotarla.** Borrar el PNG no revierte la exposición.
+
+### El editor se moría con la sesión SSH (y se perdía el trabajo)
+
+`mousepad` lanzado con `setsid`/`nohup` desde un comando SSH **moría al cerrarse la sesión** — Arturo editaba
+y los cambios no se guardaban (y no había ningún error visible). **Forma que sí sobrevive:** como servicio del
+usuario:
+
+```bash
+ssh root@100.117.79.114 'sudo -u pi env XDG_RUNTIME_DIR=/run/user/1000 \
+  systemd-run --user --unit=mousepad-edit --setenv=WAYLAND_DISPLAY=wayland-0 --setenv=DISPLAY=:0 \
+  --setenv=HOME=/home/pi /usr/bin/mousepad /home/pi/credenciales.txt'
+```
+
+Comprobar: `systemctl --user is-active mousepad-edit`.
+
 ## Pitfalls
 
 - **La IP del VPS no sirve para la cuadrícula de TikTok.** Cargar el perfil desde aquí da cabecera + *«Something went
