@@ -2500,3 +2500,24 @@ Registrada la publicación `tiktok-7677875555370339605` («Rasuradora 2en1 — �
 - **Nota:** los skills **no están bajo git** en vps-tools (`~/.hermes` no es repo), así que no hay commit para
   ellos; el corte vive en el disco. `skill_view` desde el perfil `developer_ds` no puede cargarlos (son de otros
   perfiles), la verificación se hizo por filesystem.
+
+
+## [2026-12-10] overlays-fix | Caso 38A — las tarjetas del gancho van donde apunta la mano (medido con rejilla)
+
+- **Corrección de Arturo:** «la posición no coincide, son 3 imágenes, encuentra dónde apunta el dedo primero».
+  La regla estaba en el skill (`references/recreated-video-montage-and-captions.md` §«Fotos del gancho»): la punta del dedo
+  se **mide con rejilla del 10%** en los cuadros del gancho — un detector por color de piel no sirve — y la tarjeta se coloca
+  **con su borde inferior a la altura del dedo o algo más arriba**; si el dedo apunta a media altura y el hueco cae sobre la
+  cara o el rótulo, la tarjeta se manda **a un lado libre**.
+- **Medición (voz 1.25×, timeline del base):** L1 (grab 2) brazo extendido a la derecha, mano en **x≈85% / y≈30%**;
+  L2 (grab 3) señala hacia arriba, dedo en **x≈42% / y≈32%**; L3 (grab 9) señala a la izquierda, índice en **x≈31% / y≈48%**.
+  Las dos tarjetas anteriores estaban las dos arriba (una a cada lado) → ninguna caía sobre el dedo: ese era el defecto.
+- **Solución:** **3 tarjetas** (una por toma del gancho). Se generó la que faltaba: **barba descuidada** para L1
+  (la línea es «¿así vas a ir con tu novia?») con `seedream-v4` (**5 créditos**; en total las 3 fotos costaron 15).
+  Posiciones finales (caja 400×286): **L1 barba (620, 290)** · **L2 panza (600, 480)** · **L3 manos (80, 590)**.
+  L1 y L2 van a la derecha (el dedo apunta arriba a media altura y el hueco caía sobre la cabeza), L3 a la izquierda,
+  justo encima del índice.
+- **Verificación:** preflight compuesto con la rejilla **sobre el BASE sin overlays** (el primer intento se contaminó:
+  extraje los cuadros del render ya con overlays y aparecían dos tarjetas) y hoja de control del render final.
+- Master v2 re-renderizado y re-subido: módulos **13/14 con `38A_final_v2.mp4`**, **11** con la nota de las 3 tarjetas y sus cajas;
+  `coverUrl`/`previewUrl` intactos. Caso sigue cerrado (2–9, 11–15 `complete`).
