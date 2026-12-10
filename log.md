@@ -2521,3 +2521,18 @@ Registrada la publicación `tiktok-7677875555370339605` («Rasuradora 2en1 — �
   extraje los cuadros del render ya con overlays y aparecían dos tarjetas) y hoja de control del render final.
 - Master v2 re-renderizado y re-subido: módulos **13/14 con `38A_final_v2.mp4`**, **11** con la nota de las 3 tarjetas y sus cajas;
   `coverUrl`/`previewUrl` intactos. Caso sigue cerrado (2–9, 11–15 `complete`).
+
+
+## [2026-12-10] overlays-fix-2 | Caso 38A — tarjetas del gancho medidas a TAMAÑO COMPLETO (master v3)
+
+- **Segunda corrección de Arturo:** «ni el primero ni el segundo lo apunta bien». La causa: la medición anterior la hice sobre
+  **miniaturas** (hojas de 380 px) y ahí la punta del dedo se lee mal. Se re-midió con **cuadros a tamaño completo + rejilla del 10 %**:
+  - **L1** (1.55 s): brazo extendido, **el índice apunta a la DERECHA**, punta en **x≈88 % / y≈63 %** (tarjeta → derecha, a esa altura).
+  - **L2** (3.05 s): **apunta ARRIBA-IZQUIERDA**, punta en **x≈20 % / y≈56 %** (tarjeta → arriba-izquierda).
+  - **L3** (6.40 s): apunta **ARRIBA**, punta en **x≈13 % / y≈52 %** (tarjeta → arriba).
+- **Posiciones finales** (caja 400×286, borde inferior a la altura del dedo): **L1 barba (610, 790)** · **L2 panza (20, 690)** ·
+  **L3 manos (60, 640)**. Verificado sobre los cuadros del render v3: las tres se leen como «señala esa» y ninguna tapa cara,
+  mano ni producto.
+- **Lección (va al skill):** la punta del dedo se mide **a tamaño completo**; en hojas reducidas el error es de 20–30 % del ancho
+  y hace fallar la colocación entera.
+- Master v3 subido: módulos **13/14 = `38A_final_v3.mp4`**, **11** con la nota y las cajas medidas. `coverUrl`/`previewUrl` intactos.
