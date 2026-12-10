@@ -2556,3 +2556,32 @@ Registrada la publicación `tiktok-7677875555370339605` («Rasuradora 2en1 — �
   **idénticos** (`diff -r` limpio). Backup del SKILL.md original en el scratch de `developer_ds`.
 - **Nota:** los skills no están bajo git en vps-tools (`~/.hermes` no es repo) -> sin commit para ellos; el corte
   vive en el disco. Documentado aquí en Cacho.
+
+### 2026-12-10 — Corregida documentación: producto del módulo 6 vive en el CANAL (ttchop3), no en ttchop2
+Arturo corrigió: al definir el producto de una publicación de ttchop3 (módulo 6) **no se busca en ttchop2**. Corregido en el skill `ttchop-webapp-development` (regla 2 del checklist y sección «Look up app data»): los productos del canal viven en `users/{uid}/channels/{cid}/products/{pid}` (ttchop3); si no está, se añade al canal con la **extensión de Chrome**, nunca desde ttchop2 (que es el catálogo viejo del pipeline scout/producer).
+
+
+## [2026-12-10] estándar | La banda de la píldora de rótulos es FIJA: `centerY 505` (corrección de un error repetido)
+
+- **Corrección de Arturo:** «lo que no quedó bien fue el texto, no está en la posición correcta; los videos recientes
+  han hecho el mismo error, pero revisa videos más anteriores y documentalo bien».
+- **Medición sobre videos ANTERIORES ya aprobados** (copia local, detectando la caja blanca: píxeles casi blancos
+  en la banda central, un cuadro por muestra):
+  | caso | props `centerY` | caja blanca (y) | centro |
+  |---|---|---|---|
+  | `squishy01_ja_variation_v1.mp4` | 505 | 465–544 (79 px) | **26,2–26,3 %** |
+  | `variation_cicilife_1.mp4` | 505 | 465–544 | **26,3 %** |
+  | `carpet17_ja_final_v1.mp4` | 460 | 420–499 | 23,9 % |
+  → la banda útil es **y 461–550**, con la píldora centrada en **505** (≈26,3 % del alto).
+- **El error repetido en los casos recientes** (bajarla): `dualshaver19` 1660 · `dualshaver20` 1560 · `nanoglass21` 1560 ·
+  `bp6m33h`/`q35yx6n`/`3rzqxjf` 1560 · `41_gyro` 979 · `42B` 1560 · **38A primera entrega 1290**. El caso 38A quedó
+  corregido a **505** (verificado en el render: caja en y 465–544 = 26,3 % en las 9 tomas muestreadas).
+- **Causa documental:** el skill decía «la banda de rótulos no es fija… hay que bajarla (se usó 1560 y 1660)» y
+  `announcer-voz-y-overlays.md` decía que 1560 «es el estilo que Arturo aprueba». **Corregido en el skill**:
+  `references/recreating-a-creator-research-video.md`, `references/announcer-voz-y-overlays.md` y
+  `references/qa-montaje.md` ahora dicen que **el `centerY` es 505 siempre** (caja 465–544), que los valores bajos
+  son el error y que, si choca con la cara o el producto, **se ajusta el encuadre del material, jamás la píldora**.
+- **Portada (recordatorio aplicado el mismo día):** el último cuadro lleva la portada estándar
+  (`endCard` prop-driven, `frames: 1`): texto ≤2 líneas, `x=540`, centro `y=378`, 80 px, `KeinannMaruPOPjp` Regular,
+  blanco con contorno `#101010` de 6 px, sin flecha/CTA/precio. En 38A el bbox medido del último cuadro da
+  **centro (540,5, 380,5)** con el producto visible ✓ y el penúltimo sigue siendo la toma del cuerpo.
