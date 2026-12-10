@@ -2,7 +2,7 @@
 
 > Catálogo de contenido. Toda página listada bajo su tipo con un resumen de una línea.
 > Léeme primero para encontrar páginas relevantes para cualquier consulta.
-> Last updated: 2026-12-10 | Total pages: 104
+> Last updated: 2026-12-10 | Total pages: 105
 
 ## Persona
 - [[arturo]] — perfil: biografía, carrera (rigger), ubicación, gustos y preferencias
@@ -109,6 +109,7 @@
 - [[ttchop-content-detalle-operativo]] — **detalle operativo de content-ops** (movido del skill `ttchop-content-ops`): video/imagen con IA (kie.ai), overlays fieles a la referencia, motion graphics, varios videos/carpetas del NAS, cierre y thumbnail, describir un shot, clasificación de encargos, Pitfalls, documentar una entrega, publicar páginas/FTP, scripts del caso y carrusel IA local
 - [[crons-sin-llm]] — pasos fijos fuera del agente: `check-telegram.sh` arreglado (reutiliza la sesión tmux) y propuesta de cron `no_agent` para el reporte diario de Kalodata (a OK de Arturo)
 - [[ttchop3-pasos-sin-llm]] — **pasos deterministas sin LLM (scripts, no agente)**: marcar la tarea de un canal (`tasks-mark.mjs`), subir las grabaciones de un caso del NAS al módulo 5 (`module5-recordings.mjs`, incluye multiproducto A/B/C → `tag`) y bajar los videos del top de Kalodata y mandarlos (`kalodata-videos.sh`); el uso, el modo dry-run, los pitfalls (NAS lento por CIFS, el `<video>` del banner promocional, el endpoint de token muerto) y la primera corrida real a OK
+- [[posturl-tiktok-ttchop3]] — **postUrl del PROPIO post → publicación de ttchop3**: el problema (ttchop3 guarda el link de referencia, `metrics` vacío), `tiktok-driver post-url <fila>` (cuadrícula del celular → Share → Copy link → URL canónica), el escritor `ttchop3/scripts/posturl-set.mjs` (PATCH de solo `postUrl`, dry-run por defecto, guarda el valor anterior), pitfalls y el **estado: extracción verificada; escritura de los 3 pendiente de que Arturo confirme el emparejamiento**
 
 ## Repositorio
 - [[cacho]] — wiki versionada: aplicar documentación y código pedidos directamente en main; preservar autorización separada para producción/infra
