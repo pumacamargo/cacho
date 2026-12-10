@@ -33,6 +33,7 @@ UMBRAL_COSTO_DIA = 6.0        # USD por día (ventana de 24 h)
 UMBRAL_API_CALLS_DIA = 2500   # llamadas API por día
 UMBRAL_ARCHIVO_KB = 60        # KB: página/skill que se pasó de tamaño
 UMBRAL_SESION_MSGS = 200      # mensajes: sesión que se volvió gigante
+UMBRAL_DISCO_PCT = 85         # % de uso de disco que ya avisa (el 2026-12-10 tronó al 80% con un render)
 
 # Divergencias de skills ENTRE PERFILES ya conocidas y aceptadas (base 2026-12-10). Las copias por perfil
 # existen porque los perfiles se clonaron en momentos distintos; en varias la diferencia es legítima o
@@ -282,6 +283,33 @@ def gasto_ia() -> dict:
     }
 
 
+def disco_lleno() -> list[str]:
+    """Sistemas de archivos por encima del umbral (aviso).
+
+    Por qué: el 2026-12-10 un render de `ttchop_robot2` chocó con `No space left on device` y se veía
+    «intermitente» — el disco estaba al 80% y el temporal del render lo empujaba al límite. El aviso tiene
+    que llegar **antes** de eso, no cuando ya truena.
+    """
+    avisos = []
+    try:
+        salida = subprocess.run(["df", "-P", "-x", "tmpfs", "-x", "devtmpfs"],
+                                capture_output=True, text=True, timeout=30).stdout
+    except Exception:
+        return avisos
+    for linea in salida.splitlines()[1:]:
+        partes = linea.split()
+        if len(partes) < 6:
+            continue
+        uso, punto = partes[4], partes[5]
+        try:
+            pct = int(uso.rstrip("%"))
+        except ValueError:
+            continue
+        if pct >= UMBRAL_DISCO_PCT:
+            avisos.append(f"{punto} al {pct}% ({partes[3]} libres de {partes[1]})")
+    return avisos
+
+
 def indices_atrasados() -> list[str]:
     """Índices derivados que quedaron atrás de su fuente (aviso, no se arregla solo).
 
@@ -316,6 +344,7 @@ def main() -> int:
     div = skills_divergentes()
     div_nuevas = [l for l in div if l.split(":", 1)[0].strip() not in DIVERGENCIAS_CONOCIDAS]
     idx_atras = indices_atrasados()
+    discos = disco_lleno()
     base = None
     if os.path.exists(BASE):
         try:
@@ -340,6 +369,8 @@ def main() -> int:
         alertas.append(f"{len(div_nuevas)} skill(s) con copias divergentes NUEVAS entre perfiles")
     for a in idx_atras:
         alertas.append(f"índice atrasado — {a}")
+    for d in discos:
+        alertas.append(f"disco — {d}")
 
     # Alertas del libro de IA (ElevenLabs + kie.ai).
     if ia["kie_saldo"] and (ia["kie_saldo"][1] or 0) < UMBRAL_KIE_CREDITOS:
