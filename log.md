@@ -2044,6 +2044,8 @@ Entregado `41_xbx_final_v2.mp4` (958 cuadros · 31.933 s · 37 057 008 B) y regi
   horizontales para que «Ad settings» quede en x≈277.
 - **Enviado:** XREAL Japan公式 (código del video 1) y Enchenal Lab (códigos 2–5). **Falta mandar el 6**
   (毛深い髪も, Dec 8 5:04 PM) a Enchenal Lab.
+- **2026-12-10:** **se mandó el 6** a Enchenal Lab (seguimiento, japonés, verificado en el hilo) → **todos los
+  códigos de los últimos 2 días enviados**.
 
 
 ## 2026-12-09 — C26 Totocha «5 cosas que ya no hago desde que empecé a quererme»

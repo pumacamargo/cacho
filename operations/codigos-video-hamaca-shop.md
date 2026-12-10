@@ -34,7 +34,8 @@ Fuente de la lista: **Creator Center → Videos → Manage** (trae todos los vid
 
 - **XREAL Japan公式** — 2026-12-09, mensaje con el código del video **1**.
 - **Enchenal Lab** — 2026-12-09, mensaje con los códigos de los videos **2, 3, 4 y 5**.
-- **Pendiente:** mandar el código del video **6** a Enchenal Lab (mensaje de seguimiento).
+- **Enchenal Lab (seguimiento)** — 2026-12-10, mensaje con el código del video **6** (毛深い髪も).
+  **Todos los códigos enviados.**
 
 ## Cómo se llega al código (flujo de Arturo, verificado)
 
