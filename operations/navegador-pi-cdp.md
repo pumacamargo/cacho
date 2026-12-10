@@ -132,6 +132,61 @@ y junta los `img.src` que contengan `/photomode-image/`.
 - En la página de resultados también vienen las métricas del post (vistas / ❤ / 💬) y sus hashtags: sirven para el
   desmenuzado.
 
+## Sesiones, VNC y la pantalla del Pi (lecciones del 2026-12-10)
+
+### La pantalla del Pi es HEADLESS — y hay que capturarla con `grim`, no con ffmpeg
+
+El Pi **no tiene monitor**: su única salida es `NOOP-1 "Headless output 2"` (1920×1009), y **eso es lo que
+muestra el VNC**. Consecuencia práctica: **`ffmpeg -f x11grab -i :0.0` devuelve una imagen NEGRA** (captura el
+root de X11, que está vacío) — parece que la pantalla está apagada y **no lo está**. Eso costó dos
+diagnósticos falsos.
+
+**La forma buena:** `grim` (está instalado, junto con `slurp`):
+
+```bash
+ssh root@100.117.79.114 'sudo -u pi env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-0 \
+  grim /tmp/pi_real.png'
+```
+
+- `wayvncctl` **no** sirve desde root: el socket `/tmp/wayvnc/wayvncctl.sock` da *Permission denied* (es del
+  usuario `pi`).
+
+### La sesión vive en el PERFIL; si el navegador se muere, se puede perder
+
+Kalodata y la incubadora **no se autentican con contraseña** desde el scraper: usan **la sesión ya iniciada**
+dentro del perfil `/home/pi/.config/chromium-kalodata`. Pero **si el Chromium se muere (o el Pi se reinicia),
+la sesión puede perderse** — medido el 2026-12-10: Kalodata empezó a redirigir a `/login` y el scrape habría
+fallado en silencio.
+
+- **Comprobar la sesión:** abrir la URL y mirar **a dónde quedó** (`curl -s http://127.0.0.1:9222/json/list`).
+  Si la URL es `/login`, la sesión se perdió.
+- **Ojo con las páginas públicas:** que una página cargue **no** prueba que haya sesión. El «About» de la
+  incubadora (`/communities/groups/…/about`) se ve **sin cuenta** — y se ve igual con o sin sesión. Lo que
+  delata el estado es el botón **«Login / Sign Up»** arriba a la derecha.
+- **Recuperarla:** **Arturo entra a mano por VNC, una vez.** El agente **nunca teclea credenciales** (ni aquí
+  ni en ningún flujo): un password que pasa por un agente acaba en un prompt o un log.
+- **Credenciales de respaldo:** `/home/pi/credenciales.txt` (dueño `pi`, `chmod 600`), formato de bloques
+  `[id]` / `url` / `usuario` / `password` / `notas`. **Es respaldo de Arturo, no insumo de la automatización.**
+  Si el sitio usa 2FA, va en `notas`.
+
+### La basura de pestañas TUMBA el VNC (y todo lo demás)
+
+Los scripts de Kalodata **no cerraban sus pestañas**: el 2026-12-10 el Chromium acumuló **39**, con **4
+procesos al 50-81% de CPU** y **load average 9.4**. Con el Pi así, **wayvnc no alcanza a responder** y parece
+que «el VNC no conecta» — cuando el problema es que no hay CPU.
+
+- **Cerrar pestañas sin WebSocket** (que es lo que se colgaba): el endpoint HTTP del navegador —
+  `curl -s http://127.0.0.1:9222/json/close/<targetId>` (el id sale de `/json/list`).
+- **Un reinicio lo limpia de raíz** (medido: load 9.36 → **0.94**).
+- **El Chromium NO arranca solo tras un reinicio** (no hay autostart): hay que relanzarlo con su perfil y como
+  `pi` (ver §«Si el Chromium está cerrado»). Si no, ni Kalodata ni TikTok se leen.
+
+### El VNC: puerto y contraseña
+
+`wayvnc` escucha en **5900** (`enable_auth` + **PAM** → pide **la contraseña del usuario `pi`**, no la del VNC
+viejo). El **RealVNC (`vncserver-x11`) sigue activo pero ya NO escucha en 5901** — si un visor apunta a
+`display :1`, falla. Direcciones: `192.168.0.11:5900` (casa) o `100.117.79.114:5900` (Tailscale).
+
 ## Pitfalls
 
 - **La IP del VPS no sirve para la cuadrícula de TikTok.** Cargar el perfil desde aquí da cabecera + *«Something went
