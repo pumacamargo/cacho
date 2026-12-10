@@ -46,8 +46,13 @@ traducción de los títulos JP→ES **sí** necesita modelo.
   **Item Sold**, cambian a vista de lista y guardan `top-videos.jpg` + `top-videos.json`.
   **Verificado en vivo (2026-12-10):** `{"filtro":"Yesterday (12/09)","orden":"Item Sold · High to Low","filas":11}`.
   Detalle y pitfalls: `tools/kalodata-report/README.md`.
-- **Pendiente (= pide OK):** crear el **`cronjob_manage` en modo `no_agent`** que corra ese
-  script y entregue el JPEG por Telegram. No se programó porque el envío va al **Telegram de
-  Arturo** (efecto externo de producción, SCHEMA §9 / TTC-41) y depende de que su sesión de
-  Kalodata siga viva. El agente **sólo entra si el scrape falla** (o si se quiere la
-  traducción al español de los títulos, el único paso con IA).
+- **CABLEADO (2026-12-10, con OK de Arturo):** cron `cronjob_manage` en modo **`no_agent`**, job
+  **`f52a69b90c76`** («Kalodata: reporte diario (sin LLM)»), **diario 2:00 CET = 10:00 JST**.
+  El script del cron es **`~/.hermes/scripts/kalodata-cron.py`** (copia en `tools/kalodata-report/`):
+  corre `kalodata-report.sh` y **envía el JPEG él mismo** por la Bot API
+  (`tools/kalodata-report/tg_send_photo.py`, con verificación de `ok`+`message_id`), imprimiendo
+  **una línea** de recibo que el cron entrega. **Cero tokens de LLM.**
+  - **Probado en vivo (2026-12-10):** `KALODATA ENVIADO: Yesterday (12/09) · 11 filas` → foto entregada.
+  - Si el scrape falla o sale CAPTCHA, **no envía** y sale con código ≠ 0 → el cron manda el aviso de error.
+  - La **traducción JP→ES de los títulos sigue fuera**: es el único paso que necesita modelo. Si Arturo la
+    quiere, se le agrega un paso de agente *después* del envío (el camino normal queda sin LLM).

@@ -2186,6 +2186,30 @@ ahí viene bien explicado.»*
   muda a cacho es lo que **dejó de ser procedimiento**. No se duplica: lo duplicado se desincroniza y se paga
   dos veces.
 
+### El primer paso fijo, fuera del LLM: reporte diario de Kalodata
+
+Arturo aprobó cablearlo. **`cronjob_manage` en modo `no_agent`** (job `f52a69b90c76`, diario 2:00 CET =
+**10:00 JST**): corre `~/.hermes/scripts/kalodata-cron.py`, que hace el scrape con `tools/kalodata-report/`
+(Chromium del Pi vía túnel CDP) y **envía el JPEG él mismo** por la Bot API (`tg_send_photo.py`, verificado
+con `ok`+`message_id`). **Cero tokens de LLM.** Probado en vivo: `KALODATA ENVIADO: Yesterday (12/09) · 11
+filas` → foto entregada. La traducción JP→ES queda fuera (es el único paso que necesita modelo). Detalle:
+[[crons-sin-llm]].
+
+### El developer entregó el primer lote (y se supervisó)
+
+Despachado al `developer_ds` (el `developer` estaba en 429 de la suscripción ChatGPT). Entregó y **se verificó
+en vivo**: `tiktok-driver` (`tools/tiktok-driver/`, 22.8KB) — `devices` encuentra el SC-53F y `list` devuelve
+una línea por video; `tools/kalodata-report/`; `log-resumen.md` (19KB, índice con offsets) +
+`scripts/indice-md.py`; la sección de higiene en `SCHEMA.md` y `operations/crons-sin-llm.md`. Commits
+`9a1a6e2`, `a0507f4`, `acfb0cf`, `00c7c42`.
+
+- **Bug encontrado al supervisar:** `list` devolvió **5 videos y son 6** (falta el del Dec 8, 18:09): el scroll
+  de la lista *Manage* se salta una fila. Los títulos traen ruido de OCR (las fechas salen bien).
+- **Lo que NO hizo** (segundo lote despachado): el resumen de `operations/recrear-video-creadores-edits.md`
+  (**123KB, leído 88 veces** — el peor ofensor del sistema, más que `log.md`), y el corte del `SKILL.md` de
+  **100KB** de `ttchop-content-ops` (ese sí: que **proponga** el corte, porque lo usan los `ttchop_robot` a
+  diario y un corte mal hecho les rompe el flujo).
+
 ### 2026-12-10 — Grabaciones del NAS subidas al módulo 5 de ttchop3 (43 y 44)
 - **43_shaver** (6 clips) → publicación `tiktok-7677875555370339605` («Rasuradora 2 en 1: cuál es la falsa»). Módulo 5 complete, 6 grabaciones, HEAD 200.
 - **44_shaver** (10 clips) → publicación `tiktok-7716596478952738066` («Rasuradora 2 en 1 (rosa)»). Módulo 5 complete, 10 grabaciones, HEAD 200.
