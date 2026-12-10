@@ -2,7 +2,7 @@
 
 > Catálogo de contenido. Toda página listada bajo su tipo con un resumen de una línea.
 > Léeme primero para encontrar páginas relevantes para cualquier consulta.
-> Last updated: 2026-12-10 | Total pages: 102
+> Last updated: 2026-12-10 | Total pages: 103
 
 ## Persona
 - [[arturo]] — perfil: biografía, carrera (rigger), ubicación, gustos y preferencias
@@ -108,6 +108,7 @@
 - [[ttchop-content-marco-y-reglas]] — **marco y reglas fijas de content-ops** (movidas del skill `ttchop-content-ops`): alcance «continúa» ≠ «siguiente», **publicar no es trabajo del agente**, **el chat con Arturo es siempre en español**, When to Use, Product-video edit constraints y Verification
 - [[ttchop-content-detalle-operativo]] — **detalle operativo de content-ops** (movido del skill `ttchop-content-ops`): video/imagen con IA (kie.ai), overlays fieles a la referencia, motion graphics, varios videos/carpetas del NAS, cierre y thumbnail, describir un shot, clasificación de encargos, Pitfalls, documentar una entrega, publicar páginas/FTP, scripts del caso y carrusel IA local
 - [[crons-sin-llm]] — pasos fijos fuera del agente: `check-telegram.sh` arreglado (reutiliza la sesión tmux) y propuesta de cron `no_agent` para el reporte diario de Kalodata (a OK de Arturo)
+- [[ttchop3-pasos-sin-llm]] — **pasos deterministas sin LLM (scripts, no agente)**: marcar la tarea de un canal (`tasks-mark.mjs`), subir las grabaciones de un caso del NAS al módulo 5 (`module5-recordings.mjs`, incluye multiproducto A/B/C → `tag`) y bajar los videos del top de Kalodata y mandarlos (`kalodata-videos.sh`); el uso, el modo dry-run, los pitfalls (NAS lento por CIFS, el `<video>` del banner promocional, el endpoint de token muerto) y la primera corrida real a OK
 
 ## Repositorio
 - [[cacho]] — wiki versionada: aplicar documentación y código pedidos directamente en main; preservar autorización separada para producción/infra

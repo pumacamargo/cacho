@@ -2386,3 +2386,29 @@ Actualizado `name` + `modules.3.data.name` (coinciden, verificado por lectura de
   Base 37.15 s; variantes `atempo` **1.25× = 29.73 s** (encaja en el molde de 30.0 s) y **1.5× = 24.79 s**.
   Las tres enviadas al chat por `tg_send.py` (ids 9037/9038/9039); **pendiente que Arturo elija la velocidad**.
 - Artefactos en vps-projects: `/root/guion_aprobado.txt`, `/root/pink_voz/{base,v100,v125,v150}.mp3`, `alignment.json`.
+
+
+## [2026-12-10] scripts-sin-llm | Tres pasos fijos del pipeline convertidos a scripts (sin agente)
+
+- **Qué:** aprobados por Arturo, los tres pasos deterministas quedaron como scripts de **una
+  línea de salida** (patrón `tools/kalodata-report/`), verificados **en seco**. Página:
+  [[ttchop3-pasos-sin-llm]].
+- **1) Tarea de canal** — `ttchop3/scripts/tasks-mark.mjs` (repo ttchop3, commit `2cbe9dc`):
+  marca/desmarca con `tasks.js`, idempotente, resuelve canal + id/momento,
+  `--dry-run`/`--unmark`, reporta lectura de vuelta. Dry-run real verificado (Totocha,
+  Hamaca Shop; `daily` → `slot ''`).
+- **2) Grabaciones del NAS al módulo 5** — `ttchop3/scripts/module5-recordings.mjs`: mide con
+  ffprobe (resolución de presentación + rotación) **en paralelo**, subcarpetas A/B/C =
+  multiproducto → `tag`, sube a Storage y escribe con `project.js`; dry-run +
+  autocomprobación del contrato. Verificado en seco con `43_shaver` (6 clips / 62.8 MB,
+  `status=complete`) y `42_rasuradora_2en1` (22 clips / 243 MB, tags A/B/C). El NAS es el
+  cuello: ~12-26 s por `ffprobe`.
+- **3) Videos de Kalodata** — `cacho/tools/kalodata-report/kalodata-videos.{sh,py}`: filtra
+  Yesterday + ordena Item Sold + saca IDs + baja el MP4 del detalle + **manda por Telegram
+  sin preguntar**. Verificado en vivo: 2 videos bajados (720x1280) y 1 enviado
+  (`ok: True` + `message_id`).
+- **Fix:** `ttchop3/qa/admin.mjs` usaba `accounts.google.com/o/oauth2/v3/token`, **muerto
+  (404 en HTML)**; el refresco va ahora a `oauth2.googleapis.com/token`. Con la URL vieja el
+  refresco fallaba y parecía un problema de permisos.
+- **Falta:** la **primera corrida que escribe** (subir / marcar / bajar→Storage) **con el OK
+  de Arturo**; cablear crons `no_agent` si aplica (los tres son a pedido).

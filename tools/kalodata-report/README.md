@@ -31,6 +31,23 @@ JPEG 1920×856, 11 filas. (Base del scraper: `/root/tiktok-tools/kalodata_final.
 - **Traducir los títulos JP→ES.** Es el único paso que necesita modelo; lo hace el agente
   *si* se quiere — no es scrape. Por eso el agente puede quedar fuera del camino normal.
 
+## Bajar los videos del top y mandarlos — `kalodata-videos.sh`
+
+`kalodata-videos.sh [N] [OUTDIR] [--no-send]` (default N=5). Abre `/video`, aplica
+**Yesterday** + orden **Item Sold** desc (mismo camino que el reporte), saca los **IDs** de
+los covers, y por cada uno lee la **URL directa del MP4** del detalle
+(`document.querySelector('video').src` → `live.kalocdn.com/video/<id>.mp4`), la baja con
+`curl` y la **manda por Telegram** con `tg_send_video.py` (verifica `ok` + `message_id`).
+**Sin preguntar** (regla de Arturo: los videos se mandan). Imprime **una línea** JSON.
+
+- **Verificado en vivo (2026-12-10):** `{"bajados":2,"enviados":1,"fallos":0}` (720x1280).
+- **Pitfall:** `document.querySelector('video')` devuelve el video del **banner promocional**
+  (readyState 4, sin `src`). Hay que elegir el `<video>` cuyo `src` **contiene el ID**; el
+  contenedor `[class*="group/video"]` ya no existe (los IDs salen del `background-image`).
+- `--storage-cid / --storage-pub`: sube además los MP4 a `media/molde/` de esa publicación y
+  los apunta en el `files` del módulo 2 (regla del repo). **Sin esos flags no sube nada.**
+- El único paso que necesita modelo (traducir los títulos JP→ES) queda **fuera** del camino.
+
 ## Requisitos / pitfalls
 
 - `websockets` en el VPS (probado con 15.0.1) y `curl` para sondear el túnel.
