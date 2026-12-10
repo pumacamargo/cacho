@@ -412,6 +412,22 @@ en la zona media-alta.
 - Para sacar la portada suelta: extraer el último frame del render a PNG
   (`ffmpeg -i final.mp4 -vf "select='eq(n,833)'" -frames:v 1 cover.png`).
 
+- **REGLA (Arturo, 2026-12-10): la portada/thumbnail SIEMPRE debe mostrar el producto.** El «último
+  frame» solo vale si el video **termina** con el producto a la vista. Si el cierre termina señalando
+  sin producto (lo típico), **elige un frame donde el producto se lea claro** (p. ej. el shot donde lo
+  sostiene en mano) y **agrégalo como ÚLTIMO cuadro del video**: un *still* de ~1.5 s de la **portada
+  COMPUESTA** (ese frame + el **título JP** con el formato de [[estandar-thumbnail-video]] — **NO el
+  frame pelado**) a pantalla completa, **concatenado por copia** al final del montaje. Así el último
+  frame = la portada = el producto **con su título**. Usa un frame **sin subtítulo quemado** (del
+  material crudo). Método one-off (caso 43):
+  `ffmpeg -loop 1 -t 1.5 -i frame.png -f lavfi -t 1.5 -i anullsrc=r=44100:cl=stereo -vf "scale=1080:1920,setsar=1,fps=30,format=yuv420p" -c:v libx264 -crf 20 -c:a aac -shortest still.mp4`
+  y luego `ffmpeg -f concat -safe 0 -i lista.txt -c copy final.mp4`. Extrae la portada con
+  `ffmpeg -sseof -0.05 -i final.mp4 -frames:v 1 cover.png`. Ver [[estandar-thumbnail-video]].
+- **Manda 2–3 candidatos** de portada (frame + segundo) y **que Arturo elija**; no elegir tú la final.
+- **Por qué se documenta:** en el caso 43 armé el video sin portada con producto (usé el último frame
+  del cierre, que señala y no muestra el producto) y Arturo lo corrigió. La regla ya estaba en el skill
+  pero **no la apliqué**: al armar el montaje, verificar la portada ANTES de dar por terminado el video.
+
 - **Estándar fijo de portada:** la posición, tipografía, tamaño, colores y mecanismo de la portada
   están fijados en [[estandar-thumbnail-video]] — **`fontSize 80`, `lineHeight 1.15`, `#ffffff` +
   contorno `#101010` (6), bloque centrado en `x=540` con centro en `y=378` (19.7 %), `frames: 1`**.

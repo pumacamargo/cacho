@@ -2412,3 +2412,50 @@ Actualizado `name` + `modules.3.data.name` (coinciden, verificado por lectura de
   refresco fallaba y parecía un problema de permisos.
 - **Falta:** la **primera corrida que escribe** (subir / marcar / bajar→Storage) **con el OK
   de Arturo**; cablear crons `no_agent` si aplica (los tres son a pedido).
+
+### 2026-12-10 — Caso 43 «¿Cuál es la FALSA?»: overlays JP y regla de portada
+- **Overlays del original recreados en JP** para el producto Enchenal (`prod_5k79pno`): tarjeta de **comentario de TikTok** (con el gag «大事なとこ切った») y **ficha de producto** (★4.6 · 7万個以上販売). El original venía en español y hablaba del producto del creador → **NO reutilizar tal cual**.
+- **Guion línea 3 restaurada con el gag** (cortarse las partes por comprar una falsa) que había suavizado.
+- **REGLA reforzada:** la **portada/thumbnail SIEMPRE debe mostrar el producto**. Si el cierre no lo muestra, **agregar el frame del producto como ÚLTIMO cuadro** (still ~1.5 s, concat por copia). Documentado en `operations/recrear-video-creadores-edits.md` §Thumbnail y skill `references/video-shot-overlays.md`. La regla ya estaba escrita pero no la apliqué al armar el video (error corregido).
+
+### 2026-12-10 — POST-MORTEM caso 43 (errores de ttchop_robot2)
+POST-MORTEM — caso 43 «¿Cuál es la FALSA?» (2026-12-10, agente ttchop_robot2)
+Errores cometidos al armar el video (publicación tiktok-7677875555370339605):
+1) Guion: omití/suavicé el gag del original (línea 3, «cortarse las partes / kiwis»). Corregido: restaurado.
+2) Overlays: reutilicé las tarjetas del original TAL CUAL — estaban en ESPAÑOL y hablaban del PRODUCTO DEL CREADOR, no de Enchenal. Debían recrearse traducidas al JP y con el producto propio. Corregido.
+3) Recortes de overlays: corté la 3.ª tarjeta del cuadro equivocado (salía sudadera) y sin medir; invertí el orden de las 2 primeras tarjetas (¥127/¥198) y fallé timings (2.ª/3.ª tarde; luego la 1.ª tarde). Corregido midiendo con rejilla sobre el cuadro nativo.
+4) Portada: la puse como ÚLTIMO FRAME PELADO, sin producto (viola la regla «la portada SIEMPRE debe mostrar el producto»). Corregido.
+5) Portada: segunda vez, quedó SIN el título JP del estándar (fuente KeinannMaruPOPjp, fontSize 80, blanco+contorno, bloque centrado x=540 / y=378). Corregido: portada compuesta (producto + título) como último cuadro.
+6) Copy: lo entregué mal varias veces (título aparte, luego descripción no pedida, luego separado) cuando se quería TÍTULO + HASHTAGS juntos.
+CAUSA RAÍZ: no leí/verifiqué la documentación completa ANTES de armar (estandar-thumbnail-video, desmenuzado módulo 4, reglas de overlays y de copy).
+LECCIÓN: revisar el estándar de portada (producto + título) y el desmenuzado antes de armar; no reutilizar material del original sin traducir/adaptar; confirmar el formato de entrega del copy.
+
+
+### 2026-12-10 — Caso 43 registrado en ttchop3 (hasta módulo 15)
+Registrada la publicación `tiktok-7677875555370339605` («Rasuradora 2en1 — ¿Cuál es la FALSA?») con módulos **6 (prod_5k79pno), 8 (guion 6 líneas con gag), 9 (voz PumaVoice01), 12 (portada compuesta producto+título), 13 (43_full_v3.mp4 · 719 frames · 24.08 s · comando), 14 (post), 15 (título + hashtags — video, sin descripción larga)** = `complete`. 16 (publicado) y 17 (auditar) quedan `pending`. Media verificada 200. Post-mortem del caso en el campo `notes` de la publicación.
+
+
+## [2026-12-10] edición+overlays | Caso 38A «Rasuradora 2en1 (rosa)» — montaje corregido y pieza con overlays (ttchop3 `tiktok-7716596478952738066`)
+
+- **El fallo que Arturo detectó (dos rondas):** (1) la edición no cuadraba — el orden del archivo **no es el orden de los shots**:
+  medido cuadro a cuadro, grabación 1 = pulgar arriba, 2 = hablando, 3 = se acerca/mira abajo, **4 = la maquinilla VIEJA (gris)**,
+  5 = muestra la nueva, **6 = se la pasa por la mejilla**, 7 = señala el cabezal con el dedo, 8 = gira/muestra la nueva,
+  9 = señala abajo, 10 = muestra/señala. Se **reasignó toma↔grabación por contenido** y se cortó con **la voz como regla**
+  (la duración de la voz manda): los cortes caen en el arranque de cada línea y cada toma dura lo que su línea.
+  (2) el **contenido de cada toma arrancaba con la acción ya empezada**: cada ventana se abrió en el **inicio del gesto**
+  (L2 a 0.05 s, L5 1.20, L6 1.30, L7 1.50, L8 2.60, L9 0.40), verificado con rejillas a 10 fps y hoja de primeros cuadros.
+- **Overlays (Cacho `recrear-video-creadores-edits.md` + skill `qa-montaje §4-5`):** la capa del cuerpo son **píldoras**
+  (una por línea, 4–10 caracteres, encadenadas) — **la regla prohíbe copiar el estilo palabra-por-palabra del original**;
+  `centerY 1290` elegido mirando el material (505 tapaba a este presentador; verificado en preflight con PIL y la fuente real),
+  más tag 「ここから/チェック」 + flecha, descargo 「※個人の感想です」 y **portada en el último cuadro** (texto ≤2 líneas a
+  `x=540, y=378`, producto visible; cuadro elegido entre 9 candidatos: el de 17.0 s). Render con la composición
+  `caption-overlay` de `ttchop-post_templates` (905 cuadros, 30.17 s) + **remux del audio del base sin `-shortest`**.
+  **Las 2 fotos insertadas del gancho** (L2 panza con vello, L3 manos sobre la piel) se generaron con `seedream-v4`
+  (**5 créditos c/u**) y van en la ventana de su línea, arriba a cada lado. Se entregan aparte para el OK de Arturo.
+- **Verificación:** volumen del máster idéntico al base (`mean -18.7 / max -1.4 dB`), 905 cuadros, decode OK,
+  hoja de control con la píldora en las 10 ventanas sin tapar cara/producto/mano, penúltimo cuadro = cuerpo y último = portada.
+- **Caso cerrado en ttchop3:** módulos 2–9 y 11–15 `complete` (incluye 6 producto, 7 mapeo con las 10 filas y 11 overlays escrito
+  directo porque `moduleAction` lo rechaza por diseño); **10 (música) y 16 (estado/URL) `pending` por diseño**. `coverUrl`,
+  `previewUrl` (clip de 3 s · 480 px · 15 fps) y `published: false`.
+- Artefactos: vps-projects `/root/work/38_rasuradora_A/` (`recipe_v4.json`, `mapeo.json`, `out/38A_final.mp4`, `out/38A_cover.png`,
+  `out/38A_preview.mp4`, `props_38A.json` en `ttchop-post_templates/`), scripts `/root/cerrar38.mjs`, `/root/m7_38.mjs`.
