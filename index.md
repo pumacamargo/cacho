@@ -107,6 +107,7 @@
 - [[tiktok-captcha-regla]] — captcha de TikTok: es señal de peligro, detener todo y avisar a Arturo ya
 - [[ttchop-content-marco-y-reglas]] — **marco y reglas fijas de content-ops** (movidas del skill `ttchop-content-ops`): alcance «continúa» ≠ «siguiente», **publicar no es trabajo del agente**, **el chat con Arturo es siempre en español**, When to Use, Product-video edit constraints y Verification
 - [[ttchop-content-detalle-operativo]] — **detalle operativo de content-ops** (movido del skill `ttchop-content-ops`): video/imagen con IA (kie.ai), overlays fieles a la referencia, motion graphics, varios videos/carpetas del NAS, cierre y thumbnail, describir un shot, clasificación de encargos, Pitfalls, documentar una entrega, publicar páginas/FTP, scripts del caso y carrusel IA local
+- [[crons-sin-llm]] — pasos fijos fuera del agente: `check-telegram.sh` arreglado (reutiliza la sesión tmux) y propuesta de cron `no_agent` para el reporte diario de Kalodata (a OK de Arturo)
 
 ## Repositorio
 - [[cacho]] — wiki versionada: aplicar documentación y código pedidos directamente en main; preservar autorización separada para producción/infra

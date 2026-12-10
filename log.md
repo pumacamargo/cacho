@@ -2288,3 +2288,28 @@ Actualizado `name` + `modules.3.data.name` (coinciden, verificado por lectura de
     Coincide con el #1 que propuso el auditor.
 - **Pendiente de Arturo:** rehacer la consulta con `Commission Rate > 10%` + `Is Affiliate Product` +
   `Revenue Growth Rate` + `Product Rating ≥ 4,3`, y si quiere el **top-3 a fondo** (stock, nº de videos, ad vs afiliado).
+
+### 2026-12-10 — Renombradas las 5 restantes de Hamaca Shop + regla documentada
+- `7713361824346852626` → «Mini rasuradora — adiós a las cuchillas que irritan»
+- `7714187206834900232` → «Gyro Ball — ejercicios de muñeca»
+- `7715482989517458695` → «Rasuradora doble cabezal — sin granos ni irritación»
+- `7716304472443473159` → «Rasuradora 2en1 cuerpo — deja los desechables»
+- `7716592916902268178` → «Rasuradora 2en1 — Cómo saber si es la ORIGINAL»
+(name + modules.3.data.name, verificados). Regla documentada: al desmenuzar (módulo 4) renombrar a algo fácil de identificar (`tema corto — idea clave`), no dejar «Referencia @…»/«(caso …)». Carruseles de Totocha y Hamaca Azul conservan su título descriptivo.
+
+## [2026-12-10] feat | `tiktok-driver` (flujos del celular en 1 línea) + resúmenes de los archivos que más se releen
+
+- **`tools/tiktok-driver/`** — un solo CLI que hace los flujos de TikTok del celular (VPS→Pi 5→adb)
+  y devuelve **una línea** (o JSONL). Consolida `getcode8.py`, `dorow*.sh`, `findh.py`, `scanmanage.sh`
+  (scratch) y `list_comments.py`/`reply_*` (`tools/celular-tiktok/`). Subcomandos: `devices`, `list`,
+  `code <fila> [--dry-run]`, `accounts`, `switch <handle>`, `comments`, `reply`. Filtra capturas y
+  `uiautomator dump` **dentro** del script (fin del 54% de contexto por `terminal`).
+  - **Verificado en vivo** (Samsung SC-53F vía Pi 5): `devices` · `accounts` → `hamaca.shop`,
+    `hamaca.azul` · `list --days 3` → **7 videos con fecha** (Dec 7–9) · `comments` → **65 filas
+    (58 pendientes)**. Ruta nueva medida: Perfil → «TikTok Shop for Creator» → Videos (nav) → Manage.
+- **Resúmenes re-ejecutables** (`scripts/indice-md.py`): `log-resumen.md` (173 entradas, 1 línea c/u) y
+  `operations/recrear-video-creadores-edits.indice.md` (42 entradas) — los dos archivos más releídos
+  (125 KB × 88 y 241 KB × 55). Regla nueva en `SCHEMA.md` §«Higiene de contexto y costo».
+- **`check-telegram.sh` arreglado** (reutiliza la sesión tmux en vez de recrearla) y **propuesta** de
+  cron sin LLM para el reporte diario de Kalodata → [[crons-sin-llm]]. El cron quedó **desactivado**
+  (decisión previa); reactivarlo es de Arturo.

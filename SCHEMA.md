@@ -43,6 +43,29 @@ vive aquí. El objetivo es que **todas las IAs vean la misma información actual
    migraciones de producción, despliegues/reinicios, gastos/créditos o cambios de
    credenciales, seguridad o red.
 
+## Higiene de contexto y costo (obligatoria)
+
+El gasto de IA = **(nº de llamadas API) × (contexto reenviado en cada una)**. Antes de
+actuar, aplicar:
+
+- **`/new` por tarea.** No arrastrar sesiones largas: la peor medida fueron 47 mensajes
+  con 3,434 llamadas API = 73 llamadas por mensaje.
+- **Archivos grandes: leer el índice y `offset`, nunca completos.** `log.md` →
+  `log-resumen.md` (una línea por entrada); `operations/recrear-video-creadores-edits.md`
+  → `operations/recrear-video-creadores-edits.indice.md`. Re-generar con
+  `python3 scripts/indice-md.py <archivo> --out <salida>` cuando el original cambie.
+  **Esto es lo que se lee por defecto:** primero el índice, luego el tramo con `read_file offset=`.
+- **`delegate_task` para lecturas pesadas**: el padre recibe sólo el resumen.
+- **`session_search` en vez de recargar historia.**
+- **Flujos mecánicos → un script, no tool-calls.** Un flujo por adb/SSH/`screencap`/`uiautomator`
+  se empaqueta en un CLI que devuelve **una línea** (p. ej. `tools/tiktok-driver/`); nunca
+  volcar capturas ni dumps crudos al contexto.
+- **No re-analizar la misma imagen**: cachear la conclusión (se midió 383 `vision_analyze`
+  en una sola sesión).
+- **Cerrar sesiones zombie** (`ended_at` NULL) que siguen acumulando contexto.
+- **Pasos deterministas → cron sin LLM** (`cronjob_manage` modo `no_agent`); el agente sólo
+  entra si el paso falla. Medición, plan y vigilante: `operations/costo-tokens-ia.md`.
+
 ## Frontmatter (plantilla de página)
 
 ```yaml
