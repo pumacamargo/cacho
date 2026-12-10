@@ -39,7 +39,7 @@ multiplica el gasto. El agente **sólo entra si el paso falla**. Contexto del ga
 ## 2. Reporte diario de Kalodata — script LISTO (falta cablear el cron, requiere OK)
 
 Hoy se hace como **sesión de agente**. El scrape y el formateo son deterministas; la
-traducción de los títulos JP→ES **sí** necesita modelo.
+traducción de los títulos JP→ES necesita modelo — pero **una llamada suelta**, no un agente.
 
 - **`tools/kalodata-report/`** (hecho y probado): `kalodata-report.sh` + `scrape_video_yesterday.py`
   no usan LLM. Abren el túnel CDP al Chromium del Pi, filtran **Yesterday**, ordenan por
@@ -57,7 +57,14 @@ traducción de los títulos JP→ES **sí** necesita modelo.
     lista sola no le sirve. El cron ahora, después de mandar el JPEG, corre **`kalodata-videos.sh 5`**
     (baja los 5 videos del top y **los manda él mismo** con `tg_send_video.py`, verificando `ok`+`message_id`)
     e incluye su resultado en la misma línea de recibo. Es el camino de [[crons-sin-llm]] §«bajar videos».
-    Sin LLM en ningún paso (el único paso con modelo, la traducción JP→ES, sigue fuera).
+    Los videos se bajan y se mandan sin LLM; la única llamada a modelo es la traducción del caption (§abajo).
   - Si el scrape falla o sale CAPTCHA, **no envía** y sale con código ≠ 0 → el cron manda el aviso de error.
-  - La **traducción JP→ES de los títulos sigue fuera**: es el único paso que necesita modelo. Si Arturo la
-    quiere, se le agrega un paso de agente *después* del envío (el camino normal queda sin LLM).
+  - **Traducción JP→ES de los títulos (2026-12-10, en el mismo script):** los títulos del top vienen en
+    japonés **dentro de la imagen**. El script los traduce con **UNA llamada directa** a un modelo barato
+    por OpenRouter (`google/gemini-2.5-flash-lite`, `OPENROUTER_API_KEY` de `~/.hermes/.env`) y los pone en
+    el **caption** (`1. <título ES>`, los 6 primeros). Sigue siendo `no_agent` y sin sesión de agente: una
+    llamada suelta son unos cientos de tokens; un turno de agente reenviaría todo su contexto.
+    - Si el modelo falla, **se manda el reporte igual** (sin traducción) y la línea de recibo lo dice
+      (`títulos ES: NO (falló)`) — nunca deja a Arturo sin su lista ni sus videos.
+    - Si una fila no trae título, el caption dice `(sin título)`; no se inventa.
+    - Se quitan los hashtags del título (decoración) para que los 6 quepan en el caption (límite 1,024).

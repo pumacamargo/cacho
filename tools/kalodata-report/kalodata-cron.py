@@ -4,33 +4,169 @@
 Corre `tools/kalodata-report/kalodata-report.sh` (scrape + formateo, sin modelo) y **envía el JPEG**
 por la Bot API, verificando la entrega. Imprime UNA línea para que el cron `no_agent` la entregue.
 
+Los títulos del top vienen **en japonés dentro de la imagen**. Antes de enviar, el script traduce esos
+títulos JP→ES con **UNA llamada directa** a un modelo barato por OpenRouter (no una sesión de agente:
+un turno de agente reenviaría todo su contexto; una llamada suelta son unos cientos de tokens) y los
+pone en el **caption** del JPEG (tipo `1. <título ES>`). El JPEG sigue siendo la evidencia visual.
+
+Reglas de robustez:
+  - Si el modelo falla, **se manda el reporte igual** (sin traducción) y queda constancia en la línea
+    de recibo. Un fallo de traducción nunca deja a Arturo sin su lista ni sus videos.
+  - Nunca se inventan traducciones: si el JSON no trae el título de una fila, se marca `(sin título)`.
+
 Si el scrape falla o sale CAPTCHA, NO envía y sale con código ≠ 0 (el cron manda el aviso de error).
 """
 from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
+import urllib.error
+import urllib.request
 
 TOOL = "/root/cacho/tools/kalodata-report"
 SENDER = os.path.join(TOOL, "tg_send_photo.py")
 
+# Traducción JP→ES: UNA llamada directa a un modelo barato (OpenRouter), NO una sesión de agente.
+ENV_OPENROUTER = "/root/.hermes/.env"
+MODELO_TRAD = "google/gemini-2.5-flash-lite"
+TOP_TITULOS = 6            # cuántos títulos del top se traducen y van en el caption
+CAPTION_MAX = 1024         # límite de caption de Telegram (sendPhoto)
+LINEA_MAX = 140            # por línea: para que los 6 títulos quepan dentro del caption
 
-def caption(filtro: str, orden: str, filas: list) -> str:
-    lineas = [f"Kalodata · {filtro} · {orden}"]
-    for f in filas[:6]:
-        if isinstance(f, dict):
-            # toma los primeros valores no vacíos, en orden de aparición
-            vals = [str(v) for v in f.values() if v not in (None, "", [], {})]
-            lineas.append(" · ".join(vals[:4])[:180])
-        elif isinstance(f, (list, tuple)):
-            lineas.append(" · ".join(str(v) for v in f[:4])[:180])
+RE_FILA = re.compile(r"^\d+\s+[\dms]+\s+(.*)$")   # "1 34s <resto>" — fila de datos de la tabla
+RE_AD = re.compile(r"^#ad\s+", re.I)
+RE_HASH = re.compile(r"#\S+")                     # hashtags: decoración, fuera del título útil
+
+
+def _openrouter_key() -> str | None:
+    try:
+        for ln in open(ENV_OPENROUTER, encoding="utf-8"):
+            ln = ln.strip()
+            if ln.startswith("OPENROUTER_API_KEY="):
+                return ln.split("=", 1)[1].strip().strip('"').strip("'")
+    except OSError:
+        pass
+    return os.environ.get("OPENROUTER_API_KEY") or None
+
+
+def titulo_de_fila(fila: str) -> str:
+    """Saca el título (en JP) de una fila de la tabla. '' si la fila no es de datos o no trae título."""
+    m = RE_FILA.match((fila or "").strip())
+    if not m:
+        return ""
+    resto = RE_AD.sub("", m.group(1))            # quita el "#ad " inicial
+    corte = resto.find("Video Create")           # el título termina donde empieza la info del creador
+    if corte > 0:
+        resto = resto[:corte]
+    resto = re.sub(r"\s+AD\s*$", "", resto).strip()
+    # Los hashtags son decoración: se quitan para que el título (y su traducción) quepan limpios.
+    return re.sub(r"\s+", " ", RE_HASH.sub(" ", resto)).strip()
+
+
+def titulos_top(json_path: str, n: int = TOP_TITULOS) -> tuple[list[str], int]:
+    """Devuelve (hasta n títulos JP de las primeras filas, total de filas de datos).
+
+    Un título puede salir '' cuando la fila existe pero no se le puede sacar el texto: se dice, no se
+    inventa. Si no hay JSON (o no trae filas), devuelve ([], 0).
+    """
+    try:
+        data = json.load(open(json_path, encoding="utf-8"))
+    except (OSError, ValueError):
+        return [], 0
+    titulos: list[str] = []
+    total = 0
+    for fila in data.get("rows", []):
+        if not RE_FILA.match((fila or "").strip()):
+            continue                             # encabezado u otra fila no de datos
+        total += 1
+        if len(titulos) < n:
+            titulos.append(titulo_de_fila(fila))
+    return titulos, total
+
+
+def traducir(titulos: list[str], timeout: int = 45) -> list[str] | None:
+    """UNA llamada directa al modelo barato por OpenRouter. Devuelve ES (misma longitud) o None si falla."""
+    if not titulos:
+        return []
+    key = _openrouter_key()
+    if not key:
+        return None
+    pide = ("Traduce al español (México) estos títulos de videos de TikTok Shop japoneses. "
+            "Devuelve SOLO un arreglo JSON de cadenas, exactamente una traducción por elemento, "
+            "en el mismo orden y sin texto fuera del JSON.\n\n" + json.dumps(titulos, ensure_ascii=False))
+    cuerpo = json.dumps({
+        "model": MODELO_TRAD,
+        "temperature": 0,
+        "max_tokens": 900,
+        "messages": [{"role": "user", "content": pide}],
+    }).encode("utf-8")
+    req = urllib.request.Request(
+        "https://openrouter.ai/api/v1/chat/completions", data=cuerpo,
+        headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            resp = json.load(r)
+        txt = ((resp.get("choices") or [{}])[0].get("message") or {}).get("content") or ""
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError, KeyError, IndexError):
+        return None
+    txt = txt.strip()
+    if txt.startswith("```"):
+        txt = re.sub(r"^```[a-zA-Z]*\s*|\s*```$", "", txt).strip()
+    es = None
+    try:
+        es = json.loads(txt)
+    except ValueError:
+        m = re.search(r"\[.*\]", txt, re.S)
+        if m:
+            try:
+                es = json.loads(m.group(0))
+            except ValueError:
+                es = None
+    if not isinstance(es, list):
+        return None
+    out = []
+    for i in range(len(titulos)):
+        v = es[i] if i < len(es) else None
+        s = str(v).strip() if isinstance(v, (str, int, float)) else ""
+        out.append(s or "(sin traducción)")
+    return out
+
+
+def _corta(t: str) -> str:
+    """Recorta una línea para que los 6 títulos quepan en el caption de Telegram."""
+    t = t.strip()
+    return t if len(t) <= LINEA_MAX else t[:LINEA_MAX - 1].rstrip() + "…"
+
+
+def lineas_titulos(titulos: list[str]) -> tuple[list[str], bool | None]:
+    """Traduce (una llamada) y arma las líneas `N. <título ES>`. Devuelve (líneas, trad_ok)."""
+    if not titulos:
+        return [], None
+    idx = [i for i, t in enumerate(titulos) if t]
+    es = traducir([titulos[i] for i in idx]) if idx else []
+    lineas = []
+    if es is None:
+        for i, t in enumerate(titulos):
+            lineas.append(f"{i + 1}. " + ("(sin traducción)" if t else "(sin título)"))
+        return lineas, False
+    for i, t in enumerate(titulos):
+        if not t:
+            lineas.append(f"{i + 1}. (sin título)")
         else:
-            lineas.append(str(f)[:180])
-    if len(filas) > 6:
-        lineas.append(f"(+{len(filas) - 6} filas más)")
-    return "\n".join(lineas)[:1000]
+            lineas.append(f"{i + 1}. {_corta(es[idx.index(i)])}")
+    return lineas, True
+
+
+def caption(filtro: str, orden: str, lineas: list[str], total: int, nota: str) -> str:
+    cabe = [f"Kalodata · {filtro} · {orden}"] + lineas
+    if total > len(lineas):
+        cabe.append(f"(+{total - len(lineas)} filas más)")
+    if nota:
+        cabe.append(nota)
+    return "\n".join(cabe)[:CAPTION_MAX]
 
 
 def main() -> int:
@@ -58,10 +194,13 @@ def main() -> int:
         print(f"KALODATA: no encuentro el JPEG en {jpg}")
         return 1
 
-    filas = resumen.get("filas") or []
-    if isinstance(filas, int):
-        filas = []
-    cap = caption(resumen.get("filtro", "?"), resumen.get("orden", "?"), filas)
+    # Títulos del top + traducción JP→ES (una sola llamada al modelo; si falla, se manda igual).
+    jpath = resumen.get("json") or os.path.join(outdir, "top-videos.json")
+    titulos, total = titulos_top(jpath)
+    lineas, trad_ok = lineas_titulos(titulos)
+    nota = "" if trad_ok in (True, None) else "· traducción JP→ES: FALLO (se manda sin traducir)"
+    cap = caption(resumen.get("filtro", "?"), resumen.get("orden", "?"), lineas, total, nota)
+
     env = subprocess.run([sys.executable, SENDER, jpg, cap], capture_output=True, text=True, timeout=300)
     ok = "ok: True" in (env.stdout or "")
 
@@ -75,8 +214,9 @@ def main() -> int:
     except subprocess.TimeoutExpired:
         videos = "timeout bajando los videos"
 
+    trad = "n/a" if trad_ok is None else ("sí" if trad_ok else "NO (falló)")
     print(f"KALODATA {'LISTA ENVIADA' if ok else 'ERROR DE ENVÍO'}: {resumen.get('filtro','?')} · "
-          f"{len(filas) if filas else resumen.get('filas','?')} filas · videos: {videos}"
+          f"{total or resumen.get('filas','?')} filas · {len(titulos)} títulos ES: {trad} · videos: {videos}"
           + ("" if ok else f" · {(env.stdout or env.stderr or '').strip()[:200]}"))
     return 0 if ok else 1
 

@@ -26,10 +26,24 @@ JPEG 1920×856, 11 filas. (Base del scraper: `/root/tiktok-tools/kalodata_final.
 
 ## Lo que NO hace (y por qué)
 
-- **Enviar a Telegram.** Es un efecto externo: se cablea con un cron `no_agent` que corra
-  este script y entregue el JPEG — **pendiente del OK de Arturo** (ver `operations/crons-sin-llm.md`).
-- **Traducir los títulos JP→ES.** Es el único paso que necesita modelo; lo hace el agente
-  *si* se quiere — no es scrape. Por eso el agente puede quedar fuera del camino normal.
+- **Enviar a Telegram.** `kalodata-report.sh` sólo deja los archivos: el cron `no_agent`
+  (`~/.hermes/scripts/kalodata-cron.py`) manda el JPEG + los 5 videos y verifica la entrega
+  (ver `operations/crons-sin-llm.md`).
+
+## Traducción JP→ES de los títulos — la hace `kalodata-cron.py`
+
+Los títulos del top vienen en japonés **dentro de la imagen**. Antes de enviar, el cron traduce los
+6 primeros títulos al español con **UNA llamada directa** a un modelo barato por OpenRouter
+(`google/gemini-2.5-flash-lite`, `OPENROUTER_API_KEY` de `/root/.hermes/.env`) — **no** una sesión de
+agente: una llamada suelta son unos cientos de tokens, un turno de agente reenvía todo su contexto.
+El cron **sigue siendo `no_agent`**. Los títulos traducidos van en el **caption** del JPEG
+(`1. <título ES>` …); el JPEG sigue siendo la evidencia visual de la tabla.
+
+- Si el modelo falla, **se manda el reporte igual** (sin traducción) y la línea de recibo lo dice
+  (`… títulos ES: NO (falló) …`): un fallo de traducción **nunca** deja a Arturo sin su lista ni sus videos.
+- Si una fila existe pero no se le puede sacar el título, el caption dice `(sin título)` — no se inventa.
+- Los hashtags se quitan del título (son decoración) para que los 6 quepan dentro del límite de caption
+  de Telegram (1,024 caracteres).
 
 ## Bajar los videos del top y mandarlos — `kalodata-videos.sh`
 
@@ -46,7 +60,8 @@ los covers, y por cada uno lee la **URL directa del MP4** del detalle
   contenedor `[class*="group/video"]` ya no existe (los IDs salen del `background-image`).
 - `--storage-cid / --storage-pub`: sube además los MP4 a `media/molde/` de esa publicación y
   los apunta en el `files` del módulo 2 (regla del repo). **Sin esos flags no sube nada.**
-- El único paso que necesita modelo (traducir los títulos JP→ES) queda **fuera** del camino.
+- El único paso que necesita modelo (traducir los títulos JP→ES) queda **fuera** de este script: lo hace
+  `kalodata-cron.py` con una llamada directa al modelo, sólo para el caption del JPEG.
 
 ## Requisitos / pitfalls
 

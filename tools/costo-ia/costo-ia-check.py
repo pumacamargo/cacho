@@ -15,6 +15,7 @@ Uso:  costo-ia-check.py            (reporte normal)
 from __future__ import annotations
 
 import glob
+import hashlib
 import json
 import os
 import sqlite3
@@ -35,6 +36,57 @@ UMBRAL_KIE_CREDITOS = 20.0    # créditos restantes de kie.ai por debajo: ALERTA
 UMBRAL_ELEVEN_CHARS = 20000   # caracteres disponibles de ElevenLabs por debajo: ALERTA
 
 DBS = glob.glob("/root/.hermes/profiles/*/state.db") + ["/root/.hermes/state.db"]
+# Los perfiles tienen COPIAS de los skills (no enlaces): un mantenimiento en una sola copia deja a los
+# agentes con versiones distintas sin que nadie se entere. Aquí se compara el contenido y se avisa.
+SKILLS_RAIZ = "/root/.hermes/profiles"
+# Directorios que Hermes NO carga como skills (espejo de agent.skill_utils.EXCLUDED_SKILL_DIRS):
+# sin esto, `skills/.archive/` (skills retirados por el curador) metería ruido en cada corrida.
+DIRS_EXCLUIDOS = frozenset((
+    "node_modules", "__pycache__", ".git", ".github", ".venv", "venv", "site-packages",
+    ".archive", ".curator_backups", ".hub", ".locks", ".mypy_cache", ".nox",
+    ".pytest_cache", ".ruff_cache", ".tox",
+))
+
+
+def skills_divergentes() -> list[str]:
+    """Skills que viven en >1 perfil con copias que NO coinciden (por CONTENIDO, no por fecha).
+
+    Devuelve una línea por skill divergente, agrupando los perfiles cuya copia es idéntica:
+    `categoria/skill: (p1,p2) | (p3)` → p1 y p2 coinciden entre sí, p3 difiere. Sin divergencias: [].
+    """
+    perfiles = sorted(d for d in os.listdir(SKILLS_RAIZ)
+                      if os.path.isdir(os.path.join(SKILLS_RAIZ, d, "skills")))
+    por_skill: dict[str, dict[str, str]] = {}
+    for p in perfiles:
+        raiz = os.path.join(SKILLS_RAIZ, p, "skills")
+        for dp, dirs, ficheros in os.walk(raiz):
+            dirs[:] = [d for d in dirs if d not in DIRS_EXCLUIDOS]  # no bajar a .archive, __pycache__, etc.
+            if "SKILL.md" not in ficheros:
+                continue
+            rel = os.path.relpath(dp, raiz)
+            h = hashlib.sha256()
+            for f in sorted(os.path.join(dp2, x) for dp2, _, xs in os.walk(dp) for x in xs
+                            if not any(part in DIRS_EXCLUIDOS for part in os.path.relpath(
+                                os.path.join(dp2, x), dp).split(os.sep))):
+                h.update(os.path.relpath(f, dp).encode())
+                h.update(b"\0")
+                with open(f, "rb") as fh:
+                    h.update(fh.read())
+                h.update(b"\0")
+            por_skill.setdefault(rel, {})[p] = h.hexdigest()
+
+    lineas = []
+    for rel in sorted(por_skill):
+        copias = por_skill[rel]
+        if len(copias) < 2:
+            continue
+        grupos: dict[str, list[str]] = {}
+        for perfil, huella in copias.items():
+            grupos.setdefault(huella, []).append(perfil)
+        if len(grupos) > 1:  # más de un contenido distinto: divergen
+            lineas.append(rel + ": " + " | ".join(
+                "(" + ",".join(sorted(g)) + ")" for _, g in sorted(grupos.items())))
+    return lineas
 
 
 def perfiles() -> dict:
@@ -214,6 +266,7 @@ def main() -> int:
     datos = perfiles()
     gordos = archivos_gordos()
     ia = gasto_ia()
+    div = skills_divergentes()
     base = None
     if os.path.exists(BASE):
         try:
@@ -234,6 +287,8 @@ def main() -> int:
                        f"(el mayor: {gordos[0][1]} = {gordos[0][0]}KB)")
     if datos["sesiones_grandes"]:
         alertas.append(f"{len(datos['sesiones_grandes'])} sesión(es) con ≥{UMBRAL_SESION_MSGS} mensajes")
+    if div:
+        alertas.append(f"{len(div)} skill(s) con copias divergentes entre perfiles")
 
     # Alertas del libro de IA (ElevenLabs + kie.ai).
     if ia["kie_saldo"] and (ia["kie_saldo"][1] or 0) < UMBRAL_KIE_CREDITOS:
@@ -278,6 +333,14 @@ def main() -> int:
               f"{ia['el_saldo'][3]:,} disponibles ({ia['el_saldo'][0]})")
     for aviso in ia["avisos"]:
         print(f"  (aviso: {aviso})")
+
+    # ── Skills con copias divergentes entre perfiles (aviso, no se arregla solo) ─
+    # Silencioso si todo coincide (patrón vigilante); una línea por skill si no.
+    if div:
+        print()
+        print(f"SKILLS DIVERGENTES entre perfiles ({len(div)}) — revisa cuál copia quedó atrás:")
+        for l in div:
+            print(f"  - {l}")
 
     print()
     if alertas:

@@ -134,6 +134,14 @@ Para que esto no se vuelva a degradar en silencio: **`/root/scripts/costo-ia-che
   `/root/scripts/ia-gasto-ledger.jsonl` (local) y, por `ssh`, el mismo archivo en **vps-projects**
   (donde corre el pipeline y viven las llaves); suma ElevenLabs y kie.ai, y alerta si los saldos bajan
   de umbral (kie.ai < 20 créditos · ElevenLabs < 20,000 caracteres disponibles).
+- **Desde el 2026-12-10 también vigila los skills divergentes:** los perfiles tienen **copias** de los
+  skills (no enlaces), así que un mantenimiento hecho en una sola copia deja a los agentes con versiones
+  distintas sin que nadie se entere. El vigilante compara el **contenido** (sha256 de todos los archivos
+  del skill, no la fecha) de los skills que existen en **más de un perfil** y, **sólo** si divergen,
+  imprime una línea por skill agrupando los perfiles que coinciden:
+  `ttchop-producer-ops: (ttchop_robot2) | (ttchop_robot) | (developer,developer_ds,jr_developer,research)`.
+  Si todo coincide, no imprime nada (patrón vigilante). **Sólo avisa: no arregla las copias** (decisión de
+  Arturo: se quedan las copias). Ignora los directorios que Hermes no carga (`.archive/`, `__pycache__`, …).
 
 ## Gasto de IA fuera de Hermes — ElevenLabs (`eleven_v3`) y kie.ai (2026-12-10)
 
