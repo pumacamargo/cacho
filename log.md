@@ -2139,3 +2139,33 @@ El render 42B_final.mp4 SÍ estaba terminado (1080×1920 · 36.17 s · 1085 cuad
 - **Herramientas:** `/root/tiktok-tools/kalodata_productos11.py` (versión que aplica filtros + 50/Page + Export +
   acumulado) y `kalodata_productos12.py` (viewport alto). Probes: `kalodata_prod_recon{,2,3}.py`,
   `kalodata_prod_probe{4..8}.py`.
+
+
+## [2026-12-10] ops | Auditoría del gasto de tokens de IA + los primeros arreglos
+
+Arturo pidió un reporte de qué se puede automatizar para bajar el gasto de tokens. Se midió el uso real
+(todas las DBs de Hermes), se mandó a **auditar** ese informe y se ejecutaron los dos arreglos que él aprobó.
+
+- **Medición:** gasto all-time **$81.95** (ttchop_robot $35.55, default $28.49, developer_ds $11.82,
+  ttchop_robot2 $6.09; los perfiles de suscripción ChatGPT $0 facturado pero sí gastan cuota). Pico oculto:
+  **una sola sesión del 26-oct = $21.28**. **40,103 llamadas API** all-time; desde el 20-nov ~200,478 tokens
+  de contexto por llamada. La entrada es **99.7%** del volumen.
+- **Modelo mental correcto:** costo = (llamadas API) × (contexto reenviado en cada una). No es «usar un modelo
+  más barato». Peso medido: `terminal` 54% del contexto, `read_file` 25.9%, `skill_view` 5.3%. **45% de las
+  llamadas de terminal son SSH.** El archivo más leído del repo no era `log.md` sino
+  `recrear-video-creadores-edits.md` (125KB × **88 veces** = 11 MB).
+- **Fuga invisible encontrada por la auditoría:** el cron del sistema corría
+  `/root/scripts/check-telegram.sh` cada 30 min lanzando `claude --channels plugin:telegram` en tmux; el
+  proceso moría al instante y **cada media hora arrancaba una sesión Claude nueva desde cero** (100 «New
+  session created»), quemando cuota de Claude Code 36 veces al día. **Arturo pidió apagarlo → apagado**
+  (respaldo del crontab en `/root/scripts/crontab.backup-20261210.txt`). Su puente Telegram↔Claude quedó sin
+  servicio; si se quiere de vuelta, va como servicio systemd, no cron.
+- **Fallos silenciosos:** el límite de ChatGPT/Codex es **de cuenta, no de perfil** — al agotarse, **todos**
+  los perfiles fallan a la vez y la tarea queda con 2 mensajes y «Your request was not processed». Así
+  quedaron **6 tareas despachadas al developer** sin que nadie se enterara. Se le puso **cadena de respaldo
+  de proveedor** (`deepseek-v4.1-flash` vía OpenRouter) a `developer`, `research` y `jr_developer`, probada
+  con llamada real.
+- **El trabajo se despachó al `developer_ds`** (el developer está en 429 hasta ~10:15) con el brief de las 4
+  palancas: `tiktok-driver`, crons sin LLM, resúmenes de los archivos que se releen, y convenciones de higiene
+  de sesión. **En curso al cerrar esta entrada.**
+- Página nueva: [[costo-tokens-ia]] (con el comando para re-medir).

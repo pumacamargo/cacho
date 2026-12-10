@@ -1,0 +1,103 @@
+---
+title: Costo de tokens de IA — dónde se va y cómo bajarlo
+created: 2026-12-10
+updated: 2026-12-10
+type: runbook
+tags: [costos, tokens, hermes, optimizacion, runbook, infraestructura]
+status: active
+confidence: high
+related: [hermes-agentes, ttchop-server-ops, cuentas-tiktok-shop-affiliate]
+---
+
+# Costo de tokens de IA — dónde se va y cómo bajarlo
+
+Medición del gasto real de IA en vps-tools y el plan para bajarlo. **Todo lo de abajo sale de las
+DBs de Hermes** (`~/.hermes/state.db` y `~/.hermes/profiles/*/state.db`), no de estimaciones.
+
+## Cómo se mide (re-ejecutable)
+
+```bash
+# gasto y llamadas por perfil (all-time)
+python3 - <<'PY'
+import glob, sqlite3
+tot = 0
+for db in glob.glob('/root/.hermes/profiles/*/state.db') + ['/root/.hermes/state.db']:
+    con = sqlite3.connect(f'file:{db}?mode=ro', uri=True)
+    v = con.execute('select sum(estimated_cost_usd),sum(api_call_count),sum(input_tokens),sum(cache_read_tokens) from sessions').fetchone()
+    print(f'{db:60} ${v[0] or 0:8.2f}  api_calls={v[1] or 0:>7,}  in={v[2] or 0:>12,}  cache={v[3] or 0:>15,}')
+    tot += v[0] or 0
+print(f'TOTAL all-time: ${tot:.2f}')
+PY
+```
+
+Tablas útiles: `sessions` (`api_call_count`, `input_tokens`, `cache_read_tokens`, `estimated_cost_usd`,
+`title`) y `messages` (`tool_name`, `content`, `active`). El `token_count` de `messages` suele venir 0:
+para pesar una herramienta se usa `length(content)` como proxy (~4 caracteres = 1 token).
+**No hay binario `sqlite3` en el host: usar Python.**
+
+## La medición (2026-12-10)
+
+- **Gasto all-time: $81.95.** Por perfil: **ttchop_robot $35.55**, **default $28.49**, developer_ds
+  $11.82, ttchop_robot2 $6.09; developer / jr_developer / research $0 facturado (van por la suscripción
+  ChatGPT, pero **gastan cuota**). Pico oculto: **2026-10-26, $21.28 en una sola sesión**.
+- **40,103 llamadas API all-time.** Solo ttchop_robot acumula **3.63 mil millones** de tokens de
+  `cache_read`. Desde el 20-nov: 16,613 llamadas, **~200,478 tokens de contexto por llamada**.
+- **La entrada es ~99.7% del volumen**; la salida es despreciable.
+- Peso de cada herramienta en el contexto (mensajes activos desde el 20-nov):
+  **`terminal` 54%** (5,141 llamadas, 2.9KB promedio) · **`read_file` 25.9%** (901, 7.9KB) · `patch` 6.9% ·
+  **`skill_view` 5.3%** (13KB promedio) · `search_files` 1.8% · `execute_code` 1.7%.
+- **45% de las llamadas `terminal` son SSH** (5,640 de 12,395).
+- **Relecturas medidas:** `operations/recrear-video-creadores-edits.md` (125KB) leído **88 veces** =
+  11.1 MB — es el archivo más leído del repo; `log.md` (241KB) 55 veces = 13.3 MB. En skills:
+  `ttchop-content-ops/SKILL.md` (101KB) visto **78 veces**.
+
+## El modelo mental correcto
+
+**Costo = (número de llamadas API) × (tamaño del contexto que se reenvía en cada una).**
+
+Cada tool-call reenvía **todo** el contexto. Por eso «usar un modelo más barato» no es la palanca
+principal. Las tres palancas reales:
+
+1. **Menos llamadas por tarea.** Una tarea trivial hoy son 50-200 llamadas (cada `screencap`, cada
+   `uiautomator dump`, cada SSH). La meta es **una llamada que haga todo**: los flujos del celular en
+   un script que devuelva una línea, y los flujos fijos en cron **sin LLM**.
+2. **Contexto más chico.** Lo que entra al contexto se queda y se reenvía para siempre: no leer
+   archivos completos (usar resúmenes + `offset`), filtrar la salida dentro del script, partir los
+   skills gigantes en `references/` que se cargan solo al pedirse, y `/new` por tarea (la sesión peor
+   medida: 47 mensajes con **3,434 llamadas API** = 73 por mensaje).
+3. **Costo por token.** El caché ya trabaja (miles de millones de tokens cacheados) y lo mecánico ya
+   va en deepseek-flash. El punto es **no romperlo**: no tocar el system prompt a cada rato. (El
+   prompt de sistema son 42-45KB de esquemas de herramientas, reenviados siempre: irreducible, pero
+   estable = cacheado.)
+
+## Cambios ya aplicados (2026-12-10)
+
+- **Cron del sistema APAGADO.** `crontab -l` tenía `*/30 6-23 * * * /root/scripts/check-telegram.sh`,
+  que lanzaba `claude --channels plugin:telegram` en tmux cada 30 min. El log
+  (`/root/scripts/check-telegram.log`) mostraba **100 «New session created»** con
+  `tmux session not found — starting fresh`: **tmux mata la sesión cuando su comando termina**, así que
+  el proceso Claude moría enseguida y cada media hora arrancaba una sesión **nueva desde cero** —
+  quemando cuota de Claude Code 36 veces al día. La línea quedó comentada; respaldo en
+  `/root/scripts/crontab.backup-20261210.txt`. **Efecto lateral: el puente Telegram↔Claude quedó
+  apagado.** Si se quiere de vuelta, lo correcto **no es cron** sino un servicio (systemd) que
+  mantenga la sesión viva.
+- **Cadena de respaldo de proveedor** en los tres perfiles de suscripción ChatGPT (`developer`,
+  `research`, `jr_developer`):
+  `fallback_providers: [{provider: openrouter, model: deepseek/deepseek-v4.1-flash, key_env: OPENROUTER_API_KEY}]`
+  — respaldos del `config.yaml` en `*.bak-20261210`. Probado con llamada real (respondió con el
+  primario caído).
+  **Por qué hacía falta:** el límite de uso de ChatGPT/Codex es **de cuenta, no de perfil** — cuando
+  se agota, **todos** los perfiles de esa cuenta fallan a la vez, y el fallo es **silencioso**: la
+  sesión queda con 2 mensajes y la respuesta «Your request was not processed». Así quedaron 6 tareas
+  despachadas al developer sin que nadie se enterara.
+
+## Pendiente (en manos del developer)
+
+1. **`tiktok-driver`** — CLI que hace los flujos del celular (códigos de video, listar publicados,
+   cambiar de cuenta, comentarios) y **devuelve una línea**. Es la palanca 1 y el 54% del contexto.
+2. **Crons sin LLM** para los pasos fijos (reporte diario de Kalodata, pasos deterministas del
+   pipeline ttchop).
+3. **Resúmenes** para los archivos que se releen (`recrear-video-creadores-edits.md` y `log.md`) y
+   partir los skills gigantes.
+4. **Instrumentar el gasto fuera de Hermes**: ElevenLabs (`eleven_v3`) y kie.ai (imágenes) gastan sin
+   registro en ninguna DB.
