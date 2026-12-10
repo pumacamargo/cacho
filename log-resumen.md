@@ -1,6 +1,6 @@
 # Índice de log.md
 
-176 entradas · 2368 líneas · 259 KB. Cada línea es `L<n> · encabezado`; abrir el tramo con `read_file path="log.md" offset=<n>`.
+186 entradas · 2618 líneas · 282 KB. Cada línea es `L<n> · encabezado`; abrir el tramo con `read_file path="log.md" offset=<n>`.
 
 L1     ·   0KB · Wiki Log
 L10    ·   1KB ·   [2026-12-01] create | Carrusel C19 «刺さる名言 6選» (Hamaca Azul) — molde Motto, script al 95%
@@ -178,3 +178,13 @@ L2280  ·   3KB ·   [2026-12-09] audit | Auditoría del reporte de productos (a
 L2324  ·   1KB ·   [2026-12-10] feat | `tiktok-driver` (flujos del celular en 1 línea) + resúmenes de los archivos que más se releen
 L2341  ·   0KB ·   [2026-12-10] feat | Reporte diario de Kalodata SIN LLM (`tools/kalodata-report/`)
 L2350  ·   1KB ·   [2026-12-10] fix | `tiktok-driver list` ya no pierde filas + nota de lectura por tramos al archivo más caro
+L2371  ·   1KB ·   [2026-12-10] guion+voz | Caso «Rasuradora 2en1 (rosa) — la vieja con bacterias» (ttchop3 `tiktok-7716596478952738066`, canal Hamaca Shop)
+L2391  ·   4KB ·   [2026-12-10] scripts-sin-llm | Tres pasos fijos del pipeline convertidos a scripts (sin agente)
+L2438  ·   2KB ·   [2026-12-10] edición+overlays | Caso 38A «Rasuradora 2en1 (rosa)» — montaje corregido y pieza con overlays (ttchop3 `tiktok-7716596478952738066`)
+L2463  ·   1KB ·   [2026-12-10] corrida real + costo | Módulo 5 en real (publicación desechable) y libro de gasto de ElevenLabs + kie.ai
+L2482  ·   1KB ·   [2026-12-10] corte | 5 skills gordos partidos a SKILL.md corto + references/
+L2505  ·   1KB ·   [2026-12-10] overlays-fix | Caso 38A — las tarjetas del gancho van donde apunta la mano (medido con rejilla)
+L2526  ·   1KB ·   [2026-12-10] overlays-fix-2 | Caso 38A — tarjetas del gancho medidas a TAMAÑO COMPLETO (master v3)
+L2540  ·   2KB ·   [2026-12-10] corte | ttchop-server-ops (76 KB) partido a SKILL.md corto + references/
+L2564  ·   2KB ·   [2026-12-10] estándar | La banda de la píldora de rótulos es FIJA: `centerY 505` (corrección de un error repetido)
+L2590  ·   2KB ·   [2026-12-10] cierre | Caso 38A «Rasuradora 2en1 (rosa) — la vieja con bacterias» · publicación completa en ttchop3 y bitácora

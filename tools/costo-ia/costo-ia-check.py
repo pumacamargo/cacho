@@ -18,6 +18,7 @@ import glob
 import hashlib
 import json
 import os
+import re
 import sqlite3
 import subprocess
 import sys
@@ -281,12 +282,40 @@ def gasto_ia() -> dict:
     }
 
 
+def indices_atrasados() -> list[str]:
+    """Índices derivados que quedaron atrás de su fuente (aviso, no se arregla solo).
+
+    Los índices se **regeneran** tras editar lo indexado, nunca a mano — pero nada lo obliga, así que se
+    atrasan en silencio. Aquí solo se detecta.
+    """
+    avisos = []
+    pares = [
+        ("/root/cacho/log.md", "/root/cacho/log-resumen.md", r"^## "),
+        ("/root/cacho/operations/recrear-video-creadores-edits.md",
+         "/root/cacho/operations/recrear-video-creadores-edits.indice.md", r"^## "),
+    ]
+    for fuente, indice, patron in pares:
+        if not (os.path.exists(fuente) and os.path.exists(indice)):
+            continue
+        n = len(re.findall(patron, open(fuente, encoding="utf-8", errors="ignore").read(), re.M))
+        txt = open(indice, encoding="utf-8", errors="ignore").read()
+        m = re.search(r"(\d+)\s+entradas", txt)
+        if not m:
+            continue
+        declaradas = int(m.group(1))
+        if n - declaradas > 2:
+            avisos.append(f"{os.path.basename(indice)}: declara {declaradas} entradas, la fuente tiene {n} "
+                          f"→ regenéralo con scripts/indice-md.py")
+    return avisos
+
+
 def main() -> int:
     datos = perfiles()
     gordos = archivos_gordos()
     ia = gasto_ia()
     div = skills_divergentes()
     div_nuevas = [l for l in div if l.split(":", 1)[0].strip() not in DIVERGENCIAS_CONOCIDAS]
+    idx_atras = indices_atrasados()
     base = None
     if os.path.exists(BASE):
         try:
@@ -309,6 +338,8 @@ def main() -> int:
         alertas.append(f"{len(datos['sesiones_grandes'])} sesión(es) con ≥{UMBRAL_SESION_MSGS} mensajes")
     if div_nuevas:
         alertas.append(f"{len(div_nuevas)} skill(s) con copias divergentes NUEVAS entre perfiles")
+    for a in idx_atras:
+        alertas.append(f"índice atrasado — {a}")
 
     # Alertas del libro de IA (ElevenLabs + kie.ai).
     if ia["kie_saldo"] and (ia["kie_saldo"][1] or 0) < UMBRAL_KIE_CREDITOS:
