@@ -12,6 +12,8 @@ related: [ttchop-webapps, ttchop-automatizaciones]
 > **Vía / punto de entrada:** [[ttchop-video-paths]]
 >
 > **Versión ttchop3 (imágenes con la identidad del canal):** [[ttchop3-generar-imagenes-carrusel]] — cuál de las vías usar y qué comparten.
+>
+> **⛔ GATE — condiciones del canal (ttchop3) ANTES de elegir flujo:** si el carrusel es de un canal que vive en ttchop3 (Hamaca Shop, Hamaca Azul, Totocha), lee EN VIVO `users/<uid>/channels/<cid>` (ver [[ttchop3-acceso-agentes]]): **`imageTextMode` manda** — `complete` = la IA genera la lámina con el texto (NO compongas local); `background-only` = fondo limpio + texto local. **`concept` manda el CTA** (Totocha: **seguir + like**). El flujo local (B) **NO** aplica a canales con `imageTextMode: complete`. Fallo 2026-12-09 (Totocha C26): se hizo local con CTA de una sola acción → no cumplió el canal.
 
 # Creación de carruseles editoriales de TTChop
 
@@ -114,7 +116,7 @@ lo ya aprobado.
      japoneses, continuidad de edad/rostro/ropa, causalidad de escenas y ausencia
      de letras/logos accidentales en el fondo. Regenera solo los slots defectuosos
      y con autorización para el gasto adicional.
-   - Envía los PNG individuales en orden; el ZIP es opcional, no sustituye los PNGs. Indica si es borrador local o si quedó guardado en TTChop2.
+   - Envía las láminas individuales en orden, **COMPRIMIDAS antes de mandarlas** (regla dura, Arturo 2026-12-09): re-guarda los mismos píxeles como **JPEG quality=92** (`optimize=True, progressive=True`) y manda ese JPG como documento (q88 como foto inline si pide «un poco de compresión»). **Nunca el PNG crudo de varios MB.** El PNG original se conserva solo para el registro. El ZIP es opcional, no sustituye las láminas. Indica si es borrador local o si quedó guardado en TTChop2.
 
 **Publicación en TikTok:** ttchop_robot nunca publica carruseles. Arturo siempre publica manualmente; la aprobación del carrusel o una autorización excepcional no delega la publicación. Registra «entregado»/«guardado» y solo «publicado» si Arturo confirma que él mismo lo publicó. Publicar HTML/GIFs de revisión por FTPS cuando se solicita sí está permitido y no es publicar en TikTok.
 

@@ -16,6 +16,16 @@ Cómo se generaron los 5 slides del carrusel «Energía femenina oscura» de **T
 plantilla**. Es la versión ttchop3 de [[ttchop-carousel-creation]]: allí el método era **generar
 fondos sin texto y componer el texto localmente**; aquí se le pide a la IA **la imagen completa**.
 
+## ⛔ Prerrequisito: leer las condiciones del canal EN VIVO (ttchop3)
+
+Antes de generar, lee el doc `users/<uid>/channels/<cid>` ([[ttchop3-acceso-agentes]]) y obedece:
+
+- **`imageTextMode`** decide el flujo. **`complete`** → cada lámina se genera **íntegra con el texto** (este documento) y **NO** se compone texto en local. **`background-only`** → fondo limpio + texto local ([[ttchop-carousel-creation]] flujo B).
+- **`concept`** decide el CTA y el tono. **Totocha:** CTA **siempre** y el cierre pide **las dos acciones (seguir + like)**; español MX; nada religioso.
+- Pasa `identity.assets` (logo/style/colors/typography) **frescos** como `image_input`, junto con la referencia/molde.
+
+**Fallo 2026-12-09 (Totocha «C26 quererme»):** se generó solo un retrato y se compuso el texto en local (flujo `background-only`) y el CTA pedía solo «seguir» — violando `imageTextMode: complete` y las dos acciones. Causa: no se leyó ttchop3; los parámetros estaban solo en una nota de desmenuzado. **Leer ttchop3 primero.**
+
 ## ⛔ Los errores que NO hay que repetir
 
 1. **No prohibir reutilizar las referencias.** El primer prompt decía *«use the reference images for

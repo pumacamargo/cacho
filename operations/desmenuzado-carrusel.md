@@ -388,8 +388,8 @@ Arturo: «dice TikTok que una descripción larga es mejor para el carrusel». **
 carrusel se entrega con descripción larga**, no solo con el título:
 
 - **Qué se entrega, en el mismo mensaje de entrega y en bloques de código listos para pegar:**
-  1. el **título** con sus hashtags (regla ya existente), y
-  2. la **descripción larga** del post.
+  1. el **título** solo, en su propio bloque, y
+  2. la **descripción larga CON los hashtags juntos en UN SOLO bloque de código** (los hashtags como **última línea de la misma descripción**), para copiar de un jalón — **no** en bloques separados (corrección de Arturo, 2026-12-10).
 - **Anatomía de la descripción larga** (probada en el C08): **gancho empático** en una línea (la frase que
   el lector diría de sí mismo) → una línea por bloque/slide del carrusel (ídem si son frases o giros) →
   una frase que baje el tono («no son palabras difíciles…») → **cierre que pida guardado y comentario**

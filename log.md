@@ -2090,3 +2090,52 @@ Se rehízo en modo `complete` leyendo ttchop3: identidad (style/typography/color
 
 ### 2026-12-10 — Tarea nueva en Hamaca Shop (ttchop3)
 Creada tarea `brand-messages` en el canal Hamaca Shop (`Fbf0gEmVBtRtNbe6NP6M`), `slot: evening` (noche): «Mandar mensajes a las marcas de los videos que hicimos en el día». 5 campos `{title,slot,lastDoneAt,createdAt,updatedAt}`, verificada por lectura de vuelta. Actualizado `operations/ttchop3-tareas.md`.
+
+### 2026-12-10 — C26 Totocha: numerar SIEMPRE (corrección)
+El set «complete» se entregó sin número de orden; Arturo lo corrigió («el carrusel … no lo numeraste»). Aunque el asset de identidad/estilo del canal no muestre número, las láminas de Totocha SIEMPRE llevan «N/total». Numerado con `_tools/numerar.py` (fy=0.9) y reentregado comprimido q92 (Telegram 1934–1940). Regla anotada en `ttchop-content-ops/references/carousel-image-workflow.md`.
+
+### 2026-12-10 — 42B registrado en ttchop3 (publicación tiktok-7716592916902268178)
+El render 42B_final.mp4 SÍ estaba terminado (1080×1920 · 36.17 s · 1085 cuadros); lo que faltaba era el registro en la app. Completados con `moduleAction` los módulos **6** (producto prod_c6ftp5t), **8** (guion JP 15 líneas v2), **9** (voz PumaVoice01 1.25×), **12** (portada), **13** (video final), **14** (post), **15** (título/descripción). Módulos **16 (publicado)** y **17 (auditoría)** quedan `pending` a propósito (publica Arturo; `published=false`). Media en Storage verificada **200** (video/mp4, image/png, audio/mpeg). Título JP propuesto pendiente del OK de Arturo. Script: `vps-projects:/root/completar_42.mjs`.
+
+
+## [2026-12-09] create | Kalodata /product: filtros de Arturo (Item Sold/Creator Number/Commission Rate), 50 por página y análisis de fórmula
+
+- **Pedido:** entrar a **Producto**, filtros de su captura (`Dates = Yesterday`, `Item Sold > 200`, `Creator Number > 10`,
+  `Commission Rate < 10%`), **50 por página**, sacar **todas las columnas** y decir qué producto tiene más
+  probabilidad de vender según una fórmula; **primero analizar la fórmula con él** (me adelanté aplicando filtros y
+  me lo corrigió: ahora el análisis va antes de volcar).
+- **Fórmula descartada (la suya):** `CCR ÷ Creator Count` — es una tasa entre un conteo; como el CCR ∈ [0,1] y el
+  conteo va de 10 a miles, **lo domina el denominador**: ordena por «menos creadores» casi sin mirar la conversión.
+  Comprobado con los datos del día: su fórmula pone arriba un USB de 229 u/16 creadores y esconde el limpiador de
+  750 u… (el score recomendado sí lo sube).
+- **Fórmula adoptada (mía, aprobada por él):** **`SCORE = CCR × (Item Sold ÷ Creator Count)`** — «probabilidad de
+  que un creador venda × unidades que mueve un creador medio». Guarda su idea de «se vende mucho **y** casi
+  cualquiera que lo promociona vende», y añade su matiz de reparto (poca gente ⇒ cada uno vende más). Contexto:
+  `Creator Count × CCR` = cuántos creadores **ya** están vendiendo.
+- **Datos:** universo filtrado del día = **32 productos** (la tabla **no** está capada: renderiza exactamente las
+  filas de la página, así que 32 = todo el set; el pool se encoge sobre todo por `Commission Rate < 10%`, que
+  probablemente él quiere al revés — **se le avisó**). Se leyeron **31** filas (la 32 quedó a medio renderizar).
+  Guardado: `/root/kalodata/productos/2026-12-09_productos.csv` (todas las columnas + `units_per_creator`,
+  `creators_selling`, `SCORE_CCR_x_upc`, `score_original_CCR_div_CC`) y el JSON crudo al lado; captura de la tabla.
+- **Receta nueva (verificada) — `/product` vía CDP en el Chromium del Pi:**
+  - **Filtros numéricos:** clic en la fila del panel (`Item Sold`, `Creator Number`, `Commission Rate`) abre un
+    `DropdownSelectWithRangeOverlay` con presets + inputs `Min`/`Max` + **`Apply`**; se escribe con
+    `Input.insertText` y se aplica con el **`Apply` más interno** del overlay. Hay presets listos: `Commission Rate`
+    tiene **`<10%`** (usar el preset es más robusto que teclear). Después, **`Submit`** del panel.
+  - **El localizador debe restringirse al panel** (`centro x < 300`): el nombre del filtro también existe en la
+    cabecera de la tabla y el clic aterriza ahí (por eso «Creator Number» y «Commission Rate» no se aplicaban).
+  - **Verificar cada filtro leyendo el panel** (`Item Sold | >200`, `Creator Number | >10`, `Commission Rate | <10%`)
+    y reintentar si no aparece.
+  - **`N / Page`**: no abre con clic normal; hay que **enfocar el combobox y mandar `ArrowDown`**, y luego clic en
+    `[role="option"]` con texto `50 / Page`.
+  - **La tabla es virtualizada**: solo tiene en el DOM las filas que renderiza; el **viewport alto
+    (`Emulation.setDeviceMetricsOverride`) NO añade filas** y el scroll del contenedor tampoco (31→31). En la
+    práctica: **el número de filas renderizadas = el número de filas de la página**, y eso sirve para saber si la
+    página está completa.
+  - **`Export`** está en la barra superior (`y<110`, texto que termina en `Export`) y abre `Excel` /
+    `Export the Ranking Poster`; hay que **`scrollIntoView` antes de medirlo** (si no, la barra queda fuera y el
+    clic cae en `y=-518`). Desde el Pi **no bajó ningún archivo** a `/home/pi/Downloads` con `Excel`: pendiente
+    averiguar si abre un diálogo de confirmación o si la descarga va por otro lado.
+- **Herramientas:** `/root/tiktok-tools/kalodata_productos11.py` (versión que aplica filtros + 50/Page + Export +
+  acumulado) y `kalodata_productos12.py` (viewport alto). Probes: `kalodata_prod_recon{,2,3}.py`,
+  `kalodata_prod_probe{4..8}.py`.

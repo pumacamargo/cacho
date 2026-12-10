@@ -31,10 +31,11 @@ users/{uid}/channels/{cid}/tasks/{tid}
 |---|---|
 | **Totocha** | Carrusel de la mañana (`morning`) · Carrusel de la tarde (`afternoon`) |
 | **Hamaca Azul** | Revisar los comentarios (`morning`) · Carrusel de la mañana (`morning`) · Carrusel de la tarde (`afternoon`) |
-| **Hamaca Shop** | `morning`: Buscar en Kalodata los mejores productos · Revisar los videos más vendidos en Kalodata. `afternoon`: Editar y publicar video 1/2/3 · Tener listo un desmenuzado de 4 videos. `evening`: Grabar video 1/2/3 |
+| **Hamaca Shop** | `morning`: Buscar en Kalodata los mejores productos · Revisar los videos más vendidos en Kalodata. `afternoon`: Editar y publicar video 1/2/3 · Tener listo un desmenuzado de 4 videos. `evening`: Grabar video 1/2/3 · Mandar mensajes a las marcas de los videos que hicimos en el día |
 
 Los `id` de las tareas de Hamaca Shop: `kalodata-products`, `kalodata-top`, `publish-video-1/2/3`,
-`video-breakdown`, `record-1/2/3`.
+`video-breakdown`, `record-1/2/3`, `brand-messages` (evening — «Mandar mensajes a las marcas de los videos
+que hicimos en el día», creada 2026-12-10).
 
 **Creada el 2026-12-09:** *Buscar en Kalodata los mejores productos* en Hamaca Shop (`morning`,
 `id=kalodata-products`) — la app permite editar el momento desde la pestaña Tareas.
