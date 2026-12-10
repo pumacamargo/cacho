@@ -101,3 +101,18 @@ principal. Las tres palancas reales:
    partir los skills gigantes.
 4. **Instrumentar el gasto fuera de Hermes**: ElevenLabs (`eleven_v3`) y kie.ai (imágenes) gastan sin
    registro en ninguna DB.
+
+## El vigilante (siempre midiendo, sin LLM)
+
+Para que esto no se vuelva a degradar en silencio: **`/root/scripts/costo-ia-check.py`** (copia en
+`~/.hermes/scripts/`, que es donde el cron la busca).
+
+- Mide todas las DBs, compara contra la corrida anterior (`/root/scripts/costo-ia-baseline.json`) y
+  **solo avisa si algo cruzó un umbral**: gasto en 24 h > $6 · llamadas API en 24 h > 2,500 · algún
+  archivo (página de cacho o `SKILL.md`) pasado de 60KB · sesión con ≥200 mensajes.
+- `python3 /root/scripts/costo-ia-check.py --baseline` fija la línea base sin reportar deltas.
+- **Programado con `cronjob_manage` en modo `no_agent`** (job `5a958fa3c980`, «Vigilante de costo de
+  IA», lunes 9:00): el planificador corre el script y **entrega su salida tal cual, sin gastar un solo
+  token de LLM**. Ese es el patrón correcto para un vigilante: **mide y reporta; nunca cambia nada solo**
+  (un agente que se auto-modifica rompe cosas en silencio — como los 6 despachos que murieron sin avisar).
+- Para verlo: `cronjob_manage action=list`.
