@@ -110,9 +110,10 @@ def focus():
 
 
 def dump():
-    adb("shell rm -f /sdcard/td.xml")
-    adb("shell uiautomator dump /sdcard/td.xml")
-    return adb("shell cat /sdcard/td.xml")
+    # una sola llamada SSH: dump + cat en el mismo shell (mucho más rápido que 2-3 round-trips)
+    out = adb("shell 'uiautomator dump /sdcard/td.xml >/dev/null 2>&1; cat /sdcard/td.xml'", 60)
+    i = out.find("<")
+    return out[i:] if i >= 0 else out
 
 
 # ------------------------------------------------------------------------ OCR
@@ -459,7 +460,7 @@ AUTHOR_RE = re.compile("\u2068(.*?)\u2069")
 BTN_RE = re.compile(r"^@\d+$")
 
 
-def _collect_comments(max_steps=30):
+def _collect_comments(max_steps=12):
     import xml.etree.ElementTree as ET
     swipe(360, 480, 360, 1300, 150)  # subir al inicio
     time.sleep(1.2)
