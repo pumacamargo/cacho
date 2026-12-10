@@ -2585,3 +2585,34 @@ Arturo corrigió: al definir el producto de una publicación de ttchop3 (módulo
   (`endCard` prop-driven, `frames: 1`): texto ≤2 líneas, `x=540`, centro `y=378`, 80 px, `KeinannMaruPOPjp` Regular,
   blanco con contorno `#101010` de 6 px, sin flecha/CTA/precio. En 38A el bbox medido del último cuadro da
   **centro (540,5, 380,5)** con el producto visible ✓ y el penúltimo sigue siendo la toma del cuerpo.
+
+
+## [2026-12-10] cierre | Caso 38A «Rasuradora 2en1 (rosa) — la vieja con bacterias» · publicación completa en ttchop3 y bitácora
+
+**Publicación**: `users/o5FEYE85OOfn6KRYBdGO6TIKPmy1/channels/myBVTyPzu5Z5Rg0OKyOg/publications/tiktok-7716596478952738066`
+(Hamaca Shop) · **producto**: Enchenal Lab メンズシェーバー 往復式 1枚刃 (A, `prod_hli50yi`) · `published: false`.
+
+**Módulos: 15/17 `complete`** — 1 candidatas · 2 referencia · 3 organizar (ja) · 4 desmenuzado (10 tomas + HTML) ·
+5 grabaciones (10, con tag del producto) · 6 producto (ficha del scrapeo 09/12) · 7 mapeo (10 filas: línea → grabación) ·
+8 guion **v2 aprobada** (clon traducido, cotejo en español) · 9 voz (PumaVoice01 `eleven_v3`, **1.25×**, una toma continua) ·
+11 overlays (10 píldoras + 3 tarjetas del gancho + tag/flecha + descargo + portada) · 12 portada · 13 montaje
+(`38A_final_v4.mp4`, 905 cuadros, 30.17 s) · 14 post (= el del 13) · 15 copy · 16 estado (no publicado).
+**Pendientes con su razón**: **10 música** (el video no lleva; `moduleAction` no admite `skipped` sin `path`, se deja pending) y
+**17 auditar resultados** (métricas posteriores a publicar). `coverUrl` y `previewUrl` (clip 3 s · 480 px · 15 fps) subidos.
+
+**Copy entregado (módulo 15)**: 「古いカミソリは卒業。2台目に選ぶメッシュ電気シェーバー」 +
+`#メンズシェーバー #電気シェーバー #髭剃り #身だしなみ #TikTokショップ` — sin precio, sin % ni urgencia.
+
+**Pieza**: 10 tomas cortadas **al arranque de cada línea** de la voz (la voz manda sobre el montaje), cada toma con el
+contenido que la línea dice (mapeo medido cuadro a cuadro), píldoras en la **banda estándar (centerY 505, caja y 465–544)**,
+3 tarjetas del gancho colocadas **donde apunta la mano** (medido con rejilla del 10 % a tamaño completo) y portada en el
+último cuadro (texto centro 540/378, producto visible, sin flecha ni CTA). Voz 1.25× elegida por Arturo; audio remuxeado
+bit-exacto (volumen idéntico al base).
+
+**Artefactos**: `vps-projects:/root/work/38_rasuradora_A/` (`recipe_v4.json`, `mapeo.json`, `out/38A_final_v4.mp4`,
+`out/38A_cover_v4.png`, `out/38A_preview.mp4`, `out/38A_poster.jpg`, `imgs/photo{A,B,C}.png`),
+`ttchop-post_templates/props_38A.json`, scripts `/root/cerrar38d.mjs`, `/root/m1_m16_38.mjs`, `/root/m15_38.mjs`.
+
+**Correcciones de estándar de este día** (ya en el skill): la píldora va fija en `centerY 505` (no 1290/1560/1660/979) y la
+punta del dedo se mide a tamaño completo, no en hojas reducidas. Bitácora de este caso: entradas del 2026-12-10
+(guion+voz, edición por contenido, overlays, tarjetas medidas, banda de rótulos, cierre).
