@@ -2198,3 +2198,34 @@ Arturo pidió un reporte de qué se puede automatizar para bajar el gasto de tok
   format character`): usar **placeholders `@@TOKEN@@` + `.replace()`**, no `%`. Y las tildes se perdieron en la
   primera pasada por lo mismo: **escribir el español con acentos desde el inicio** (la página quedó «Investigacion»/
   «formula» sin ellas y hubo que regenerar y republicar).
+
+### 2026-12-10 — Copia de publicación en ttchop3 (solo módulos 1–4)
+Creada `tiktok-7716592916902268178-copy` en Hamaca Shop = copia de `tiktok-7716592916902268178` **solo hasta el módulo 4** (2 media ref, 3 tipo, 4 desmenuzado); 5–17 pendiente, `published:false`, media referenciada del original. Objetivo: re-producirla con las grabaciones nuevas (45_shaver, aún sin subir; aviso pedido por Arturo).
+
+### 2026-12-10 — 45_shaver subido a la copia (módulo 5)
+Las 8 grabaciones de `45_shaver` (1280×720) se subieron al **módulo 5 de `tiktok-7716592916902268178-copy`**: status complete, 8 recordings, HEAD 200. La copia queda con módulos **2·3·4·5 complete** y del 6 en adelante pendiente, lista para producción.
+
+
+## [2026-12-09] fix | Reporte de productos: la tabla salía rota en móvil y sin thumbnails
+
+- **Lo que reportó Arturo** (desde el celular): «la tabla que pusiste parece rota» y «a los productos propuestos
+  agrégales un thumbnail».
+- **Causa de la tabla:** era una `<table>` con `min-width:900px` y 13 columnas dentro de un `scroll` de 270 px →
+  en el teléfono solo se veían las 2 primeras columnas, las filas medían ~330 px y había que arrastrar en
+  horizontal. **Regla:** para este tipo de listado **no usar tabla**: en la lista de productos no encaja.
+- **Arreglo:** la sección 4 pasó a **lista responsiva** (`article.row`: thumbnail + número + nombre ES + JP +
+  chips con **todas** las columnas) y las tarjetas del top 12 llevan thumbnail + número. CSS con
+  `max-width:100%;overflow-x:hidden` en el contenedor. Verificado a **390 px**: `scrollWidth == innerWidth`
+  (390), **cero** `<table>`, 12 tarjetas + 31 filas, 43 thumbnails.
+- **Thumbnails:** Kalodata los sirve como `background-image` de la fila con
+  `https://img.kalocdn.com/tiktok.product/<productId>/cover.png` (el **productId** sale de ahí) — la corrida de
+  lectura ya los guarda (`bgs`). Se bajan, se recortan a 160×160 (JPG q85) y se publican en
+  `/kalodata/productos/thumbs/<n>.jpg`, referenciados en **relativo** desde la página del día (mismo hosting, sin
+  dependencia externa). 31/31 subidos con `putmany`, readback OK.
+- **De paso:** al re-leer el JSON con imágenes se vio que la fila 32 de la tabla era **vacía** (fila de relleno de
+  la tabla virtualizada) → el universo real del día son **31 productos**, y la página ya lo dice así. La fecha del
+  filtro sigue disponible como `Yesterday (12/09)` en el desplegable `Dates` (y hay `Customize` para rangos), así
+  que el día se puede reproducir.
+- **Republicado** (readback + SHA-256 OK): `/kalodata/productos.html` (287 685 B), CSV del día (11 880 B),
+  31 thumbs, y **Central regenerado** (`central/index.html`, sha `0ba809f2…`).
+- Página: https://lemonsushi.com/uploads/vps2/kalodata/productos.html

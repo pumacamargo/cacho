@@ -1,0 +1,82 @@
+# tiktok-driver — flujos de TikTok en el celular, desde el VPS
+
+Un solo CLI que hace los flujos de la app de TikTok en el teléfono de Arturo y devuelve
+**una línea** (o un JSON chico). Consolida lo que antes estaba disperso en scripts sueltos
+del scratch del VPS (`getcode8.py`, `dorow.sh`, `dorow2.sh`, `findh.py`, `scanmanage.sh`,
+`list_comments.py`, `reply_one.sh`, `reply_batch.sh`) + la receta de los skills
+`tiktok-shop-affiliate` y `remote-computer-operations` (`references/android-adb-bridge.md`).
+
+**Por qué existe.** Los flujos por adb se hacían a mano: cada `screencap`, `uiautomator dump`
+y análisis de imagen metía KBs al contexto del agente, cientos de veces (el `terminal` era el
+**54% del contexto** y 45% de esas llamadas eran SSH). Aquí se filtra **dentro** del script: el
+agente sólo invoca y lee el resultado.
+
+## Cadena y requisitos
+
+```
+vps-tools  --SSH/Tailscale-->  Pi 5 (pi@100.117.79.114)  --USB-->  Samsung SC-53F (adb RFGL42NBSHB)
+```
+
+- El `adb` vive en el **Pi**; el script corre en el **VPS** y entra por SSH.
+- El teléfono debe estar **desbloqueado**, con **Depuración por USB** y **cable de datos**.
+  Si el Pi no lo ve (`tiktok-driver devices` no devuelve la línea del teléfono), es cable o modo
+  USB, no software: pedirle a Arturo que lo conecte (cable **de datos**, desbloqueado).
+- Requiere `tesseract` (idiomas `eng` y `jpn`) en el VPS: `-l eng+jpn` (default). El OCR se corre
+  **local**, no en el teléfono.
+
+## Uso
+
+```sh
+tiktok-driver devices                      # ¿está el teléfono? (1 línea)
+tiktok-driver list --days 3                # videos publicados: JSONL {date,title}
+tiktok-driver code 1 --dry-run             # código de video de la fila N (dry: no toca ad autorización)
+tiktok-driver accounts                     # cuentas con sesión (Switch account) — lectura
+tiktok-driver switch hamaca.azul           # cambia de cuenta
+tiktok-driver comments --pending           # comentarios pendientes de la vista Comments
+tiktok-driver reply "<autor>" "<texto>"    # responde UN comentario (japonés/emoji por ADB_INPUT_B64)
+```
+
+Variables de entorno: `TIKTOK_PI_HOST` (default `pi@100.117.79.114`), `TIKTOK_SERIAL`
+(default `RFGL42NBSHB`), `TIKTOK_OCR_LANG` (default `eng+jpn`).
+
+### `list` (verificado en vivo)
+
+Navega **Perfil → «TikTok Shop for Creator» → Videos (nav inferior) → Manage** y lee la lista de
+videos publicados (fecha/hora exacta + título) recorriéndola con scrolls. Imprime **una línea JSON
+por video** y un conteo por `stderr`. Ejemplo real (2026-12-10, hamaca.shop):
+
+```
+{"date": "2026-12-09 18:09", "title": "偽物に注意。AR グラスを買う前に見る 2 つ #.…"}
+{"date": "2026-12-09 17:00", "title": "それ、偽物かも。全身用ボディシェーバーを .…"}
+...
+# 7 videos
+```
+
+### `code <fila>`
+
+De la fila N (miniatura) al código de video, leyendo el portapapeles con la app **AdbClipboard**
+(ya instalada). `--dry-run` hace todo menos encender `Ad authorization` (útil para probar la
+navegación sin tocar el estado de la cuenta). Sin `--dry-run` genera/copia el código como el flujo
+aprobado de Arturo.
+
+### `accounts` / `switch`
+
+Lee la hoja **Switch account** (toca el nombre de la cuenta en la barra superior del perfil).
+`accounts` es sólo lectura; `switch <handle>` toca el renglón de la cuenta destino y deja constancia
+de en cuál quedó (confirmar el `@handle` en Profile).
+
+## Pitfalls (medidos)
+
+- **La barra inferior sólo existe en pantallas raíz.** Desde una vista híbrida (Creator Center,
+  página de tienda) tocar `Profile` no hace nada; el driver **relanza la app** antes de navegar.
+- **Vistas híbridas (`SparkActivity`): cero nodos a `uiautomator`.** El Creator Center sólo se
+  lee **captura + OCR (hOCR) + toque por coordenadas**; por eso el driver usa `tesseract`.
+- **Nunca volcar crudo a stdout:** capturas y dumps se filtran dentro del script.
+- **Captchas: avisar y parar** (no resolver). **Nunca tocar «Save login»** (cerrar con «Not now»).
+- Cambios en el dispositivo de Arturo (AdbClipboard, IME ayudante) se **restauran** al terminar.
+
+## Nota sobre `tools/celular-tiktok/`
+
+Aquellos scripts (`reply_one.sh`, `reply_batch.sh`, `list_comments.py`, `reply_sweep.py`) siguen en
+el repo y son la lógica de la que se portaron `comments`/`reply` aquí. Este driver los **subsume**:
+preferir `tiktok-driver` para trabajo nuevo.

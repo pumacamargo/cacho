@@ -181,15 +181,11 @@ def relaunch():
 
 
 def goto_profile():
-    # llegar a Profile desde cualquier estado: tocar la pestaña; si no estamos en el
-    # perfil (pantallas apiladas / vistas híbridas no tienen la barra inferior), relanzar.
+    # partir SIEMPRE de un arranque limpio: desde una hoja/vista apilada la barra
+    # inferior no existe y tocar Profile no hace nada (o cae en la hoja abierta).
+    relaunch()
     tapf("profile_tab")
-    time.sleep(4)
-    txt = ocr_text(shot("p"))
-    if not re.search(r"Followers|Following", txt):
-        relaunch()
-        tapf("profile_tab")
-        time.sleep(5)
+    time.sleep(5)
     dismiss_dialog()
 
 
@@ -448,13 +444,13 @@ def goto_comments():
     time.sleep(6)
     dismiss_dialog()
     img = shot("inbox")
-    y = find_y(img, r"Activity & new followers") or find_y(img, r"new followers")
+    y = find_y(img, r"activity") or find_y(img, r"new followers")
     tap(318, y) if y else tapf("activity_row")
     time.sleep(7)
     tapf("activity_menu")
     time.sleep(3)
     img = shot("menu")
-    cy = find_y(img, r"^Comments$")
+    cy = find_y(img, r"comments")
     tap(150, cy) if cy else tapf("comments_item")
     time.sleep(6)
 
