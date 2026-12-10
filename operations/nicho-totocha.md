@@ -37,6 +37,8 @@ Arturo confirmó el 2026-12-04 el destino de las cuatro versiones **en español*
 | 2026-12-03 | **C22** — «¿Por qué no debo contarle todo a la gente?» (confianza) | `C22_confianza/ai_dos_mitades/`; dos láminas en español enviadas; usar `02_mitad_corregida.png` para la segunda. La versión japonesa es aparte y no queda asignada aquí. |
 | 2026-12-03 | **C24** — «Cuando entiendes esto, ellos empiezan a rogarte» (atracción y relaciones) | `C24_atraccion-1950/final/`; dos PNG locales, sin recibo de entrega localizado. |
 | 2026-12-04 | **«Al otro lado del río»** (relato no religioso sobre soltar) | `totocha-al-otro-lado-del-rio/final_es_numerado/`; ocho PNG numerados 1/8–8/8, CTA de seguimiento al cierre, Telegram **7298–7305** verificado. Descripción larga con hashtags entregada; sin publicar en TikTok por el agente. |
+| 2026-12-10 | **«5 señales de que estás más fuerte de lo que crees»** (contenido propio; @atraccionfemenina con captcha) | `totocha-mas-fuerte/complete_num/`; 7 PNG numerados 1/7–7/7, CTA seguir+like al cierre, Telegram **9135–9141** (sin numerar) y **9144–9150** (numerado). Publicación ttchop3 `ARmojy4isjZjHylUhB2Y` (módulos 3,8,12,13,14,15). Sin publicar. |
+| 2026-12-11 | **«5 cosas que aprendes cuando dejas de buscar aprobación»** (contenido propio; @atraccionfemenina con captcha) | `totocha-aprobacion/complete_num/`; 7 PNG numerados 1/7–7/7, CTA seguir+like al cierre, Telegram **9192–9198** verificado. Publicación ttchop3 `LDenY9ZusoihU33nFvnz` (módulos 3,8,12,13,14,15; `published:false`, portada puesta, 14 URLs con MIME verificado). Sin publicar. |
 
 El guion de Adler quedó en pausa sin montar y el borrador C25 fue descartado; ninguno forma parte de este lote.
 
