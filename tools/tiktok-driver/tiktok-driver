@@ -17,6 +17,7 @@ Uso:
     tiktok-driver devices                     # ¿está el teléfono? (1 línea)
     tiktok-driver list [--days N] [--limit N] # videos publicados (JSONL: fecha+título)
     tiktok-driver code <fila> [--dry-run]     # saca el código de video de la fila N
+    tiktok-driver post-url <fila>             # URL canónica del post de la fila N (cuadrícula)
     tiktok-driver accounts                    # lista las cuentas con sesión (lectura)
     tiktok-driver switch <handle>             # cambia de cuenta (acción)
     tiktok-driver comments [--pending]        # comentarios de la vista Comments
@@ -52,6 +53,7 @@ COORD = {
     "activity_menu":    (300, 108),    # Activity -> menú ▾
     "comments_item":    (150, 394),    # menú ▾ -> Comments
     "thumb_x":          90,            # x del centro de la miniatura en la lista Manage
+    "grid_icon":        (64, 710),     # Profile -> primer icono de la fila: abre la cuadrícula
 }
 
 # ojo: tesseract agrega `lang='eng'` ALGUNOS word-spans y no otros; sin tolerarlo, las
@@ -745,6 +747,219 @@ def cmd_reply(a):
     return 0
 
 
+# ---------------------------------------------------------------- post-url
+# Captcha = señal de peligro: se PARA y se avisa (regla tiktok-captcha-regla).
+CAPTCHA_RE = re.compile(
+    r"slider to fit|puzzle|captcha|unusual traffic|verify to continue|"
+    r"security check|認証|スライダー|ロボット", re.I)
+
+
+def _check_captcha(img):
+    if CAPTCHA_RE.search(ocr_text(img)):
+        die("CAPTCHA/verificación en pantalla: PARO todo (regla de Arturo). "
+            "No refresco, no resuelvo, no toco cookies. Avisar a Arturo.")
+
+
+def _png(path):
+    from PIL import Image
+    return Image.open(path).convert("RGB")
+
+
+def _grid_cells(img_path):
+    """Centros de filas y columnas de la CUADRÍCULA del perfil (720x1600).
+
+    Las filas se detectan como bandas de contenido separadas por líneas blancas de
+    ancho completo; las columnas, por los huecos blancos dentro de la primera banda.
+    Nada de coordenadas fijas: la cuadrícula arranca donde arranca según el encabezado.
+    """
+    im = _png(img_path)
+    W, H = im.size
+    px = im.load()
+
+    def white_line(y):
+        for x in range(6, W - 6, 6):
+            r, g, b = px[x, y]
+            if not (r > 230 and g > 230 and b > 230):
+                return False
+        return True
+
+    rows, start = [], None
+    for y in range(735, H):          # debajo del encabezado del perfil
+        wl = white_line(y)
+        if not wl and start is None:
+            start = y
+        elif wl and start is not None:
+            if y - start > 60:
+                rows.append(((start + y) // 2, start, y))
+            start = None
+    if start is not None and H - start > 60:
+        rows.append(((start + H) // 2, start, H))
+
+    cols = []
+    if rows:
+        a, b = rows[0][1], rows[0][2]
+        s = None
+        for x in range(W):
+            wl = True
+            for y in range(a + 10, b - 10, 10):
+                r, g, bl = px[x, y]
+                if not (r > 230 and g > 230 and bl > 230):
+                    wl = False
+                    break
+            if not wl and s is None:
+                s = x
+            elif wl and s is not None:
+                if x - s > 40:
+                    cols.append((s + x) // 2)
+                s = None
+        if s is not None:
+            cols.append((s + W) // 2)
+    return rows, cols
+
+
+def _ocr_bbox(img_path, pattern, crop=None, scale=1, psm=None, minconf=40):
+    """Palabra que casa con `pattern` en una captura (o en un recorte escalado).
+    Devuelve (x, y) en coordenadas del APARATO (720x1600)."""
+    from PIL import Image
+    path = img_path
+    x0, y0 = 0, 0
+    if crop:
+        x0, y0, x1, y1 = crop
+        im = Image.open(img_path).convert("L").crop((x0, y0, x1, y1))
+        if scale != 1:
+            im = im.resize(((x1 - x0) * scale, (y1 - y0) * scale))
+        path = os.path.join(_scratch, "ocr_crop.png")
+        im.save(path)
+    argv = ["tesseract", path, "stdout", "-l", OCR_LANG, "hocr"]
+    if psm:
+        argv[-1:-1] = ["--psm", str(psm)]
+    out = subprocess.run(argv, capture_output=True, text=True).stdout
+    for m in BOUNDS_RE.finditer(out):
+        l, t, r, b, c, txt = (int(m.group(1)), int(m.group(2)), int(m.group(3)),
+                              int(m.group(4)), int(m.group(5)), m.group(6))
+        if c >= minconf and re.search(pattern, txt.strip(), re.I):
+            return (x0 + (l + r) // 2 // scale, y0 + (t + b) // 2 // scale)
+    return None
+
+
+def _share_xy(img_path):
+    """y del botón Share (la flecha del riel derecho). El riel cambia de x/y entre
+    videos, así que se ubica por OCR sobre un recorte escalado del riel, no a ciegas."""
+    return _ocr_bbox(img_path, r"share", crop=(580, 700, 720, 1300), scale=3, psm=11)
+
+
+def _copylink_xy(img_path):
+    """Ubica la fila 'Copy link' de la hoja de Share (icono arriba de la etiqueta)."""
+    hit = _ocr_bbox(img_path, r"copy\s*link", minconf=30)
+    if hit:
+        return (hit[0], hit[1] - 60)      # el icono está ~60px arriba de la etiqueta
+    w = _ocr_bbox(img_path, r"^copy$", minconf=30)
+    return (w[0], w[1] - 60) if w else None
+
+
+def _dontallow_xy(img_path):
+    """Botón 'Don't allow' del diálogo de contactos que dispara la hoja de Share.
+    NUNCA se concede acceso a contactos."""
+    hit = _ocr_bbox(img_path, r"don'?t\s*allow", minconf=30)
+    return hit
+
+
+def _readclip():
+    """Lee el portapapeles tocando la ventanita flotante 'ADB' (AdbClipboard)."""
+    img = shot("overlay")
+    f = None
+    for x, y, t in ocr_words(img, 30):
+        if re.search(r"ADB", t, re.I):
+            f = (x, y)
+            break
+    tap(*(f if f else (75, 251)))
+    time.sleep(3)
+    return adb("shell cat /sdcard/Android/data/ch.pete.adbclipboard/files/clipboard.txt").strip()
+
+
+def _canonical(url):
+    """De la URL que copió TikTok (corta vt.tiktok.com o canónica) saca
+    (url_canónica, id, handle). Sigue la redirección de las cortas."""
+    u = (url or "").strip()
+    if "tiktok.com" in u and "/video/" not in u:
+        r = subprocess.run(
+            ["curl", "-s", "-o", "/dev/null", "-w", "%{url_effective}", "-L", "--max-time", "25",
+             "-A", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                   "(KHTML, like Gecko) Chrome/122 Safari/537.36", u],
+            capture_output=True, text=True)
+        if r.stdout.strip():
+            u = r.stdout.strip()
+    m = re.search(r"tiktok\.com/(@[^/?#]+)/video/(\d+)", u)
+    if not m:
+        return None, None, None
+    handle, vid = m.group(1), m.group(2)
+    return f"https://www.tiktok.com/{handle}/video/{vid}", vid, handle
+
+
+def cmd_post_url(a):
+    """URL canónica del post de la fila N de la CUADRÍCULA del perfil.
+
+    Flujo (verificado en la app): Perfil -> icono de la cuadrícula -> miniatura de la
+    fila N -> se abre el video -> Share (riel derecho) -> 'Copy link' -> portapapeles
+    con AdbClipboard -> redirección a la URL canónica. Una línea JSON: url + id.
+    """
+    relaunch()
+    tapf("profile_tab")
+    time.sleep(5)
+    dismiss_dialog()
+    tapf("grid_icon")
+    time.sleep(4)
+    img = shot("grid")
+    _check_captcha(img)
+    rows, cols = _grid_cells(img)
+    if len(cols) < 3:
+        die("no pude leer la cuadrícula del perfil (¿no abrió? ¿pantalla rara? reintenta)")
+    idx = a.fila - 1
+    col_i, row_i = idx % 3, idx // 3
+    guard = 0
+    while row_i >= len(rows) and guard < 8:
+        rh = (rows[-1][0] - rows[0][0]) if len(rows) > 1 else 320
+        swipe(360, rows[-1][0], 360, rows[-1][0] - rh, 600)
+        time.sleep(2.5)
+        rows, cols = _grid_cells(shot("grid2"))
+        row_i -= 1
+        guard += 1
+    if row_i >= len(rows):
+        die(f"la cuadrícula no muestra la fila {a.fila} (¿lista más corta?)")
+    x = cols[col_i] if col_i < len(cols) else cols[-1]
+    y = rows[row_i][0]
+    print(f"# cuadrícula: fila {a.fila} -> toque ({x},{y})", file=sys.stderr)
+
+    tap(x, y)
+    time.sleep(8)
+    img = shot("video")
+    _check_captcha(img)
+    sh = _share_xy(img)
+    if not sh:
+        die("no abrí el video (no veo el botón Share); ¿la miniatura no abrió? reintenta")
+    tap(*sh)
+    time.sleep(5)
+    img = shot("sheet")
+    _check_captcha(img)
+    cl = _copylink_xy(img)
+    if not cl:
+        die("la hoja de Share no muestra 'Copy link' (¿cambió la hoja?)")
+    tap(*cl)
+    time.sleep(3)
+    img = shot("aftercopy")
+    da = _dontallow_xy(img)
+    if da:
+        tap(*da)                      # diálogo de contactos: NUNCA conceder
+        time.sleep(2)
+    raw = _readclip()
+    url, vid, handle = _canonical(raw)
+    if not vid:
+        die(f"el portapapeles no traía una URL de TikTok: {raw!r}")
+    print(json.dumps({"row": a.fila, "url": url, "id": vid, "handle": handle},
+                     ensure_ascii=False))
+    return 0
+
+
 # ----------------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser(prog="tiktok-driver", description=__doc__.split("\n")[0])
@@ -763,6 +978,10 @@ def main():
     p.add_argument("--dry-run", action="store_true", help="no toca ad authorization")
     p.add_argument("--pages", type=int, default=6)
     p.set_defaults(fn=cmd_code)
+
+    p = sub.add_parser("post-url", help="URL canónica del post de la fila N de la cuadrícula")
+    p.add_argument("fila", type=int)
+    p.set_defaults(fn=cmd_post_url)
 
     sub.add_parser("accounts", help="cuentas con sesión (lectura)").set_defaults(fn=cmd_accounts)
     p = sub.add_parser("switch", help="cambia de cuenta")

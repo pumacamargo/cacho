@@ -30,6 +30,7 @@ vps-tools  --SSH/Tailscale-->  Pi 5 (pi@100.117.79.114)  --USB-->  Samsung SC-53
 tiktok-driver devices                      # ¿está el teléfono? (1 línea)
 tiktok-driver list --days 3                # videos publicados: JSONL {date,title}
 tiktok-driver code 1 --dry-run             # código de video de la fila N (dry: no toca ad autorización)
+tiktok-driver post-url 1                   # URL canónica del post de la fila N de la cuadrícula
 tiktok-driver accounts                     # cuentas con sesión (Switch account) — lectura
 tiktok-driver switch hamaca.azul           # cambia de cuenta
 tiktok-driver comments --pending           # comentarios pendientes de la vista Comments
@@ -72,6 +73,29 @@ $ tiktok-driver code 1
 CODE: #eVylws1tkGao7TOz62VGQmfVF3MHZ6QysMRGz6mXo5PF0xbWluQJLfhIeGr7+I0=
 ```
 
+### `post-url <fila>` (verificado en vivo)
+
+Devuelve la **URL canónica del propio post** de la fila N de la **cuadrícula del perfil**
+(la cuadrícula es la de los videos publicados, más nuevo primero). Flujo verificado en la app:
+**Perfil → icono de la cuadrícula → miniatura de la fila N → se abre el video → Share (riel
+derecho) → «Copy link» → portapapeles con AdbClipboard → redirección a la URL canónica.**
+
+```sh
+$ tiktok-driver post-url 1
+# cuadrícula: fila 1 -> toque (119,1038)
+{"row": 1, "url": "https://www.tiktok.com/@hamaca.shop/video/7717601883342294292", "id": "7717601883342294292", "handle": "@hamaca.shop"}
+```
+
+- La **fila y las columnas se detectan en la captura** (bandas de contenido separadas por líneas
+  blancas), no con coordenadas fijas: el encabezado del perfil cambia de alto según cargue la
+  sección de Shop, así que la cuadrícula arranca a distinta `y` entre corridas.
+- TikTok copia una URL **corta** (`vt.tiktok.com/...`); el driver sigue la redirección
+  (`curl -L`) para sacar la canónica `https://www.tiktok.com/@<cuenta>/video/<id>`.
+- El «Share» del riel se ubica **por OCR** (recorte escalado del riel): su `x`/`y` cambian entre
+  videos. La hoja de Share trae «Copy link» como **primera** opción; se ubica por OCR.
+- La hoja de Share dispara un **diálogo de contactos** («allow access to your contacts»): se cierra
+  con **«Don't allow»** — **nunca** se concede. (Si el diálogo no aparece, no se toca nada.)
+
 ### `accounts` / `switch`
 
 Lee la hoja **Switch account** (toca el nombre de la cuenta en la barra superior del perfil).
@@ -99,6 +123,15 @@ de en cuál quedó (confirmar el `@handle` en Profile).
 - **La fila de etiquetas del share sheet (`Ad settings`, `Delete`, …) sale desordenada** en el OCR
   (`Share Ad See ads Add to as settings Delete`); ubicar `Ad settings` emparejando `Ad` + `settings`
   en el mismo renglón, no buscando la frase.
+- **La cuadrícula del perfil está detrás de un icono, no en el scroll.** En el perfil, el **primer
+  icono de la fila** (≈`64,710`) abre la cuadrícula de videos; el scroll normal lleva al escaparate.
+- **Las vistas híbridas de Shop atrapan el ATRÁS:** la página de campaña del Creator Center
+  («video goals») no se cierra con BACK **ni relanzando**; se queda encima y todos los taps caen en
+  ella. Se sale con **`am force-stop com.zhiliaoapp.musically`** y volviendo a abrir (por eso
+  `post-url` relanza al inicio).
+- **El riel de Share cambia de `x`/`y` entre videos** (≈614–650 en 720 de ancho, y la `y` depende
+  del video): ubicarlo por OCR en la captura, no fijar coordenadas a ciegas.
+- **El thumbnail se toca en el CENTRO de la miniatura**; entre filas no abre nada.
 - Cambios en el dispositivo de Arturo (AdbClipboard, IME ayudante) se **restauran** al terminar.
 
 ## Nota sobre `tools/celular-tiktok/`
