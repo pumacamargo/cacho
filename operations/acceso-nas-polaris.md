@@ -108,3 +108,22 @@ El montaje **no sobrevive un reinicio** del host. No se dejó nada en el arranqu
 El Pi quedó trabajando así el 2026-12-08 y con eso se subieron las grabaciones de los casos
 `34_pechoabierto` (17 archivos) y `33_pelapapas` (19) al módulo 5 de ttchop3 — ver
 [[ttchop3-llenar-publicacion]] para esa subida y su trampa.
+
+## Escribir al NAS desde el VPS (el montaje `/mnt/polaris` es de SOLO LECTURA)
+
+En vps-projects `/mnt/polaris` está montado **`ro`** (`//100.91.254.118/Projects on /mnt/polaris type cifs
+(ro,…)`, cuenta `vps`), así que copiar ahí falla. Y **`smbclient` no está instalado** en el VPS. Lo que sí
+funciona es un **segundo montaje, en lectura-escritura, sobre un punto aparte** (2026-12-11):
+
+```bash
+ssh vps-projects 'mkdir -p /mnt/polaris_rw && \
+  mount -t cifs //100.91.254.118/Projects /mnt/polaris_rw \
+  -o credentials=/root/.smb-polaris.cred,vers=3.0,uid=0,gid=0,file_mode=0755,dir_mode=0755'
+# copiar, `sync`, verificar con sha256sum de origen y destino
+ssh vps-projects 'umount /mnt/polaris_rw && rmdir /mnt/polaris_rw'
+```
+
+- El archivo de credenciales es **`/root/.smb-polaris.cred`** (claves `username` / `password`; **no
+  imprimir su contenido**). No hay `/root/.config/pumassh/polaris.json` en el VPS.
+- **Desmontar al terminar** y no dejarlo en el arranque: es un punto temporal, como el del Pi.
+- Verifica siempre con **SHA-256 de origen y destino** antes de dar la copia por hecha.
