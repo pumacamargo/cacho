@@ -134,6 +134,29 @@ node tot3_registrar_montaje.mjs <pid> <config.json> [--write]
 arrow/disc/endCard), `inputs` y `notas`. Sube cada archivo con **nombre nuevo**, escribe **9, 11, 12, 13,
 14** y `coverUrl`/`previewUrl`, y **verifica con `Range: 0-99`**.
 
+## Convención del número de caso en el nombre (2026-12-11)
+
+**El número de caso NO existe como campo en ttchop3.** Sale del **pipeline de producción**: el nombre de la
+carpeta de trabajo en vps-projects (`/root/work/NN_slug/`, p. ej. `33_pelapapas`, `42_rasuradora_2en1`,
+`43_rasuradora`) y, cuando la carpeta ya no está, de la **bitácora** (`log.md`). ⚠️ No confundirlo con el
+número de la **carpeta del desmenuzado** (`creators-research/NN_slug_mx`): es otra serie y a veces coincide
+por casualidad (el caso 33 tiene desmenuzado 22, el 36 tiene 36).
+
+**Regla:** el nombre de toda publicación con caso empieza por `NN · ` — número, espacio, `·`, espacio — y luego
+el nombre descriptivo. Ejemplo: `33 · Mini rasuradora — adiós a las cuchillas que irritan B`.
+
+Script: `tools/ttchop3/tot3_numero_caso.mjs` (dry-run por defecto; reescribe `name` y `modules.3.data.name`
+y guarda los nombres anteriores en `/root/backup_nombres_<fecha>.json`):
+
+```bash
+node tot3_numero_caso.mjs tiktok-…=33 tiktok-…-B=33 tiktok-…=36 [--write]
+```
+
+Aplicado el 2026-12-11 a 8 publicaciones de Hamaca Shop: 33 (A y B), 36, 38 (la rosa), 40, 42 y 42-copy,
+43. **Sin número confirmado:** Gyro Ball (`…900232`, su desmenuzado es `32_gyro-ball`), Corrector de postura
+(`…533287`) y Rasuradora 12 en 1 (`…029650`) — estas dos últimas de @geradesantia no tienen número en el
+desmenuzado ni en la bitácora.
+
 ## Pitfalls
 
 - **Token del CLI de Firebase vencido (~1 h)** → el GET devuelve un cuerpo sin `fields` y el script muere con
