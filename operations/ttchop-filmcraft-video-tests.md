@@ -1,7 +1,7 @@
 ---
 title: Pruebas de edición de video con FilmCraft para TTChop2
 created: 2026-10-21
-updated: 2026-11-19
+updated: 2026-12-11
 type: runbook
 tags: [runbook, pipeline, cli]
 status: draft
@@ -158,6 +158,35 @@ verificación**, en `\\100.91.254.118\Projects\Tiktok\hamaca\edits\31_elcapitanc
   frames de salida. (c) Los parches (imágenes 440×409 **sin alfa**) se colocan con
   `effects.setParam {effect:"motion", param:"position"}`: la `position` es el **centro** y el `anchor` es el
   centro de la imagen, así que para dejarla en la esquina (328, 920) hay que poner la posición en (548, 1124.5).
+
+### `42_rasuradora_2en1` (caso 42B, Hamaca Shop) — proyecto FilmCraft (2026-12-11)
+
+Caso **42B** (`prod_c6ftp5t`, Enchenal Lab ボディシェーバー 3in1), convertido del máster aprobado
+`42B_final.mp4` (1080×1920, 30 fps, **1085 cuadros, 36.167 s**, SHA-256 `7282a6bd…`) con el flujo de
+19/20 y del caso 36: **proyecto local** `D:\staging\filmcraft-42B\` + **portable relinkeado a `P:`**,
+en `\\100.91.254.118\Projects\Tiktok\hamaca\edits\42_rasuradora_2en1\filmcraft-20261211\`
+(130 archivos / 301 191 938 B), con `README.md`, `source-media-manifest.json`, `EDL.json`, QA,
+`construction/` y MP4 de verificación.
+
+- **Los 8 cortes van crudos y la edición dentro del proyecto** (regla vigente): `assets/raw/` con los
+  ocho MP4 completos (1280×720 con `rotation=-90`), `timeline.place` + `clip.speedDuration` (100 %) +
+  `clip.fitToFrame` (150 %). Dos de los ocho pares verificados **byte-idénticos** a
+  `input/recordings/` por SHA-256 (los ocho con el mismo tamaño).
+- **15 pistas de video + A1**, clips `3/3/2/1/1/1/15/15/3/3/1/1/1/1/1`: cortes escalonados en V1–V3
+  (0/138/382/457/661/719/776/891/1085), tres tarjetas del gancho (V4–V6), 15 fondos de píldora sin
+  letras (V7), **15 rótulos JP nativos** (V8, `centerY 1560` — la excepción de este caso), banda +
+  paneles (V9–V10), CTA (V11), flecha (V12), descargo (V13), portada en V14 (imagen) y V15 (scrim
+  negro nativo 28 % + título nativo) en el cuadro 1084. **24 capas de texto nativo** en total.
+- **Portable vs local: idénticos salvo las rutas de medios** (remap + comparación profunda del JSON);
+  **0 rutas `D:`**, 47 referencias `P:` (35 únicas) y **las 35 existen en el NAS**. SHA-256 leídos del
+  NAS: local `9ba97fc8…`, portable `128d3561…`.
+- **QA del export:** `offlineMedia: []`; **1085 cuadros · 36.1667 s** (video) + AAC 48 kHz estéreo
+  36.152 s; **sin cuadro negro final** (el cuadro 1084 es la portada, luma media 73). Audio:
+  correlación **0.9999** a lag 0 contra `voz_1p25x.mp3` con ganancia **−3 dB** de clip (mono→estéreo).
+  SSIM global **0.9028** frente al máster (reconstrucción, no identidad píxel a píxel; desfases modales
+  de hasta 4 cuadros por la cuantización de los límites de receta).
+- **Reapertura GUI pendiente** (la hace Arturo). Sin publicación, sin Firestore/Storage, originales y
+  proyectos previos intactos.
 
 ## 1. Producer vigente (referencia; no ejecutar para un pedido manual)
 

@@ -2852,3 +2852,33 @@ Se retomó y **cerró** la variante C del caso 40 que había quedado a medias. P
   (las filas se desfasaron y di por bueno un clip que no mostraba el producto). Lo fiable es la tira
   **de un clip por fila con la etiqueta pintada sobre cada celda**, y confirmar con extracción puntual.
   Documentado en `ttchop3-variar-producto.md`.
+
+## [2026-12-11] create | Caso 42B (`42_rasuradora_2en1`, Hamaca Shop) convertido a proyecto FilmCraft editable
+
+Arturo pidió convertir a FilmCraft el video del **caso 42** (publicación ttchop3
+`tiktok-7716592916902268178`, renombrada «Rasuradora 2en1 — Cómo saber si es la ORIGINAL (copia)»),
+**variante B** (`prod_c6ftp5t`, Enchenal Lab ボディシェーバー 3in1). Se despachó con **encargo escrito**
+(`ttchop_robot2/workspace/encargo_filmcraft_caso42.md`) al perfil `developer`, que lo ejecutó; la
+**verificación la hice yo** por SMB directo, no del informe.
+
+- **Paquete en el NAS** `Tiktok/hamaca/edits/42_rasuradora_2en1/filmcraft-20261211/`: **130 archivos /
+  301 191 938 B** — `.fcproj` local + portable, `42B-verification.mp4`, `42B-export-raw.mp4`, `README.md`,
+  `source-media-manifest.json`, `EDL.json`, QA y `construction/` (JSONL y salidas reales).
+- **Edición dentro del proyecto (regla vigente):** los 8 brutos van **crudos** en `assets/raw/`
+  (1280×720 con `rotation=-90`) y los cortes son propiedades de clip (`timeline.place` +
+  `clip.speedDuration` 100 % + `clip.fitToFrame` 150 %), no medios pre-cortados. Verificado por hash:
+  2 de 8 pares **byte-idénticos** a `input/recordings/` y los 8 con el mismo tamaño.
+- **Verificación propia:** portable vs local **idénticos salvo las rutas de medios** (remap y comparación
+  profunda del JSON); **0 rutas `D:`** en el portable, 47 referencias `P:` (35 únicas) y **las 35 existen
+  en el NAS**. 15 pistas de video + A1, clips `3/3/2/1/1/1/15/15/3/3/1/1/1/1/1`, cortes que cubren
+  0–1085 cuadros sin solapes, **24 capas de texto nativo** (los 15 rótulos coinciden con `props_42B.json`),
+  portada en el cuadro 1084. Export: **1085 cuadros · 36.1667 s** · H.264 1080×1920@30 + AAC 48 kHz estéreo;
+  último cuadro = portada (luma media 73, **sin cuadro negro**). Audio: correlación **0.9999** a lag 0 con
+  `voz_1p25x.mp3` y ganancia **−3 dB** de clip. SHA-256 leídos del NAS: local `9ba97fc8…`, portable
+  `128d3561…`.
+- **Pendiente:** la reapertura del portable en la GUI de Arturo con `P:` montado (medios online). No se
+  publicó ni se escribió en Firestore/Storage; originales, máster y proyectos previos intactos.
+- **Dos notas del proceso:** el hash del máster que puse en el encargo salió con **63 caracteres** (se me
+  cayó una `c`); el ejecutor lo detectó y **no** lo normalizó en silencio — el correcto es
+  `7282a6bdbcccc7417d5db95611a1e2c965cace8fabe2102e96c7acb78c7d0044`. Detalle cosmético: el clip de la
+  portada muestra la etiqueta `cover_scrim.png` aunque el medio que usa es `42B_endcard.png`.
