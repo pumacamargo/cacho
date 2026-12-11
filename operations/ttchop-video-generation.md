@@ -226,3 +226,39 @@ y los tiempos de su secuencia se cuantizan a frames.
 **Reddit-inspired story workflow — source first.** When Arturo asks for another Reddit-based carousel, search and select a public post before drafting; do not substitute an invented premise. Prefer a post with enough character/context, a legible conflict, escalating consequences, and a satisfying reversal. Save its permalink, subreddit, and publication date as internal provenance in Cacho; a username/handle is not needed. Summarize what the post claims, but do not treat anonymous content as verified. Rewrite it as an original first-person story in one language, usually seven connected slides: hook, protagonist/context, injustice or secret, escalation, evidence/decision, execution/build to turn, satisfying resolution. Preserve only the premise; do not copy prose or present adapted details as established facts. Show Arturo the adapted story first and wait for approval before translating it or generating images, unless he explicitly authorizes proceeding directly. For a finished visual carousel, get authorization before spending image-generation credits, record the actual provider/model and spend in internal notes, use consistent character references across scenes where supported, and add typography as a separate overlay. Inspect a contact sheet plus the cover, dense slides, and ending; for Japanese/CJK use phrase-aware wrapping that keeps punctuation attached. Deliver individual PNGs in slide order (ZIP optional). Never publish the carousel to TikTok; Arturo handles that himself.
 
 > Checklist editorial genérico (audiencia/fuentes/guías locales/derechos de imagen) movido a `references/editorial-generic-checklist.md` para bajar el SKILL.md por debajo del límite de 100 000 caracteres.
+
+## Metadata: los videos NO deben llevar rastro que parezca IA
+
+**Regla dura (Arturo, 2026-12-11).** Ningún video que salga del pipeline debe llevar metadata que
+pueda hacer que una plataforma lo clasifique como contenido de IA. **TikTok está penalizando los
+videos por esto — incluso los que no se editan**, así que esto es dinero, no estética.
+
+### Lo que se midió (evidencia, no suposición)
+
+- Un video editado por el pipeline llevaba **`comment = Made with Remotion 4.0.488`** (atribución del
+  motor de render) y `encoder = Lavf60.16.100`.
+- Los **materiales base** del catálogo llevaban **`location = +34.5986+135.5885/`** — o sea
+  **coordenadas GPS de Osaka**. Si el montaje remuxea con `-c copy`, ese tag **viaja hasta el video
+  publicado**.
+- **No** había C2PA / `DigitalSourceType` / `trainedAlgorithmicMedia` (los marcadores formales de IA)
+  — pero el `comment` de Remotion y el `location` son rastros que la plataforma sí puede leer.
+
+### Regla operativa
+
+1. **Al cerrar cualquier render, limpiar la metadata del archivo final:**
+   ```bash
+   ffmpeg -i in.mp4 -map_metadata -1 -c copy out.mp4
+   ```
+   Con `-fflags +bitexact` si además se reencoda. Eso borra `comment`, `location`, `encoder` y
+   cualquier tag heredado del material base.
+2. **Verificarlo antes de entregar**, como parte del QA:
+   ```bash
+   ffprobe -v error -show_format out.mp4 | grep -i TAG
+   ```
+   Solo deben quedar las marcas técnicas indispensables (`major_brand`, `minor_version`,
+   `compatible_brands`).
+3. **No estampar** `DigitalSourceType` ni ningún marcador de IA. Si la plataforma quiere etiquetar,
+   que lo decida ella — nosotros no le damos la señal.
+4. **Material base**: al entrar al pipeline, limpiar también su metadata (sobre todo `location`) para
+   que el tag no se propague al video final.
+5. Aplica igual a **carruseles/imágenes** exportadas: sin `comment` de herramienta ni EXIF heredado.

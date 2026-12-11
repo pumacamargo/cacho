@@ -131,7 +131,13 @@ Los valores van **tipados**: `{stringValue}`, `{integerValue}`, `{booleanValue}`
   reales solo se llenan cuando él lo pide.
 - **No se gastan créditos** (imágenes, voz, video) sin un "sí" explícito.
 
-## Trampa: escribir un campo cuyo nombre es un NÚMERO (módulos)
+## HTML del desmenuzado en tt3: URLs absolutas y sin lazy (2026-12-10)
+
+El HTML del desmenuzado (módulo 4, `data.html`) se sirve **desde Firebase Storage**, no desde la carpeta del caso en el hosting. Por eso:
+- Las imágenes **NO** pueden ir con rutas relativas (`gifs/sNN.gif`): en Storage esos archivos no existen al lado del HTML y salen rotas. **Sube cada imagen a Storage y usa su URL absoluta** (`?alt=media&token=…`) en el `<img src>`.
+- **Quita `loading="lazy"`**: en el visor de tt3 el lazy no se dispara igual y las imágenes quedan en blanco. Carga eager.
+- Verificación real: abrir el HTML en el navegador y contar `img.complete && naturalWidth>0` = total de imágenes (no basta el 200 por `curl`, que no prueba el render).
+- En el hosting (Lemon Sushi) el mismo HTML también va sin `loading="lazy"` para que no dependa del scroll (y ojo con la **caché del navegador**: recargar con `?v=N`).
 
 Los módulos se llaman `"1"` … `"16"`. Al escribir con la API REST de Firestore **por campo**
 (`PATCH … ?updateMask.fieldPaths=…`) la ruta `modules.8.data.versions` devuelve **HTTP 400**:

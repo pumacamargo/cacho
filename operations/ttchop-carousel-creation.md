@@ -13,6 +13,8 @@ related: [ttchop-webapps, ttchop-automatizaciones]
 >
 > **Versión ttchop3 (imágenes con la identidad del canal):** [[ttchop3-generar-imagenes-carrusel]] — cuál de las vías usar y qué comparten.
 >
+> **Carrusel de PRODUCTO de Hamaca Shop (9:16, IA solo la foto + texto serif local, locución y música):** el runbook vivo está en el skill `ttchop-content-ops` → `references/hamaca-shop-carrusel-audio.md` (scripts `hs_slides_lib.py` / `hs_compose.py`).
+>
 > **⛔ GATE — condiciones del canal (ttchop3) ANTES de elegir flujo:** si el carrusel es de un canal que vive en ttchop3 (Hamaca Shop, Hamaca Azul, Totocha), lee EN VIVO `users/<uid>/channels/<cid>` (ver [[ttchop3-acceso-agentes]]): **`imageTextMode` manda** — `complete` = la IA genera la lámina con el texto (NO compongas local); `background-only` = fondo limpio + texto local. **`concept` manda el CTA** (Totocha: **seguir + like**). El flujo local (B) **NO** aplica a canales con `imageTextMode: complete`. Fallo 2026-12-09 (Totocha C26): se hizo local con CTA de una sola acción → no cumplió el canal.
 
 # Creación de carruseles editoriales de TTChop
