@@ -13,91 +13,153 @@ related: [ttchop3-pasos-sin-llm, ttchop3-llenar-publicacion, ttchop3-acceso-agen
 
 Un **caso multiproducto** (módulo 3 con `multiproduct: true`) trae en el **módulo 5** las grabaciones de
 **tres productos** en series **A/B/C** — no son variantes de la misma toma, son **tres productos distintos**
-— y por eso da **hasta tres videos**, uno por producto. Para producir el del otro producto **sin rehacer
-nada** se **duplica** la publicación y se **cambia la serie** de grabaciones.
+— y por eso da **hasta tres videos**, uno por producto. La variación **no se hace de cero**: se **duplica**
+la publicación y se cambia solo lo que depende del producto.
 
-## Regla (lo que copia y lo que no)
+Scripts (en `tools/ttchop3/`, copia en `vps-projects:/root/`): `tot3_variar_producto.mjs`,
+`tot3_cambiar_producto.mjs`, `tot3_registrar_montaje.mjs`. Corren **en vps-projects** (token del CLI de
+Firebase + el `src/lib/project.js` de la app). Todos son **dry-run por defecto** (`--write` para escribir).
 
-- **Duplicar** copia el trabajo —nombre, parámetros, producto, guion, desmenuzado, **mapa de grabaciones**
-  (7) y **rutas** del media (5)— y **no** el resultado de publicación: `status`, `published`, `postUrl`,
-  `metrics`, `costs` y los módulos **16 y 17**. Es la función **`duplicatePublication`** de la app
-  (`ttchop3/src/lib/project.js`); el script la usa tal cual para que la forma del documento cuadre.
-- ⚠️ **El montaje (13) y el 14 SÍ se copian** (la función no los limpia): la copia **nace apuntando al
-  video del producto anterior**. Hay que **re-renderizarlo** para el producto nuevo. Consecuencia visible:
-  en el estado del canal la copia sale como **`TERMINADO`** aunque su video todavía sea el del otro
-  producto — no es un fallo del script.
-- **Nombre e id**: `<nombre> A` para el original y `<nombre> B` para la copia; id `<pid>-B`
-  (precedente de id legible: `tiktok-7716592916902268178-copy`). *La app, al duplicar desde la UI, pone
-  `«<nombre> (copia)»`; aquí el sufijo es la letra del producto.*
+## Checklist completo (lo que hay que cambiar, en orden)
 
-## Procedimiento
+| # | Módulo | Qué se hace | Script / cómo |
+|---|---|---|---|
+| 1 | 5 y 7 | **Duplicar** y dejar la serie del producto nuevo | `tot3_variar_producto.mjs` |
+| 2 | **6 producto** | Poner la ficha del producto de esa serie | `tot3_cambiar_producto.mjs` |
+| 3 | **8 guion** | Reescribir **solo las líneas con claims del producto anterior** | a mano (ver abajo) |
+| 4 | **9 voz** | Regenerar **solo esas líneas** y cuadrarlas a la duración de las viejas | `tts_lines.mjs` + `atempo` |
+| 5 | **11 overlays** | Corregir los captions de esas líneas y **reajustar sus tiempos** | `props.json` + Remotion |
+| 6 | **12 portada** | **Thumbnail nuevo** (fotograma propio + texto nuevo) en el **último cuadro** | ver abajo |
+| 7 | **13/14 montaje** | Re-render con la receta, remux y subir | `collage_builder` + Remotion + `tot3_registrar_montaje.mjs` |
+| 8 | **15 copy** | Título y hashtags nuevos (sin precio, % ni urgencia) | aparte, lo pide Arturo |
 
-Script **`tools/ttchop3/tot3_variar_producto.mjs`** (copia en `vps-projects:/root/tot3_variar_producto.mjs`).
-Corre en **vps-projects** (necesita el token del CLI de Firebase y el `src/lib/project.js` de la app):
+## 1. Duplicar y cambiar la serie (módulos 5 y 7)
 
 ```bash
 node tot3_variar_producto.mjs <srcId> <letraOrigen> <letraDestino> <sufijoId> [--write]
-# ejemplo — caso 33, del producto A al B:
-node tot3_variar_producto.mjs tiktok-7713361824346852626 A B -B            # dry-run
-node tot3_variar_producto.mjs tiktok-7713361824346852626 A B -B --write    # escribe
+# caso 33: A -> B
+node tot3_variar_producto.mjs tiktok-7713361824346852626 A B -B --write
 ```
 
-Qué hace, en orden:
+- Usa la función **`duplicatePublication`** de la app (misma forma que el botón «duplicar»): copia nombre,
+  parámetros, producto, guion, desmenuzado, mapa (7) y **rutas** del media (5); resetea `status`,
+  `published`, `postUrl`, `metrics`, `costs` y los módulos **16/17**.
+- Renombra el original con la letra (`… A`) y la copia con la otra (`… B`); id `<pid>-B`.
+- **Quita del 5 las grabaciones de la serie origen** y **del 7 las filas que apuntaban a ella**. Se casan
+  **por la ruta del objeto**, no por el nombre del archivo (en el 7 el `finalName` puede faltar).
+- ⚠️ **El montaje (13) y el 14 SÍ se copian** → la copia nace con el video del producto anterior y sale
+  como `TERMINADO` en el estado del canal. Es lo esperado: el 13 se reemplaza en el paso 7.
 
-1. **Renombra el original** (`<nombre> A`) — campo `name` y `modules.3.data.name`.
-2. **Duplica** con `duplicatePublication(source, 'B')` y le pone el nombre `<nombre> B`.
-3. **Quita del módulo 5** las grabaciones de la serie **origen** y **del módulo 7** las filas que
-   apuntaban a esa serie. Se casan **por la ruta del objeto** (el `path`), **no** por el nombre del
-   archivo: en el 7 el nombre puede faltar (`finalName` vacío).
-4. **Escribe**: PATCH del original (`name`, `modules`, `updatedAt`) y creación de la copia con
-   `documentId` explícito.
-5. **Relee** ambas publicaciones y reporta nombre, series del módulo 5 y filas del 7.
+## 2. Cambiar el producto (módulo 6)
 
-## Qué NO cambia (decisión de Arturo, 2026-12-11: «dejándole todo igual»)
+```bash
+node tot3_cambiar_producto.mjs <pid> <letraSerie> [--write]
+node tot3_cambiar_producto.mjs tiktok-7713361824346852626-B B --write
+```
 
-- **Producto (6)**, **guion (8)**, **desmenuzado (4)** y **copy (15)** se quedan como estaban: son del
-  producto anterior y hay que rehacerlos para el nuevo.
-- Las **otras series se conservan**: en el caso 33 la copia quedó con `pelapapas + B + C` (el C ya estaba
-  en el original). Si se quiere el duplicado **solo** con la serie del producto, se quitan también.
+- Toma el **nombre completo del producto del `tag` de la serie** (186 chars en el caso 33) — **sin el
+  prefijo de campaña** (p. ej. `【年末大感謝祭！】`) — y la ficha del **catálogo del canal**.
+- Del catálogo usa **la entrada que trae `description`** (regla: para claims), no la marcada `top`.
+- Escribe `name`, `productId`, `url`, `store`, `price`, `image`, `sold`, `reviews` y una `note` con de dónde
+  salió. `hasOutput(6)` exige `name`; `missingInputs(6)` exige `url` **o** `productId`.
+- Ojo: el **precio cambia según la campaña** (el mismo PDP estaba a ¥3,730 en la entrada de Black Friday y a
+  ¥2,818 en la de 年末大感謝祭). Se anota en la `note`.
+
+## 3. Guion (módulo 8): solo las líneas con claims del producto anterior
+
+No se reescribe el guion entero: se marcan las líneas que dicen algo **exclusivo** del producto anterior.
+En el caso 33 (mini afeitadora → body shaver VIO) fueron **2 de 6**:
+
+- L3 `0.05mmの極薄メッシュ … この小型シェーバー` → malla de **0.05 mm** (claim de A) y «pequeña».
+- L4 `長い毛用のトリマー付き …` → trimmer «para pelo largo» (matiz de A).
+
+Las líneas 1, 2, 5 y 6 (problema genérico, gancho, oferta y CTA) **no** se tocan. Se anota el par
+antes → después para la bitácora.
+
+## 4. Voz (módulo 9): regenerar solo las líneas cambiadas y cuadrarlas
+
+```bash
+node tts_lines.mjs lines_new.json /ruta/audio_new      # PumaVoice01, eleven_v3, ve7BOdejheJbgrBriBx4
+```
+
+- **Las líneas van a 1.0× y el máster a 1.2×**: la duración objetivo de cada línea nueva es
+  `duración_original / 1.2`. En el caso 33: L3 **7.549 s** → 6.291 s; L4 **5.878 s** → 4.898 s.
+- Se ajusta con **`atempo`** (conserva el tono): `atempo = dur_nueva / dur_objetivo`. Si sale fuera de
+  ~0.85–1.15, **reescribir la línea** (más corta o más larga) en vez de forzar la velocidad; en la corrida
+  real se probaron 3 variantes de L3 y se eligió la de 7.628 s (atempo 1.01).
+- **Precisión**: el mp3 corta en cuadros de 26 ms, así que ±30 ms es el límite real; basta (1 cuadro de
+  video a 30 fps = 33 ms).
+- **Reconstruir el máster desde los 6 segmentos** (cada uno con `atempo 1.2`; los nuevos ya a 1.2×),
+  **no** cortando el mp3 viejo por tiempo: al cortar por tiempo se comen milisegundos del final de la línea
+  anterior y se cuela un trozo de la vieja.
+- El total debe quedar **≥ la duración del video** (31.1 s): si queda corto, `apad=whole_dur=<video>`.
+  Motivo: `collage_builder` cierra con **`-shortest`** y una voz más corta **corta el último cuadro**, que
+  es la portada.
+- **Verificar por transcripción** (faster-whisper `small`; ver el pitfall de PyAV) que el orden y las
+  fronteras siguen bien.
+
+## 5. Overlays (módulo 11): captions y tiempos
+
+- Se cambia el texto de los captions de las líneas tocadas (uno por línea del guion, frase clave corta):
+  L3 → `銀イオン抗菌メッシュ`, L4 → `VIOも全身もこれ1台`.
+- **Se reajustan los tiempos a las fronteras reales del máster nuevo** (no se dejan los del anterior): en el
+  caso 33 quedaron `0 · 7.48 · 12.02 · 18.30 · 23.17 · 25.64` (antes 7.52/12.09/18.42/23.33/25.84).
+- El tag `「ここからチェック」`, la `arrow` y el `disc` del cierre se mueven **con el último tramo**.
+
+## 6. Portada / thumbnail (módulo 12)
+
+- La portada es un **fotograma crudo** del propio material (1080×1920, **sin texto**) + el texto que dibuja
+  Remotion (`endCard.text.lines`, `fontSize 80`, `centerY 378`, blanco con contorno `#101010`, scrim 0.28).
+- **Elegir el fotograma donde el producto se reconoce** y la parte de arriba queda despejada (pared). En el
+  caso 33 se usó **09B a 4 s** (producto en la mano, cabeza centrada). No sirve el último cuadro del
+  montaje: ahí el producto sale diminuto.
+- Texto nuevo por producto: caso 33 → `全身これ1台 / ボディシェーバー`.
+- **Va en el último cuadro** (endCard de 1 frame): comprobarlo extrayendo el frame final del MP4.
+
+## 7. Montaje (13/14) y registro
+
+1. Base: si solo cambió el audio, **no hace falta re-cortar** —
+   `ffmpeg -i base.mp4 -i vozNueva.mp3 -map 0:v -map 1:a -c:v copy -c:a aac -shortest base_new.mp4`.
+2. Copiar la base a `ttchop-post_templates/public/<caso>_base.mp4` y renderizar:
+   `npx remotion render index.ts caption-overlay <raw> --props=props.json --crf=18` (~5 min).
+3. **Remux** del video del render con el audio de la base: `-map 0:v -map 1:a -c copy`.
+4. Preview (3 s · 480 px · 15 fps · sin audio · ~100 KB) y **póster** (último cuadro, `-q:v 2`).
+5. Registrar con `tot3_registrar_montaje.mjs`:
+
+```bash
+node tot3_registrar_montaje.mjs <pid> <config.json> [--write]
+```
+
+`config.json` lleva `video`, `overlay`, `voz`, `portada`, `preview`, `poster`, `props` (para captions/tag/
+arrow/disc/endCard), `inputs` y `notas`. Sube cada archivo con **nombre nuevo**, escribe **9, 11, 12, 13,
+14** y `coverUrl`/`previewUrl`, y **verifica con `Range: 0-99`**.
 
 ## Pitfalls
 
-- **Token del CLI de Firebase vencido (~1 h)** → el GET devuelve un cuerpo sin `fields` y el script parece
-  fallar con «cannot read properties of null». Refrescar (`firebase projects:list`) **antes** de la tanda.
-- **El `dec` de los scripts decodifica UN valor, no el mapa de campos**: hay que mapear
-  `Object.fromEntries(Object.entries(fields).map(([k, v]) => [k, dec(v)]))`. Sin eso, `fields` entero cae en
-  el `return null` del decodificador y el síntoma es «documento nulo», no un error de decodificación.
-- **El montaje heredado** (arriba): la copia hay que re-renderizarla; no cerrar el caso sin eso.
+- **Token del CLI de Firebase vencido (~1 h)** → el GET devuelve un cuerpo sin `fields` y el script muere con
+  «cannot read properties of null». Refrescar (`firebase projects:list`) **antes** de la tanda.
+- **`dec` decodifica UN valor, no el mapa de campos**: hay que mapear
+  `Object.fromEntries(Object.entries(fields).map(([k, v]) => [k, dec(v)]))`. Sin eso, `fields` cae en el
+  `return null` del decodificador y el síntoma es «documento nulo», no un error de decodificación.
+- **`ifGenerationMatch=0` da 412** si el objeto ya existe (p. ej. `media/preview/preview.mp4` de una corrida
+  anterior): subir con **nombre nuevo** (`preview_v2.mp4`) o sin la precondición.
+- **faster-whisper + PyAV**: `av.open() got an unexpected keyword argument 'metadata_errors'`. Pasar el audio
+  como **array float32** (wav mono 16 kHz con `wave` + numpy) en vez de la ruta del archivo.
+- **`collage_builder.py` usa `/media/collage_temp` fijo y borra la carpeta al terminar**: dos corridas a la
+  vez se destruyen. Comprobar que no haya otra `python … collage_builder` antes de lanzar.
+- **Los trim son por CONTENIDO**: los del producto anterior sirven casi todos, pero hay que mirar la hoja de
+  contacto de cada clip nuevo. Los `durations` los fija el shot (manda el audio): solo se mueve el inicio.
+  En el caso 33 solo cambió el shot 8 (en 08B el cabezal está a ~2.5 s, no a 0.3).
 
-## Primera corrida (2026-12-11) — caso 33, producto A → B
+## Primera corrida (2026-12-11) — caso 33, producto A → B (VIO)
 
-- **Original** `tiktok-7713361824346852626` → «Mini rasuradora — adiós a las cuchillas que irritan **A**»
-  (m5 19 grabaciones: sin serie, A, B, C).
-- **Copia** `tiktok-7713361824346852626-B` → «…**B**» (m5 **14**: 4 pelapapas + 5 B + 5 C; m7 14 filas).
-- Enlaces: `ttchop3.web.app/channel/Fbf0gEmVBtRtNbe6NP6M/publication/<id>` (los dos 200).
-
-### Montaje del producto B (reusa la receta del A)
-
-1. **Clips**: bajar de Storage las 5 grabaciones de la serie B (`05B…09B`) a `clips/`, junto con las 4
-   «pelapapas» (que no cambian) y la **misma voz** (`audio/voz_1p2x.mp3`, PumaVoice01 1.2×).
-2. **Receta**: copia de la del A con los `src` de los shots 5–9 apuntando a la serie B. **Los `trimStart`
-   son por CONTENIDO**: los del A sirven casi todos, pero hay que mirar la hoja de contacto de cada clip B;
-   en esta corrida **solo el shot 8 hubo que moverlo** (en A el cabezal está a 0.3 s; en 08B a ~2.5 s → se
-   usó 2.5–3.57). Los **durations de cada corte están fijados por el shot** (el audio manda): solo se mueve
-   el inicio.
-3. **Base**: `collage_builder.py recipe.json` → 1080×1920 · 30 fps · **932 cuadros · 31.098 s** (idéntico al
-   base A final: mismo número de cuadros).
-4. **Rótulos**: copiar la base a `ttchop-post_templates/public/<caso>_B_base.mp4` y `props.json` con
-   `videoSrc` cambiado; `npx remotion render index.ts caption-overlay <raw> --props=props.json --crf=18`
-   (~5 min). Misma voz ⇒ mismos tiempos de caption.
-5. **Remux**: `ffmpeg -i <raw> -i <base> -map 0:v -map 1:a -c copy final` → **933 cuadros · 31.1 s · 36.3 MB**;
-   audio **media −17.6 dB / pico −0.9 dB** (idéntico al A).
-6. **Preview**: `-ss 0.4 -t 3 -vf scale=480:-2 -r 15 -an -crf 31` (~100 KB).
-7. **Registro**: subir el MP4 a `modules/13/` y el preview a `media/preview/`, escribir **13** (con
-   `inputs` = 01–04 + 05B–09B) y **14**, y `previewUrl`. Verificar con `Range: 0-99` (206).
-
-**Pendiente para que el video B sea real (no es parte de la prueba):** el **guion (8)**, el **producto (6)**
-y el **copy (15)** siguen siendo los del producto A — sus afirmaciones (p. ej. «0.05mm極薄メッシュ») no
-aplican a B y hay que reescribirlos; igual la portada si el claim cambia.
-
-**Entregado** por Telegram como video (`message_id` 9314).
+- **Original** `tiktok-7713361824346852626` → «…irritan **A**» (m5 19: sin serie, A, B, C; m7 19).
+- **Copia** `tiktok-7713361824346852626-B` → «…irritan **B**» (m5 **14**: 4 pelapapas + 5 B + 5 C; m7 14).
+- **Producto (6)**: `Enchenal Lab ボディシェーバー メンズ … VIO対応 … 3in1` (`1736656134341756704`,
+  ¥2,818, 3.2K vendidas, 150 reseñas).
+- **Guion (8)**: 2 de 6 líneas cambiadas (L3 y L4). **Voz (9)**: L3 6.32 s y L4 4.91 s (objetivo
+  6.29 / 4.90); máster **31.19 s**. **Rótulos (11)**: `銀イオン抗菌メッシュ` y `VIOも全身もこれ1台`.
+  **Portada (12)** nueva: 09B a 4 s + 「全身これ1台 / ボディシェーバー」.
+- **Montaje (13/14)**: 1080×1920 · 30 fps · **933 cuadros · 31.1 s · 36.3 MB**; audio −17.7 / −0.3 dB.
+  Registrado y verificado (6 medios 206). Entregado por Telegram como video (`message_id` 9374).
+- **Pendiente:** el **copy (15)** sigue siendo el del producto A (título con claim de 0.05 mm).
