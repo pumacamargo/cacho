@@ -45,6 +45,14 @@ Antes de generar, lee el doc `users/<uid>/channels/<cid>` ([[ttchop3-acceso-agen
    pareció que faltaban cosas. Confirmar con el usuario que ya guardó.
 7. **Olvidar el CTA.** En carruseles el CTA es obligatorio (regla de Arturo). Aquí va en un **slide
    propio de cierre**, no pegado al último slide de contenido.
+8. **No revisar que la lámina traiga una insignia o un número que NO pedimos.** En el carrusel de Totocha
+   «5 señales de que necesitas descansar» (2026-12-12), la **lámina 3 salió con un «2 / 7» horneado
+   dentro de la imagen**: el modelo copió el adorno de numeración del IMAGE 1 de referencia (la portada
+   numerada del caso anterior) y lo puso él mismo, **con el número equivocado**. Como `numerar.py` añade
+   después la suya, la lámina habría quedado con **dos insignias**. Hay que **buscar números e insignias
+   en cada lámina revisada** (además de palabras partidas/repetidas) y **regenerar** la que los traiga:
+   costó 12 créditos más. Alternativa si reaparece: usar como IMAGE 1 una lámina del caso anterior **sin
+   numerar** (de `complete/`, no de `complete_num/`).
 
 ## ✅ El procedimiento que funcionó
 

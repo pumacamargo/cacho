@@ -2885,3 +2885,23 @@ Arturo pidió convertir a FilmCraft el video del **caso 42** (publicación ttcho
   cayó una `c`); el ejecutor lo detectó y **no** lo normalizó en silencio — el correcto es
   `7282a6bdbcccc7417d5db95611a1e2c965cace8fabe2102e96c7acb78c7d0044`. Detalle cosmético: el clip de la
   portada muestra la etiqueta `cover_scrim.png` aunque el medio que usa es `42B_endcard.png`.
+
+## 2026-12-12 — Carrusel de Totocha (contenido propio): «5 señales de que necesitas descansar»
+
+Encargo de Arturo: «hazme un carrusel de totocha, tienes permiso de hacerlo completo». Gate del canal
+leído **en vivo**: Totocha `7TLUfw9lTfP7PYVUj4ID` → `imageTextMode: complete`, `imageModel: nano-banana-2`,
+`concept` = CTA **siempre** con las dos acciones (seguir + like), español MX, nada religioso. El perfil de
+referencia `@atraccionfemenina` sigue con **captcha de slider** → default documentado: **contenido propio**
+(tema y textos nuevos). 7 láminas 3:4 (1792×2400) con nano-banana-2 en modo `complete`; numeradas 1/7–7/7
+con `numerar.py`; entregadas como 7 JPG q90 con `--photo` → Telegram **9503–9509**.
+- **ttchop3:** publicación **`d5zIXgefYUIp5ZeDO5cn`** = «5 señales de que necesitas descansar (y no es
+  flojera) 🌿», `published:false`, portada = lámina 1 numerada, **14 URLs con MIME verificado** (206).
+  Módulos `complete`: **3, 8, 12, 13, 14, 15**; **1, 2 y 4 pending** (sin post de referencia; el 4 lo
+  rechaza `moduleAction` con *Missing input: reference*). Sin publicar.
+- **Costo:** **96 créditos** (7 × 12 + 1 regenerada). Saldo antes 904.71.
+- **Incidencia:** la **lámina 3 salió con una insignia falsa «2 / 7» horneada** — el modelo copió el
+  adorno de numeración del IMAGE 1 de referencia y lo puso él mismo, con el número equivocado. Se
+  **regeneró** y la buena quedó limpia (la rechazada se conserva como `slide03_rechazada.png`).
+  **Regla nueva: al revisar cada lámina hay que buscar insignias o números que NO pedimos** — `numerar.py`
+  añade la suya después y quedarían dos, y además el modelo se equivoca de número.
+- Caso: `/root/desmenuzados-carrusel/totocha-descanso/` (README con la ficha, los textos y la receta).
