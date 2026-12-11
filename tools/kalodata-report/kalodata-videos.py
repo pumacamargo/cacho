@@ -242,6 +242,7 @@ async def main():
         if r.returncode != 0 or not os.path.isfile(destino) or os.path.getsize(destino) < 10000:
             fallos.append(vid)
             print(f"  {k}/{len(elegidas)} id={vid} fallo el curl", flush=True)
+            cerrar(det["id"])
             continue
         try:
             probe = subprocess.run(
@@ -258,6 +259,7 @@ async def main():
         except Exception as e:
             fallos.append(vid)
             print(f"  {k}/{len(elegidas)} id={vid} ffprobe fallo: {e}", flush=True)
+        cerrar(det["id"])
 
     cerrar(tab["id"])
 

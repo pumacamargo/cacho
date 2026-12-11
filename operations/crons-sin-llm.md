@@ -59,6 +59,12 @@ traducción de los títulos JP→ES necesita modelo — pero **una llamada suelt
     perfil `default` (afecta también al otro job de ese perfil, el vigilante de costos, que pasaría a las 9:00 JST);
     el parser **no** acepta `TZ` dentro de la expresión ni hay flag de zona en `hermes cron edit`.
   - **Corrida de estreno (2026-12-11 09:05 JST):** `KALODATA LISTA ENVIADA: Yesterday (12/10) · 10 filas · 6 títulos ES: sí · videos: {bajados 5, enviados 5, fallos 0}` — lista + 5 videos entregados.
+  - **Fuga de pestañas corregida (2026-12-11):** `kalodata-videos.py` abría una pestaña de detalle por video
+    (`nueva_pestana(.../video/detail?id=…)`, línea ~221) y **solo la cerraba en la ruta de fallo**; en la de éxito
+    quedaba colgada — tras la corrida de estreno había **5 pestañas de Kalodata abiertas** en el Chromium del Pi.
+    Se añadió `cerrar(det["id"])` en las tres rutas del bucle (sin `video.src`, fallo del `curl`, y fin normal de
+    cada iteración). **Regla general:** todo `nueva_pestana()` del flujo debe tener su `cerrar()` en *todas* las
+    salidas (éxito, `continue`, excepción) — el cierre de la pestaña LISTA no cubre las de detalle.
   El script del cron es **`~/.hermes/scripts/kalodata-cron.py`** (copia en `tools/kalodata-report/`):
   corre `kalodata-report.sh` y **envía el JPEG él mismo** por la Bot API
   (`tools/kalodata-report/tg_send_photo.py`, con verificación de `ok`+`message_id`), imprimiendo
