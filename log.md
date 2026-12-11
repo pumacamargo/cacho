@@ -2810,3 +2810,22 @@ Arturo confirmó el método (Duration Max=2) y pidió los 3 carruseles que más 
 
 ### 2026-12-11 — Hamaca Shop: primer carrusel de producto (coral fleece) — flujo definido y documentado
 Arturo pidió el primer carrusel de **Hamaca Shop** partiendo del top de Kalodata (`@chisato_kuroneko`, 7716498262068301063). El canal no tenía `concept`, `imageTextMode` ni `imageModel`, y de identidad solo el logo → se **definió la regla** (skill `ttchop-content-ops` §reglas-por-canal → «Hamaca Shop — carruseles de producto»). Referencia bajada con **tikwm** (6 láminas 942×1672; yt-dlp no soporta `/photo/`). Producto ya existente en el canal: `p_1737865481744057509` (¥2,328, 622 vendidos, 20 fotos oficiales). Se descartó el flat-lay local y se fue a **híbrido**: **nano-banana-2** genera solo la foto (9:16, 2K, 12 créditos ×3) y el **texto serif se compone en local** (Noto Serif CJK) para poder cambiar copy sin gastar. Se usó `rembg` (python3.10) para recortar los outfits y comparar contra el molde antes de decidir la IA. Copy nuevo: 「冬はこれ1着で／決まり。」. 6 láminas entregadas por Telegram (2685–2690).
+
+### 2026-12-11 — Hamaca Shop · coral fleece: audio del carrusel recreado y set cerrado
+Cierre del primer carrusel de Hamaca Shop (`p_1737865481744057509`, molde `@chisato_kuroneko` 7716498262068301063). **Audio**: el post trae **locución** (no música) de 21.6 s; se transcribió con faster-whisper (`/root/.venvs/whisper`, audio a 16 kHz pasado como array porque `av` reventaba con `metadata_errors`) y se reescribió casi igual (solo puntuación y «ウエストひも付き»). Voz **PumaVoice01** `eleven_v3` speed 0.9 → 21.9 s y luego **atempo 1.25**. Se generaron 2 camas instrumentales (ElevenLabs `music_v2_5`) y se mezcló con **ducking** (`sidechaincompress`), música a **volume=0.45** (con 0.22 no se oía) y **entrando en el drop** (offset medido por RMS cada 0.25 s), salida `loudnorm I=-14`. Video del sonido: **no negro** («TikTok no me acepta lo negro») sino la portada, **720×1280**, crf 28 ≈ 500 KB / 20 s. Copy entregado: título + descripción larga JP + hashtags (`#TikTokShopこれ買い`). **Procedimiento completo en el skill** `ttchop-content-ops` → `references/hamaca-shop-carrusel-audio.md` (+ scripts `hs_slides_lib.py`, `hs_compose.py`). Coste: 36 créditos de imagen + 2 tomas de música + 1 locución.
+
+### 2026-12-11 — Registrado el carrusel coral fleece en ttchop3 (Hamaca Shop)
+Publicación **`carousel-7716498262068301063`** creada en `users/o5FEYE85OOfn6KRYBdGO6TIKPmy1/channels/Fbf0gEmVBtRtNbe6NP6M/publications`. Módulos **3·6·8·9·10·12·15 complete**, **13/14/16/17 pending**, `published:false`. Media: 6 láminas 1080×1920 en `…/images/` (HTTP 200, 6/6), voz 1.25× y cama musical en `…/audio/`, y el mix final en el módulo 9. Se usó `newPublication` + `moduleAction` del repo y `POST ?documentId=`. **Pitfall**: el PATCH de módulos por REST debe ir anidado (`fields.modules.mapValue.fields`) — con `{fields:{'9':…}}` Firestore deja `modules.9 = {}` y el módulo aparece vacío aunque devuelva 200; corregido reenviando anidado. Receta en skill `ttchop-content-ops` → `references/hamaca-shop-carrusel-audio.md` §7.
+
+## 2026-12-11 — ttchop_robot y ttchop_robot2 pasan a Luna (ChatGPT)
+
+A pedido de Arturo: los dos robots de ttchop pasaron de `deepseek-v4.1-flash` (openrouter) a
+**`gpt-6-luna` (openai-codex)** — la suscripción de ChatGPT. Se hizo con `hermes -p <p> config set`
+(modelo + provider; el CLI borró solo el `base_url` de OpenRouter, que era la trampa del 401) y se
+**verificó con llamadas reales y con los logs de cada profile**, no con el archivo: `API call #1:
+model=gpt-6-luna provider=openai-codex` en los dos.
+
+A los dos se les puso **cadena de respaldo** a `deepseek-v4.1-flash` (openrouter), porque ahora
+**cinco** profiles comparten la cuenta de ChatGPT (research, developer, jr_developer, los 2 robots):
+si la suscripción se agota, se caen todos a la vez. Corolario registrado en el roster: el segundo
+robot de ttchop **ya no da capacidad extra** (antes sí, porque iba por OpenRouter).
