@@ -2829,3 +2829,26 @@ A los dos se les puso **cadena de respaldo** a `deepseek-v4.1-flash` (openrouter
 **cinco** profiles comparten la cuenta de ChatGPT (research, developer, jr_developer, los 2 robots):
 si la suscripción se agota, se caen todos a la vez. Corolario registrado en el roster: el segundo
 robot de ttchop **ya no da capacidad extra** (antes sí, porque iba por OpenRouter).
+
+## 2026-12-11 — Caso 40 versión C (多機能トリマー): terminada y registrada
+
+Se retomó y **cerró** la variante C del caso 40 que había quedado a medias. Publicación
+`tiktok-7715482989517458695-C` («40 · Rasuradora doble cabezal — sin granos ni irritación C»), módulos
+**2,3,4,5,6,8,9,11,12,13,14,15 `complete`**; el original quedó renombrado «… A».
+
+- **Guion y voz SIN cambios.** El guion del A no tenía claims exclusivos del producto A (malla/red en vez
+  de cuchilla, sin rastrillos, recargable) — valen igual para el C (ネット刃 + Type-C), así que no se
+  regeneró ninguna línea, ni rótulos, ni el texto de la portada. Producto (6) sí se cambió a la ficha del C
+  (`1735290027543529248`, ¥2,998, 4.7K vendidas; entrada `p_yreh0bj7r` del catálogo).
+- **Montaje rehecho con la serie C**, mismas 8 tomas y duraciones que el A (`39·61·91·168·90·180·75·67 =
+  771 cuadros · 25.7 s`). Los inicios se eligieron **por contenido** (que el producto se viera en cuadro),
+  verificados clip por clip con tiras de fotogramas: s01 222028@0.5 · s02 222051@0.5 · s03 222135@0.5 ·
+  s04 222016@0.2 · s05 222121@0.5 · s06 222147@0.5 · s07 222039@0.5 · s08 222039@2.5. `20261208_222103.mp4`
+  quedó sin usar (es el único donde el producto sale de cuadro casi todo el tiempo). s08 arranca a 2.5 s
+  para que **el último cuadro** (que es la portada) muestre la rasuradora.
+- **Archivos**: NAS `Tiktok/hamaca/edits/40_dobleCabezal/variante-C-20261211/` (final 49.5 MB + portada +
+  póster + preview + props + receta + MANIFEST), SHA-256 verificado. Entregado a Arturo por el chat.
+- **Lección de método**: las hojas de contacto de rejilla con la etiqueta en fila aparte se leyeron mal
+  (las filas se desfasaron y di por bueno un clip que no mostraba el producto). Lo fiable es la tira
+  **de un clip por fila con la etiqueta pintada sobre cada celda**, y confirmar con extracción puntual.
+  Documentado en `ttchop3-variar-producto.md`.

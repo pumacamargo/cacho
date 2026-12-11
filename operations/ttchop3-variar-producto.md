@@ -219,3 +219,49 @@ contactos para QA y para elegir el cuadro de la portada).
 - **Montaje (13/14)**: 1080×1920 · 30 fps · **933 cuadros · 31.1 s · 36.3 MB**; audio −17.7 / −0.3 dB.
   Registrado y verificado (6 medios 206). Entregado por Telegram como video (`message_id` 9374).
 - **Pendiente:** el **copy (15)** sigue siendo el del producto A (título con claim de 0.05 mm).
+
+## Segunda corrida (2026-12-11) — caso 40, producto A → C (多機能トリマー)
+
+Caso que había quedado **a medias** y se cerró. `tiktok-7715482989517458695` → «…A»; copia
+`tiktok-7715482989517458695-C` (m5 16: sin A + B + C).
+
+- **Producto (6)**: `Enchenal Lab 電動シェーバー 男女兼用 多機能トリマー … アタッチメント付き`
+  (`1735290027543529248`, ¥2,998, 4.7K vendidas, 146 reseñas; entrada `p_yreh0bj7r`, scrape 2026-12-09).
+- **Guion (8) y voz (9): SIN CAMBIOS.** A diferencia del 33, el guion del A **no** tenía claims exclusivos
+  del producto A («lo que toca la piel es la malla/red y no la cuchilla», «sin rastrillos», «recargable»:
+  los tres valen para el C). **Regla que sale de aquí: revisar los claims uno por uno antes de decidir que
+  hay que rehacer la voz — a veces la respuesta es que no cambia nada**, y entonces no se regenera ni la
+  voz, ni los rótulos (11), ni el texto de la portada. Solo el **producto (6)** y el **montaje** cambian.
+- **Montaje (13/14)**: mismas 8 tomas y duraciones que el A (`39·61·91·168·90·180·75·67 = 771 cuadros ·
+  25.7 s · 1080×1920 · 30 fps`). Se reconstruyó con los clips C eligiendo el inicio **por contenido**.
+  Cadena: FFmpeg (Lanczos + concat por cuadro) → `remotion caption-overlay` con `props_40C.json` → remux.
+- **Reparto real de las tomas** (el orden NO es el de los archivos): s01 222028@0.5 · s02 222051@0.5 ·
+  s03 222135@0.5 · s04 222016@0.2 · s05 222121@0.5 · s06 222147@0.5 · s07 222039@0.5 · s08 222039@2.5.
+  `20261208_222103.mp4` quedó **sin usar**: es el único clip donde el producto sale de cuadro casi todo el
+  tiempo (0.5-1.0 y 2.9-3.8 s, nada en medio).
+- **La portada manda sobre la toma 8.** Como la portada (12) es **el último cuadro del montaje**, la toma 8
+  tiene que **terminar** con el producto en cuadro: se eligió un inicio (2.5 s) tal que el último cuadro
+  muestre la rasuradora. Con el inicio «natural» (0.5) el último cuadro era la cara y la portada salía sin
+  producto — y se detecta mirando el cuadro final extraído, no el `endCard` del props.
+- Registrado (9·11·12·13·14 + póster y preview, 6 medios 206) y entregado por Telegram (`message_id` 9484).
+  Archivos en el NAS: `Tiktok/hamaca/edits/40_dobleCabezal/variante-C-20261211/` (SHA-256 verificado).
+- **Pendiente:** el **copy (15)** hereda el del A (sirve: el gag es del mismo guion) y sigue marcado como
+  PROPUESTA hasta que Arturo lo apruebe.
+
+## Cómo revisar los clips sin equivocarse (lección del caso 40)
+
+La revisión «por contenido» es lo que decide los `trim`, y es donde es fácil autoengañarse:
+
+- **La hoja de contacto de rejilla con la etiqueta en una banda aparte se lee mal.** Se construyó una
+  rejilla de 8 clips × tiempos y las filas quedaron desfasadas respecto a las etiquetas: se dio por bueno
+  un clip «con producto» cuando en realidad la fila que se estaba mirando era otra. Costó una corrida
+  entera de montaje con tres tomas sin producto.
+- **Lo fiable es una tira por clip, con la etiqueta pintada SOBRE cada celda** (`d.text` en la misma
+  coordenada del `paste`), y **confirmar el instante dudoso con una extracción puntual** (`ffmpeg -ss <t>`
+  a un solo archivo). Si la rejilla y la extracción puntual no coinciden, manda la extracción puntual.
+- **Ojo con el `pad`**: `scale=W:H:force_original_aspect_ratio=decrease,pad=W:H` **falla** cuando el escalado
+  ya da exactamente W×H («Padded dimensions cannot be smaller than input dimensions») y el `try/except`
+  esconde el fallo pegando imágenes viejas de una corrida anterior. Usar `scale=-1:H` y borrar los
+  temporales antes de generar.
+- Los clips de Arturo son 1280×720 con `rotation=-90`: el cuadro real es **720×1280** y ffmpeg lo autorrota,
+  así que `scale=1080:1920` no recorta nada (verificado contra el montaje A cuadro a cuadro).
