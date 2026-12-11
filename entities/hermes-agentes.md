@@ -25,21 +25,22 @@ descartables): hablarlos por CLI (`hermes -p <nombre> chat` / alias) o bot-a-bot
 | **Developer** | `developer` | Desarrollar proyectos con código (escribir, arreglar, probar, entregar) | gpt-6.1-sol (`openai-codex`) | — |
 | **developer_ds** | `developer_ds` | Igual que Developer, pero por OpenRouter cuando el token de ChatGPT está limitado | deepseek-v4.1-flash (`openrouter`) | — |
 | **jr_developer** | `jr_developer` | Ejecutar tareas pequeñas y bien delimitadas de desarrollo | gpt-6-luna (`openai-codex`) | — |
-| **ttchop_robot** | `ttchop_robot` | Asistir el proyecto ttchop (pipeline, bot, webapps, servidores) | gpt-6-luna (`openai-codex`) · respaldo: deepseek-v4.1-flash (`openrouter`) | conectado como @Puma_gym_bot |
-| **ttchop_robot2** | `ttchop_robot2` | **Segundo** asistente del proyecto ttchop, independiente (existe porque uno solo se ocupaba siempre) | gpt-6-luna (`openai-codex`) · respaldo: deepseek-v4.1-flash (`openrouter`) | conectado como @ttchop_analizerBot |
+| **ttchop_robot** | `ttchop_robot` | Asistir el proyecto ttchop (pipeline, bot, webapps, servidores) | deepseek-v4.1-flash (`openrouter`) | conectado como @Puma_gym_bot |
+| **ttchop_robot2** | `ttchop_robot2` | **Segundo** asistente del proyecto ttchop, independiente (existe porque uno solo se ocupaba siempre) | deepseek-v4.1-flash (`openrouter`) | conectado como @ttchop_analizerBot |
 
 ## Notas comunes
 
-- **Modelos**: `research`, `developer`, `jr_developer`, `ttchop_robot` y `ttchop_robot2` van por la
-  **suscripción de ChatGPT** de Arturo (proveedor `openai-codex`, OAuth nativa en cada
-  `credential_pool`) y **comparten la misma familia de token** de esa cuenta: cuando esa
-  suscripción se agota, fallan todos a la vez. Por eso **los cinco** llevan cadena de respaldo a
-  `deepseek-v4.1-flash` (`openrouter`), que los mantiene andando cuando el cupo de ChatGPT se
-  agota. `developer_ds` va directo por OpenRouter, sin ChatGPT.
-- **Ojo con el cupo**: como los cinco comparten cuenta, un segundo robot de ttchop **ya no da
-  capacidad extra** — compite por el mismo cupo (antes iba por OpenRouter y sí era independiente).
-  Si algún día se necesita capacidad real de sobra, el camino es volver a poner un robot en
-  OpenRouter, no añadir otro a ChatGPT.
+- **Modelos**: `research`, `developer` y `jr_developer` van por la **suscripción de ChatGPT** de Arturo
+  (proveedor `openai-codex`, OAuth nativa en cada `credential_pool`) y **comparten la misma familia de
+  token** de esa cuenta: cuando esa suscripción se agota, fallan los tres a la vez. Por eso los tres
+  llevan cadena de respaldo a `deepseek-v4.1-flash` (`openrouter`), que los mantiene andando.
+  `developer_ds`, `ttchop_robot` y `ttchop_robot2` van **directo por OpenRouter** con
+  `deepseek-v4.1-flash`: son los carriles que siguen vivos cuando el cupo de ChatGPT se agota — y por
+  eso un segundo robot de ttchop **sí da capacidad extra** (no compite por el mismo cupo).
+- **Probado el 2026-12-11**: se pasaron los 2 robots a `gpt-6-luna` (ChatGPT) y **se revirtió el mismo
+  día** a pedido de Arturo. Al pasarlos, los cinco profiles quedaban compartiendo cupo (el segundo
+  robot dejaba de dar capacidad extra). El estado bueno —y el que está en la tabla— es **los 2 robots
+  en OpenRouter**.
 - **Skills**: el roster hereda las skills del perfil base; `ttchop_robot` y
   `ttchop_robot2` traen además el juego de ttchop (bot-ops, pipeline-status,
   producer-ops, server-ops) y el contexto de infra.
