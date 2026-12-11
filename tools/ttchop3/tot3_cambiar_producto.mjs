@@ -39,17 +39,21 @@ console.log('entradas del catálogo con ficha que casan:', cand.map(p => `${p.id
 const c = cand[0];
 if (!c) throw new Error('no encontré la ficha del producto en el catálogo');
 const price = (c.price || '').replace(/[\s\n]+/g, ' ').replace('円 ', '¥').trim();
+// el catálogo a veces trae productId vacío y la URL con slug: .../pdp/<slug>/<id numérico>
+const cur = String(c.url || '');
+const idDeUrl = (cur.match(/(\d{6,})\s*$/) || [])[1] || '';
+const prodId = c.productId || idDeUrl;
 const m6 = {
-  name: nombre, productId: c.productId || '', url: '',
+  name: nombre, productId: prodId, url: '',
   store: (nombre.match(/^(\S+(?: \S+)?)/) || [])[1] || c.seller || '',
   price, image: c.image || '',
   sold: c.sold || '', reviews: c.reviews || '',
   affiliateUrl: '', sku: '', extensionData: {},
   note: `Ficha del catálogo del canal (${c.id}), scrape ${String(c.scrapedAt || '').slice(0, 10)}; nombre sin prefijo de campaña, tomado del tag de la serie ${letra}.`,
 };
-const cur = String(c.url || '');
-m6.url = /^https?:/i.test(cur) ? cur : `https://shop.tiktok.com${cur.startsWith('/') ? '' : '/'}${cur}`;
-if (!m6.url || !/pdp\/\d+/.test(m6.url)) m6.url = `https://shop.tiktok.com/jp/pdp/${c.productId || ''}`;
+const cur2 = String(c.url || '');
+m6.url = /^https?:/i.test(cur2) ? cur2 : `https://shop.tiktok.com${cur2.startsWith('/') ? '' : '/'}${cur2}`;
+if (!/pdp\/(?:[^/]+\/)?\d+/.test(m6.url)) m6.url = `https://shop.tiktok.com/jp/pdp/${prodId}`;
 console.log('m6 propuesto:', JSON.stringify(m6).slice(0, 400));
 
 if (!WRITE) { console.log('\n(dry-run)'); process.exit(0); }

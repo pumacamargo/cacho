@@ -39,8 +39,8 @@ const enc = v => {
   if (typeof v === 'string') return {stringValue: v};
   if (typeof v === 'boolean') return {booleanValue: v};
   if (typeof v === 'number') return Number.isSafeInteger(v) ? {integerValue: String(v)} : {doubleValue: v};
-  if (Array.isArray(v)) return {arrayValue: {values: v.map(enc)}};
-  return {mapValue: {fields: Object.fromEntries(Object.entries(v).map(([k, x]) => [k, enc(x)]))}};
+  if (Array.isArray(v)) return {arrayValue: {values: v.filter(x => x !== undefined).map(enc)}};
+  return {mapValue: {fields: Object.fromEntries(Object.entries(v).filter(([, x]) => x !== undefined).map(([k, x]) => [k, enc(x)]))}};
 };
 const dec = v => 'stringValue' in v ? v.stringValue : 'integerValue' in v ? Number(v.integerValue)
   : 'doubleValue' in v ? v.doubleValue : 'booleanValue' in v ? v.booleanValue : 'nullValue' in v ? null
@@ -81,10 +81,12 @@ const n = cfg.notas || {};
 const urls = {};
 
 console.log('publicación:', doc.name, '| id:', pid);
-for (const [clave, carpeta, mime] of [['video', 'modules/13', 'video/mp4'], ['overlay', 'modules/11', 'video/mp4'],
+for (const [clave, carpeta, mimeFijo] of [['video', 'modules/13', 'video/mp4'], ['overlay', 'modules/11', 'video/mp4'],
   ['voz', 'modules/9', 'audio/mpeg'], ['portada', 'modules/12', 'image/png'],
   ['preview', 'media/preview_v', 'video/mp4'], ['poster', 'media/poster_v', 'image/jpeg']]) {
   if (!cfg[clave]) continue;
+  const ext = (cfg[clave].split('.').pop() || '').toLowerCase();
+  const mime = {jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', mp4: 'video/mp4', mp3: 'audio/mpeg'}[ext] || mimeFijo;
   const p = probe(cfg[clave]);
   console.log(`  ${clave}: ${cfg[clave]} (${p.bytes} B, ${p.duration.toFixed(3)} s)`);
   if (!WRITE) continue;

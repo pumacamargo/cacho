@@ -120,6 +120,9 @@ node tts_lines.mjs lines_new.json /ruta/audio_new      # PumaVoice01, eleven_v3,
 
 1. Base: si solo cambió el audio, **no hace falta re-cortar** —
    `ffmpeg -i base.mp4 -i vozNueva.mp3 -map 0:v -map 1:a -c:v copy -c:a aac -shortest base_new.mp4`.
+   **Excepción:** si el montaje original lleva algo horneado en los primeros cortes (p. ej. el parche del
+   gag del caso 36), se reusan esos cortes **del propio módulo 13** en vez de rehacerlos: ahí están el
+   parche, la velocidad y el encuadre exactos. En el 36C se reusaron los 242 primeros cuadros (s01+s02).
 2. Copiar la base a `ttchop-post_templates/public/<caso>_base.mp4` y renderizar:
    `npx remotion render index.ts caption-overlay <raw> --props=props.json --crf=18` (~5 min).
 3. **Remux** del video del render con el audio de la base: `-map 0:v -map 1:a -c copy`.
@@ -173,6 +176,19 @@ desmenuzado ni en la bitácora.
 - **Los trim son por CONTENIDO**: los del producto anterior sirven casi todos, pero hay que mirar la hoja de
   contacto de cada clip nuevo. Los `durations` los fija el shot (manda el audio): solo se mueve el inicio.
   En el caso 33 solo cambió el shot 8 (en 08B el cabezal está a ~2.5 s, no a 0.3).
+
+- **El catálogo del canal puede traer `productId` vacío y la URL con slug** (`…/pdp/<slug>/<id numérico>`):
+  el script toma el id de los dígitos finales de la URL. Sin eso escribía `productId: ""` y una URL
+  truncada (`https://shop.tiktok.com/jp/pdp/`).
+- **Al registrar, codificar `undefined` revienta**: si el props del render no trae `tag`/`arrow`/`disc`,
+  esos campos llegan como `undefined` y `Object.entries(undefined)` truena. Filtrar `undefined` antes de
+  codificar.
+- **MIME por extensión**: el registro fijaba `image/png` para la portada; si es JPG se sube con el MIME
+  equivocado y el `<img>` no carga.
+- **Captions sin tiempos**: en el caso 36 el módulo 11 traía `start`/`end` en `null` (los tiempos vivían
+  solo en el props del render). Hay que recalcularlos con las duraciones de las líneas + las pausas.
+- **Cortar con `-t` redondea a cuadro** y arrastra ~0.1 s por corte: usar `-frames:v N` con las fronteras
+  convertidas a cuadros, o los cortes se desalinean de la voz.
 
 ## Primera corrida (2026-12-11) — caso 33, producto A → B (VIO)
 
