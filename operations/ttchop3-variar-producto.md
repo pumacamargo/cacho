@@ -75,4 +75,29 @@ Qué hace, en orden:
   (m5 19 grabaciones: sin serie, A, B, C).
 - **Copia** `tiktok-7713361824346852626-B` → «…**B**» (m5 **14**: 4 pelapapas + 5 B + 5 C; m7 14 filas).
 - Enlaces: `ttchop3.web.app/channel/Fbf0gEmVBtRtNbe6NP6M/publication/<id>` (los dos 200).
-- Pendiente de la prueba: re-renderizar el montaje con la serie B y rehacer producto/guion/copy.
+
+### Montaje del producto B (reusa la receta del A)
+
+1. **Clips**: bajar de Storage las 5 grabaciones de la serie B (`05B…09B`) a `clips/`, junto con las 4
+   «pelapapas» (que no cambian) y la **misma voz** (`audio/voz_1p2x.mp3`, PumaVoice01 1.2×).
+2. **Receta**: copia de la del A con los `src` de los shots 5–9 apuntando a la serie B. **Los `trimStart`
+   son por CONTENIDO**: los del A sirven casi todos, pero hay que mirar la hoja de contacto de cada clip B;
+   en esta corrida **solo el shot 8 hubo que moverlo** (en A el cabezal está a 0.3 s; en 08B a ~2.5 s → se
+   usó 2.5–3.57). Los **durations de cada corte están fijados por el shot** (el audio manda): solo se mueve
+   el inicio.
+3. **Base**: `collage_builder.py recipe.json` → 1080×1920 · 30 fps · **932 cuadros · 31.098 s** (idéntico al
+   base A final: mismo número de cuadros).
+4. **Rótulos**: copiar la base a `ttchop-post_templates/public/<caso>_B_base.mp4` y `props.json` con
+   `videoSrc` cambiado; `npx remotion render index.ts caption-overlay <raw> --props=props.json --crf=18`
+   (~5 min). Misma voz ⇒ mismos tiempos de caption.
+5. **Remux**: `ffmpeg -i <raw> -i <base> -map 0:v -map 1:a -c copy final` → **933 cuadros · 31.1 s · 36.3 MB**;
+   audio **media −17.6 dB / pico −0.9 dB** (idéntico al A).
+6. **Preview**: `-ss 0.4 -t 3 -vf scale=480:-2 -r 15 -an -crf 31` (~100 KB).
+7. **Registro**: subir el MP4 a `modules/13/` y el preview a `media/preview/`, escribir **13** (con
+   `inputs` = 01–04 + 05B–09B) y **14**, y `previewUrl`. Verificar con `Range: 0-99` (206).
+
+**Pendiente para que el video B sea real (no es parte de la prueba):** el **guion (8)**, el **producto (6)**
+y el **copy (15)** siguen siendo los del producto A — sus afirmaciones (p. ej. «0.05mm極薄メッシュ») no
+aplican a B y hay que reescribirlos; igual la portada si el claim cambia.
+
+**Entregado** por Telegram como video (`message_id` 9314).
