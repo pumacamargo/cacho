@@ -2848,6 +2848,9 @@ Se retomó y **cerró** la variante C del caso 40 que había quedado a medias. P
   para que **el último cuadro** (que es la portada) muestre la rasuradora.
 - **Archivos**: NAS `Tiktok/hamaca/edits/40_dobleCabezal/variante-C-20261211/` (final 49.5 MB + portada +
   póster + preview + props + receta + MANIFEST), SHA-256 verificado. Entregado a Arturo por el chat.
+- **Copy (15):** propuesta propia del C — título `返品する理由は商品じゃない。定価で買った日にセールになってた`
+  + `#ボディシェーバー #電動シェーバー #多機能トリマー #ムダ毛処理 #TikTokショップ`, marcada como PROPUESTA
+  hasta su OK. Los hashtags del A eran del producto masculino y no servían para el C (男女兼用).
 - **Lección de método**: las hojas de contacto de rejilla con la etiqueta en fila aparte se leyeron mal
   (las filas se desfasaron y di por bueno un clip que no mostraba el producto). Lo fiable es la tira
   **de un clip por fila con la etiqueta pintada sobre cada celda**, y confirmar con extracción puntual.

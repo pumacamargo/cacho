@@ -245,8 +245,11 @@ Caso que había quedado **a medias** y se cerró. `tiktok-7715482989517458695` �
   producto — y se detecta mirando el cuadro final extraído, no el `endCard` del props.
 - Registrado (9·11·12·13·14 + póster y preview, 6 medios 206) y entregado por Telegram (`message_id` 9484).
   Archivos en el NAS: `Tiktok/hamaca/edits/40_dobleCabezal/variante-C-20261211/` (SHA-256 verificado).
-- **Pendiente:** el **copy (15)** hereda el del A (sirve: el gag es del mismo guion) y sigue marcado como
-  PROPUESTA hasta que Arturo lo apruebe.
+- **Copy (15):** propuesta **propia del C** (no la del A): título `返品する理由は商品じゃない。定価で買った日に
+  セールになってた` + `#ボディシェーバー #電動シェーバー #多機能トリマー #ムダ毛処理 #TikTokショップ`
+  (sin precio, sin porcentaje, sin urgencia). Queda marcado como **PROPUESTA** hasta que Arturo lo apruebe.
+  Los hashtags del A (`#メンズシェーバー #髭剃り`) son del producto masculino y **no** sirven para el C
+  (男女兼用, cara y cuerpo): al variar de producto hay que revisar los hashtags aunque el guion no cambie.
 
 ## Cómo revisar los clips sin equivocarse (lección del caso 40)
 
