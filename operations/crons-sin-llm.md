@@ -47,7 +47,18 @@ traducción de los títulos JP→ES necesita modelo — pero **una llamada suelt
   **Verificado en vivo (2026-12-10):** `{"filtro":"Yesterday (12/09)","orden":"Item Sold · High to Low","filas":11}`.
   Detalle y pitfalls: `tools/kalodata-report/README.md`.
 - **CABLEADO (2026-12-10, con OK de Arturo):** cron `cronjob_manage` en modo **`no_agent`**, job
-  **`f52a69b90c76`** («Kalodata: reporte diario (sin LLM)»), **diario 2:00 CET = 10:00 JST**.
+  **`f52a69b90c76`** («Kalodata: reporte diario (sin LLM)»), **diario a las 9:05 de Osaka (JST)**.
+  - **Cambio de horario (2026-12-11, a petición de Arturo):** antes corría a las **2:00 CET = 10:00 JST**; se movió a
+    **9:05 JST** con la expresión **`5 1 * * *`** (hora del servidor, Europe/Berlin). El job vive en el perfil
+    **`default`** (`/root/.hermes/cron/jobs.json`), no en `ttchop_robot`; se edita con
+    `env -u HERMES_HOME hermes cron edit f52a69b90c76 --schedule "5 1 * * *"` (la herramienta `cronjob_manage` de
+    `ttchop_robot` **no** lo ve: está acotada a su perfil).
+  - ⚠️ **DST:** el horario se evalúa en la zona del perfil (por defecto, la del servidor, Europe/Berlin), y Japón no
+    tiene DST. En verano europeo (CEST, ≈ finales de marzo–finales de octubre) la misma expresión `5 1 * * *` cae a las
+    **8:05 JST**. Para clavarlo a las 9:05 JST todo el año hay que poner `timezone: Asia/Tokyo` en el `config.yaml` del
+    perfil `default` (afecta también al otro job de ese perfil, el vigilante de costos, que pasaría a las 9:00 JST);
+    el parser **no** acepta `TZ` dentro de la expresión ni hay flag de zona en `hermes cron edit`.
+  - **Corrida de estreno (2026-12-11 09:05 JST):** `KALODATA LISTA ENVIADA: Yesterday (12/10) · 10 filas · 6 títulos ES: sí · videos: {bajados 5, enviados 5, fallos 0}` — lista + 5 videos entregados.
   El script del cron es **`~/.hermes/scripts/kalodata-cron.py`** (copia en `tools/kalodata-report/`):
   corre `kalodata-report.sh` y **envía el JPEG él mismo** por la Bot API
   (`tools/kalodata-report/tg_send_photo.py`, con verificación de `ok`+`message_id`), imprimiendo
