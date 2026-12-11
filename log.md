@@ -2778,6 +2778,24 @@ Reusa la receta del A: 4 pelapapas + **serie B** (05B–09B), misma voz (PumaVoi
 ### 2026-12-11 — Número de caso al inicio del nombre en ttchop3 (estandarización)
 Arturo pidió poner el número de caso **al mero inicio** del nombre de todas las publicaciones y estandarizarlo. El número **no es un campo de ttchop3**: viene del pipeline de producción (carpeta de trabajo `NN_slug` en vps-projects y la bitácora) y **no** es el de la carpeta del desmenuzado (otra serie; el caso 33 tiene desmenuzado 22 y el 36 tiene 36). Convención: `NN · <nombre>`. Script nuevo `tools/ttchop3/tot3_numero_caso.mjs` (dry-run, reescribe `name` y `modules.3.data.name`, respalda los nombres viejos). Aplicado y verificado por relectura en **8** publicaciones de Hamaca Shop: 33 (A y B), 36, 38 (la rosa), 40, 42, 42-copy y 43; módulos intactos (17, mismos completos). **Sin número confirmado:** Gyro Ball, Corrector de postura y Rasuradora 12 en 1. Documentado en [[ttchop3-variar-producto]].
 
+### 2026-12-11 — Caso 40 versión C (producto 多機能トリマー): EN CURSO (pausado a pedido de Arturo)
+Segunda variante del día, **a medias**. Estado y todo lo levantado, para poder retomarlo sin releer nada:
+
+**La publicación.** `tiktok-7715482989517458695` — «40 · Rasuradora doble cabezal — sin granos ni irritación», multiproducto, `status=idea`, `published=false`. Enlaces: `ttchop3.web.app/channel/Fbf0gEmVBtRtNbe6NP6M/publication/tiktok-7715482989517458695`.
+**Módulo 5:** 23 grabaciones — **7 de la serie A**, 8 de la B y 8 de la C. Los clips están en el NAS en `/mnt/polaris/tiktok/hamaca/edits/40_dobleCabezal/input/recordings/{A,B,C}/` (nombres `20261208_22NNNN.mp4`, 1280×720).
+**Guion (m8, v1 aprobada el 2026-12-09):** el gag de la **devolución fingida** — va a devolver la rasuradora «no porque le irrite la piel» sino porque la compró a precio de lista y hoy está en oferta. 5 líneas, velocidad **1.25x**. Claims del producto A: lo que toca la piel es la **malla** y no la cuchilla; **recargable**; no hay que comprar rastrillos. Sin precio, sin % ni urgencia.
+**Voz (m9):** PumaVoice01 / eleven_v3, atempo 1.25 por línea, pausas 0.25 s → **25.600 s**.
+**Rótulos (m11):** 7 captions encadenados — `これ、返品します` 0 · `メッシュの刃` 4.952 · `カミソリ不要` 8.857 · `何度でも使える` 11.316 · `実はいい商品` 13.822 · `買った日にセール` 18.278 · `カートをチェック` 22.920–25.633. Píldora blanca centerY 505 (48 px). Cierre desde 22.920: tag 「カートは/画面下」 x60 y1120 (38) + flecha roja hacia abajo (gap 18) + descargo `※クーポンや価格、割引率は投稿時点での情報です` x540 y1830 (26).
+**Portada (m12):** 「定価で買ったのに / 今日セールになってた」, cuadro = **último del montaje**, y=378 fijo.
+**Montaje (m13):** **8 tomas** desde los 7 clips de la serie A, recorte central 16:9→9:16 (Lanczos), 1080×1920 · 30 fps · **771 cuadros · 25.701 s · 18.3 MB**; audio = solo la narración (sin `-shortest`).
+
+**Lo que ya se hizo para la variante C:**
+1. **No hay receta en el servidor** (la carpeta del NAS solo tiene `input/recordings/{A,B,C}`; el montaje se hizo fuera). Se descargó el **módulo 13** (A) y se sacaron los cortes por **detección de escena** (`select=gt(scene\,0.15)`): **1.3 · 3.333 · 6.367 · 11.967 · 14.967 · 20.967 · 23.467 · 25.667** → 8 tomas de **1.3 · 2.03 · 3.03 · 5.6 · 3.0 · 6.0 · 2.5 · 2.23 s** (con umbral 0.25 solo salían 6: faltaban el corte del hook y el de 23.47).
+2. Se copiaron los **8 clips de la serie C** a `vps-projects:/root/caso40C/clips/` (71 MB) porque leerlos del NAS es lento (la copia tardó ~10 min y una hoja de contactos por NAS se pasó del tiempo límite).
+3. Se generó la **hoja de contactos del montaje A** (punto medio de cada toma) en `/tmp/a40_shots.jpg` — sirve de referencia de qué debe mostrar cada toma.
+
+**Pendiente para terminarlo:** elegir los trim de cada clip C por contenido (hoja de contactos de los 8 clips C), decidir si alguna línea del guion tiene claims exclusivos de A que haya que reescribir, duplicar la publicación a `-C` y poner el producto C (catálogo: `p_yreh0bj7r`, id `1735290027543529248`, ¥2,998, 4.7K vendidas), regenerar la voz de las líneas que cambien, armar el montaje cortando por cuadro, rótulos + portada nueva, registrar (9·11·12·13·14 + póster y preview) y entregar. Técnica y pitfalls ya documentados en [[ttchop3-variar-producto]].
+
 ### 2026-12-11 — Copy del caso 36C y estado de las variantes multiproducto
 Título y hashtags del 36C pedidos por Arturo y escritos en el **módulo 15**: 「顔も全身もこれ1台。肌にやさしいネット刃の多機能シェーバー」 + `#ボディシェーバー #電動シェーバー #ムダ毛処理 #TikTokショップ` (sin precio, sin porcentaje, sin urgencia; solo repite lo que dice el video). Con eso el 36C queda con **1,2,3,4,5,6,7,8,9,11,12,13,14,15** completos. **Estado de las variantes:** hechas 33A·33B·36A·36C·40A·42B (+ la `-copy` del 42, que es otra toma de B); **faltan 33C, 36B, 40B, 40C, 42A y 42C**. Ojo: la publicación base del **42 no lleva letra** pero su producto es el **B** (la convención de letras no se le aplicó).
 
