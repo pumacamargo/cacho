@@ -160,6 +160,23 @@ Aplicado el 2026-12-11 a 8 publicaciones de Hamaca Shop: 33 (A y B), 36, 38 (la 
 (`…533287`) y Rasuradora 12 en 1 (`…029650`) — estas dos últimas de @geradesantia no tienen número en el
 desmenuzado ni en la bitácora.
 
+## Cuando NO hay receta del montaje original
+
+En varios casos (36, 40) el montaje se hizo en la PC de edición y **la receta no queda en el servidor**;
+hay que reconstruirla. Recursos:
+
+- **El propio módulo 13 es la referencia**: la hoja de contactos del punto medio de cada corte dice qué
+  debe mostrar cada toma, y en el `command`/`note` de los scripts de subida suele estar la tabla de cortes.
+- **Fronteras de los cortes**: `ffmpeg -i <m13> -vf "select=gt(scene\,0.15),showinfo" -f null -` da los
+  tiempos de cada corte (con 0.15 salieron las 8 tomas del caso 40).
+- **Fronteras de la voz**: duración de cada mp3 + pausas; los cortes van alineados a los inicios de línea.
+- **Los trim son por contenido**: el mismo instante del clip del producto anterior sirve de punto de partida,
+  pero hay que mirar los clips nuevos (hoja de contactos) y ajustar. Los `durations` los fija la voz.
+
+Plantillas listas para adaptar en `tools/ttchop3/`: `plantilla_voz_variante.py` (voz + `fronteras.json`),
+`plantilla_montaje_variante.py` (corte por cuadro + concat + mux) y `plantilla_qa_montaje.py` (hoja de
+contactos para QA y para elegir el cuadro de la portada).
+
 ## Pitfalls
 
 - **Token del CLI de Firebase vencido (~1 h)** → el GET devuelve un cuerpo sin `fields` y el script muere con
