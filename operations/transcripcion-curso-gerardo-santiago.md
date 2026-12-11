@@ -92,3 +92,23 @@ tail -30 /root/.hermes/profiles/jr_developer/cache/scratch/gerardoSantiago_trans
 Si en el futuro falta un TXT o su hash no coincide con esta tabla, investigar antes de ejecutar o sustituir nada. No leer ni imprimir el archivo de credenciales; no usar `continue_remaining.py` ni `copy_small.py` (herramientas preparatorias antiguas con garantías inferiores). Comprobar `df -h /root` y `free -h` antes de cualquier reanudación: copiar un MP4 y su WAV ocupa disco local.
 
 Relacionado con el inventario de hardware [[hardware-desktop-puma]] y la operación de agentes [[hermes-agentes]].
+
+## 2026-12-11 — `transcripcion_pi\` y lo que falta de verdad (las 38 sesiones)
+
+Arturo pidió transcribir **todos** los videos que quedaron en `pi_videos\`. Al revisarlo se aclaró:
+
+- **Las 24 lecciones del curso YA estaban transcritas** (arriba, nov 2026) en `transcripts\`, con nombres
+  planos. Se volvieron a transcribir 17 en `transcripcion_pi\` (estructura por módulo, que es lo que pidió
+  Arturo) **antes de descubrir que ya existían** → **1 h 36 min de cómputo redundante**. Lección: leer esta
+  página ANTES de despachar el trabajo a un agente.
+- **Lo que falta de verdad son las 38 sesiones** de `pi_videos\SesionesGrabadas\` (~54 h de audio): **no
+  tienen transcripción en ninguna parte**. Van a `transcripcion_pi\SesionesGrabadas\`.
+- **Camino de transferencia (verificado):** el VPS **lee y escribe el NAS por SMB** —
+  `/root/.venvs/nas-smb/bin/python` + credenciales en `/root/.config/pumassh/polaris.json`, servidor
+  `100.91.254.118`, `smbclient.register_session(..., encrypt=True)`. El audio se extrae **en la PC** con su
+  ffmpeg (que lee `P:` **solo vía `pumassh`**, no por `ssh` crudo), se deja en el NAS y el VPS lo lee.
+  **Nunca copiar los videos completos** (26 GB).
+- **Memoria:** partir los audios en **trozos de 8–10 min**. El OOM de arriba se repitió el 2026-12-11 con
+  un video de 32 min (`anon-rss: 1887540kB`).
+- **Mapeo 18–24 (verificado byte a byte):** 6 de 7 coinciden por tamaño exacto; `20.mp4` local **no sirve**
+  (es el video equivocado) — el bueno es `pi_videos\05ManualDelCreador\03EstrategiaParaGanerEnTiktok.mp4`.
