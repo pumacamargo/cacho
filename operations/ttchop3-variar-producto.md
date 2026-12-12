@@ -295,8 +295,8 @@ A (quedan raíz + A + C; se quitan las B del módulo 5).
 - **Portada (12):** último cuadro + 「極薄メッシュの / メンズシェーバー」.
 - Registrado (módulos **2,3,4,5,6,8,9,11,12,13,14,15** complete; media 206) y **entregado por Telegram**
   (`message_id` 2809; copia ligera CRF 22 = 28.6 MB — el máster registrado es 68 MB).
-- **Copy (15):** propuesta `本物はどれ？メンズシェーバー、偽物の見分け方3つ` +
-  `#メンズシェーバー #電動シェーバー #髭剃り #偽物注意 #TikTokショップ` (PROPUESTA, pendiente del OK).
+- **Copy (15):** `本物はどれ？メンズシェーバー、偽物の見分け方3つ` +
+  `#メンズシェーバー #電動シェーバー #髭剃り #偽物注意 #TikTokショップ` — **aprobado por Arturo (2026-12-12)**.
 
 ### Regla: ¿la voz base es continua o por línea?
 

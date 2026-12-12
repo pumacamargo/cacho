@@ -2948,9 +2948,9 @@ producto **B**, así que la variación va **B → A**.
 - **Montaje (13/14):** mismas 8 tomas y duraciones que el 42B (**1085 cuadros · 36.167 s · 1080×1920**),
   reconstruido con los clips A (inicio por contenido). Overlays Remotion con `props_42A.json`; **tarjetas del
   gancho** = imágenes del producto A (las del 42B eran del body shaver).
-- **Portada (12):** 「極薄メッシュの / メンズシェーバー」. **Copy (15):** PROPUESTA
-  `本物はどれ？メンズシェーバー、偽物の見分け方3つ`.
+- **Portada (12):** 「極薄メッシュの / メンズシェーバー」. **Copy (15):** `本物はどれ？メンズシェーバー、偽物の見分け方3つ` +
+  `#メンズシェーバー #電動シェーバー #髭剃り #偽物注意 #TikTokショップ` — **aprobado por Arturo (2026-12-12)**.
 - **Entrega:** Telegram `message_id` **2809** (copia ligera CRF 22, 28.6 MB; máster registrado 68 MB).
 - **Procedimiento + lecciones** (voz continua vs por línea; NAS ro en vps-projects) en
   [[ttchop3-variar-producto]] §«Tercera corrida».
-- **Pendiente:** OK de Arturo al copy; copia al NAS (montado **ro** en vps-projects).
+- **Pendiente:** copia al NAS (montado **ro** en vps-projects).
