@@ -2990,16 +2990,24 @@ de tomas, pudiendo **alargar** las tomas (nunca acortarlas) y con el **shot 1 in
 - **Publicación nueva:** `tiktok-7714187206834900232-B` («41 · XREAL xbx a01+ — AR glasses B»); la original
   (`…00232`) queda igual. (Antes, en la misma sesión, se corrigió su nombre: era «Gyro Ball — ejercicios de muñeca».)
 - **Orden B (tomas 2–8):** presenta(08) · demo(09+11) · specs(02+10) · specs2(03+04) · vendedor(07) · carrito(01) ·
-  cierre(06). **Shot 1** = clip 03 @0.400–6.539, idéntico (con sus 3 tarjetas del gancho).
+  cierre(06).
+- **⚠️ Shot 1 — la receta del NAS estaba DESACTUALIZADA.** `recipe_v3.json` dice `s1 = clip 03 @0.400–6.539`, pero
+  el shot 1 real del A **no** es el clip 03 (ese lleva lentes azules) sino el **clip 01** (lentes oscuros). El
+  shot 1 del A sale del **primer segmento de su `base.mp4`** (`public/41_xbx/base.mp4`, 1080×1920 · 25 fps).
+  Primera corrida: usé el clip 03 → el shot 1 salió con lentes azules (Arturo lo cachó: *«¿qué te pedí que es lo
+  más importante?»*). **Fix:** se rehízo el base de B **reordenando los segmentos exactos del `base.mp4` del A**
+  (b1,b3..b8 tal cual) y alargando solo la toma 2 desde el clip 08; así el shot 1 queda **idéntico** al del A
+  (verificado cuadro a cuadro a 0.5/3.0/5.5/6.1 s). Lección: **antes de variar, validar el mapeo de tomas contra
+  el video final, no contra la receta** — la receta puede quedar vieja.
 - **Guion (m8 v2):** 8 líneas; **solo la 2 es nueva** y las demás se **reusan** (reordenadas). La voz reusa
   `w01,w06,w03,w04,w05,w07,w08` del 41 y regenera solo la línea 2 (PumaVoice01, atempo 1.137) → **34.01 s**.
   Lección: cuando la variación **reordena** líneas existentes, no hay que regenerar toda la voz — se reciclan los
   segmentos y solo se rehace la línea que cambia de texto.
 - **Tomas alargadas:** la 2 (presenta) pasó de 2.396 s a **4.443 s** (la línea nueva es más larga); el resto igual.
-  Montaje **1019 cuadros · 33.99 s · 1080×1920** (base por FFmpeg: Lanczos + concat por cuadro → remotion
+  Montaje **1019 cuadros · 33.99 s · 1080×1920** (base por FFmpeg: reordenando segmentos del base del A + remotion
   `caption-overlay` con `props_41B.json` → remux por copia).
 - **Rótulos (11):** captions y paneles retimados al orden B (specs 15.4–24.8, vendedor 25.6–30.3); tarjetas del
   gancho intactas. **Portada (12):** último cuadro (frame 1018) con `手のひらに147インチ / ARグラス XREAL xbx a01+`.
-- Registrado (módulos **2-15** complete; media 206) y **entregado por Telegram** (`message_id` **2856**; copia
-  ligera CRF 22 = 26 MB).
+- Registrado (módulos **2-15** complete; media 206) y **entregado por Telegram** (`message_id` **2871**; el máster
+  final pesa 41.5 MB). Primera entrega (2856) traía el shot 1 equivocado; se rehízo y se volvió a entregar.
 - **Pendiente:** el copy (m15) sigue siendo el del 41A (heredado al duplicar); proponer uno propio si Arturo lo pide.
