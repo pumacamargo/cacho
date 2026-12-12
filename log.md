@@ -3012,3 +3012,34 @@ de tomas, pudiendo **alargar** las tomas (nunca acortarlas) y con el **shot 1 in
 - Registrado (módulos **2-15** complete; media 206). Entregas por Telegram: **2856** (shot 1 equivocado) →
   **2871** (shot 1 corregido) → **2880** (shots 3/4 intercambiados). Máster final 41.6 MB.
 - **Pendiente:** el copy (m15) sigue siendo el del 41A (heredado al duplicar); proponer uno propio si Arturo lo pide.
+
+## [2026-12-12] create | Carrusel de producto Maruchan ごつ盛り ソース焼そば (Hamaca Shop) — molde de @anko._.ok
+
+Encargo de Arturo: «recrea este carrusel» con `@anko._.ok/photo/7715903324414856454`. El post de referencia es **una
+sola foto** (la imagen del listado con una caja de texto) y trae **música** («Chorus Energetic Repetitive Punchy
+Drums»), no locución → no hay estructura de 6 láminas que copiar ni voz que recrear. Producto: el Maruchan ごつ盛り
+ソース焼そば 12個 dado de alta hoy en el canal.
+
+- **Gate:** Hamaca Shop sigue con `concept`, `imageTextMode` e `imageModel` en **null** y de identidad solo el logo →
+  el flujo y el copy se proponen y se confirman con él.
+- **Molde:** bajado con tikwm (1 lámina 1080×1070 + el audio real). **Fotos del producto: solo UNA real**
+  (`b3206fe5…`); las otras 9 del `images[]` son de **otros productos de la tienda** (ワンタン醤油ラーメン, ZENB
+  ヌードル, きりたんぽ鍋…) — defecto del scrape de la extensión (la galería propia del PDP tiene una sola imagen).
+- **Propuesta y descarte de IA:** 4 láminas con la foto real + texto serif compuesto en local (**0 créditos**) → pidió
+  variar ángulos → **2 pruebas con `nano-banana-2`** (la foto como `image_input`, 9:16/2K, **12 créditos cada una =
+  24**): se ven profesionales pero **inventan el empaque** (marca y texto japoneses falsos) → **descartadas**. Set
+  final: **6 láminas con la foto real, 0 créditos**, numeradas «N / 6».
+- **Corrección de formato (la lección):** el primer set salió **1080×1920 (9:16)** y Arturo: «las imágenes se salen
+  del formato». El lienzo de un carrusel de TikTok es **3:4 → 1080×1440** (el 9:16 es de video). Set rehecho completo
+  en 3:4 y reenviado (Telegram **9598–9603**). **Ojo: el carrusel de coral fleece quedó registrado en 9:16 — revisar
+  antes de publicarlo.**
+- **Copy:** título + descripción larga + hashtags (`#TikTokShopこれ買い` primero) y la traducción al español aparte.
+- **ttchop3:** publicación **`carousel-7715903324414856454`** en Hamaca Shop, `published:false`, portada = lámina 1,
+  módulos **3 · 6 · 8 · 12 · 15** complete, **6 imágenes 1080×1440** con MIME verificado (6/6) y `m3.aspectRatio`
+  corregido de 9:16 a **3:4**.
+- **Pendiente:** publica Arturo (el bot no publica). **Blacklist: no aplica** — `@anko._.ok` no es cuenta de
+  referencia del canal; si se quiere evitar que se re-proponga, hay que darla de alta como referencia y marcarla
+  «ya lo hicimos».
+- **Documentado:** skill `ttchop-content-ops` → `references/carrusel-producto-hamaca-shop.md` (lienzo 3:4 y
+  coherencia `aspectRatio`/`resolution`). La copia de ese skill en el perfil `ttchop_robot2` sigue diciendo 9:16 →
+  divergencia pendiente de sincronizar.
