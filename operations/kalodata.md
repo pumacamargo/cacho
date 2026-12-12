@@ -90,6 +90,11 @@ igualdad (`trim()` no quita el PUA).
 
 ## Carruseles (no hay descarga → se manda el enlace)
 
+**Para rankearlos** (los que más venden), aislarlos con el filtro **`Duration (s)` Max = 2** — los posts
+foto tienen duración ≈0 s y Kalodata **sí** les cuenta las ventas. La receta CDP exacta (input React: evento
+`char` + `Apply` del popup + `Submit` del panel; el `Apply` real es el nodo **más estrecho**) vive en el
+skill `ttchop-kalodata` §«Receta que sí aplica el Duration Max=2». Verificado 2026-12-12.
+
 Un carrusel abre un modal **sin botón `Download`**, pero **con `View on TikTok`**. El enlace se puede **construir sin abrir nada**:
 
 1. El **ID** está en la URL de la portada: `https://img.kalocdn.com/tiktok.video/<ID>/cover.png`.

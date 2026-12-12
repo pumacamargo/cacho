@@ -2927,3 +2927,9 @@ en `true` → **no se scrapea** (regla de captcha: detener y avisar). Default do
   local**. Módulos `complete`: **3, 8, 12, 13, 14, 15**; **1, 2 y 4 pending** (sin post de referencia).
 - **Costo:** 10 créditos (saldo antes 808.71). **Blacklist:** no aplica (contenido propio).
 - Caso: `/root/desmenuzados-carrusel/hamaca-azul-ochikomu-hi/` (README/desmenuzado + `tools/`).
+
+## [2026-12-12] deliver | Carruseles más vendidos de Kalodata (Duration 0–2 s) — top 10 de ayer JP
+- Encargo de Arturo: «sácame los carruseles más vendidos de Kalodata». Se aislaron con **`Duration (s)` Max = 2** (ayer JP, orden Item Sold ↓), receta del skill `ttchop-kalodata` §«Receta que sí aplica el Duration Max=2».
+- **Pitfall resuelto (ya en el skill):** el botón `Apply` del popup de Duration es el nodo **más estrecho** (`w≈38`); los de `w≈264` son contenedores. Elegir por cercanía en `y` clica un contenedor y el filtro **no commitea** (`HAS_LT2=false`, la lista sigue de videos).
+- Resultado (241 carruseles ayer): top 10 con **86/45/42/38/35/32/31/30/28/25** vendidos. Cada uno verificado como carrusel (`videos:0` en su detalle). Entregado: captura de la tabla + lista con títulos traducidos, creador, vendidos, ingresos, vistas, GPM y el enlace `/photo/<ID>`.
+- Script: `kalo_carruseles.mjs` (se copia al Pi y corre con `node --experimental-websocket`). Kalodata **no** descarga carruseles; las láminas se bajan con tikwm.
