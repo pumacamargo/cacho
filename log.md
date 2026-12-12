@@ -2954,3 +2954,30 @@ producto **B**, así que la variación va **B → A**.
 - **Procedimiento + lecciones** (voz continua vs por línea; NAS ro en vps-projects) en
   [[ttchop3-variar-producto]] §«Tercera corrida».
 - **Pendiente:** copia al NAS (montado **ro** en vps-projects).
+
+## [2026-12-12] ops | Producto de TikTok Shop dado de alta en un canal de ttchop3 sin la extensión (Hamaca Shop)
+
+Encargo de Arturo: «si te paso el link lo puedes subir a mi hamaca shop en tt3». Link `vt.tiktok.com/ZS95T93U5KrM8-5rac5/`
+(compartido por **@hamaca.shop**) → resuelve al producto **`1738642012298052766`** (tienda **麺日和**, 【大盛12個セット】マルちゃん
+ごつ盛り ソース焼そば, ¥3,000, 64 vendidos, 10 imágenes).
+
+- **La extensión de ttchop3 NO está instalada en el Pi** (verificado en vivo): el Chromium `chromium-kalodata`
+  corre con `--load-extension=` **vacío** y su perfil no tiene `Extensions/`; el otro perfil solo trae h264ify y
+  uBlock. La extensión sí existe en el repo (`ttchop3/extension/`, MV3 **1.1.3**) y se carga **descomprimida en
+  Chrome de escritorio**, con login propio en el popup (lo teclea Arturo). Los 10 productos previos de Hamaca
+  Shop traen el scrape completo de la extensión → ya se usa en su Chrome, no en el Pi.
+- **El PDP está detrás del captcha «Security Check» (rompecabezas) de TikTok Shop**: sale igual en el Chromium
+  del Pi, en el navegador del agente y por `curl` con cabeceras de navegador. No se resuelve por CDP: se dejó la
+  pestaña abierta en el Pi, se le mandó la captura y **Arturo pasó el rompecabezas por VNC**.
+- **Alta hecha por el agente**: scrape con el **propio `content.js` de la extensión** evaluado por CDP en la
+  pestaña ya abierta (sin selectores inventados) + corrección de lo que el scraper hace mal (el `seller`
+  devolvía el título del producto, el `rating` vacío y la `description` se comía el resto de la página) →
+  documento con `extension/product-doc.js` y escritura replicando el `saveProduct` de la extensión
+  (`POST …?documentId=`) con el OAuth del CLI.
+- **Resultado verificado**: `users/o5FEYE85OOfn6KRYBdGO6TIKPmy1/channels/Fbf0gEmVBtRtNbe6NP6M/products/p_1738642012298052766`
+  con los 17 campos, `top:false`, `topOrder:0`, `ideas:[]`, 10 imágenes y `savedBy puma.camargo@gmail.com`;
+  Hamaca Shop pasó de 10 a **11 productos**. Imagen entregada en Telegram (9552).
+- **Procedimiento** en el skill `ttchop-webapp-development` → `references/agregar-producto-canal-sin-extension.md`.
+  **Defecto abierto de la extensión** (no tocado por el agente): `findSeller` toma el candidato más largo
+  (título del producto), `findRating` deja vacío un rating que la página sí muestra y `findDescription` se come
+  el chrome de la página (corta en `Safety & compliance`).
