@@ -2989,8 +2989,9 @@ de tomas, pudiendo **alargar** las tomas (nunca acortarlas) y con el **shot 1 in
 
 - **Publicación nueva:** `tiktok-7714187206834900232-B` («41 · XREAL xbx a01+ — AR glasses B»); la original
   (`…00232`) queda igual. (Antes, en la misma sesión, se corrigió su nombre: era «Gyro Ball — ejercicios de muñeca».)
-- **Orden B (tomas 2–8):** presenta(08) · demo(09+11) · specs(02+10) · specs2(03+04) · vendedor(07) · carrito(01) ·
-  cierre(06).
+- **Orden B (tomas 2–8):** presenta(08) · **specs**(02+10) · **demo**(09+11) · specs2(03+04) · vendedor(07) ·
+  carrito(01) · cierre(06). (La primera versión llevaba demo antes de specs; Arturo pidió **intercambiar los shots
+  3 y 4** → quedó specs y luego demo, con las líneas 3/4 del guion y los rótulos también intercambiados.)
 - **⚠️ Shot 1 — la receta del NAS estaba DESACTUALIZADA.** `recipe_v3.json` dice `s1 = clip 03 @0.400–6.539`, pero
   el shot 1 real del A **no** es el clip 03 (ese lleva lentes azules) sino el **clip 01** (lentes oscuros). El
   shot 1 del A sale del **primer segmento de su `base.mp4`** (`public/41_xbx/base.mp4`, 1080×1920 · 25 fps).
@@ -3008,6 +3009,6 @@ de tomas, pudiendo **alargar** las tomas (nunca acortarlas) y con el **shot 1 in
   `caption-overlay` con `props_41B.json` → remux por copia).
 - **Rótulos (11):** captions y paneles retimados al orden B (specs 15.4–24.8, vendedor 25.6–30.3); tarjetas del
   gancho intactas. **Portada (12):** último cuadro (frame 1018) con `手のひらに147インチ / ARグラス XREAL xbx a01+`.
-- Registrado (módulos **2-15** complete; media 206) y **entregado por Telegram** (`message_id` **2871**; el máster
-  final pesa 41.5 MB). Primera entrega (2856) traía el shot 1 equivocado; se rehízo y se volvió a entregar.
+- Registrado (módulos **2-15** complete; media 206). Entregas por Telegram: **2856** (shot 1 equivocado) →
+  **2871** (shot 1 corregido) → **2880** (shots 3/4 intercambiados). Máster final 41.6 MB.
 - **Pendiente:** el copy (m15) sigue siendo el del 41A (heredado al duplicar); proponer uno propio si Arturo lo pide.
