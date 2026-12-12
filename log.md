@@ -3033,6 +3033,21 @@ x264** dentro del bitstream (`x264 - core 165 … options: cabac=1 …`).
 - **Documentado** en `operations/entrega-de-videos-telegram.md` §«QUITAR la metadata de herramienta» y en el skill `ttchop-content-ops` → `references/entrega-video-telegram.md`.
 - El 41B se limpió y se **reenvió** (máster limpio, mismo contenido).
 
+## [2026-12-12] docs | Nombre de la clase de variación: «variación de reordenamiento»
+
+Arturo pidió documentar la variación del 41B (script + orden nuevos, shot 1 intacto) y **nombrar este tipo
+de variaciones**.
+
+- **Nombre propuesto: «variación de reordenamiento»** — mismo material, **guion nuevo + orden nuevo** y el
+  **gancho (shot 1) intacto**. Se distingue de la **variación por producto** del multiproducto (A/B/C), donde
+  cambia el producto/serie ([[ttchop3-variar-producto]]).
+- **Ejemplo canónico: 41B** (XREAL xbx a01+, 2026-12-12): 8 tomas, shot 1 intacto, tomas 2–8 reordenadas,
+  guion nuevo (solo la línea 2 nueva; las demás **recicladas** de la v1), voz reciclada + 1 línea regenerada,
+  `-frames:v N` por toma, endCard por índice.
+- **Procedimiento completo** en el skill `ttchop-content-ops` → `references/variacion-de-video.md` (nombre de
+  la clase arriba + el ejemplo + las lecciones: la receta del NAS puede estar desactualizada, no mezclar fps,
+  retimar rótulos al reordenar, y quitar la metadata de herramienta antes de entregar).
+
 ## [2026-12-12] create | Carrusel de producto Maruchan ごつ盛り ソース焼そば (Hamaca Shop) — molde de @anko._.ok
 
 Encargo de Arturo: «recrea este carrusel» con `@anko._.ok/photo/7715903324414856454`. El post de referencia es **una
