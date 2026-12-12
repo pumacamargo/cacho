@@ -2905,3 +2905,25 @@ con `numerar.py`; entregadas como 7 JPG q90 con `--photo` → Telegram **9503–
   **Regla nueva: al revisar cada lámina hay que buscar insignias o números que NO pedimos** — `numerar.py`
   añade la suya después y quedarían dos, y además el modelo se equivoca de número.
 - Caso: `/root/desmenuzados-carrusel/totocha-descanso/` (README con la ficha, los textos y la receta).
+
+## 2026-12-12 — Carrusel de Hamaca Azul (contenido propio): «落ち込んだ日に読みたい10の言葉»
+
+Encargo de Arturo: «me haces carrusel de hamaca azul, tienes permiso de hacerlo completo». Se intentó el
+flujo normal (**desmenuzar → recrear** una candidata libre de `@mottoapp`, refId `4rQunQzSchcs1646QLgN`),
+pero al abrir el perfil en el Chromium del Pi devolvió **`title: "Log in | TikTok"`** con la guarda de captcha
+en `true` → **no se scrapea** (regla de captcha: detener y avisar). Default documentado: **contenido propio**
+(tema y frases nuevas). Gate del canal leído **en vivo**: Hamaca Azul `myBVTyPzu5Z5Rg0OKyOg` →
+`imageTextMode: background-only`, `imageModel: seedream-v4`.
+- **Fondo nuevo (candid B/N, 5 créditos; 2 conceptos = 10 créditos):** elegido **`B_eki_home_asa`** (señor mayor
+  japonés solo en el andén de una estación rural al amanecer, de espaldas, con una bolsa de tela, esperando;
+  niebla y campo) — escena, encuadre, género y luz **distintos** del último caso (anciano leyendo junto a una
+  ventana). Respaldo: `A_kawazoi_yugure` (señora mayor caminando junto al río al atardecer), descartado porque
+  el bloque de texto caía sobre su cabeza. `build.py` local: 1080×1440, blanco centrado 64 px, bloque a **0.60**,
+  etiqueta al pie 「落ち込んだ日に読みたい言葉」, **«N / 11» abajo al centro**, sin firma.
+- **Entrega:** 11 JPG (q90, `--photo`) → Telegram **9524–9534** (`ok: true`), y el **título + la descripción
+  larga con hashtags** en un bloque listo para pegar (japonés). No se publicó.
+- **ttchop3:** publicación **`dm8K6u74SrvCAgiXpMhV`** = «人生の知恵 · 落ち込んだ日に読みたい10の言葉»,
+  `published:false`, cover = lámina 1, **13 URLs con MIME verificado** (206) y **sha256 de `01.png` remoto =
+  local**. Módulos `complete`: **3, 8, 12, 13, 14, 15**; **1, 2 y 4 pending** (sin post de referencia).
+- **Costo:** 10 créditos (saldo antes 808.71). **Blacklist:** no aplica (contenido propio).
+- Caso: `/root/desmenuzados-carrusel/hamaca-azul-ochikomu-hi/` (README/desmenuzado + `tools/`).

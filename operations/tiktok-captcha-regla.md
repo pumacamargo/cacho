@@ -1,7 +1,7 @@
 ---
 title: TikTok — captcha: es señal de peligro, detener todo y avisar
 created: 2026-12-07
-updated: 2026-12-09
+updated: 2026-12-12
 type: operation
 tags: [ttchop, tiktok, seguridad, regla]
 status: active
@@ -82,6 +82,13 @@ tanda de Kalodata del mismo día). Pendiente de que Arturo lo resuelva por VNC.
 Modal «Drag the slider to fit the puzzle» ✗ sobre el perfil de @hamaca.azul, justo después de
 arreglar el navegador del Pi ✓. Se detuvo todo y se le avisó ✓. Arturo lo resolvió con un
 **refresh** ✓ y no volvió a salir ✓.
+
+**2026-12-12 — @mottoapp (lectura de referencia para un carrusel de Hamaca Azul):** al abrir el perfil, la
+página quedó en **`title: "Log in | TikTok"`** (pantalla de login / reto, no la rejilla) con el texto que
+dispara la guarda (`認証`) → `captcha: true`. El agente **se detuvo en seco** ✓ (sin clic, sin scroll, sin
+refresh), **cerró la pestaña** que había abierto y **siguió con el default documentado** (contenido propio),
+avisándolo en la entrega. Pendiente de que Arturo **inicie sesión de TikTok** en el Chromium del Pi para
+volver a poder desmenuzar `@mottoapp` (la sesión parece caída, no solo un reto puntual).
 
 Y otra vez el **2026-12-07** ✗, al leer el perfil de **Totocha (@menteclara64)** para subir su
 información a ttchop3: salió el mismo rompecabezas ✗ y el guardia del script lo cazó ✓ — no se
