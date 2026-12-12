@@ -3013,6 +3013,26 @@ de tomas, pudiendo **alargar** las tomas (nunca acortarlas) y con el **shot 1 in
   **2871** (shot 1 corregido) → **2880** (shots 3/4 intercambiados). Máster final 41.6 MB.
 - **Pendiente:** el copy (m15) sigue siendo el del 41A (heredado al duplicar); proponer uno propio si Arturo lo pide.
 
+## [2026-12-12] fix | Los videos montados salían con metadata de herramienta (Remotion/ffmpeg) — se limpian antes de entregar
+
+Arturo preguntó si me había asegurado de que el 41B no llevara metadata que delatara la herramienta. **No** la
+llevaba limpia: el máster traía `encoder=Lavf60.16.100`, `comment=Made with Remotion 4.0.488` y la **cadena de
+x264** dentro del bitstream (`x264 - core 165 … options: cabac=1 …`).
+
+- **Regla nueva:** antes de **entregar o publicar** cualquier video montado, **quitar la metadata de
+  herramienta** — sin recodificar (0 pérdida de calidad):
+
+  ```
+  ffmpeg -i master.mp4 -c copy -map_metadata -1 -map_metadata:s -1 \
+    -bsf:v filter_units=remove_types=6 -fflags +bitexact -flags +bitexact final_clean.mp4
+  ```
+
+  - `filter_units=remove_types=6` borra los NAL SEI (la cadena de x264); `-map_metadata -1` borra `encoder`/`comment`;
+  - **`-fflags +bitexact` es la clave**: sin él, el muxer de mp4 **reescribe** `encoder=Lavf…` (el primer intento seguía mostrándolo).
+- **Verificación obligatoria:** `ffprobe -show_entries format_tags,stream_tags` + `strings | grep -iE "lavf|remotion|x264"` (debe salir vacío) + `ffmpeg -f null -` (decodifica entero).
+- **Documentado** en `operations/entrega-de-videos-telegram.md` §«QUITAR la metadata de herramienta» y en el skill `ttchop-content-ops` → `references/entrega-video-telegram.md`.
+- El 41B se limpió y se **reenvió** (máster limpio, mismo contenido).
+
 ## [2026-12-12] create | Carrusel de producto Maruchan ごつ盛り ソース焼そば (Hamaca Shop) — molde de @anko._.ok
 
 Encargo de Arturo: «recrea este carrusel» con `@anko._.ok/photo/7715903324414856454`. El post de referencia es **una

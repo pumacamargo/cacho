@@ -118,3 +118,43 @@ funciona, evita duplicar), pero **no** es garantía: si el video importa, se man
 - **Historial:** lo pidió primero el **2026-12-08** («mándame los puros slides con un poco de compresión») y lo
   elevó a **regla permanente** el **2026-12-09** («documenta que siempre las mandes con compresión»), después
   de recibir un set entregado como PNG de ~5 MB.
+
+## Antes de entregar/publicar: QUITAR la metadata de herramienta (regla, 2026-12-12)
+
+Los videos montados con **ffmpeg + Remotion** salen con metadata que delata que son de herramienta:
+`encoder=Lavf60.16.100`, `comment=Made with Remotion 4.0.488` y la **cadena de x264 dentro del bitstream**
+(`x264 - core 165 … options: cabac=1 …`). Para TikTok eso es una señal de contenido automatizado.
+
+**Limpieza (SIN recodificar — 0 pérdida de calidad)** — remux con el bitstream filter que borra los SEI y
+`+bitexact` para que el muxer **no vuelva a escribir** el tag `encoder`:
+
+```
+ffmpeg -i master.mp4 -c copy \
+  -map_metadata -1 -map_metadata:s -1 \
+  -bsf:v filter_units=remove_types=6 \
+  -fflags +bitexact -flags +bitexact \
+  final_clean.mp4
+```
+
+- `-bsf:v filter_units=remove_types=6` → tira los NAL **SEI** (ahí va la cadena de x264).
+- `-map_metadata -1` → borra los tags de formato/stream (`encoder`, `comment`).
+- **`-fflags +bitexact` es la clave:** sin él, el muxer de mp4 **reescribe** `encoder=Lavf…` aunque hayas
+  borrado el tag (por eso el primer intento seguía mostrándolo).
+- Se conservan `major_brand`/`compatible_brands` y los `handler_name=VideoHandler/SoundHandler` (genéricos, no
+  delatan herramienta).
+
+**Verificación (obligatoria):**
+
+```
+ffprobe -v error -show_entries format_tags,stream_tags -of default=nw=1 final_clean.mp4
+strings final_clean.mp4 | grep -iE "lavf|libav|ffmpeg|remotion|encoder|x264"
+ffmpeg -v error -i final_clean.mp4 -f null -      # decodifica sin errores
+```
+
+Debe quedar **sin** `Lavf`/`Remotion`/`x264` y decodificar entero. **Aplica a TODO video que salga para
+publicar** (da igual que sea un máster o una copia recomprimida). No aplica a lo que se registra en ttchop3
+para uso interno, pero es más simple hacerlo siempre.
+
+> **Lección (2026-12-12, caso 41B):** el primer video entregado del 41B salió con `Made with Remotion` y
+> `Lavf60.16.100`; Arturo preguntó si me había asegurado de que no llevara metadata de herramienta y **no**.
+> Corregido con el comando de arriba y reenviado.
