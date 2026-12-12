@@ -2933,3 +2933,24 @@ en `true` → **no se scrapea** (regla de captcha: detener y avisar). Default do
 - **Pitfall resuelto (ya en el skill):** el botón `Apply` del popup de Duration es el nodo **más estrecho** (`w≈38`); los de `w≈264` son contenedores. Elegir por cercanía en `y` clica un contenedor y el filtro **no commitea** (`HAS_LT2=false`, la lista sigue de videos).
 - Resultado (241 carruseles ayer): top 10 con **86/45/42/38/35/32/31/30/28/25** vendidos. Cada uno verificado como carrusel (`videos:0` en su detalle). Entregado: captura de la tabla + lista con títulos traducidos, creador, vendidos, ingresos, vistas, GPM y el enlace `/photo/<ID>`.
 - Script: `kalo_carruseles.mjs` (se copia al Pi y corre con `node --experimental-websocket`). Kalodata **no** descarga carruseles; las láminas se bajan con tikwm.
+
+## [2026-12-12] video | Caso 42 variante A (producto メンズシェーバー) — tercera corrida de la variación por producto
+
+Arturo pidió «ayudar a hacer 42A». Es la **variante A del caso 42** (multiproducto); la base (sin letra) es el
+producto **B**, así que la variación va **B → A**.
+
+- **Publicaciones:** base renombrada «42 · … **B**» (`tiktok-7716592916902268178`) y nueva «42 · … **A**»
+  (`tiktok-7716592916902268178-A`, m5 15 = raíz + A + C). Módulos `complete`: **2,3,4,5,6,8,9,11,12,13,14,15**; media 206.
+- **Producto (6):** `Enchenal Lab メンズシェーバー 往復式 1枚刃 … 0.05mm極薄メッシュ` (catálogo `p_a2snf4dp7`,
+  6.2K vendidas, ¥2,248, 4.2★/310 reseñas).
+- **Guion (8) y voz (9):** 5 de 15 líneas cambiadas (4, 7, 9, 11, 12). La voz base del 42 es **una toma continua**
+  (no por línea) → se **regeneró entera** (PumaVoice01/eleven_v3) y se ajustó con **atempo global 1.27** → 36.206 s.
+- **Montaje (13/14):** mismas 8 tomas y duraciones que el 42B (**1085 cuadros · 36.167 s · 1080×1920**),
+  reconstruido con los clips A (inicio por contenido). Overlays Remotion con `props_42A.json`; **tarjetas del
+  gancho** = imágenes del producto A (las del 42B eran del body shaver).
+- **Portada (12):** 「極薄メッシュの / メンズシェーバー」. **Copy (15):** PROPUESTA
+  `本物はどれ？メンズシェーバー、偽物の見分け方3つ`.
+- **Entrega:** Telegram `message_id` **2809** (copia ligera CRF 22, 28.6 MB; máster registrado 68 MB).
+- **Procedimiento + lecciones** (voz continua vs por línea; NAS ro en vps-projects) en
+  [[ttchop3-variar-producto]] §«Tercera corrida».
+- **Pendiente:** OK de Arturo al copy; copia al NAS (montado **ro** en vps-projects).

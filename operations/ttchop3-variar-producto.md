@@ -268,3 +268,45 @@ La revisión «por contenido» es lo que decide los `trim`, y es donde es fácil
   temporales antes de generar.
 - Los clips de Arturo son 1280×720 con `rotation=-90`: el cuadro real es **720×1280** y ffmpeg lo autorrota,
   así que `scale=1080:1920` no recorta nada (verificado contra el montaje A cuadro a cuadro).
+
+## Tercera corrida (2026-12-12) — caso 42, producto B → A (メンズシェーバー)
+
+Caso donde **la base es el producto B** (la publicación sin letra, `tiktok-7716592916902268178`), así que la
+variación va **B → A**: `tot3_variar_producto.mjs <id> B A -A` renombra la base «… B» y crea `…-A` con la serie
+A (quedan raíz + A + C; se quitan las B del módulo 5).
+
+- **Producto (6):** `Enchenal Lab メンズシェーバー 往復式 1枚刃 … 0.05mm極薄メッシュ` (catálogo `p_a2snf4dp7`,
+  6.2K vendidas, ¥2,248, 4.2★/310 reseñas). `tot3_cambiar_producto.mjs <pid> A` lo toma del `tag` de la serie.
+- **Guion (8):** 5 de 15 líneas cambiadas (4, 7, 9, 11, 12): descriptor del producto (全身用ミニシェーバー →
+  メンズシェーバー), nº de ventas (2.9千本 → 6.2千本), rating/reseñas (4.3/124 → 4.2/310) y características
+  (極小ヘッド → 0.05mm極薄メッシュ; 長い毛 → 濃いヒゲ).
+- **⚠️ Voz: la base del 42 NO es por línea, es UNA TOMA CONTINUA** (a diferencia de 33/36/40). No se pueden
+  reusar líneas sueltas: se **regeneró la toma completa** del guion A (PumaVoice01/eleven_v3) y se ajustó con un
+  **`atempo` global** (1.0× 45.949 s → **1.27** = 36.206 s) para caer en la duración del montaje (36.167 s).
+  Con eso **se conservan los tiempos del 42B** (captions, paneles y duraciones de toma).
+- **Rótulos (11):** los del 42B con los textos de las líneas cambiadas (`6.2千本販売`, `極薄メッシュ`,
+  `濃いヒゲもOK`) y el panel de reseñas a `4.2` / `310件のレビュー`. **Las 3 tarjetas del gancho** se
+  reemplazaron por imágenes del **producto A** (catálogo `images`, recortadas a 600²) porque las del 42B eran del
+  body shaver B (銀イオン抗菌刃/3in1/VIO).
+- **Montaje (13/14):** **mismas 8 tomas y mismas duraciones que el 42B** (138+243+75+205+58+58+114+194 =
+  **1085 cuadros · 36.167 s · 1080×1920**); solo se reconstruyó con los **clips de la serie A**, eligiendo el
+  inicio **por contenido**. Cadena: FFmpeg (Lanczos + concat por cuadro) → `remotion caption-overlay` con
+  `props_42A.json` → remux con el audio de la base.
+- **Portada (12):** último cuadro + 「極薄メッシュの / メンズシェーバー」.
+- Registrado (módulos **2,3,4,5,6,8,9,11,12,13,14,15** complete; media 206) y **entregado por Telegram**
+  (`message_id` 2809; copia ligera CRF 22 = 28.6 MB — el máster registrado es 68 MB).
+- **Copy (15):** propuesta `本物はどれ？メンズシェーバー、偽物の見分け方3つ` +
+  `#メンズシェーバー #電動シェーバー #髭剃り #偽物注意 #TikTokショップ` (PROPUESTA, pendiente del OK).
+
+### Regla: ¿la voz base es continua o por línea?
+
+Antes de variar hay que **mirar el módulo 9 de la base**: si la `note` dice «una sola toma continua» (caso 42),
+la voz se **regenera entera** y se ajusta con un `atempo` global; si el caso se hizo por línea (33/36/40), se
+pueden **reusar las líneas que no cambian** y cuadrar solo las nuevas. Las líneas sueltas, si existen, están en
+el work dir del caso (`/root/work/<caso>/tts/line_XX.mp3`).
+
+### NAS de solo lectura (vps-projects)
+
+El NAS en vps-projects (`/mnt/polaris`, CIFS `//100.91.254.118/Projects`) está montado **`ro`**: **no se puede
+archivar ahí** desde vps-projects (`Read-only file system`). La copia al NAS del caso quedó pendiente; la
+entrega real es la publicación en ttchop3 + el video por Telegram.
