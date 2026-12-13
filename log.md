@@ -3084,3 +3084,36 @@ Drums»), no locución → no hay estructura de 6 láminas que copiar ni voz que
 - Nuevo job `cronjob_manage` `no_agent` **`95166098f89b`** («Kalodata: carruseles más vendidos (sin LLM)»), **`10 1 * * *`** (9:10 JST), perfil `default`. Script `~/.hermes/scripts/kalodata-carousels-cron.py`.
 - Filtro **`Duration (s)` Max = 2** para aislar los posts foto; entregable = **JPEG de la tabla + lista con el enlace `/photo/<ID>`** de cada carrusel (Kalodata no descarga carruseles). Sin solape CDP: espera a que el job de videos suelte el Chromium.
 - **Verificado en vivo**: `KALODATA CARRUSELES ENVIADO: Yesterday (12/12) · 10 filas · 5 carruseles · títulos ES: sí · foto: ok · lista: ok`. Detalle en [[crons-sin-llm]] §3.
+
+## [2026-12-13] create | Carrusel de Totocha: recreación de @atraccionfemenina «Mensajes de texto que hacen que un hombre se comprometa»
+
+Encargo de Arturo: «me haces el carrusel de totocha» (con permiso de llevarlo hasta el final). Flujo normal de la
+cuenta: **desmenuzar → recrear** una candidata libre de `@atraccionfemenina`.
+
+- **Candidata elegida:** `photo/7714945266918608149` (12 011 vistas · 360 ❤ · 310 guardados) — la **primera libre por
+  popularidad** tras cruzar el ranking de 37 posts contra la blacklist, las referencias usadas por las 9
+  publicaciones del canal y los casos en disco. Antes: Arturo **descartó** la #1 (`7712867998146596117`) y quedó
+  marcada **«no me gusta»** (5 → 6); la #3 (`7712956738693057813`) se saltó porque **ya tenía caso hecho en disco**
+  (2026-12-04) aunque nunca se registró ni se blacklisteó.
+- **Bloqueo y desbloqueo:** el perfil devolvió 0 posts en varias lecturas y al final apareció el **captcha de
+  slider** en el Chromium del Pi → se avisó y **Arturo lo pasó por VNC**. Después la cuadrícula se lee sin problema
+  **adjuntándose a la pestaña ya abierta** (`cdp_eval_existing.mjs` + expresión que pulsa *Popular* y scrollea):
+  37 posts en orden de popularidad. **La lectura por pestaña nueva es la que falla** (carga diferida): no es
+  captcha ni perfil caído.
+- **Molde:** 3 láminas 1024×1536, la **misma foto** cálida y oscura en todas, serif crema (encabezados en caja alta,
+  cuerpo en itálica), **divisor fino con estrella rosa**; su cierre es una **promo de su propia guía** → no se copia.
+- **Set propio:** **4 láminas** (3 del molde + **CTA propio** con seguir + like), **3:4 (1792×2400)**,
+  `nano-banana-2` en modo `complete` con la identidad del canal fresca y la lámina 1 del molde como referencia de
+  maqueta. **48 créditos** (12 por lámina). Las 4 revisadas con visión: texto exacto con acentos, sin palabras
+  repetidas ni marcas inventadas; foto nueva (mujer en bar ámbar) repetida como el molde.
+- **Entrega:** 4 JPG q90 con `--photo` → Telegram **9631–9634**. **ttchop3:** publicación
+  **`carousel-7714945266918608149`** («Mensajes de texto que hacen que un hombre se comprometa»), `published:false`,
+  portada = lámina 1 numerada, **11 URLs de media con MIME verificado** (molde + láminas + numeradas), módulos
+  **1, 2, 3, 4, 8, 12, 13, 14, 15** complete.
+- **Blacklist:** el post quedó marcado **«ya lo hicimos»** (6 → 7, relectura verificada; `url`/`platform`/`tags`
+  intactos).
+- **Pitfall repetido (y ya documentado):** en la subida multipart, la **PARTE** tiene que llevar el **mismo
+  `Content-Type` que el metadata** (`image/png`); con `application/octet-stream` Storage rechaza las 8 subidas con
+  *«Content-Type specified in the upload does not match…»*. Corregido en `reg_tot_paso1.mjs`.
+- Caso: `/root/desmenuzados-carrusel/totocha-7714945266918608149/` (README + desmenuzado + guion + `tools/`).
+  Publica Arturo.
