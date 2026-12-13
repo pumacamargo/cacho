@@ -3308,3 +3308,7 @@ Arturo pasó el enlace corto `vt.tiktok.com/ZSGk8GWph/` (mismo encargo que 43-45
 ## [2026-12-13] delete | Canal «HS Carusel 1» borrado de ttchop3
 - Petición de Arturo. Canal `4UKodHwpXFEg1544I3Xc` («HS Carusel 1», platform tiktok) — **completamente vacío**: 0 publicaciones, 0 referencias, 0 productos, 0 tareas (reconfirmado justo antes de borrar). Se eliminó el documento del canal (200) y se verificó: quedan **3 canales** — Totocha, Hamaca Shop, Hamaca Azul.
 - Nada más se tocó: Totocha (10 publicaciones, 1 referencia, 2 tareas), Hamaca Shop (23 publicaciones, 1 referencia, 11 productos, 10 tareas) y Hamaca Azul (11 publicaciones, 1 referencia, 3 tareas) intactos.
+
+## [2026-12-13] done | Transcripciones del curso Gerardo Santiago: 45/45 terminadas
+- El job de la PC (relanzado tras el bug de scope) **terminó bien**: `finished: 45 hechas, 0 saltadas` en **2,29 h** (14:40 → 17:00 JST). Inventario verificado por lectura del NAS: **5** (`05ManualDelCreador`) + **2** (`06ElCreadorTop`) + **38** (`SesionesGrabadas`) = **45 .txt / 2,2 MB**, sin temporales huérfanos.
+- **Vigilante quitado** (cron `7b32db8fd948`): ya había reportado a las 17:20 JST y no debe seguir avisando de algo terminado.

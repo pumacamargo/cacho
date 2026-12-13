@@ -134,3 +134,20 @@ Arturo pidió transcribir **todos** los videos que quedaron en `pi_videos\`. Al 
 - **Pitfall:** el shell por defecto por SSH de la PC es **cmd.exe** y destroza las comillas anidadas de
   un `powershell -Command "…"` → para leer estado hay que dejar un **`.ps1` en la PC** y llamarlo con
   `-File`.
+
+### Cierre 2026-12-13 — el curso quedó transcrito por completo en `transcripcion_pi\`
+
+El job relanzado (ver arriba) **terminó bien**: `finished: 45 hechas, 0 saltadas` en **2,29 h** (14:40 → 17:00 JST
+del 2026-12-13). Inventario verificado leyendo el NAS:
+
+| Carpeta | `.txt` | Tamaño |
+| --- | ---: | ---: |
+| `05ManualDelCreador` | 5 | 98 KB |
+| `06ElCreadorTop` | 2 | 92 KB |
+| `SesionesGrabadas` | 38 | 2 020 KB |
+| **Total** | **45** | **2,2 MB** |
+
+- **Sin temporales huérfanos** (se revisó que no quede ningún archivo que no sea `.txt`).
+- Formato: segmentos unidos por espacios, igual que los 17 que ya existían en esa carpeta.
+- **El vigilante se quitó al cerrar** (cron `7b32db8fd948`), como manda la regla: un vigilante que sigue avisando
+  de algo ya terminado entrena a ignorar las alertas.
