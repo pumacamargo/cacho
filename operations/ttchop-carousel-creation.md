@@ -13,7 +13,7 @@ related: [ttchop-webapps, ttchop-automatizaciones]
 >
 > **Versión ttchop3 (imágenes con la identidad del canal):** [[ttchop3-generar-imagenes-carrusel]] — cuál de las vías usar y qué comparten.
 >
-> **Carrusel de PRODUCTO de Hamaca Shop (9:16, IA solo la foto + texto serif local, locución y música):** el runbook vivo está en el skill `ttchop-content-ops` → `references/hamaca-shop-carrusel-audio.md` (scripts `hs_slides_lib.py` / `hs_compose.py`).
+> **Carrusel de PRODUCTO de Hamaca Shop (3:4, IA solo la foto + texto serif local, locución y música):** el runbook vivo está en el skill `ttchop-content-ops` → `references/carrusel-producto-hamaca-shop.md` (composición local y **audio**: § «Audio del carrusel de producto») y, para el primer caso con audio, `references/hamaca-shop-carrusel-audio.md` (perfil `ttchop_robot2`; scripts `hs_slides_lib.py` / `hs_compose.py`).
 >
 > **⛔ GATE — condiciones del canal (ttchop3) ANTES de elegir flujo:** si el carrusel es de un canal que vive en ttchop3 (Hamaca Shop, Hamaca Azul, Totocha), lee EN VIVO `users/<uid>/channels/<cid>` (ver [[ttchop3-acceso-agentes]]): **`imageTextMode` manda** — `complete` = la IA genera la lámina con el texto (NO compongas local); `background-only` = fondo limpio + texto local. **`concept` manda el CTA** (Totocha: **seguir + like**). El flujo local (B) **NO** aplica a canales con `imageTextMode: complete`. Fallo 2026-12-09 (Totocha C26): se hizo local con CTA de una sola acción → no cumplió el canal.
 
@@ -150,3 +150,29 @@ Las imágenes del ejemplo usaron la dirección visual Candid Professional Women,
 texto japonés superpuesto localmente, sin rótulos de Reddit. Se entregaron siete
 PNGs individuales 1080×1920 y un ZIP opcional; no se guardaron en TTChop2 ni se
 publicaron.
+## Audio del carrusel de producto (Hamaca Shop): locución + música
+
+**El procedimiento completo, con las cifras medidas, vive en el skill** `ttchop-content-ops` →
+`references/carrusel-producto-hamaca-shop.md` § «Audio del carrusel de producto (locución + música)». Aquí queda el
+resumen operativo y el registro del caso verificado.
+
+- **Primero se mide la referencia**: se baja su audio (`data.music_info.play` de tikwm) y se transcribe con
+  faster-whisper. **0 segmentos = música sin narración** → la locución se escribe libre (nunca se copia la del
+  creador) y nuestra música se pide `force_instrumental`.
+- **Voz**: PumaVoice01 (`ve7BOdejheJbgrBriBx4`) por el helper del server
+  (`ttchop-server/scripts/creators/tts/tts_lines.mjs`, una toma por línea), líneas unidas con 0.35 s de silencio y
+  **`atempo=1.25`** (regla de Hamaca Shop). **Música**: 2 tomas de ~22 s de ElevenLabs Music (`music_v2_5`,
+  `force_instrumental`) y se comparan **hashes** (en CBR dos tomas distintas pesan igual).
+- **Mezcla aprobada**: música a `volume=0.45` entrando en su mejor parte (drop medido por RMS en ventanas de
+  0.25 s), `sidechaincompress` para el *ducking* y `loudnorm=I=-14:TP=-1.5:LRA=11`.
+- **Sonido para TikTok**: además del MP3 se entrega un **MP4 con una imagen de fondo nuestra y NO negro**
+  (720×1280) — Arturo avisó que TikTok no le acepta lo negro.
+- **Registro**: el mp3 y el mp4 van a `…/publications/<pid>/audio/` y se completan los módulos **9** (voz) y **10**
+  (música); el resto del set va como en [[ttchop3-tareas]] / `references/registro-ttchop3-carrusel.md`.
+
+**Caso verificado — XREAL xbx a01+ (2026-12-13):** molde de @elchan0721 (Rokid Max 2, 8 láminas cuadradas), 9
+láminas 3:4 compuestas en local (0 créditos); guion de 6 líneas / 144 caracteres (gancho de Arturo «no te estafen
+con imitaciones… las mejores al mejor precio», detalles del listado y CTA) → voz natural 25.39 s → 1.25 →
+**20.32 s**; 2 tomas de música de 22.03 s; mezcla **22.03 s** (−14.9 / −1.7 dB); MP4 de 429 KB. Publicación
+`carousel-7715585813991394567` con **12 módulos `complete`** (1,2,3,4,6,8,9,10,12,13,14,15), `published:false`.
+Caso en `/root/work/hamaca-shop/xreal_glasses/` (`assemble_audio.py`, `tools/ham_paso3_xreal_audio.mjs`).
