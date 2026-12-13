@@ -3337,3 +3337,19 @@ Arturo pidió «un guion con música como el carrusel primero» y luego el ganch
 - **ttchop3:** módulos **9** (voz, `PumaVoice01`, speed 1.25) y **10** (música, 22.03 s) añadidos a `carousel-7715585813991394567` → **12 módulos `complete`** (1,2,3,4,6,8,9,10,12,13,14,15), `published:false`; las dos URLs de audio responden 200 con su MIME.
 - **Pitfall visto aquí:** el `concat` de ffmpeg resuelve las rutas **relativas al directorio de la lista**, no al cwd → con rutas relativas falla con «Impossible to open …/work_audio/assets/voice3/line_01.mp3»; se arregla escribiendo rutas **absolutas** en `list.txt`.
 - Caso: `/root/work/hamaca-shop/xreal_glasses/` (`assets/{music,voice3,lines.json}`, `assemble_audio.py`, `out/xreal_audio_A.{mp3,mp4}`, `tools/ham_paso3_xreal_audio.mjs`). Entregado, NO publicado.
+
+## [2026-12-13] docs | Documentada la generación de audio para los carruseles de producto de Hamaca Shop
+
+Arturo: «agrega a la documentacion la generacion de audio para los carruseles de Hamaca Shop».
+
+- **Skill** `ttchop-content-ops` → `references/carrusel-producto-hamaca-shop.md`: sección nueva «Audio del carrusel
+  de producto (locución + música) — procedimiento probado» con el paso a paso completo: medir si la referencia trae
+  voz (transcripción; 0 segmentos = solo música), guion propio con el largo objetivo `natural/1.25 ≈ 20-22 s`,
+  helper de TTS del server (una toma por línea, PumaVoice01), unión con 0.35 s de silencio + **`atempo=1.25`**,
+  música de ElevenLabs (`music_v2_5` + `force_instrumental`, 2 tomas y **comparar hashes**), la cadena de mezcla
+  con ducking y `loudnorm=I=-14`, el **MP4 con fondo no negro** para subir el sonido y el registro de los módulos
+  **9/10** (audio en `…/publications/<pid>/audio/`). Incluye el **pitfall del `concat`** (rutas de `list.txt`
+  relativas al directorio de la lista → usar absolutas) y las cifras del caso XREAL.
+- **Cacho** `operations/ttchop-carousel-creation.md`: resumen operativo de ese audio + el registro del caso
+  verificado (XREAL, 2026-12-13) y corregido el puntero, que aún decía **9:16** cuando el lienzo del carrusel es
+  **3:4**.
