@@ -3200,3 +3200,13 @@ Arturo: «ahora este: https://www.tiktok.com/@elcapitanc1/video/7684309639982337
 - **Dashboard Central:** alta en `CASOS`/`PRINCIPAL` + rebuild → grupo «Desmenuzados de video» (29 desmenuzados).
 - **ttchop3 (Hamaca Shop):** publicación **`tiktok-7684309639982337301`**, módulos **2 · 3 · 4** `complete` (5 tomas, 6 líneas), `published:false`; media 7/7 con HTTP 200 + sha256 idéntico.
 - Caso: `/root/desmenuzados-video/44_elcapitanc1-7684309639982337301/` (`breakdown_es.md`, `shots/`, `publish/`, `crear-publicacion-44.mjs`, `work/`).
+
+## [2026-12-13] deliver | 38B: variación de reordenamiento — registrada y entregada (cierra el WIP)
+
+Se **retomó el 38B** (el WIP dejado el mismo día: guion y orden ya montados; faltaba registrar y entregar) y se terminó de punta a punta.
+
+- **Publicación:** `tiktok-7716596478952738066-B` — módulos **1–9, 11–15 `complete`** (10, 16, 17 `pending`), **`published:false`** intacto (mismo estado que el 39/41B).
+- **Registro** con un registrador propio (`vps-projects:/root/reg38B.mjs`, dry-run por defecto; modelo `tot3_registrar_montaje.mjs`): subió **m9** (voz), **m11** (overlays + captions de `props_38B.json`), **m12** (portada), **m13** (montaje 961 fr · 32.03 s · 1080×1920), **m14** (post) y `coverUrl`/`previewUrl`; **m8** ganó la versión **v3** (`guion_B.json`) con `approvedVersion:v3`; **m15** conserva el copy heredado del 38A (como el 41B). Media 6/6 con **HTTP 206** y su MIME.
+- **El bloqueo del repo `ttchop3` vacío en vps-projects NO impidió:** el registro corrió desde **vps-tools** con la copia local `/root/work/ttchop3` (token de Firebase refrescado con `npx firebase-tools projects:list`), igual que el desmenuzado del 44.
+- **Entrega (Bot API, verificada `ok: true`):** el máster (64.9 MB) pasa de los 50 MB de la Bot API → se mandó una copia **1080×1920 recomprimida y limpia** (14.4 MB, `38B_deliver.mp4`, sha256 `1d90edff…`), **message_id 2955**; el **último cuadro** se extrajo del MP4 exacto enviado (PNG), **message_id 2956**. Título + hashtags en el mismo mensaje.
+- No se subió al NAS (regla: los archivos se quedan locales; publica Arturo). Runbook: [[ttchop3-variacion-reordenamiento]].

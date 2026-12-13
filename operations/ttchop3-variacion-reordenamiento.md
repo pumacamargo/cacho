@@ -55,16 +55,16 @@ Duplicado: `tiktok-7716596478952738066-B` «… B».
 - **Archivos** (vps-projects): `/root/work/38_rasuradora_B/` — `out/38B_final_clean.mp4` (64.9 MB, sin
   metadata de herramienta), `out/38B_final_web.mp4` (30 MB), `out/portada38B.jpg`; `props_38B.json` en
   `ttchop-post_templates/`.
-- **Estado**: video **montado y renderizado**, publicación -B **creada**; **NO registrado en módulos ni
-  entregado** (detenido por Arturo el 2026-12-13).
+- **Estado**: **COMPLETO** — video montado/limpiado, publicación -B **registrada** (módulos 1–9, 11–15 `complete`; 10/16/17 `pending`; `published:false`) y **entregada** por Telegram el 2026-12-13 (copia ligera 1080×1920 limpia, **msg 2955**; último cuadro PNG **msg 2956**). El copy (m15) quedó **heredado del 38A** (como el 41B); proponer uno propio solo si Arturo lo pide.
 
-## Bloqueo abierto
+## Registro cuando el repo `ttchop3` no está en vps-projects
 
-El repo **`ttchop3`** en vps-projects quedó **vacío** el **2026-12-13 13:08** (antes tenía `src/lib/…`).
-De él dependen `duplicatePublication` (`src/lib/project.js`) y el registrador de montaje, así que:
-
-- El **duplicado** sí se pudo hacer con un script propio (structuredClone + campos, sin importar el repo).
-- El **registro del montaje** (`tot3_registrar_montaje.mjs`) **no se puede correr** hasta que el repo vuelva.
+El lugar natural es `/root/projects/ttchop/ttchop3` (vps-projects). Si ese repo está **vacío/ausente**, el
+registro **sí se puede correr** desde **vps-tools** con la copia local **`/root/work/ttchop3`** (trae
+`src/lib/project.js`) y el token de Firebase del CLI, que se refresca antes con
+`npx --yes firebase-tools projects:list` (el access token caduca ~1 h). Así se cerraron el desmenuzado del
+video 44 y el 38B. El registrador del 38B es `vps-projects:/root/reg38B.mjs` (dry-run por defecto, `--write`
+para escribir); su modelo es `cacho/tools/ttchop3/tot3_registrar_montaje.mjs`.
 
 ## Lecciones
 
