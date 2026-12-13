@@ -3146,3 +3146,8 @@ El flujo normal de la cuenta es **desmenuzar → recrear** una candidata libre d
 ## [2026-12-13] update | Cron de carruseles: N por defecto 5 -> 10
 - A petición de Arturo: el cron de carruseles (`95166098f89b`) ahora manda el **top 10** (antes 5). El script acepta `[N]`; el **caption reparte el límite de 1 024** entre las N líneas de título para que ninguna se corte.
 - **Verificado en vivo**: `KALODATA CARRUSELES ENVIADO: Yesterday (12/12) · 10 filas · 10 carruseles · títulos ES: sí · foto: ok · lista: ok`.
+
+## [2026-12-13] fix | Transcripciones Gerardo Santiago: el job de la PC murió a los 3 min (bug de scope) y se relanzó
+- El runner murió el 2026-12-12 08:41 JST con `NameError: name 'smbclient' is not defined` en `remote_verify()` (helper de módulo usando un import hecho dentro de `run()`). No publicó nada y dejó un `.tmp` huérfano; se descubrió 27 h después **porque no había vigilante**.
+- Arreglado (`import smbclient` a nivel de módulo), limpiado (`.tmp` borrado, `events.jsonl` archivado) y **relanzado**: publicó `05ManualDelCreador/01OrganizaTuTrabajo.txt` (49 913 B) y sigue.
+- **Vigilante nuevo** `no_agent` `7b32db8fd948` cada 30 min (`gerardo-pi-watchdog.py` + `watch.ps1` en la PC): silencioso mientras corre, una línea al terminar/morir. **Quitarlo cuando reporte.** Detalle en [[transcripcion-curso-gerardo-santiago]].

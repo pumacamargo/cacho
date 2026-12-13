@@ -112,3 +112,25 @@ Arturo pidió transcribir **todos** los videos que quedaron en `pi_videos\`. Al 
   un video de 32 min (`anon-rss: 1887540kB`).
 - **Mapeo 18–24 (verificado byte a byte):** 6 de 7 coinciden por tamaño exacto; `20.mp4` local **no sirve**
   (es el video equivocado) — el bueno es `pi_videos\05ManualDelCreador\03EstrategiaParaGanerEnTiktok.mp4`.
+## 2026-12-13 — El job de la PC murió a los 3 min (bug de scope) y se relanzó
+
+- **Qué pasó:** el runner de la PC (`D:\staging\gerardo-pi\runner.py`, lanzado el 2026-12-12 08:38 JST)
+  **murió a los 3 min** con `NameError: name 'smbclient' is not defined` dentro de `remote_verify()`.
+  Causa: ese helper es **de módulo**, pero usaba el global `smbclient`, que se importaba **dentro de
+  `run()`** (scope local) → el global nunca existía. Alcanzó a transcribir el primer video (3 774 s,
+  964 segmentos) y **no publicó nada**: dejó un `.tmp` huérfano en el NAS. Nadie lo notó hasta 27 h
+  después porque **no había vigilante**.
+- **Arreglo:** `import smbclient` a nivel de módulo (y fuera el import interno). Lección de código:
+  **un helper de módulo no ve un import hecho dentro de otra función** — el import va donde lo vea
+  quien lo usa.
+- **Limpieza y relanzamiento (2026-12-13):** se borró el `.tmp`, se archivó `events.jsonl` →
+  `events.run1.jsonl`, se limpió `state.json`/`stage`, y se relanzó con `Win32_Process.Create`.
+  **Verificado:** publicó `05ManualDelCreador/01OrganizaTuTrabajo.txt` (49 913 B) y siguió con el 02.
+- **Vigilante nuevo (para no repetir el silencio):** cron `no_agent` **`7b32db8fd948`** («Vigilante:
+  transcripciones Gerardo Santiago (PC GPU)»), **cada 30 min**, script
+  `~/.hermes/scripts/gerardo-pi-watchdog.py` → corre `D:\staging\gerardo-pi\watch.ps1` en la PC;
+  **silencioso mientras el runner vive**; cuando ya no está manda UNA línea (n/N verificados + cierre o
+  error) y deja un marcador para callarse. **Quitar el cron cuando reporte.**
+- **Pitfall:** el shell por defecto por SSH de la PC es **cmd.exe** y destroza las comillas anidadas de
+  un `powershell -Command "…"` → para leer estado hay que dejar un **`.ps1` en la PC** y llamarlo con
+  `-File`.
