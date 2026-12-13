@@ -3229,7 +3229,7 @@ Arturo: «cambiar las imágenes de esos 3 shots; todo igual excepto las imágene
 
 - **Solo cambiaron los 3 insertos del gancho** (`productImages` de los shots 1–3); el resto (footage, orden, voz, rótulos, portada, endCard) **idéntico**. Verificado con visión y por MAD: nuevo vs anterior → **2.5–3.6 en las ventanas de los insertos**, **0.00–0.32 en todo lo demás**.
 - **3 imágenes NUEVAS** con `seedream-v4` (5 créditos c/u = **15**): cara con barba (shot 1), torso con vello (shot 2), mano en cuello / piel lisa (shot 3). Revisadas con visión (sin artefactos). Assets en `ttchop-post_templates/public/38B2_photo{A,B,C}.png`.
-- Re-render `caption-overlay` (`--crf=14`, 94 MB) → remux → limpieza → portada → copia ligera; **re-registrado** en ttchop3 (m11 con `productImages`, media 206) y **entregado**: video **3030**, portada **3031**, side-by-side shots 1–3 **3032**. Limpiados 10 objetos huérfanos del bucket.
+- Re-render `caption-overlay` (`--crf=14`, 94 MB) → remux → limpieza → portada → copia ligera; **re-registrado** en ttchop3 (m11 con `productImages`, media 206) y **entregado**: video **3030**, portada **3031**, side-by-side shots 1–3 **3032**, side-by-side completo **3037**, y el **video completo en buena calidad** (1080×1920, 37.7 MB) **3043**. Limpiados 10 objetos huérfanos del bucket.
 - **Reglas actualizadas (Arturo):** el **gancho se mantiene idéntico, sea de UNO o de VARIOS shots**; y **de preferencia las imágenes (insertos) SÍ cambian** entre la original y su variación. En el runbook [[ttchop3-variacion-reordenamiento]] y el skill `ttchop-content-ops` → `references/variacion-de-video.md`.
 
 ## [2026-12-13] desmenuzado | Video 45 — gomitas de mango enchilado · @elcapitanc1
