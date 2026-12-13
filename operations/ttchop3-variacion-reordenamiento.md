@@ -68,8 +68,9 @@ para escribir); su modelo es `cacho/tools/ttchop3/tot3_registrar_montaje.mjs`.
 
 ## Lecciones
 
-- **El gancho puede ser MÁS DE UN shot.** Antes de variar, **confirmar con Arturo cuáles shots son el gancho** (en el 38 fueron los shots **1, 2 y 3**, no solo el 1); todos ellos quedan intactos y el reordenamiento va de ahí en adelante. Asumir «solo el shot 1» produjo una rehacida del 38B.
+- **El GANCHO se mantiene IDÉNTICO, sea de UNO o de VARIOS shots.** No asumas que es solo el shot 1: en el 38 fueron los shots **1, 2 y 3**. Todos los shots del gancho quedan intactos (footage, ventana, rótulos y línea) y el reordenamiento empieza después. Si no sabes cuántos shots son el gancho, **confírmalo con Arturo**.
 - **Al dejar shots intactos, RECICLA su voz** (no la regeneres): el audio del gancho debe ser el original. En el 38B previo se regeneró la línea del gancho y se notó.
+- **De preferencia, las IMÁGENES (los insertos del gancho) SÍ cambian** entre la original y su variación: el gancho queda igual **salvo las fotos**, que se sustituyen (nuevos assets IA, u otros aprobados) conservando tamaño, posición y ventana. Así la variación se distingue de la original.
 - **El registrador debe construir la ruta de Storage con el prefijo COMPLETO** `users/<uid>/channels/<cid>/publications/<pid>/modules/<n>/…`. Sin ese prefijo los objetos caen en la **raíz del bucket** (`modules/<n>/…`): los URLs siguen sirviendo (206), pero la publicación queda con rutas fuera de convención → **revisa la ruta, no solo el status HTTP**. Pasó al primer intento del 38B; se re-subió con el prefijo y se borraron los 6 objetos huérfanos.
 - **La receta del NAS puede estar desactualizada** → validar el mapeo contra el video final (41B).
 - **Confirmar que el repo `ttchop3` existe antes de variar**: si está vacío/ausente en vps-projects, el **duplicado se improvisa** (structuredClone + campos) y el **registro de módulos se corre desde vps-tools** con la copia local `/root/work/ttchop3` (ver §«Registro cuando el repo ttchop3 no está…»); no es un bloqueo real.
