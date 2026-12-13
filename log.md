@@ -3379,3 +3379,30 @@ referencia `@atraccionfemenina` volvió con **captcha de slider** → default do
   `contentType`, el objeto queda en `application/octet-stream` → hay que fijar `contentType: image/png`
   después (PATCH de metadata) para que la URL sirva el MIME correcto.
 - Caso: `/root/desmenuzados-carrusel/totocha-sanando/` (README con la ficha, los textos y la receta).
+
+## 2026-12-14 — Carrusel de Hamaca Azul (contenido propio): «人と比べないために読みたい10の言葉»
+
+Encargo de Arturo: «empieza con el carrusel de Hamaca Azul» (con autorización de llevarlo completo). Se intentó
+el flujo normal (**desmenuzar → recrear** una candidata libre de `@mottoapp`, refId `4rQunQzSchcs1646QLgN`),
+pero el perfil abrió en el Chromium del Pi con el **captcha de slider** («Drag the slider to fit the puzzle»).
+El agente no resuelve captchas ni reintenta (regla 18); la pestaña quedó **abierta** por si Arturo la pasa.
+Default documentado → **contenido propio** (tema y frases nuevas).
+
+- **Cruce de las tres fuentes:** todas las candidatas guardadas del módulo 1 estaban en la blacklist del canal
+  (o eran casos en disco), así que la lectura del perfil era el único camino a una referencia nueva.
+- **Gate del canal leído en vivo:** Hamaca Azul `myBVTyPzu5Z5Rg0OKyOg` → `imageTextMode: background-only`,
+  `imageModel: seedream-v4`, CTA propio (suscribirse + like), adulto mayor japonés en B/N, candid, un solo
+  fondo repetido, sin firma, japonés.
+- **Fondo nuevo:** 2 conceptos B/N candid con `seedream-v4` (10 créditos). Elegido `A_kissaten_note` —señor
+  mayor escribiendo en un cuaderno en la barra de un viejo kissaten junto a la ventana, de perfil, luz de
+  tarde, mitad inferior en sombra—; respaldo `B_balcony_morning` (señora mayor regando plantas en un balcón)
+  guardado en `fondos/`. Escena distinta de los últimos casos (cocina, andén, río).
+- **Tema nuevo:** 「人と比べないために読みたい10の言葉」 — 10 frases propias + CTA. Etiqueta al pie
+  「人と比べないための言葉」, **«N / 11» abajo al centro**, **1080×1440** horizontal, bloque a 0.60, sin firma.
+- **Entrega:** 11 JPG q90 con `--photo` → Telegram **9772–9782**, todos `ok: true`.
+- **ttchop3:** publicación **`Dn8z3y6fommekvZk02YL`** = «人生の知恵 · 人と比べないために読みたい10の言葉»,
+  `published:false`, portada = lámina 1, **12 URLs con MIME verificado** (1 fondo + 11 láminas). Módulos
+  `complete`: **3, 8, 12, 13, 14, 15**; 1/2/4 pending (sin molde). **Blacklist: no aplica** (contenido propio).
+- **Hashtag prioritario:** incluido `#無理しすぎない生き方のヒント` (término vigente del nicho) + `#人間関係`
+  `#心に刺さる名言` `#人生の知恵` `#言葉の力` `#自己肯定感` `#気づき`.
+- Caso: `/root/desmenuzados-carrusel/hamaca-azul-hikaku/` (desmenuzado + `build.py` + `tools/`). Publica Arturo.
