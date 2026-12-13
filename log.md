@@ -3231,6 +3231,7 @@ Arturo: «cambiar las imágenes de esos 3 shots; todo igual excepto las imágene
 - **3 imágenes NUEVAS** con `seedream-v4` (5 créditos c/u = **15**): cara con barba (shot 1), torso con vello (shot 2), mano en cuello / piel lisa (shot 3). Revisadas con visión (sin artefactos). Assets en `ttchop-post_templates/public/38B2_photo{A,B,C}.png`.
 - Re-render `caption-overlay` (`--crf=14`, 94 MB) → remux → limpieza → portada → copia ligera; **re-registrado** en ttchop3 (m11 con `productImages`, media 206) y **entregado**: video **3030**, portada **3031**, side-by-side shots 1–3 **3032**, side-by-side completo **3037**, y el **video completo en buena calidad** (1080×1920, 37.7 MB) **3043**. Limpiados 10 objetos huérfanos del bucket.
 - **Reglas actualizadas (Arturo):** el **gancho se mantiene idéntico, sea de UNO o de VARIOS shots**; y **de preferencia las imágenes (insertos) SÍ cambian** entre la original y su variación. En el runbook [[ttchop3-variacion-reordenamiento]] y el skill `ttchop-content-ops` → `references/variacion-de-video.md`.
+- **Título final (m15 de ttchop3, 2026-12-13):** 「その刃、菌だらけ。2台目のメッシュ電気シェーバー」 + hashtags `#メンズシェーバー #電気シェーバー #髭剃り #身だしなみ #TikTokショップ`. Es el copy **propio de la variación B** (ya no el heredado del 38A); PATCH verificado en `tiktok-7716596478952738066-B`. Video final entregado — **msg 3043**. Publica Arturo.
 
 ## [2026-12-13] desmenuzado | Video 45 — gomitas de mango enchilado · @elcapitanc1
 
