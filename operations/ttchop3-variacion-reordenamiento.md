@@ -68,9 +68,9 @@ para escribir); su modelo es `cacho/tools/ttchop3/tot3_registrar_montaje.mjs`.
 
 ## Lecciones
 
+- **El registrador debe construir la ruta de Storage con el prefijo COMPLETO** `users/<uid>/channels/<cid>/publications/<pid>/modules/<n>/…`. Sin ese prefijo los objetos caen en la **raíz del bucket** (`modules/<n>/…`): los URLs siguen sirviendo (206), pero la publicación queda con rutas fuera de convención → **revisa la ruta, no solo el status HTTP**. Pasó al primer intento del 38B; se re-subió con el prefijo y se borraron los 6 objetos huérfanos.
 - **La receta del NAS puede estar desactualizada** → validar el mapeo contra el video final (41B).
-- **Confirmar que el repo `ttchop3` existe antes de variar**: si está vacío, el duplicado se puede improvisar,
-  pero el **registro de módulos no**.
+- **Confirmar que el repo `ttchop3` existe antes de variar**: si está vacío/ausente en vps-projects, el **duplicado se improvisa** (structuredClone + campos) y el **registro de módulos se corre desde vps-tools** con la copia local `/root/work/ttchop3` (ver §«Registro cuando el repo ttchop3 no está…»); no es un bloqueo real.
 - Al reordenar, **los rótulos no se recalculan solos**: hay que reescribir los `start/end` siguiendo el orden nuevo.
 - Al reordenar, la **duración de cada toma sigue a su línea de voz**; si la línea nueva es más larga que la
   toma, **alargar la toma** (los clips de `recs/` tienen margen).
