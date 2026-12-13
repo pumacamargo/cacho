@@ -3151,3 +3151,16 @@ El flujo normal de la cuenta es **desmenuzar → recrear** una candidata libre d
 - El runner murió el 2026-12-12 08:41 JST con `NameError: name 'smbclient' is not defined` en `remote_verify()` (helper de módulo usando un import hecho dentro de `run()`). No publicó nada y dejó un `.tmp` huérfano; se descubrió 27 h después **porque no había vigilante**.
 - Arreglado (`import smbclient` a nivel de módulo), limpiado (`.tmp` borrado, `events.jsonl` archivado) y **relanzado**: publicó `05ManualDelCreador/01OrganizaTuTrabajo.txt` (49 913 B) y sigue.
 - **Vigilante nuevo** `no_agent` `7b32db8fd948` cada 30 min (`gerardo-pi-watchdog.py` + `watch.ps1` en la PC): silencioso mientras corre, una línea al terminar/morir. **Quitarlo cuando reporte.** Detalle en [[transcripcion-curso-gerardo-santiago]].
+
+## [2026-12-13] desmenuzado | Video 43 — consola portátil retro con +40 mil juegos · @elcapitanc1
+
+Arturo: «me ayudas a desmenuzar este video? https://vt.tiktok.com/ZSGhq9yAL/».
+
+- **Referencia:** https://www.tiktok.com/@elcapitanc1/video/7717739998212099346 (`#ventadefindeaño #gamer #consolagaming`) — 29.767 s · 1080×1920 · 30 fps · HEVC+AAC · 4 359 561 B · SHA-256 `9302d41e…`.
+- **Audio:** música de TikTok («Fitness») **+ voz en off es-MX**. Guion de gancho invertido: «me la acabo de comprar pero ya la voy a devolver» → no es por mala ni por la versión pro → es que **hoy le bajaron el precio y pusieron envío gratis** → CTA al carrito naranja. ASR automático (faster-whisper `small`) → 10 líneas.
+- **Tomas: 9.** Seis **negros de transición** de ~0.17 s (2.23 · 6.70 · 11.87 · 15.63 · 19.30 · 24.73 s, medidos por brillo medio < 45/255 y alineados con las pausas de la narración) **+ dos cortes duros sin negro** (9.25 s: salto a primer plano; 10.75 s: cambio de pantalla con el mismo encuadre). **El detector de escena del toolkit (scene>0.27) solo vio 1 corte**: la estructura salió de cruzar brillo + diferencia de fotogramas a 30 fps + revisión visual.
+- **Entregable:** HTML con un GIF por toma → https://lemonsushi.com/uploads/vps2/creators-research/43_consola-retro-elcapitanc1_mx/index.html (GIFs en `shots/`); 10 archivos verificados por hash FTPS y la página comprobada en vivo (9/9 GIF animando, 0 respaldos, enlace a la referencia).
+- **Dashboard Central:** alta en `CASOS`/`PRINCIPAL` de `/root/desmenuzados/build_dashboard.py` + `python3 /root/central/build_central.py` → grupo «Desmenuzados de video» (28 desmenuzados). Verificado en la página publicada.
+- **ttchop3 (Hamaca Shop):** publicación **`tiktok-7717739998212099346`**, módulos **2 · 3 · 4** `complete` (9 tomas, 10 líneas), `published:false`; media 11/11 con HTTP 200 + sha256 idéntico.
+- **Aviso de entorno:** en **vps-projects el repo `/root/projects/ttchop/ttchop3` está VACÍO** (sin `src/lib/project.js`); el registro corrió en **vps-tools** con la copia local `/root/work/ttchop3` (main `1a3c90b`, token renovado con `npx firebase-tools projects:list`). Si el registro falla con `ERR_MODULE_NOT_FOUND`, ese es el motivo.
+- Caso: `/root/desmenuzados-video/43_elcapitanc1-7717739998212099346/` (`breakdown_es.md`, `shots/`, `publish/`, `crear-publicacion-43.mjs`, `work/` con las mediciones).
