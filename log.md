@@ -3210,3 +3210,16 @@ Se **retomó el 38B** (el WIP dejado el mismo día: guion y orden ya montados; f
 - **El bloqueo del repo `ttchop3` vacío en vps-projects NO impidió:** el registro corrió desde **vps-tools** con la copia local `/root/work/ttchop3` (token de Firebase refrescado con `npx firebase-tools projects:list`), igual que el desmenuzado del 44.
 - **Entrega (Bot API, verificada `ok: true`):** el máster (64.9 MB) pasa de los 50 MB de la Bot API → se mandó una copia **1080×1920 recomprimida y limpia** (14.4 MB, `38B_deliver.mp4`, sha256 `1d90edff…`), **message_id 2955**; el **último cuadro** se extrajo del MP4 exacto enviado (PNG), **message_id 2956**. Título + hashtags en el mismo mensaje.
 - No se subió al NAS (regla: los archivos se quedan locales; publica Arturo). Runbook: [[ttchop3-variacion-reordenamiento]].
+
+## [2026-12-13] desmenuzado | Video 45 — gomitas de mango enchilado · @elcapitanc1
+
+Arturo pasó el enlace (mismo encargo: desmenuzar igual que el 43 y el 44).
+
+- **Referencia:** https://www.tiktok.com/@elcapitanc1/video/7687913306178473237 (`#mangoenchilado #VivaLaQuincena #snacks`) — 25.913 s · 1080×1920 · 30 fps · HEVC+AAC · 4 553 041 B · SHA-256 `b1445743…`. Descarga normal con `yt-dlp` (este post no está restringido).
+- **Audio:** música de TikTok («Like This (Lofi)») + **voz en off es-MX**. Tercera variante de la misma fórmula: «acabo de comprar estas gomitas y ya las voy a devolver… no porque no me gusten… tampoco porque me hayan llegado **tres paquetes por el precio de una bolsa en las dulcerías**… sino porque **hoy TikTok les bajó el precio y les puso envío gratis**» → CTA al carrito naranja. ASR automático → 7 líneas.
+- **Tomas: 8.** Cinco **flashes oscuros** (1.10 · 4.53 · 11.83 · 16.63 · 22.33 s) **+ dos cortes duros sin negro** (5.57 s con 63.6 de diferencia de un solo fotograma y 21.30 s con 85.1, el máximo del video; el detector de escena marcó exactamente esos dos). Los demás picos (1.43/2.07/8.80/22.60/24.03/24.80/25.80 s) son movimiento sostenido. Tomas 3 y 7 cortas (0.84 s y 1.01 s): corta a mitad de frase.
+- **Entregable:** https://lemonsushi.com/uploads/vps2/creators-research/45_gomitas-mango-enchilado-elcapitanc1_mx/index.html (8 GIF en `shots/`), verificado 200 + 8/8 GIF animando y hash FTPS de los 10 archivos.
+- **Dashboard Central:** alta en `CASOS`/`PRINCIPAL` + rebuild → grupo «Desmenuzados de video» (30 desmenuzados).
+- **ttchop3 (Hamaca Shop):** publicación **`tiktok-7687913306178473237`**, módulos **2 · 3 · 4** `complete` (8 tomas, 7 líneas), `published:false`; media 10/10 con HTTP 200 + sha256 idéntico.
+- **Pitfall visto aquí:** en este caso la subida de los GIF por FTPS falló **en silencio** dentro de una cadena larga lanzada en background (el `index.html` sí subió y la página quedó sin animación, que es justo el síntoma documentado). Se detectó **bajando la URL del GIF** (404) y se resolvió subiendo los 8 GIF en primer plano. Regla: al publicar, **comprobar siempre un GIF por HTTP** además del HTML, no fiarse de la cadena.
+- Caso: `/root/desmenuzados-video/45_elcapitanc1-7687913306178473237/` (`breakdown_es.md`, `shots/`, `publish/`, `crear-publicacion-45.mjs`, `work/`).
