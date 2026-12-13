@@ -3304,3 +3304,7 @@ Arturo pasó el enlace corto `vt.tiktok.com/ZSGk8GWph/` (mismo encargo que 43-45
 - **Portada** (m12): cuadro del montaje con el producto visible + 「全身のムダ毛も / これ1台でツルツル」 (endCard de 1 frame = último cuadro).
 - **Título propuesto** (m15): 「全身のムダ毛もこれ1台。3in1ヘッドのボディシェーバー」 + hashtags; sin precio ni urgencia.
 - Entregado a Arturo: video **3091** (29.8 MB, 1080×1920, 25.17 s) y portada **3092**. Sin publicar (Arturo publica a mano).
+
+## [2026-12-13] delete | Canal «HS Carusel 1» borrado de ttchop3
+- Petición de Arturo. Canal `4UKodHwpXFEg1544I3Xc` («HS Carusel 1», platform tiktok) — **completamente vacío**: 0 publicaciones, 0 referencias, 0 productos, 0 tareas (reconfirmado justo antes de borrar). Se eliminó el documento del canal (200) y se verificó: quedan **3 canales** — Totocha, Hamaca Shop, Hamaca Azul.
+- Nada más se tocó: Totocha (10 publicaciones, 1 referencia, 2 tareas), Hamaca Shop (23 publicaciones, 1 referencia, 11 productos, 10 tareas) y Hamaca Azul (11 publicaciones, 1 referencia, 3 tareas) intactos.
