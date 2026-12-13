@@ -3142,3 +3142,7 @@ El flujo normal de la cuenta es **desmenuzar → recrear** una candidata libre d
   (1/2/4 pendientes: no hay molde).
 - **Blacklist:** no aplica (contenido propio). **Costo:** 10 créditos.
 - Caso: `/root/desmenuzados-carrusel/hamaca-azul-nemurenai-yoru/` (desmenuzado + `build.py` + `tools/`). Publica Arturo.
+
+## [2026-12-13] update | Cron de carruseles: N por defecto 5 -> 10
+- A petición de Arturo: el cron de carruseles (`95166098f89b`) ahora manda el **top 10** (antes 5). El script acepta `[N]`; el **caption reparte el límite de 1 024** entre las N líneas de título para que ninguna se corte.
+- **Verificado en vivo**: `KALODATA CARRUSELES ENVIADO: Yesterday (12/12) · 10 filas · 10 carruseles · títulos ES: sí · foto: ok · lista: ok`.

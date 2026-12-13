@@ -104,6 +104,8 @@ Encargo de Arturo: el reporte de **carruseles** más vendidos, que corra **en cu
   - `tg_send_text.py` — envío de texto verificable (`ok` + `message_id`), hermano de `tg_send_photo.py`.
 - **Cron**: `cronjob_manage` `no_agent`, job **`95166098f89b`**, **`10 1 * * *`** (9:10 JST, 5 min después del
   de videos). Vive en el perfil `default`.
+- **N por defecto = 10 carruseles** (a petición de Arturo, 2026-12-13; antes 5). El script acepta `[N]` como
+  argumento, y el **caption reparte el límite de 1 024** entre las N líneas de título para que ninguno se corte.
 - **Sin solape CDP**: antes de scrapear espera (poll de `scrape_video_yesterday.py` / `kalodata-videos.py`,
   hasta 30 min) a que el job de videos termine — dos scripts CDP solapados cierran el popup y el filtro «no
   commitea». Por eso la hora fija es un **piso**, no una promesa: si el de videos se alarga, éste espera.

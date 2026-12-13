@@ -43,7 +43,7 @@ ESPERA_VIDEOS_MAX = 1800   # segundos a esperar a que el cron de videos suelte e
 
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 FLAGS = [a for a in sys.argv[1:] if a.startswith("--")]
-N = int(ARGS[0]) if ARGS and ARGS[0].isdigit() else 5
+N = int(ARGS[0]) if ARGS and ARGS[0].isdigit() else 10
 SEND = "--no-send" not in FLAGS
 
 
@@ -76,9 +76,9 @@ def limpiar_titulo(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
-def _corta(t: str) -> str:
+def _corta(t: str, n: int = LINEA_MAX) -> str:
     t = t.strip()
-    return t if len(t) <= LINEA_MAX else t[:LINEA_MAX - 1].rstrip() + "…"
+    return t if len(t) <= n else t[:n - 1].rstrip() + "…"
 
 
 def items(rows, n):
@@ -197,11 +197,15 @@ def main() -> int:
         it.setdefault("titulo_es", it["titulo"] or "(sin título)")
 
     cab = f"Kalodata · carruseles más vendidos · {filtro} · Duration {data.get('duracion','?')} · Item Sold ↓"
-    lineas = [cab] + [f"{k}. {_corta(it['titulo_es'])}" for k, it in enumerate(top, 1)]
+    pie = []
     if total > len(top):
-        lineas.append(f"(+{total - len(top)} carruseles más en la tabla)")
+        pie.append(f"(+{total - len(top)} carruseles más en la tabla)")
     if not trad_ok:
-        lineas.append("· traducción JP→ES: FALLO (títulos en japonés)")
+        pie.append("· traducción JP→ES: FALLO (títulos en japonés)")
+    # Reparte el límite del caption (1024) entre las N líneas de título.
+    fijo = len(cab) + sum(len(p) + 1 for p in pie) + 1
+    cap_linea = max(40, min(LINEA_MAX, (CAPTION_MAX - fijo) // max(1, len(top)) - 4))
+    lineas = [cab] + [f"{k}. {_corta(it['titulo_es'], cap_linea)}" for k, it in enumerate(top, 1)] + pie
     caption = "\n".join(lineas)[:CAPTION_MAX]
 
     # Lista con enlaces (mensaje de texto aparte: el caption no da para tanto).
