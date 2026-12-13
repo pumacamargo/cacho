@@ -85,3 +85,29 @@ traducción de los títulos JP→ES necesita modelo — pero **una llamada suelt
       (`títulos ES: NO (falló)`) — nunca deja a Arturo sin su lista ni sus videos.
     - Si una fila no trae título, el caption dice `(sin título)`; no se inventa.
     - Se quitan los hashtags del título (decoración) para que los 6 quepan en el caption (límite 1,024).
+
+## 3. Carruseles más vendidos de Kalodata — cron LISTO (job `95166098f89b`)
+
+Encargo de Arturo: el reporte de **carruseles** más vendidos, que corra **en cuanto termine** el de videos.
+
+- **Aislamiento**: los posts foto tienen duración ≈0 s → filtro **`Duration (s)` Max = 2** (Kalodata **sí** les
+  cuenta las ventas). Receta CDP en el skill `ttchop-kalodata` §«Receta que sí aplica el Duration Max=2»
+  (input React: evento `char`; el `Apply` real es el nodo **más estrecho**).
+- **Scripts** (en `tools/kalodata-report/`, copiados a `~/.hermes/scripts/`):
+  - `scrape_carousels_yesterday.py` — CDP por el túnel al Pi: Yesterday + Duration 0–2 + vista de lista +
+    Item Sold ↓ → JPEG + JSON (con el ID de cada cover).
+  - `kalodata-carousels.sh` — abre el túnel y corre el scraper.
+  - `kalodata-carousels-cron.py` — orquesta: espera a que el cron de videos suelte el Chromium, scrapea,
+    traduce los títulos JP→ES (UNA llamada a `gemini-2.5-flash-lite`), manda el **JPEG** (caption =
+    encabezado + títulos ES) y un **mensaje de texto** con la lista (creador, vendidos, ingresos, vistas,
+    GPM) y el enlace `tiktok.com/@usuario/photo/<ID>`; imprime una línea de recibo.
+  - `tg_send_text.py` — envío de texto verificable (`ok` + `message_id`), hermano de `tg_send_photo.py`.
+- **Cron**: `cronjob_manage` `no_agent`, job **`95166098f89b`**, **`10 1 * * *`** (9:10 JST, 5 min después del
+  de videos). Vive en el perfil `default`.
+- **Sin solape CDP**: antes de scrapear espera (poll de `scrape_video_yesterday.py` / `kalodata-videos.py`,
+  hasta 30 min) a que el job de videos termine — dos scripts CDP solapados cierran el popup y el filtro «no
+  commitea». Por eso la hora fija es un **piso**, no una promesa: si el de videos se alarga, éste espera.
+- **Entregable**: el JPEG (evidencia) + la lista con **enlaces** — Kalodata **no** descarga carruseles. Las
+  láminas se bajan aparte con tikwm.
+- **Verificado en vivo (2026-12-13)**: corrida real → `KALODATA CARRUSELES ENVIADO: Yesterday (12/12) ·
+  10 filas · 5 carruseles · títulos ES: sí · foto: ok · lista: ok`.

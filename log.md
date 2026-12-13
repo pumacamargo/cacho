@@ -3078,3 +3078,9 @@ Drums»), no locución → no hay estructura de 6 láminas que copiar ni voz que
 - **Documentado:** skill `ttchop-content-ops` → `references/carrusel-producto-hamaca-shop.md` (lienzo 3:4 y
   coherencia `aspectRatio`/`resolution`). La copia de ese skill en el perfil `ttchop_robot2` sigue diciendo 9:16 →
   divergencia pendiente de sincronizar.
+
+## [2026-12-13] create | Cron de carruseles más vendidos de Kalodata (sin LLM)
+- Encargo de Arturo: el reporte de **carruseles** más vendidos, que corra **en cuanto termine** el cron de videos.
+- Nuevo job `cronjob_manage` `no_agent` **`95166098f89b`** («Kalodata: carruseles más vendidos (sin LLM)»), **`10 1 * * *`** (9:10 JST), perfil `default`. Script `~/.hermes/scripts/kalodata-carousels-cron.py`.
+- Filtro **`Duration (s)` Max = 2** para aislar los posts foto; entregable = **JPEG de la tabla + lista con el enlace `/photo/<ID>`** de cada carrusel (Kalodata no descarga carruseles). Sin solape CDP: espera a que el job de videos suelte el Chromium.
+- **Verificado en vivo**: `KALODATA CARRUSELES ENVIADO: Yesterday (12/12) · 10 filas · 5 carruseles · títulos ES: sí · foto: ok · lista: ok`. Detalle en [[crons-sin-llm]] §3.
