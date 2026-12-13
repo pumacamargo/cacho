@@ -3270,3 +3270,13 @@ Arturo pasó el enlace corto `vt.tiktok.com/ZSGk8GWph/` (mismo encargo que 43-45
 - **ttchop3 (Hamaca Shop):** publicación **`tiktok-7711745117287288082`**, módulos **2 · 3 · 4** `complete` (13 tomas, 11 líneas), `published:false`; media 15/15 con HTTP 200 + sha256 idéntico.
 - **Pitfall visto aquí:** (1) `build_central.py` falló una vez con `OSError: cannot read from timed out object` (timeout del FTPS) y pasó al reintento; (2) se me quedó fuera de la cadena la subida del `index.html` (los 13 GIF sí subieron) → detectado porque la URL del HTML daba **404** mientras los GIF daban 200; subido aparte. Confirma la regla de comprobar **HTML y GIF** por HTTP.
 - Caso: `/root/desmenuzados-video/46_mimin_diet80-7711745117287288082/` (`breakdown_es.md`, `shots/`, `publish/`, `crear-publicacion-46.mjs`, `work/`).
+
+## [2026-12-13] deliver | 3 productos dados de alta en Hamaca Shop (ttchop3) — con la ficha leída del navegador
+- Arturo pasó 3 enlaces de producto para subirlos a **Hamaca Shop** (`Fbf0gEmVBtRtNbe6NP6M`). Ninguno estaba en ninguna base (ttchop 196, ttchop2 20, ttchop3 0), así que **autorizó abrir la ficha en el navegador como excepción** («sí lo puedes checar en el browser, documéntalo solo en este caso»).
+- **Resultado (los 3 escritos y verificados por lectura de vuelta, 17 campos cada uno):**
+  - `p_1736765094371821407` — ぷにぷに癒し屋 mini squishy pack 7 · ¥150 · 19.6K vendidos · ★4.5 (161 reseñas) · 20 imágenes
+  - `p_1733803179348035398` — 割れチョコ (chocolate partido) 200 g, 大浜スイーツアカデミー · ¥1,999 · 280.2K vendidos · ★4.6 (24 325) · 20 imágenes
+  - `p_1735477978855147359` — ぷにぷに癒し屋 serie animales squishy · ¥1,079 · 31.6K vendidos · ★4.7 (3 882) · 20 imágenes
+- **Captcha y una lección dura:** el PDP salió con **`Security Check`**; Arturo lo resolvió en la pestaña… y **mi script la cerró al terminar** (`Target.closeTarget`) — eso le tiró el captcha resuelto y provocó otra ronda. **Regla nueva: el script que lee una ficha NUNCA cierra la pestaña, y si ya hay una del producto se ENGANCHA a ella sin navegar** (navegar vuelve a disparar el chequeo). Corregido en `/root/tiktok-tools/ficha_producto.mjs` + `leer_tab.mjs`.
+- **Dos bugs de la extensión (`extension/content.js`), que le toca arreglar:** (1) su `productIdFrom` no maneja la URL con *slug* (`…/pdp/<slug>/<id>`), así que el `productId` sale **vacío** — su propio `product-doc.js` ya trae el regex bueno; (2) su `findSeller` devuelve **el título del producto** en vez de la tienda (se usó el «Sold by …» de la página).
+- La descripción se recorta en ` View more ` para no guardar el chrome de la página (reseñas, seller info); en el caso del squishy de animales la descripción real **es** de 105 caracteres.
