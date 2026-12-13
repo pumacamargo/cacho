@@ -3117,3 +3117,28 @@ cuenta: **desmenuzar → recrear** una candidata libre de `@atraccionfemenina`.
   *«Content-Type specified in the upload does not match…»*. Corregido en `reg_tot_paso1.mjs`.
 - Caso: `/root/desmenuzados-carrusel/totocha-7714945266918608149/` (README + desmenuzado + guion + `tools/`).
   Publica Arturo.
+
+## [2026-12-13] create | Carrusel de Hamaca Azul (contenido propio): «眠れない夜に読みたい10の言葉»
+
+Encargo de Arturo: «una para hamaca azul, hazlo completo tú solo» (con autorización de llevarlo hasta el final).
+El flujo normal de la cuenta es **desmenuzar → recrear** una candidata libre de `@mottoapp`.
+
+- **Bloqueo:** el perfil de `@mottoapp` abrió en el Chromium del Pi con el **captcha de slider** («Drag the slider to
+  fit the puzzle») y la cuadrícula vacía detrás. No se resuelve ni se reintenta → **default documentado: contenido
+  propio** (tema y frases nuevas).
+- **Gate del canal (leído en vivo):** `imageTextMode: background-only`, `imageModel: seedream-v4`, CTA propio con las
+  dos acciones (suscribirse + like), adulto mayor japonés en B/N **candid**, **un solo fondo** repetido en todas las
+  láminas, **sin firma**, japonés, y el fondo debe verse distinto al de cualquier caso anterior.
+- **Tema nuevo:** 「眠れない夜に読みたい10の言葉」 — 10 frases propias + CTA. Etiqueta al pie
+  「眠れない夜に読みたい言葉」, «N / 11» abajo al centro, **1080×1440** horizontal, bloque a 0.60.
+- **Fondo:** 2 conceptos nuevos con `seedream-v4` (5 créditos c/u = **10**): elegido **`A_asa_no_daidokoro`** (señora
+  mayor echando té en la cocina al amanecer, de perfil, sin mirar a cámara, mitad inferior en sombra → el blanco se
+  lee limpio); respaldo `B_hirusagari_no_engawa` (tejiendo en el engawa, descartado por contraste sobre el jardín
+  claro). Escena, encuadre, género y luz **distintos** de los últimos casos (andén rural al amanecer con hombre de
+  espaldas; río al atardecer con mujer de espaldas).
+- **Entrega:** 11 JPG q90 con `--photo` → Telegram **9638–9648**. **ttchop3:** publicación
+  **`d3RbZ7b83K4civ618nL0`** = «人生の知恵 · 眠れない夜に読みたい10の言葉», `published:false`, portada = lámina 1,
+  **12 URLs de media con MIME verificado** (1 fondo + 11 láminas), módulos **3, 8, 12, 13, 14, 15** complete
+  (1/2/4 pendientes: no hay molde).
+- **Blacklist:** no aplica (contenido propio). **Costo:** 10 créditos.
+- Caso: `/root/desmenuzados-carrusel/hamaca-azul-nemurenai-yoru/` (desmenuzado + `build.py` + `tools/`). Publica Arturo.
