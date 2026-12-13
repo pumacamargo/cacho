@@ -298,6 +298,39 @@ A (quedan raíz + A + C; se quitan las B del módulo 5).
 - **Copy (15):** `本物はどれ？メンズシェーバー、偽物の見分け方3つ` +
   `#メンズシェーバー #電動シェーバー #髭剃り #偽物注意 #TikTokショップ` — **aprobado por Arturo (2026-12-12)**.
 
+## Cuarta corrida (2026-12-13) — caso 36, producto A → B (ボディシェーバー 3in1)
+
+Caso **por línea** (como 33/40): la base es el producto A (`tiktok-7716304472443473159`), así que la variación va
+**A → B**: `tot3_variar_producto.mjs <id> A B -B` renombra la base «… A» y crea `…-B` con la serie B (m5).
+
+- **⚠️ Trampa del nombre (esta base ya llevaba la letra A):** el script hace `nameA = src.name + ' ' + letraO`, y
+  como `src.name` ya terminaba en «… A», el resultado era «… A A» y la copia «… A B». **Fix:** quitar el sufijo
+  de letra antes de componer el nombre (`nameBase = name.replace(/\s+[ABC]$/, '')`) o renombrar la base a sin letra.
+  Es el caso normal al variar **por segunda vez una publicación ya multicase**.
+- **Producto (6):** `Enchenal Lab ボディシェーバー メンズ 電動 ボディトリマー 男性用` (`p_1736656134341756704`,
+  3in1, 銀イオン抗菌刃, VIO対応, 2段階スピード, ¥2,818; 3.2K vendidas, 150 reseñas).
+- **Guion (8) → v3:** 3 líneas cambiadas (4, 5, 6) por las del producto B; el resto (1-3, 7-10) no dependen del
+  producto y van igual.
+- **Voz (9):** líneas 1-3 y 7-10 **reusadas** del 36A (puma 1.5x); 4-6 **regeneradas** y cuadradas con
+  `atempo = dur_1.0x / dur_A` (salió **~1.45**, cerca del 1.5x de la base) **+ `apad=whole_dur=<T>, -t <T>`** para
+  clavar la duración EXACTA de A (1.907 / 3.553 / 2.168 s). Sin el `apad`/`-t` la línea sale ~25 ms corta y las
+  fronteras se van desplazando. **Ojo al elegir el texto:** si la línea nueva es más corta/larga que la de A te
+  queda un atempo muy lejos de 1.45 (sonaba a 1.04 = lentísima o 1.78 = rapidísima); hay que **ajustar el texto**
+  (probar 2-3 largos) hasta que el atempo caiga en ~1.45. Pausas 0.3 s.
+- **Montaje (13):** s01+s02 **reusados del montaje A** (llevan horneado el parche del gag pelo→liso, cuadros 0-247),
+  s03..s07 desde **03B..07B**; **mismo timing que el A** (su m13 = **755 cuadros · 25.167 s**, cortes en 3.033 /
+  8.233 / 10.467 / 16.8 / 19.533 / 21.7 s). Los inicios de clip se eligen **por contenido** (revisar hojas de
+  contacto); el 04B hubo que moverlo de 3.0 → 0.3 s porque a mitad de toma no se veía el producto.
+- **Overlays (11):** captions con L4/L5/L6 (`ボディシェーバー` / `銀イオン抗菌メッシュ` / `3in1ヘッド`), tiempos a
+  las fronteras de la voz; pill blanco `centerY 505`. El **endCard es de 1 frame** = el **último cuadro** (ahí va
+  la portada), no se ve durante la reproducción.
+- **⚠️ Cola negra:** si el máster de voz (padded, ~25.6 s) es más largo que el video (25.167 s) y **no** se pone
+  `-shortest` también en el pase de limpieza (`-map 0 -c copy`), el contenedor queda en 25.6 s y **el final se ve
+  negro**. Poner `-shortest` en ambos pases (remux y limpieza).
+- Registrado (módulos **1-9, 11-15** complete; media 206) y **entregado** (video 3091 = 29.8 MB, portada 3092).
+- **Copy (15):** `全身のムダ毛もこれ1台。3in1ヘッドのボディシェーバー` +
+  `#ボディシェーバー #電動シェーバー #ムダ毛処理 #メンズシェーバー #TikTokショップ` — **propuesto** (pendiente OK).
+
 ### Regla: ¿la voz base es continua o por línea?
 
 Antes de variar hay que **mirar el módulo 9 de la base**: si la `note` dice «una sola toma continua» (caso 42),

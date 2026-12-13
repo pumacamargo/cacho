@@ -3294,3 +3294,13 @@ Arturo pasó el enlace corto `vt.tiktok.com/ZSGk8GWph/` (mismo encargo que 43-45
 - **Arreglo:** primero la etiqueta **«Sold by …» / «販売元»** sobre el `innerText` **crudo** (el nombre de la tienda va en su propia línea; `flat()` se come los saltos y arrastra el título), y los hints/enlaces solo como respaldo, descartando cualquier candidato que **sea el título o lo contenga** (nunca al revés: el título puede *acabar* en el nombre de la tienda, p. ej. el chocolate de 大浜スイーツアカデミー).
 - **Verificado contra las fichas abiertas** replicando la misma lógica en `tiktok-tools/ficha_producto.mjs`: `ぷにぷに癒し屋` y `ぷにぷに癒し屋` (antes devolvía el título en las dos). Commit **`ce9f6bd`** pusheado (HEAD == origin/main, árbol limpio); `npm test` 200/0; prettier limpio en el archivo.
 - **Aviso de TikTok durante la verificación:** la tercera pestaña pasó a responder **`Request blocked due to unusual activity. Please try again later.`** tras varias lecturas seguidas. Se detuvo (sin reintentar ni recargar) y se le avisó. Regla: ante esa respuesta o un captcha, parar.
+
+## [2026-12-13] video | Caso 36 variante B (producto ボディシェーバー メンズ 電動 ボディトリマー 男性用) — cuarta corrida de la variación por producto
+- Publicación ttchop3 `tiktok-7716304472443473159-B` (canal Hamaca Shop), producto `p_1736656134341756704` (Enchenal Lab ボディシェーバー… 3in1, 銀イオン抗菌刃, ¥2,818; 3.2K vendidas, 150 reseñas).
+- **Duplicado** del 36A → B (serie B en m5; serie del original fuera; copia en m7). **Guion v3** (m8): solo cambian las líneas 4-6 (producto y specs) — そのためにあるのが、このボディシェーバーです。 / 銀イオン抗菌メッシュ刃で、全身をやさしくケア。 / 3in1ヘッドで、顔も全身もこれ1台。; las líneas 1-3 y 7-10 son del clon y no dependen del producto.
+- **Voz** (m9): líneas 1-3 y 7-10 reusadas del 36A (puma 1.5x); 4-6 regeneradas y cuadradas con atempo ~1.45 a la duración EXACTA de A (1.907 / 3.553 / 2.168 s; apad+corte para no desplazar la línea de tiempo). Pausas 0.3 s; máster 25.63 s.
+- **Montaje** (m13): s01+s02 reusados del montaje A (llevan el parche del gag pelo→liso), s03..s07 desde 03B..07B; **mismo timing que el A (755 cuadros, 25.167 s)**. Inicios por contenido (04B se corrigió de 3.0 → 0.3 porque a mitad de toma no se veía el producto).
+- **Overlays** (m11): captions con L4/L5/L6 = ボディシェーバー / 銀イオン抗菌メッシュ / 3in1ヘッド, tiempos a las fronteras de la voz; pill blanco centerY 505.
+- **Portada** (m12): cuadro del montaje con el producto visible + 「全身のムダ毛も / これ1台でツルツル」 (endCard de 1 frame = último cuadro).
+- **Título propuesto** (m15): 「全身のムダ毛もこれ1台。3in1ヘッドのボディシェーバー」 + hashtags; sin precio ni urgencia.
+- Entregado a Arturo: video **3091** (29.8 MB, 1080×1920, 25.17 s) y portada **3092**. Sin publicar (Arturo publica a mano).
