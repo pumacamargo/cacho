@@ -3187,3 +3187,16 @@ Arturo: «me ayudas a desmenuzar este video? https://vt.tiktok.com/ZSGhq9yAL/».
 - **ttchop3 (Hamaca Shop):** publicación **`tiktok-7717739998212099346`**, módulos **2 · 3 · 4** `complete` (9 tomas, 10 líneas), `published:false`; media 11/11 con HTTP 200 + sha256 idéntico.
 - **Aviso de entorno:** en **vps-projects el repo `/root/projects/ttchop/ttchop3` está VACÍO** (sin `src/lib/project.js`); el registro corrió en **vps-tools** con la copia local `/root/work/ttchop3` (main `1a3c90b`, token renovado con `npx firebase-tools projects:list`). Si el registro falla con `ERR_MODULE_NOT_FOUND`, ese es el motivo.
 - Caso: `/root/desmenuzados-video/43_elcapitanc1-7717739998212099346/` (`breakdown_es.md`, `shots/`, `publish/`, `crear-publicacion-43.mjs`, `work/` con las mediciones).
+
+## [2026-12-13] desmenuzado | Video 44 — corrector de postura (gancho «la voy a regresar») · @elcapitanc1
+
+Arturo: «ahora este: https://www.tiktok.com/@elcapitanc1/video/7684309639982337301 — para desmenuzar igual».
+
+- **Referencia:** https://www.tiktok.com/@elcapitanc1/video/7684309639982337301 (`#ventaquincenal #VivaLaQuincena #correctordepostura`) — 21.408 s · 576×1024 · 30 fps · H.264+AAC · 1 680 707 B · SHA-256 `f1624e2d…`.
+- **Ojo con la descarga:** `yt-dlp` **falla** en este post («This post may not be comfortable for some audiences. Log in for access»); se bajó el MP4 por la API de tikwm (`data.play`) → 576×1024, que es lo que expone.
+- **Audio:** música de TikTok («Mk Beat») + **voz en off es-MX**. Misma fórmula de gancho invertido que el video 43: «la voy a regresar… y no porque me ayude con la postura ni porque me haga verme más alto… **lo único que me decepcionó es que hoy le bajaron el precio y le pusieron envío gratis**» → CTA al carrito naranja. ASR automático → 6 líneas.
+- **Tomas: 5**, con **cuatro flashes oscuros** de 0,10–0,17 s (1.77 · 5.87 · 9.47 · 17.40 s) comprobados uno por uno (en cada uno cambia el encuadre o la postura; a 9.47 pasa de plano medio a primer plano de la máscara). **Sin cortes duros adicionales**: los picos de diferencia (0.30/1.33/5.50/9.93/12.60/13.77/15.47 s) tienen forma de movimiento sostenido, no de corte. El detector de escena del toolkit marcó **0** cortes.
+- **Entregable:** https://lemonsushi.com/uploads/vps2/creators-research/44_corrector-postura-elcapitanc1_mx/index.html (5 GIF, `shots/`), verificado 200 + 5/5 GIF animando y hash FTPS de los 7 archivos.
+- **Dashboard Central:** alta en `CASOS`/`PRINCIPAL` + rebuild → grupo «Desmenuzados de video» (29 desmenuzados).
+- **ttchop3 (Hamaca Shop):** publicación **`tiktok-7684309639982337301`**, módulos **2 · 3 · 4** `complete` (5 tomas, 6 líneas), `published:false`; media 7/7 con HTTP 200 + sha256 idéntico.
+- Caso: `/root/desmenuzados-video/44_elcapitanc1-7684309639982337301/` (`breakdown_es.md`, `shots/`, `publish/`, `crear-publicacion-44.mjs`, `work/`).
