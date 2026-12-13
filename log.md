@@ -3048,6 +3048,29 @@ de variaciones**.
   la clase arriba + el ejemplo + las lecciones: la receta del NAS puede estar desactualizada, no mezclar fps,
   retimar rótulos al reordenar, y quitar la metadata de herramienta antes de entregar).
 
+## [2026-12-13] run | 38B: variación de reordenamiento (montada; sin registrar ni entregar)
+
+Arturo autorizó («dale, tu solo tienes mi autorización») la variación de reordenamiento del **38 · Rasuradora
+2en1 (rosa)**.
+
+- **Origen**: `tiktok-7716596478952738066` «38 · Rasuradora 2en1 (rosa) — la vieja con bacterias»; duplicado
+  → `tiktok-7716596478952738066-B`.
+- **Mapeo validado contra el video final** (aquí la receta `recipe_v4` **sí** cuadra; a diferencia del 41B).
+- **10 tomas**, shot 1 **intacto**; **orden nuevo**: T1(02) · T5(08) · T6(05) · T7(07) · T8(06) · T4(04) ·
+  T2(03) · T3(09) · T9(01) · T10(10) — producto primero, luego el problema, después reseñas y CTA.
+- **Guion nuevo** (10 líneas JP; solo L1 igual) + **voz nueva** (10 líneas `PumaVoice01`, cada una ajustada
+  por `atempo` 0.95–1.25 a la duración de su toma).
+- **Base**: 961 cuadros · 32.03 s · 1080×1920. Render Remotion + remux + **metadata de herramienta limpia**
+  (0 tags) + copia web 30 MB.
+- **Archivos**: `/root/work/38_rasuradora_B/` (`out/38B_final_clean.mp4` 64.9 MB, `out/38B_final_web.mp4`,
+  `out/portada38B.jpg`), `props_38B.json` en `ttchop-post_templates/`.
+- **Estado: INCOMPLETO** — video montado y renderizado y publicación -B creada, **pero NO registrado en
+  módulos ni entregado** (Arturo pidió detenerme).
+- **Bloqueo**: el repo **`ttchop3`** en vps-projects está **vacío** (vaciado 2026-12-13 13:08). De él
+  dependen `duplicatePublication` y el registrador; el duplicado se hizo con un script propio, pero el
+  **registro del montaje no se puede correr** hasta que el repo vuelva.
+- Runbook: [[ttchop3-variacion-reordenamiento]].
+
 ## [2026-12-12] create | Carrusel de producto Maruchan ごつ盛り ソース焼そば (Hamaca Shop) — molde de @anko._.ok
 
 Encargo de Arturo: «recrea este carrusel» con `@anko._.ok/photo/7715903324414856454`. El post de referencia es **una
