@@ -3353,3 +3353,29 @@ Arturo: «agrega a la documentacion la generacion de audio para los carruseles d
 - **Cacho** `operations/ttchop-carousel-creation.md`: resumen operativo de ese audio + el registro del caso
   verificado (XREAL, 2026-12-13) y corregido el puntero, que aún decía **9:16** cuando el lienzo del carrusel es
   **3:4**.
+
+## 2026-12-14 — Carrusel de Totocha (contenido propio): «5 señales de que estás sanando (aunque no lo notes)»
+
+Encargo de Arturo: «Hasme el carrusel de totocha» (con autorización de llevarlo completo). Gate del canal
+leído **en vivo**: Totocha `7TLUfw9lTfP7PYVUj4ID` → `imageTextMode: complete`, `imageModel: nano-banana-2`,
+`concept` = CTA **siempre** con las dos acciones (seguir + like), español MX, nada religioso. El perfil de
+referencia `@atraccionfemenina` volvió con **captcha de slider** → default documentado: **contenido propio**
+(tema y textos nuevos). La pestaña quedó **abierta** en el Chromium del Pi por si Arturo pasa el deslizador.
+
+- **Cruce de las tres fuentes** antes de decidir: ninguna candidata guardada del módulo 1 quedaba libre
+  (todas en blacklist, referenciadas en el módulo 3 o ya hechas en disco), así que la lectura del perfil era
+  el único camino a una referencia nueva — bloqueado por el captcha.
+- **Producción:** 7 láminas 3:4 (1792×2400) con `nano-banana-2` en modo `complete` (12 créditos c/u). La
+  primera tanda usó como IMAGE 1 la **portada numerada** del caso anterior y el modelo **horneó insignias de
+  numeración** («2 / 7», «3 / 7», «5 / 7») en las láminas 3, 4 y 6, y la 2 salió sin el «1.». Se regeneraron
+  esas 4 con una lámina **sin numerar** como IMAGE 1 y una cláusula explícita anti-insignia. Total
+  **132 créditos** (84 + 48); saldo antes 701.71. Numeradas 1/7–7/7 con `numerar.py` (fy 0.89).
+- **Entrega:** 7 JPG q90 con `--photo` → Telegram **9759–9765**, todos `ok: true`.
+- **Registro ttchop3:** publicación `UcGRUVpsUZAYt8NeWSzZ` (módulos **3, 8, 12, 13, 14, 15**; 1/2/4 pending
+  por no haber molde; `published:false`, portada = lámina 1 numerada, **14 URLs con MIME `image/png`
+  verificado**). **Blacklist: no aplica** (contenido propio).
+- **Lección (nueva):** la referencia de maqueta (IMAGE 1) debe ser una lámina **sin numerar**; si lleva la
+  insignia, el modelo la copia con el número equivocado. Y al subir la media con la API JSON de Storage sin
+  `contentType`, el objeto queda en `application/octet-stream` → hay que fijar `contentType: image/png`
+  después (PATCH de metadata) para que la URL sirva el MIME correcto.
+- Caso: `/root/desmenuzados-carrusel/totocha-sanando/` (README con la ficha, los textos y la receta).
