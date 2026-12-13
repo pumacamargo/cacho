@@ -3324,3 +3324,16 @@ Arturo pasó la referencia («te doy el link y después te doy el producto») y 
 - **ttchop3:** publicación **`carousel-7715585813991394567`** en Hamaca Shop — módulos **1 · 2 · 3 · 4 · 6 · 8 · 12 · 13 · 14 · 15** `complete`; 5/7/9/10/11/16/17 pendientes (no hay grabaciones, locución, música, overlays ni auditoría); `published:false`; m3 con `aspectRatio 3:4` + `resolution 1080x1440` coherentes; 9 láminas en el módulo 14; media **27/27** con HTTP 200 + sha256 idéntico (molde 8, imágenes 9, numeradas 9 + portada).
 - **Blacklist (paso 2):** la cuenta de referencia **@elchan0721 no existía** en Hamaca Shop (el canal solo tenía @elcapitanc1) → se creó (`1xPuE7fHCepVlfdxwB6c`) y se marcó el post como **«ya lo hicimos»**: conteo **0 → 1**, con `url`/`platform` intactos.
 - Caso: `/root/work/hamaca-shop/xreal_glasses/` (`input/` = fotos del listado, `out/` = láminas + hoja, `tools/` = paso1/paso2/verificación/blacklist, `compose_xreal.py`).
+
+## [2026-12-13] update | Carrusel XREAL: locución + música propias (módulos 9 y 10)
+
+Arturo pidió «un guion con música como el carrusel primero» y luego el gancho concreto: «no te vayan a estafar con otras imitaciones, estos son los mejores lentes en el mejor precio que he visto en el mercado, (detalles) CTA».
+
+- **La referencia es solo música**: su sonido («ADVERTISING», 42.5 s) transcrito da **0 segmentos** de voz (idioma `en` 0.334, 40 s) → no hay narración que copiar; la locución es nuestra.
+- **Guion (6 líneas, JP)**: gancho anti-imitaciones + «las mejores lentes al mejor precio que he visto» + detalles del listado (62g, 1600ニット・HDR10, 120Hz, 147インチ相当, iPhone/Switch/Steam Deck) + CTA al carrito. Traducción al español entregada línea por línea. El gancho es **afirmación subjetiva de Arturo**: se dejó tal cual y **no se añadió ningún precio** (el carrusel no lleva cifras).
+- **Voz**: PumaVoice01 (`ve7BOdejheJbgrBriBx4`), helper `scripts/creators/tts/tts_lines.mjs` en vps-projects (una toma por línea), unidas con 0.35 s de silencio y **atempo 1.25** → 25.39 s naturales a **20.32 s**.
+- **Música**: 2 tomas instrumentales de 22.03 s (ElevenLabs Music `music_v2_5`, `force_instrumental`; A = animada, B = más suave). **Hasheado: son distintas** aunque pesen exactamente lo mismo (CBR).
+- **Mezcla** (receta de `references/hamaca-shop-carrusel-audio.md` §5): música a 0.45 entrando en su mejor parte (drop medido por RMS en ventanas de 0.25 s), `sidechaincompress` para el ducking y `loudnorm I=-14` → **22.03 s**, media −14.9 dB / pico −1.7 dB. Entregada como **MP3** y como **MP4 con la portada de fondo** (no negro, 429 KB) para subir el sonido.
+- **ttchop3:** módulos **9** (voz, `PumaVoice01`, speed 1.25) y **10** (música, 22.03 s) añadidos a `carousel-7715585813991394567` → **12 módulos `complete`** (1,2,3,4,6,8,9,10,12,13,14,15), `published:false`; las dos URLs de audio responden 200 con su MIME.
+- **Pitfall visto aquí:** el `concat` de ffmpeg resuelve las rutas **relativas al directorio de la lista**, no al cwd → con rutas relativas falla con «Impossible to open …/work_audio/assets/voice3/line_01.mp3»; se arregla escribiendo rutas **absolutas** en `list.txt`.
+- Caso: `/root/work/hamaca-shop/xreal_glasses/` (`assets/{music,voice3,lines.json}`, `assemble_audio.py`, `out/xreal_audio_A.{mp3,mp4}`, `tools/ham_paso3_xreal_audio.mjs`). Entregado, NO publicado.
