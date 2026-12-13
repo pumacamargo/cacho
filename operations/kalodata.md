@@ -152,3 +152,34 @@ Sirve para cualquier carrusel, no solo los del reporte diario: si Arturo pasa un
 - **El filtro de fechas y la sesión se pierden al recargar** → reaplicar.
 - **Verificar siempre por lectura de vuelta + HTTP** antes de decir que algo quedó publicado (el hosting da 404 intermitentes).
 - **Antes de borrar artefactos**: mostrar la lista de candidatos y esperar autorización.
+
+## Investigación de productos (`/product`) — pipeline para refrescar la página
+
+Página pública: **https://lemonsushi.com/uploads/vps2/kalodata/productos.html** (una categoría del dashboard,
+un contenedor colapsable por día). El pipeline completo, en orden:
+
+1. **Scrape** (`tools/kalodata-productos/scrape_productos.py`, antes `tiktok-tools/kalodata_productos13.py`):
+   CDP por el túnel al Pi sobre `/product` con los filtros de Arturo — **Dates = Yesterday · Item Sold > 200 ·
+   Creator Number > 10 · Commission Rate < 10% · 50 / Page** — y volcado de todas las columnas + `bgs` (la
+   portada `img.kalocdn.com/tiktok.product/<pid>/cover.png`). Deja `<fecha>_50.json` + `<fecha>_tabla.jpg`.
+2. **Thumbnails** (`baja_thumbs_productos.py`): baja cada cover, recorta 160×160 y guarda en
+   `thumbs/<fecha>/<n>.jpg`. **La carpeta es POR DÍA** — la página del día se embebe en `productos.html` y los
+   días anteriores siguen visibles: un nombre plano pisaría sus imágenes (era el comportamiento viejo).
+3. **Títulos ES** (`traducir_productos.py`): traduce/condensa los nombres JP con **UNA llamada** a
+   `google/gemini-2.5-flash-lite` por OpenRouter (12 por llamada) → `<fecha>_es.json`. `build_productos_dia.py`
+   lo lee como **sidecar**; el diccionario `ES` hardcodeado quedó solo de respaldo.
+4. **Página del día**: `python3 /root/central/build_productos_dia.py <json> <fecha> [universo]` →
+   `/root/central/kalodata/productos/<fecha>.html`.
+   - **`<fecha>` es la fecha de los DATOS** (la del filtro `Yesterday`), no la de la corrida: la plantilla
+     imprime `Yesterday (<fecha>)` y el nombre del día.
+5. **Categoría**: `python3 /root/central/build_kalodata.py` → arma `/root/central/productos.html` (embebe cada
+   día) y **lo publica** solo por FTPS.
+6. **Estáticos**: `publish_ftp.py put` del CSV a `…/kalodata/productos/` y `putmany` de los thumbs a
+   `…/kalodata/productos/thumbs/<fecha>/`.
+7. **Central**: `python3 /root/central/build_central.py` (regenera y publica `central/index.html`).
+
+**Verificación (obligatoria):** leer la página **renderizada** (no solo el HTTP): que el día nuevo sea el
+abierto, que los `img[src*="thumbs/<fecha>/"]` carguen (`naturalWidth>0`) y que el día anterior siga ahí.
+
+**Pitfalls:** Cloudflare cachea 4 h los estáticos → enlazarlos con `?v=<hash>` (ya lo hace el generador) y
+comprobar `cf-cache-status`; el scraping toma ~2.5 min por corrida y **no correr dos CDP solapados**.
