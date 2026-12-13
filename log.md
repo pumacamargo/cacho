@@ -3257,3 +3257,16 @@ Arturo pasó el enlace (mismo encargo: desmenuzar igual que el 43 y el 44).
 - **Excepción:** Arturo autorizó — *«sí lo puedes checar en el browser, documéntalo solo en este caso»* — abrir la ficha del PDP en el Chromium del Pi (contra la regla general de 2026-12-09). Se abrió con la **misma lógica de extracción de la extensión** (`extension/content.js` del repo público, copiada a `/root/tiktok-tools/ficha_producto.mjs`).
 - **Resultado: `Security Check` — «Verify to continue: Drag the puzzle piece into place».** La excepción **no** sirvió para leer el dato. Se detuvo todo (sin refrescar, sin resolver el captcha, sin tocar cookies) y se le avisó. **La regla general se sostiene**; la excepción queda documentada como de un solo caso y fallida.
 - Pendiente: el producto sigue **sin subir** — falta `name` (+ `price`), que salen de la extensión en el navegador de Arturo o de que él los pase.
+
+## [2026-12-13] desmenuzado | Video 46 — squishy 水感スクイーズ de Black Friday · @mimin_diet80 (creador JP nuevo)
+
+Arturo pasó el enlace corto `vt.tiktok.com/ZSGk8GWph/` (mismo encargo que 43-45).
+
+- **Referencia:** https://www.tiktok.com/@mimin_diet80/video/7711745117287288082 (`#スクイーズ #水感スクイーズ #トクトクsale #ブラックフライデー`) — 21.594 s · 1080×1920 · **60 fps** · HEVC+AAC · 3 047 579 B · SHA-256 `881eecb0…`. Creador **nuevo** en el hosting: **@mimin_diet80 (みみん), mercado JP** (los 43-45 eran de @elcapitanc1, MX).
+- **Audio:** música de TikTok + **voz en off en JAPONÉS** (ASR auto `ja` 1.0 → 11 líneas). Rótulos quemados en japonés: se usó el rótulo donde el ASR oye mal (ブラックフライデー/水感スクイーズ/感触/もうね vs クラックライデー/水缶スクイズ/食感/おーね) y la lectura literal del ASR quedó anotada en los `limits`.
+- **Tomas: 13** (12 cortes duros, **sin ningún negro**). Es un video de **60 fps** → el análisis se hizo a 60 fps (a 30 fps los cortes de 1 fotograma se confunden con movimiento). Las 12 fronteras las marcan **dos medidas independientes** (diferencia de fotogramas a 60 fps: mediana 2.33 con picos de 35-62; y el detector de escena scene>0.27, con exactamente las mismas doce) y se comprobaron una por una. Los picos de 6.28/10.05/14.88/17.60/18.30/20.40 s NO son cortes (movimiento de la mano).
+- **Entregable:** https://lemonsushi.com/uploads/vps2/creators-research/46_squishy-mimin_diet80/index.html (13 GIF en `shots/`), verificado 200 + 13/13 GIF animando y hash FTPS de los 15 archivos.
+- **Dashboard Central:** alta en `CASOS`/`PRINCIPAL` + rebuild → grupo «Desmenuzados de video» (31 desmenuzados), con la etiqueta «creador JP / JP».
+- **ttchop3 (Hamaca Shop):** publicación **`tiktok-7711745117287288082`**, módulos **2 · 3 · 4** `complete` (13 tomas, 11 líneas), `published:false`; media 15/15 con HTTP 200 + sha256 idéntico.
+- **Pitfall visto aquí:** (1) `build_central.py` falló una vez con `OSError: cannot read from timed out object` (timeout del FTPS) y pasó al reintento; (2) se me quedó fuera de la cadena la subida del `index.html` (los 13 GIF sí subieron) → detectado porque la URL del HTML daba **404** mientras los GIF daban 200; subido aparte. Confirma la regla de comprobar **HTML y GIF** por HTTP.
+- Caso: `/root/desmenuzados-video/46_mimin_diet80-7711745117287288082/` (`breakdown_es.md`, `shots/`, `publish/`, `crear-publicacion-46.mjs`, `work/`).
