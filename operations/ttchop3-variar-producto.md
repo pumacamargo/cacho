@@ -329,7 +329,7 @@ Caso **por línea** (como 33/40): la base es el producto A (`tiktok-771630447244
   negro**. Poner `-shortest` en ambos pases (remux y limpieza).
 - Registrado (módulos **1-9, 11-15** complete; media 206) y **entregado** (video 3091 = 29.8 MB, portada 3092).
 - **Copy (15):** `全身のムダ毛もこれ1台。3in1ヘッドのボディシェーバー` +
-  `#ボディシェーバー #電動シェーバー #ムダ毛処理 #メンズシェーバー #TikTokショップ` — **propuesto** (pendiente OK).
+  `#ボディシェーバー #電動シェーバー #ムダ毛処理 #メンズシェーバー #TikTokショップ` — **aprobado por Arturo (2026-12-13)**.
 
 ### Regla: ¿la voz base es continua o por línea?
 

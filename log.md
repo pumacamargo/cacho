@@ -3302,7 +3302,7 @@ Arturo pasó el enlace corto `vt.tiktok.com/ZSGk8GWph/` (mismo encargo que 43-45
 - **Montaje** (m13): s01+s02 reusados del montaje A (llevan el parche del gag pelo→liso), s03..s07 desde 03B..07B; **mismo timing que el A (755 cuadros, 25.167 s)**. Inicios por contenido (04B se corrigió de 3.0 → 0.3 porque a mitad de toma no se veía el producto).
 - **Overlays** (m11): captions con L4/L5/L6 = ボディシェーバー / 銀イオン抗菌メッシュ / 3in1ヘッド, tiempos a las fronteras de la voz; pill blanco centerY 505.
 - **Portada** (m12): cuadro del montaje con el producto visible + 「全身のムダ毛も / これ1台でツルツル」 (endCard de 1 frame = último cuadro).
-- **Título propuesto** (m15): 「全身のムダ毛もこれ1台。3in1ヘッドのボディシェーバー」 + hashtags; sin precio ni urgencia.
+- **Título** (m15): 「全身のムダ毛もこれ1台。3in1ヘッドのボディシェーバー」 + hashtags; sin precio ni urgencia. **Aprobado por Arturo (2026-12-13)**.
 - Entregado a Arturo: video **3091** (29.8 MB, 1080×1920, 25.17 s) y portada **3092**. Sin publicar (Arturo publica a mano).
 
 ## [2026-12-13] delete | Canal «HS Carusel 1» borrado de ttchop3
