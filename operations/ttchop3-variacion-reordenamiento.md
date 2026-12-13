@@ -55,7 +55,7 @@ Duplicado: `tiktok-7716596478952738066-B` «… B».
 - **Archivos** (vps-projects): `/root/work/38_rasuradora_B/` — `out/38B_final_clean.mp4` (64.9 MB, sin
   metadata de herramienta), `out/38B_final_web.mp4` (30 MB), `out/portada38B.jpg`; `props_38B.json` en
   `ttchop-post_templates/`.
-- **Estado**: **COMPLETO** — video montado/limpiado, publicación -B **registrada** (módulos 1–9, 11–15 `complete`; 10/16/17 `pending`; `published:false`) y **entregada** por Telegram el 2026-12-13 (copia ligera 1080×1920 limpia, **msg 2955**; último cuadro PNG **msg 2956**). El copy (m15) quedó **heredado del 38A** (como el 41B); proponer uno propio solo si Arturo lo pide.
+- **Estado**: **COMPLETO (CORREGIDO)** — el primer intento rompió la regla más importante: Arturo aclaró que **el gancho de este video son los shots 1, 2 y 3** (no solo el 1), y el 38B los había reordenado. Versión buena: **shots 1–3 intactos** (grabaciones 02·03·09, del video final del 38A) + **reordenamiento solo de 4 a 10** (08·05·07·06·04·01·10); **voz de las líneas 1–3 reciclada del 38A** (no regenerada); base 962 fr · 32.07 s; render Remotion `--crf=14`. Publicación **re-registrada** y **entregada** el 2026-12-13 (copia ligera 1080×1920 limpia, **msg 3009**; portada **3010**; side-by-side shots 1–3 **3011**). Copy (m15) heredado del 38A; proponer uno propio solo si Arturo lo pide.
 
 ## Registro cuando el repo `ttchop3` no está en vps-projects
 
@@ -68,6 +68,8 @@ para escribir); su modelo es `cacho/tools/ttchop3/tot3_registrar_montaje.mjs`.
 
 ## Lecciones
 
+- **El gancho puede ser MÁS DE UN shot.** Antes de variar, **confirmar con Arturo cuáles shots son el gancho** (en el 38 fueron los shots **1, 2 y 3**, no solo el 1); todos ellos quedan intactos y el reordenamiento va de ahí en adelante. Asumir «solo el shot 1» produjo una rehacida del 38B.
+- **Al dejar shots intactos, RECICLA su voz** (no la regeneres): el audio del gancho debe ser el original. En el 38B previo se regeneró la línea del gancho y se notó.
 - **El registrador debe construir la ruta de Storage con el prefijo COMPLETO** `users/<uid>/channels/<cid>/publications/<pid>/modules/<n>/…`. Sin ese prefijo los objetos caen en la **raíz del bucket** (`modules/<n>/…`): los URLs siguen sirviendo (206), pero la publicación queda con rutas fuera de convención → **revisa la ruta, no solo el status HTTP**. Pasó al primer intento del 38B; se re-subió con el prefijo y se borraron los 6 objetos huérfanos.
 - **La receta del NAS puede estar desactualizada** → validar el mapeo contra el video final (41B).
 - **Confirmar que el repo `ttchop3` existe antes de variar**: si está vacío/ausente en vps-projects, el **duplicado se improvisa** (structuredClone + campos) y el **registro de módulos se corre desde vps-tools** con la copia local `/root/work/ttchop3` (ver §«Registro cuando el repo ttchop3 no está…»); no es un bloqueo real.

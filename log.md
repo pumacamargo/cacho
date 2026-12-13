@@ -3211,6 +3211,18 @@ Se **retomó el 38B** (el WIP dejado el mismo día: guion y orden ya montados; f
 - **Entrega (Bot API, verificada `ok: true`):** el máster (64.9 MB) pasa de los 50 MB de la Bot API → se mandó una copia **1080×1920 recomprimida y limpia** (14.4 MB, `38B_deliver.mp4`, sha256 `1d90edff…`), **message_id 2955**; el **último cuadro** se extrajo del MP4 exacto enviado (PNG), **message_id 2956**. Título + hashtags en el mismo mensaje.
 - No se subió al NAS (regla: los archivos se quedan locales; publica Arturo). Runbook: [[ttchop3-variacion-reordenamiento]].
 
+## [2026-12-13] fix | 38B corregida — el gancho eran los shots 1–3, no solo el 1
+
+Arturo rechazó el primer 38B: «la regla más importante la rompe». El gancho de ESTE video son los **shots 1, 2 y 3** (no solo el 1); el primer 38B los había reordenado (movió los shots 2 y 3 a grabaciones 08 y 05).
+
+- **Lo correcto:** shots **1–3 intactos** (grabaciones **02·03·09**, tomados del video FINAL del 38A); **reordenamiento solo de 4 a 10** → **08·05·07·06·04·01·10**.
+- **Voz:** líneas **1–3 RECICLADAS del 38A** (no regeneradas — el error previo fue regenerar el audio del gancho); 4–10 nuevas, ajustadas por atempo.
+- **Montaje:** base de **962 frames · 32.07 s · 1080×1920**; Remotion `caption-overlay` a **`--crf=14`** (94 MB — el 38B original usó el mismo crf). Audio remuxeado, metadata de herramienta limpiada (`strings` sin lavf/remotion/x264).
+- **Verificado:** shots 1–3 cuadro a cuadro vs `38A_final_v4` → **MAD 0.42–0.44 /255 = idénticos**. Portada nueva 「その刃、菌だらけ / 2台目はメッシュに」.
+- **ttchop3:** publicación `tiktok-7716596478952738066-B` **re-registrada** (módulos 1–9·11–15 `complete`, `published:false`, media 6/6 con 206).
+- **Entrega (Bot API, `ok`):** copia ligera 1080×1920 limpia (14.8 MB) — **msg 3009**; portada — **msg 3010**; **side-by-side de shots 1–3** (38A vs 38B) — **msg 3011**. Publica Arturo.
+- **Lecciones:** **confirmar QUÉ shots son el gancho** — puede ser más de uno; no asumir que solo el shot 1. En una variación, **reciclar la voz de los shots intactos** (no regenerarla). Runbook: [[ttchop3-variacion-reordenamiento]].
+
 ## [2026-12-13] desmenuzado | Video 45 — gomitas de mango enchilado · @elcapitanc1
 
 Arturo pasó el enlace (mismo encargo: desmenuzar igual que el 43 y el 44).
