@@ -3506,3 +3506,20 @@ siempre necesita mostrar el producto». Salieron en la entrega del 43B.
 - **130 `.txt` / 462 KB** en `dus_davis\transcripts\{01,02,03}\` (50 + 50 + 30), verificados leyendo el NAS; **ningún archivo que no sea `.txt`**. `01` 249 KB · `02` 142 KB · `03` 70 KB.
 - **5,43 h de audio → 21,2 min de cómputo** en la RTX 2060 (≈15× tiempo real); 23 min de reloj en total. **Los 130 detectados como `en`**, ninguno con confianza < 0,9.
 - El **vigilante reportó a las 05:00** y quedó callado después; **cron `de4e743edfbb` eliminado** al cerrar. Detalle en [[transcripcion-dus-davis]].
+
+## [2026-12-14] fix | 43B: portada corregida — 1 solo fotograma y con el producto (bitácora + ttchop3)
+
+Cierre del error de portada del 43B, tras la corrección de documentación del mismo día.
+
+- **Qué se cambió:** la portada del 43B pasa de una **cola de 1.5 s** (45 cuadros repetidos) a **UN SOLO
+  fotograma** (el último del montaje), y el cuadro elegido ahora **muestra el producto** (frame de la toma 5,
+  la rasuradora en alto; antes era un frame del gancho, señalando, sin producto). Texto propio de la variación:
+  「その2in1シェーバー / 偽物の見分け方」 (bloque centrado 545·378).
+- **Cómo se hace el «1 solo fotograma» que sí sobrevive:** al concatenar por copia, un segmento de 1 cuadro se
+  **cae** si no se le da duración — hay que añadir la directiva **`duration 0.0333`** al `concat.txt` después de
+  la línea del still de 1 cuadro (y **quitar `-shortest`** del pase de limpieza, que también lo tiraba).
+  Verificado: el montaje queda en **680 cuadros** (679 + 1) y el último cuadro coincide con la portada.
+- **Montaje corregido:** `43B_v2_clean.mp4` · 680 cuadros · 22.814 s · 1080×1920 (copia ligera 15.5 MB).
+- **ttchop3:** `tiktok-7677875555370339605-B` — m12 (portada nueva), m13 (montaje, 680 fr), `coverUrl` y
+  `previewUrl` actualizados y verificados (206 con su MIME). `published:false`.
+- **Entregado:** portada **9827**, video corregido **9828**. Publica Arturo.
