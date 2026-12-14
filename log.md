@@ -3632,3 +3632,10 @@ Cierre del error de portada del 43B, tras la corrección de documentación del m
 - **Veredicto: no cumplía.** Contra el capítulo 01 del manual (pág. 7–8) y el transcript del tutorial: el **Desire** era abstracto («verse bien», «no le queda tiempo») y **habría necesitado voz en off** — el fallo común que el manual nombra; el **Conflict** metía dos beats (vestirse + gaviota); el **Result** cargaba el viaje («a tiempo» abstracto → «a las 8 en punto»); y el shot 1 (macro de la alarma) rozaba el plano estático que prohíbe la **front-load rule**.
 - **Corregido** en `…\DYYHOANG AI\HISTORIA - La gaviota (borrador).md` (re-subido y verificado por lectura de vuelta): 5 frases filmables con el deseo visible (el mensaje «8 en punto» + la mirada a la rasuradora), tabla **beats → runtime** (0:00–0:43) y una sección de **auditoría** que deja registrado por qué se cambió cada frase.
 - Regla que queda: **el blueprint se valida con los dos tests del manual** — «¿puede una cámara filmar cada frase?» y «borra todos los adjetivos»; y si un beat necesita voz en off, no está terminado.
+
+## [2026-12-14] update | Shotlist de «La gaviota» reescrito contra el Gate 02
+
+- Se reescribió el shotlist con las **cuatro columnas** del manual (`#` · tipo y cámara · acción · audio), **cada shot con tipo y cámara nombrados** (regla: «nunca *un plano de…*»; cada shot sin cámara nombrada es una decisión que toma el modelo), **18 shots / ~43 s**, con **PICO 1** (A7, el robo), **BEAT CALLADO** (B5, la gaviota posada y él deteniéndose) y **PICO 2** (B6, el manotazo) marcados, y la **dirección de pantalla fijada**: él siempre L→R y la inversión solo al final (el coche entrando por la derecha), como la referencia.
+- Ráfagas de 1–2 s (A1–A2, B1–B4) y dos tomas largas (A5, B5); sin diálogo (si se añade, <8 palabras en plano cerrado).
+- Las dos condiciones del Gate 01 quedaron **dentro** del shotlist: el mensaje legible (A3) y la barba establecida (A4).
+- Documento re-subido al NAS y verificado por lectura de vuelta.
