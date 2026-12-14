@@ -3688,3 +3688,10 @@ el perfil **no** estaba captchado: se pudo hacer el flujo normal **desmenuzar �
   **subcarpeta** (`complete/rechazadas/`).
 - Caso: `/root/desmenuzados-carrusel/totocha-7715125922860371221/` (README con la ficha, los textos y la
   receta). Inventario de la cuenta actualizado en [[nicho-totocha]].
+
+## [2026-12-14] update | «La gaviota» rehecha con los 20 beats de Arturo (azoteas, parkour, el zapato)
+
+- Arturo pasó su propia lista de 20 beats: la persecución ahora es **vertical** (escalera de emergencia → azoteas), el desenlace es **tirarle un zapato** a la gaviota, y el cierre es **el timbre + un beso a la rasuradora** (la novia ya no aparece en cuadro).
+- **Blueprint re-derivado** (gate 01): Change = la persecución vertical y el zapato; Result = se rasura, timbre a las 8, beso a la rasuradora. Un personaje menos en el kit.
+- **Shotlist nuevo (gate 02): 24 shots / 50 s (2,08 s por shot)**, 17 ráfagas de 1,5–2,0 s y 5 tomas largas; **PICO 1 = C8** (el salto en cámara lenta, el recurso del manual para una toma larga de pico), **BEAT CALLADO = C10** (se quita el zapato), **PICO 2 = C11** (el zapato le pega); dirección de pantalla fijada (sube y corre a la derecha, inversión al final en la puerta).
+- **Avisado:** el kit creció (5–6 plates con la azotea; parkour + pájaro + objeto que cae = lo que la herramienta hace peor) y sigue existiendo la versión barata dentro del cuarto. El `.md` y el tablero HTML actualizados, publicados y verificados por hash.
