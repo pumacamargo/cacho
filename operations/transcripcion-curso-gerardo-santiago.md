@@ -175,3 +175,15 @@ debo verlos, y dame esa información importante, en un reporte con buen layout e
   `build_report.py`, `test_report.py`).
 - **Pendiente menor:** los scripts del reporte no son repo Git; si se quiere reproducir, `build_report.py`
   + los `.jsonl` de `analisis/` son la entrada.
+
+## 2026-12-14 — Los scripts, respaldados en el repo
+
+Los dos runners ya no viven solo en un `workspace` o en el `D:\` de la PC (que se pueden podar o perderse):
+quedaron en **`tools/gerardo-transcripcion/`** con un `README.md` que dice cuál es cuál y cómo relanzarlos.
+
+- **`pi/runner.py`** (+ `watch.ps1`, `launch.ps1`, `status.ps1`, `probe.py`) — el que hizo los 45 de
+  `transcripcion_pi\`: reanudable, corre en la **PC con GPU**, con el arreglo del bug de scope
+  (`import smbclient` a nivel de módulo). Copia viva en la PC: `D:\staging\gerardo-pi\` (verificado por
+  listado: `runner.py` 9 386 B, mismo tamaño que la copia del VPS).
+- **`curso24/`** — el histórico de las 24 lecciones (`runner.py`, `launch-vps.py`, `verify.py`, `HANDOFF.md`,
+  `verification.json`).

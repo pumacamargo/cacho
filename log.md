@@ -3436,3 +3436,11 @@ Arturo pidió un reporte tipo «afiliado profesional» sobre el curso: qué vide
 - **Trae:** ruta por fases, «solo 3 horas», **ranking de los 62 archivos** con buscador y tiers (10 imprescindibles · 29 muy útiles · 8 útiles · 15 opcionales), 12 temas con cita literal y archivo, 5 contradicciones entre sesiones, evaluación (separando testimonio de evidencia) y «qué aplicaría primero».
 - **Corrección:** el corpus son **62 archivos únicos** (24 lecciones + 38 sesiones) — los «45» eran el último lote de transcripción, no el inventario completo.
 - **Ejecutado por el perfil `developer`** vía despacho con brief self-contained (`/root/curso-gerardo/BRIEF-developer.md`), 22 m 55 s. Detalle en [[transcripcion-curso-gerardo-santiago]].
+
+## [2026-12-14] backup | Scripts de transcripción del curso, respaldados en el repo
+
+Arturo preguntó si todavía tenía el script de las transcripciones. Sí: el bueno es `runner.py` del
+`D:\staging\gerardo-pi\` de la PC (reanudable, con el arreglo del bug de scope) y el histórico vive en el
+`workspace` del perfil `developer`. Los dos quedaron respaldados en **`tools/gerardo-transcripcion/`**
+(`pi/` y `curso24/`) con un `README.md` que explica cómo relanzarlos — antes solo existían en un workspace
+podeable y en el disco de la PC. Ver [[transcripcion-curso-gerardo-santiago]].
