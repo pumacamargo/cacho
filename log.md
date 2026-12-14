@@ -3500,3 +3500,9 @@ siempre necesita mostrar el producto». Salieron en la entrega del 43B.
   páginas operativas que dan el comando**, no solo el estándar.
 - **Pendiente ofrecido a Arturo:** el 43B ya está publicado; queda la opción de rehacer su portada (1 fotograma
   + producto) y actualizar el montaje/`coverUrl` en ttchop3 si lo pide.
+
+## [2026-12-14] done | Transcripciones de `dus_davis`: 130/130 en 23 minutos
+
+- **130 `.txt` / 462 KB** en `dus_davis\transcripts\{01,02,03}\` (50 + 50 + 30), verificados leyendo el NAS; **ningún archivo que no sea `.txt`**. `01` 249 KB · `02` 142 KB · `03` 70 KB.
+- **5,43 h de audio → 21,2 min de cómputo** en la RTX 2060 (≈15× tiempo real); 23 min de reloj en total. **Los 130 detectados como `en`**, ninguno con confianza < 0,9.
+- El **vigilante reportó a las 05:00** y quedó callado después; **cron `de4e743edfbb` eliminado** al cerrar. Detalle en [[transcripcion-dus-davis]].

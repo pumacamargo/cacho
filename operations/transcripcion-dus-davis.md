@@ -4,7 +4,7 @@ created: 2026-12-14
 updated: 2026-12-14
 type: runbook
 tags: [runbook, transcripcion, nas, gpu, asr, dus_davis]
-status: active
+status: done
 confidence: high
 related: [transcripcion-curso-gerardo-santiago, transcripcion-gpu-pumadeskasus, acceso-nas-polaris, remote-computer-operations]
 ---
@@ -51,3 +51,23 @@ ignoraba, y el runner **murió al escribir el primer `.txt`, con la transcripci�
 se crea primero `transcripts\`, luego cada subcarpeta, y **si alguna queda faltando el runner aborta antes
 de transcribir nada**. Lección general: un paso preparatorio que falla no debe seguir de largo — o se
 reintenta, o se aborta ruidosamente.
+
+## Cierre — 130/130 (2026-12-14)
+
+Terminó sola en **23 min de reloj** (arrancó 04:14 CET, último evento 04:37). Verificado leyendo el NAS:
+
+| Carpeta | `.txt` | Tamaño |
+|---|---:|---:|
+| `01` | 50 | 249 KB |
+| `02` | 50 | 142 KB |
+| `03` | 30 | 70 KB |
+| **Total** | **130** | **462 KB** |
+
+- **5,43 h de audio** transcritas en **21,2 min de cómputo** ≈ **15× tiempo real**. Sin un solo archivo
+  extraviado: en `transcripts\{01,02,03}\` **no hay nada que no sea `.txt`**.
+- **Idioma: los 130 salieron `en`**, ninguno con confianza < 0,9 (así que no hace falta revisar dudosos).
+  El más largo: 495 s (8,25 min) en 32 s de GPU.
+- **El vigilante reportó a las 05:00** («130/130 verificados · finished: 130 hechas, 0 saltadas») y después
+  quedó **callado** (corridas con salida vacía). **Cron `de4e743edfbb` eliminado** al cerrar, como manda la
+  regla: un vigilante que sigue avisando de algo terminado entrena a ignorar las alertas.
+- Estado y logs en la PC: `D:\staging\dus-davis\{state.json,events.jsonl,stdout.log}`.
