@@ -135,3 +135,23 @@ DYYHOANG AI\
   (`D:\staging\ai-learning\runner.py`), para que un relanzamiento futuro —p. ej. con un modelo mejor—
   escriba donde corresponde y no vuelva a crear `Learning\transcripts\`.
 - La copia **publicada** en el hosting no cambia: sigue en `/uploads/vps2/ai-video-gates/`.
+
+## Checklist para un comercial de TikTok Shop con el pipeline (2026-12-14)
+
+Arturo: *«me gustaría hacer un video como el de él pero para un comercial de TikTok Shop; ayúdame a
+preparar un checklist para ver lo que necesito y ponlo ahí en el NAS con la otra información.»*
+
+- **Dónde quedó:** `\\100.91.254.118\Projects\AI\video\Learning\DYYHOANG AI\CHECKLIST - comercial TikTok Shop.md`
+  (8 693 B; copia local en `/root/ai-learning/CHECKLIST-comercial-tiktok-shop.md`). Subida y **verificada por
+  lectura de vuelta** (mismo SHA-256).
+- **Qué trae:** insumos que deben existir **antes** del Gate 01 (producto físico, ficha verificada, claim
+  único, CTA, público y dolor, gancho, duración, referencia, música, locución, presupuesto de créditos);
+  decisiones a cerrar antes de empezar (tamaño del kit, locaciones, shots, style block, qué no puede
+  aparecer); **los 10 gates adaptados a comercial** en una tabla (qué produce, qué insumo pide y qué cambia
+  respecto a la película del autor); revisión antes de publicar (precios y claims verificados, el producto
+  que se ve es el que se vende, sin marcas ni personas reales, vertical 9:16, CTA claro, **no lo publica el
+  agente**); lo que el corpus **no** cubre (costos, música, doblaje, reglas publicitarias de TikTok Shop,
+  fiscalidad, métricas) y los **riesgos propios**: producto IA ≠ producto real, cifras heredadas de otro
+  creador, kit demasiado grande para el primer intento, y "un video bonito que no vende".
+- Apunta a las herramientas de `Prompt_skills\` para los gates 04–08 y marca con ⚠️ todo lo que hay que
+  verificar fuera del corpus.

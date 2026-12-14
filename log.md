@@ -3614,3 +3614,8 @@ Cierre del error de portada del 43B, tras la corrección de documentación del m
 
 - Arturo movió todo a **`P:\AI\video\Learning\DYYHOANG AI\`**: `10_video_tutorials\`, el PDF del manual, `Prompt_skills\`, `transcripts\` (los 10 que hicimos) y `guia\`. Las rutas viejas quedaron vacías.
 - **Verificado por hash:** las 10 transcripciones son idénticas a las generadas (10/10) y el `guia\index.html` es el publicado (`375e6c39…`). El runner se actualizó a las rutas nuevas y se copió a la PC, para que un relanzamiento escriba en el lugar correcto. Detalle en [[transcripcion-ai-learning]].
+
+## [2026-12-14] create | Checklist para un comercial de TikTok Shop con el pipeline de DYYHOANG
+
+- Arturo quiere un video como el del autor **pero para un comercial de TikTok Shop**; pidió un checklist de lo que necesita, puesto en el NAS con el resto.
+- **Quedó en** `…\Learning\DYYHOANG AI\CHECKLIST - comercial TikTok Shop.md` (8 693 B, verificado por lectura de vuelta). Cubre: insumos previos al Gate 01, decisiones a cerrar, **los 10 gates adaptados a comercial**, revisión antes de publicar, lo que el corpus no cubre (costos, música, doblaje, reglas publicitarias, fiscalidad) y los riesgos (producto IA ≠ producto real; cifras heredadas; kit grande de más; «un video bonito que no vende»). Detalle en [[transcripcion-ai-learning]].
