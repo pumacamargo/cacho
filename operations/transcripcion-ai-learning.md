@@ -70,6 +70,12 @@ HTML autónomo mobile-first (sin CDN), con copiar-al-portapapeles, citas despleg
   Resultado: **155 citas comprobadas, 0 fallos** (120 fragmentos distintos), **10/10 gates**.
 - **Copias verificadas:** hosting (`put` con lectura de vuelta + SHA-256, HTTP 200 y hash idéntico),
   local `/root/ai-learning/guia/` y NAS `Projects\AI\video\Learning\guia\` (lectura de vuelta OK).
+  `index.html` final: **288 302 B** · SHA-256 `375e6c3919f5e6a63f114998666ef839734145da75c3f942c3eb94b420dc3a92`;
+  el detalle por archivo queda en `guia/verification.json`.
+- **Navegador (Chrome móvil 390 px):** 10 gates, 155 figuras de cita, 27 bloques de prompt, 55 casillas,
+  **0 recursos externos**, 0 desbordamiento horizontal y 0 errores de consola. Si el navegador no da foco
+  (headless) el copiado cae a un *fallback* que **abre el prompt y deja el texto seleccionado** avisando;
+  con foco, `navigator.clipboard.writeText` copia de verdad (comprobado leyendo el portapapeles).
 - **Criterios que quedaron fijados** (para no repetirlos): el build **advierte** si no hay 10 gates o si una
   checklist no trae 3–6 puntos. Por eso no sirve dejar defectos en el wiki para que alguien los parchee.
 - **Lo que el corpus no cubre** (sección honesta en la guía, no rellenada): música (solo presencia parcial:
