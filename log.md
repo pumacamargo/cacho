@@ -3602,3 +3602,10 @@ Cierre del error de portada del 43B, tras la corrección de documentación del m
 - **Incidente y recuperación:** el primer PATCH se mandó con el **objeto de datos pelado** y `updateMask=modules.4.data`, lo que **borró `modules.4.data`** en las 6 publicaciones (quedó solo `status`). Se recuperó leyendo la **versión previa** con `GET …?readTime=2026-12-14T12:40:00Z` (Firestore guarda ~1 h de versiones **aunque PITR esté deshabilitado**), y se reescribió el módulo con el cuerpo correcto (`modules.4 = {data, status}`). **Sin pérdida**: `html`, `transcription`, `shots`, `lines`, `limits` y `editPlan` intactos. Lección en el skill `ttchop-content-ops` → `references/ttchop3-registro-video.md`.
 - **Limpieza:** borrados los **26 GIF huérfanos** que dejó la corrida fallida; re-verificado **0 huérfanos**.
 - **FTP:** las páginas de los 6 ya tenían GIF en `shots/` o `gifs/` (no se tocaron).
+
+## [2026-12-14] create | 4 carpetas nuevas de caso en el NAS (47–50) para subir recordings
+
+- Arturo: *«hazme 4 carpetas para 4 videos nuevos en el NAS, para subirle los recordings; no le pongas nombre todavía, solo número, y las carpetas que generalmente lleva dentro.»*
+- **Creadas** en `\\100.91.254.118\Projects\Tiktok\hamaca\edits\`: **`47`, `48`, `49`, `50`**, cada una con **`input\recordings\`** (la estructura de los casos recientes 42–45). Verificado leyendo el NAS.
+- **Por qué 47–50 y no 46:** en el NAS `edits\` el máximo era `45_shaver`, pero en el catálogo del FTP (`creators-research`) el **46 ya está tomado** (`46_squishy-mimin_diet80`). Se eligen números libres en **los dos** catálogos, como manda la regla de numeración.
+- Sin nombre de producto a propósito: se renombran (`47_<producto>`) cuando Arturo diga qué producto es cada uno.
