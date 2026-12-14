@@ -3639,3 +3639,10 @@ Cierre del error de portada del 43B, tras la corrección de documentación del m
 - Ráfagas de 1–2 s (A1–A2, B1–B4) y dos tomas largas (A5, B5); sin diálogo (si se añade, <8 palabras en plano cerrado).
 - Las dos condiciones del Gate 01 quedaron **dentro** del shotlist: el mensaje legible (A3) y la barba establecida (A4).
 - Documento re-subido al NAS y verificado por lectura de vuelta.
+
+## [2026-12-14] move | Todo lo del video de la gaviota se va a su carpeta de caso (`edits\52_gaviota`)
+
+- Arturo: *«todo lo relacionado al video de la gaviota tiene que estar aquí, y no en el folder del curso: `P:\Tiktok\hamaca\edits\52_gaviota`»*.
+- La carpeta **ya existía** (la había creado él); se le añadió la estructura de siempre (`input\recordings\` — que aquí sí hace falta: los planos héroe del producto se graban).
+- **Movidos** desde `AI\video\Learning\DYYHOANG AI\` (leer → escribir → **verificar hash** → borrar origen): `HISTORIA - La gaviota (borrador).md` (12 077 B, `8a5fac7b…`) y `CHECKLIST - comercial TikTok Shop.md` (8 693 B, `0fae2475…`). El folder del curso queda **solo con material del método** (manual, 10 tutoriales + transcripts, Prompt_skills, guia).
+- Espejo local: `/root/gaviota/`. Skill `ai-animation-video-production` actualizado: **el curso es material de referencia; la producción de un video vive en su carpeta de caso**.
