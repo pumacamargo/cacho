@@ -86,3 +86,24 @@ Terminó sola en **23 min de reloj** (arrancó 04:14 CET, último evento 04:37).
 - Límites: solo ASR, sin comprobar audio/gráficos/duración; testimonios no auditados; reglas, fiscalidad, enlaces de socios y funciones de Japón pendientes de verificación. Una hora es presupuesto de lectura de fichas españolas más ejercicio, no duración certificada de seis vídeos.
 - La lista completa de ocho motivaciones **sí aparece** en `02/20251120_Understanding_this_has_made_me_hundreds_of_thousan.txt`; no inferir su ausencia global porque otros clips solo remitan a la imagen.
 - Transporte documentado en [[acceso-ftps-lemon-sushi]] y [[acceso-nas-polaris]].
+
+## Reporte de estudio (2026-12-14)
+
+Arturo: *«¿me puedes hacer un reporte de las transcripciones como el reporte que me hiciste del curso?»* —
+mismo tipo de entregable, esta vez sobre los 130 videos.
+
+- **Publicado:** https://lemonsushi.com/uploads/vps2/dus-davis/index.html (**499 741 B**, SHA-256
+  `11bcffd3…340d`) + `datos-reporte.json`. **Verificado por mí**: HTTP 200 con User-Agent y **hash idéntico
+  en los tres lados** (local `/root/dus-davis/reporte/`, hosting y NAS `dus_davis\reporte\`); layout revisado
+  en navegador (escritorio).
+- **Qué trae:** «el ciclo» (no coleccionar trucos) → ruta de estudio en 5 fases (producto y problema →
+  motivación del comprador → guion, demostración y objeciones → diagnóstico con datos → variaciones y
+  operación) → **«si solo tienes 1 hora: lee estas 6 fichas»** (36 min de lectura + 24 de ejercicio) →
+  **los 130 archivos por prioridad** (18 imprescindibles · 45 muy útiles · 56 útiles · 11 opcionales) →
+  **manual de 11 temas** con cita literal en inglés y el archivo de origen → evaluación → decisión escrita.
+- **Comprobación fuerte (hecha por mí, no por el hijo):** extraje **las 502 citas** del HTML y las busqué
+  literalmente en las 130 transcripciones → **502/502 coinciden, cero inventadas**.
+- **Ejecutado por `developer`** vía despacho con brief (`/root/dus-davis/BRIEF-developer.md`), **25 m 54 s**.
+  Intermedios y generador en `/root/dus-davis/analisis/`.
+- **Lo que el reporte deja explícitamente sin verificar:** el audio, las gráficas y los resultados
+  económicos del autor, además de políticas, fiscalidad y reglas vigentes de la plataforma.

@@ -3531,3 +3531,10 @@ Cierre del error de portada del 43B, tras la corrección de documentación del m
 - HTML 499 741 bytes, SHA-256 `11bcffd311473eb34b83ae04a6ab96a694cbfae04b5251429b4f0fc8e444340d`. 130 fuentes intactas y 683 comprobaciones literales de citas, incluidas síntesis y repeticiones.
 - Navegador 320–1280 px, 130 paneles abiertos sin desbordamiento; filtros, progreso y navegación interna comprobados. No audio/gráficos/políticas Japón verificados; duraciones y testimonios no se dan por buenos.
 - Generador respaldado en `tools/dus-davis-report/`; análisis por lote y auditoría en `/root/dus-davis/analisis/`. Detalle y huellas en [[transcripcion-dus-davis]].
+
+## [2026-12-14] report | Reporte de estudio de `dus_davis` (130 videos) publicado
+
+- **Publicado:** https://lemonsushi.com/uploads/vps2/dus-davis/index.html — **200 con UA y SHA-256 idéntico** en local, hosting y NAS (499 741 B, `11bcffd3…`). Generado por el perfil `developer` en 25 m 54 s con brief self-contained.
+- **Trae:** ruta de estudio en 5 fases, **«si solo tienes 1 hora»** (6 fichas, 36 min de lectura + 24 de ejercicio), **los 130 archivos por prioridad** (18 imprescindibles · 45 muy útiles · 56 útiles · 11 opcionales) y un **manual de 11 temas** con cita literal y archivo.
+- **Verificación mía:** las **502 citas** del HTML se buscaron literalmente en las 130 transcripciones → **502/502 coinciden** (cero inventadas).
+- **Sin verificar (dicho en el propio reporte):** audio, gráficas y resultados económicos del autor; políticas y fiscalidad vigentes. Detalle en [[transcripcion-dus-davis]].
