@@ -3468,3 +3468,13 @@ Arturo: «Si dale 43 variacion de reordenamiento». Variación de **reordenamien
   en el montaje), `published:false`, portada + `previewUrl` puestas; URLs 206 con su MIME.
 - **Entregado por Telegram:** video **9815**, portada **9816**, comparación del gancho 43A/43B **9817**.
   Publica Arturo. Runbook: [[ttchop3-variacion-reordenamiento]].
+
+## [2026-12-14] start | Transcripción de los 130 videos de `dus_davis` (en inglés) en la PC con GPU
+
+Arturo: «necesito unas nuevas transcripciones, ahora están en inglés, en el NAS `Projects/Tiktok/Learning/dus_davis`».
+
+- **Corpus:** 130 MP4 en 3 carpetas (`01` 50 · 683 MB, `02` 50 · 403 MB, `03` 30 · 197 MB). Sin transcripciones previas. Destino: `dus_davis\transcripts\{01,02,03}\<nombre>.txt`.
+- **Corre en la PC con GPU** (RTX 2060 SUPER) con el patrón ya probado del curso: runner reanudable, log a `events.jsonl`, lanzado con `Invoke-CimMethod … Win32_Process Create` (no `Start-Process`). Medido: **~15× tiempo real** → del orden de 3 h para el corpus.
+- **Pitfall del arranque:** el destino `transcripts\` no existía y `smbclient.mkdir` **no crea la jerarquía**; el fallo se registraba y se ignoraba, y el runner murió al escribir el primer `.txt` **con la transcripción ya hecha**. Arreglado (crea `transcripts\` y luego cada subcarpeta; **aborta** si queda incompleta) y relanzado.
+- **Idioma auto-detectado** por archivo, guardando `lang` y su confianza para revisar los dudosos.
+- **Vigilante** `no_agent` **`de4e743edfbb`** cada 30 min (silencioso mientras vive; una línea al cerrar o morir), probado en silencio con el runner vivo. **Quitar cuando reporte.** Detalle en [[transcripcion-dus-davis]].
