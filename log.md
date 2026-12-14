@@ -3724,3 +3724,11 @@ documentado → **contenido propio** (tema y frases nuevas).
 - **Lección:** con `background-only`, el centro del bloque **se verifica sobre el fondo propio antes de tirar el
   set** — un objeto claro en medio (aquí el cesto) parte las líneas aunque el molde midiera 0.60.
 - Caso: `/root/desmenuzados-carrusel/hamaca-azul-shiawase/` (desmenuzado + `build.py` + `tools/`). Publica Arturo.
+
+## [2026-12-14] close | Gates 03, 04 y 05 de «La gaviota» (style block, masters y props)
+
+- Respuestas de Arturo: producto **Enchenal Lab 往復式 1枚刃 (0.05mm極薄メッシュ, 高速駆動, 小型・旅行・携帯用)** · **chico IA** · **versión con azoteas** · **solo texto** · **sin CTA** · **la novia no aparece**.
+- **Gate 03 cerrado:** `style-block.txt` — bloque propio (blocking pintado del manual con **sombras cálidas umber** en vez de azul pizarra, porque es comedia de mañana) y **acento coral** (pico y patas de la gaviota).
+- **Gate 04 — prompts listos:** **TAKU** (24 años, anclas: silueta/paleta/cabeza/prop/regla) y **UMINEKO** (gaviota de cola negra, pico amarillo con punta negra y roja = el acento). **Decisiones de diseño:** el prop del master de TAKU es **el celular, no la rasuradora** (no hornear un producto generado que el modelo repetiría "parecido"), y la gaviota va **sin la rasuradora** en el master (`razor` en `--no`): el objeto es el producto real, compuesto en los gates 07–08.
+- **Gate 05 — prompts + fotos:** el producto **se fotografía, no se genera** (frontal, de lado, **en la mano** para escala, y el cabezal de malla) → `input\recordings\`; física escrita como CONSTRAINTS del Gate 08 (palma de la mano, una hoja reciprocante bajo malla 0.05 mm, un botón, sin cable); el tenis lleva **prop master** y debe coincidir con los del master de TAKU. Lo que no está en la ficha (tapa, puerto de carga, indicadores) queda **marcado para verificar**, no inventado.
+- Nuevos archivos en la carpeta del caso: `style-block.txt` y `GATES 04-05 - masters y props.md`; tablero HTML actualizado (03 cerrado, 04/05 en curso) y las 6 decisiones marcadas como contestadas. Todo publicado (HTTP 200) y verificado por hash en FTP y NAS.
