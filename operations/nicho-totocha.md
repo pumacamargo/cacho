@@ -1,7 +1,7 @@
 ---
 title: Research de nicho — cuenta totocha
 created: 2026-11-27
-updated: 2026-12-06
+updated: 2026-12-15
 type: runbook
 tags: [tiktok, nicho, research, totocha, affiliate]
 status: draft
@@ -41,6 +41,7 @@ Arturo confirmó el 2026-12-04 el destino de las cuatro versiones **en español*
 | 2026-12-11 | **«5 cosas que aprendes cuando dejas de buscar aprobación»** (contenido propio; @atraccionfemenina con captcha) | `totocha-aprobacion/complete_num/`; 7 PNG numerados 1/7–7/7, CTA seguir+like al cierre, Telegram **9192–9198** verificado. Publicación ttchop3 `LDenY9ZusoihU33nFvnz` (módulos 3,8,12,13,14,15; `published:false`, portada puesta, 14 URLs con MIME verificado). Sin publicar. |
 | 2026-12-12 | **«5 señales de que necesitas descansar (y no es flojera)»** (contenido propio; @atraccionfemenina con captcha) | `totocha-descanso/complete_num/`; 7 PNG numerados 1/7–7/7, CTA seguir+like al cierre, Telegram **9503–9509** verificado. Publicación ttchop3 `d5zIXgefYUIp5ZeDO5cn` (módulos 3,8,12,13,14,15; `published:false`, portada puesta, 14 URLs con MIME verificado). La lámina 3 se regeneró: salió con una insignia «2 / 7» inventada por el modelo. Sin publicar. |
 | 2026-12-14 | **«5 señales de que estás sanando (aunque no lo notes)»** (contenido propio; @atraccionfemenina con captcha) | `totocha-sanando/complete_num/`; 7 PNG numerados 1/7–7/7, CTA seguir+like al cierre, Telegram **9759–9765** verificado. Publicación ttchop3 `UcGRUVpsUZAYt8NeWSzZ` (módulos 3,8,12,13,14,15; `published:false`, portada puesta, 14 URLs con MIME `image/png` verificado). Se regeneraron 4 láminas (insignias horneadas por usar como IMAGE 1 la portada numerada). Sin publicar. |
+| 2026-12-15 | **«Cómo ignorar a un hombre para que te busque más»** (RECREACIÓN de `@atraccionfemenina/photo/7715125922860371221`) | `totocha-7715125922860371221/complete_num/`; 4 PNG numerados 1/4–4/4, CTA seguir+like al cierre (el del molde era promo de su guía «Método Imán Femenino» y no se copió), Telegram **9883–9886** verificado. Publicación ttchop3 `carousel-7715125922860371221` (módulos 1,2,3,4,8,12,13,14,15; `published:false`, portada puesta, 12 URLs con MIME `image/*` verificado) y referencia marcada «ya lo hicimos» (7→8). Se regeneró la lámina 3 (había omitido dos líneas del texto largo). Sin publicar. |
 
 El guion de Adler quedó en pausa sin montar y el borrador C25 fue descartado; ninguno forma parte de este lote.
 
@@ -142,6 +143,7 @@ El guion de Adler quedó en pausa sin montar y el borrador C25 fue descartado; n
 | `7716027411292327188` | «Cómo actuar cuando un hombre te ignora» (582) | **Hecho y registrado el 2026-12-06**: publicación `25p7fqeCMwX7pLnMhKP8` en ttchop3 (módulos 1, 2, 3, 4, 8, 12, 13, 14, 15) y referencia marcada «ya lo hicimos» en el blacklist. Carpeta: `desmenuzados-carrusel/totocha-7716027411292327188/` |
 | `7713006188744494356` | «Señales de que tu energía femenina está apagada» (332) | **Hecho y registrado el 2026-12-07**: publicación `lXcT5xU1KdxxsgtgHW2v` en ttchop3 (módulos 1,2,3,4,8,12,13,14,15), 9 láminas «N / 9», entregadas en Telegram 986–994, y referencia marcada «ya lo hicimos». Carpeta: `desmenuzados-carrusel/totocha-7713006188744494356/` |
 | `7714438649877679366` | «4 actitudes para hacer que un hombre te extrañe» (2 337) | **Hecho y registrado el 2026-12-07**: publicación `AJILYPClPA9HWSR2w93p` en ttchop3 (módulos 1, 2, 3, 4, 8, 12, 13, 14, 15), 6 láminas «N / 6», entregadas en Telegram 8128–8133, y referencia marcada «ya lo hicimos». Carpeta: `desmenuzados-carrusel/totocha-7714438649877679366/` |
+| `7715125922860371221` | «Cómo ignorar a un hombre para que te busque más» (5 135 vistas · 203 ❤ · 119 guardados) | **Hecho y registrado el 2026-12-15**: publicación `carousel-7715125922860371221` en ttchop3 (módulos 1, 2, 3, 4, 8, 12, 13, 14, 15), 4 láminas «N / 4», entregadas en Telegram 9883–9886, y referencia marcada «ya lo hicimos» (7→8). Carpeta: `desmenuzados-carrusel/totocha-7715125922860371221/` |
 
 La blacklist vive **en la app** (ver [[blacklist-posts]]); esta tabla es el estado de **esta** cuenta, que es
 lo que hay que consultar antes de proponer la siguiente referencia.

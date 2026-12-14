@@ -3661,3 +3661,30 @@ Cierre del error de portada del 43B, tras la corrección de documentación del m
 - **Medido:** el shotlist anterior iba a **2,39 s por shot** con **ráfagas de 2–3 s** (el manual: *bursts of 1–2 second shots, then one long hold*) y declaraba una «toma larga» en A5 que **duraba 2 s** — el documento se contradecía. La referencia va a **1,77 s por shot** (30 shots / 53 s).
 - **Corregido:** **22 shots en 43 s (1,95 s por shot)**, 18 ráfagas de **1,5–2,0 s** y 4 tomas largas (B1 3,5 s lento en el pico, B8 4,0 s abierto sostenido, B9 y C3 3,0 s), y el **cierre en cortes de 2 s** como la referencia. Picos y beat callado reetiquetados sobre la nueva numeración (PICO 1 = B1, BEAT CALLADO = B8, PICO 2 = B9).
 - Actualizados el `.md` y el tablero HTML; republicado en el FTP y copiado al NAS, verificado por hash.
+
+## [2026-12-15] create | Carrusel de Totocha (RECREACIÓN): «Cómo ignorar a un hombre para que te busque más»
+
+Encargo de Arturo: «Ayúdame con el carrusel de totocha» (con su autorización para llevarlo completo). Esta vez
+el perfil **no** estaba captchado: se pudo hacer el flujo normal **desmenuzar → recrear**.
+
+- **Gate del canal** leído en vivo: Totocha `7TLUfw9lTfP7PYVUj4ID` → `imageTextMode: complete`, `imageModel:
+  nano-banana-2`, `concept` = CTA **siempre** (seguir + like), español MX, nada religioso.
+- **Candidata:** primera libre por popularidad del perfil `@atraccionfemenina`, cruzando las **tres fuentes**
+  (blacklist del canal + referencias del módulo 3 + casos en disco): las 9 primeras del ranking caen por una de
+  esas razones; la primera libre es **`7715125922860371221`** («Cómo ignorar a un hombre para que te busque
+  más», **5 135 vistas · 203 ❤ · 119 guardados**, 4 láminas 942×1672). Molde bajado por **tikwm** (4 láminas
+  únicas por md5).
+- **Producción:** 4 láminas **3:4 (1792×2400)** con `nano-banana-2` en modo `complete` (12 créditos c/u) e
+  identidad del canal como `image_input` + la lámina 1 del molde como referencia de maqueta/tipografía (se
+  añadió al prompt una **escena fija** por `ESCENA` para que las 4 compartan el fondo). **Total 60 créditos**
+  (48 + 12 de una regeneración). Numeradas 1/4–4/4 con `numerar.py` (fy 0.89).
+- **Entrega:** 4 JPG q90 con `--photo` → Telegram **9883–9886**, todos `ok: true`.
+- **Registro ttchop3:** publicación `carousel-7715125922860371221` (módulos **1, 2, 3, 4, 8, 12, 13, 14, 15**;
+  `published:false`, portada = lámina 1 numerada, **12 URLs con MIME `image/*` verificado**, 0 malas).
+  **Blacklist:** la referencia quedó marcada «ya lo hicimos» (**7 → 8**), verificado por relectura.
+- **Dos lecciones:** (1) con textos largos, la QA con visión debe **cotejar línea por línea** contra el texto
+  pedido — la primera lámina 3 omitió dos líneas y se regeneró sola; (2) `numerar.py` usa `glob('slide*.png')`,
+  así que un `slideNN_rechazada.png` suelto en la carpeta de entrada infla el total: las rechazadas van en
+  **subcarpeta** (`complete/rechazadas/`).
+- Caso: `/root/desmenuzados-carrusel/totocha-7715125922860371221/` (README con la ficha, los textos y la
+  receta). Inventario de la cuenta actualizado en [[nicho-totocha]].
