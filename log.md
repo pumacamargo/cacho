@@ -3588,3 +3588,10 @@ Cierre del error de portada del 43B, tras la corrección de documentación del m
 - **Verificación de citas:** el generador `/root/ai-learning/guia/build.py` **aborta** si una cita no aparece literal en el archivo (y página) que declara → **155 citas comprobadas, 0 fallos** (120 distintas), **10/10 gates** cubiertos, 24 plantillas, las tres fuentes `.md` idénticas (SHA-256).
 - **Publicación con prueba:** `put` + lectura de vuelta OK y `curl -A "Mozilla/5.0"` con **HTTP 200**, tamaño y SHA-256 idénticos al local en los 5 archivos (`index.html` 287 968 B); NAS con lectura de vuelta SHA-256 OK.
 - **Límites declarados:** sin umbrales inventados («sin umbral en el corpus» donde no los hay) y los números de DROP-OFF (30 s por render, 53 s, 5 plates, 30 planos) marcados como caso de estudio. Sin créditos gastados, sin publicar en redes, sin tocar los reportes anteriores. Detalle en [[transcripcion-ai-learning]].
+
+## [2026-12-14] report | Guía práctica de «The Pipeline» (10 gates, AI Animation) publicada
+
+- **Publicada:** https://lemonsushi.com/uploads/vps2/ai-video-gates/index.html — **200 con UA y SHA-256 idéntico** en local, hosting y NAS (288 302 B, `375e6c39…`). La hizo `developer` en 11 m 13 s; a mitad de la corrida **se cayó el entitlement de gpt-6.1-sol y siguió con deepseek-v4.1-flash** (la cadena de respaldo hizo su trabajo).
+- **Antes saqué el PDF**: «The Pipeline — AI Animation Production Handbook v2.1», 39 páginas / 11 100 palabras en texto limpio, 13 capítulos (uno por gate) + la película de caso DROP-OFF (53 s). Hizo falta estrenar `/root/.venvs/pdf` (pypdf + pdfplumber): no había ninguna herramienta de PDF en el VPS.
+- **Qué trae:** pipeline en una página, **un capítulo por gate** (artefacto, regla citada, pasos, **prompt copiable**, checklist de salida, fallos típicos), los **tres prompts maestros originales** descargables, stack/alternativas y «lo que el corpus no cubre».
+- **Verificación mía:** el registro `assets/citations.json` declara 155 fragmentos → **155/155 literales** contra el manual y las 10 transcripciones; más comprobaciones sueltas a mano. Detalle en [[transcripcion-ai-learning]].

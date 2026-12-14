@@ -85,3 +85,31 @@ HTML autónomo mobile-first (sin CDN), con copiar-al-portapapeles, citas despleg
   3–4 referencias por clip, rampa de 6–8 fotogramas) van citados; el resto dice «sin umbral en el corpus».
 - **Números del caso de estudio ≠ reglas:** 30 s por render, 53 s finales, 5 plates, 30 planos y el kit de
   DROP-OFF son del ejemplo y así se marcan en cada capítulo.
+
+## Guía práctica de «The Pipeline» (10 gates) — publicada
+
+Arturo aceptó (*«si dale»*) la oferta de sacar el texto del PDF y armarle la guía. Las dos cosas están hechas.
+
+- **El manual, extraído:** `material/DYYHOANG_handbook.txt` — «The Pipeline — AI Animation Production
+  Handbook v2.1», **39 páginas / ~11 100 palabras**, en texto de imprenta (no escaneado), con **13 capítulos
+  (uno por gate)** y la película de caso `DROP-OFF` (53 s). Herramientas del pipeline: **Midjourney / GPT
+  Image → Seedance 2.5 → CapCut / Canva**.
+  Para sacarlo hizo falta un venv nuevo (`/root/.venvs/pdf`, `pypdf` + `pdfplumber`): en el VPS no había
+  ninguna herramienta de PDF.
+- **La guía:** https://lemonsushi.com/uploads/vps2/ai-video-gates/index.html (**288 302 B**, SHA-256
+  `375e6c39…4998`) + `assets/` (los **tres prompts maestros originales** en `.md`, descargables, y
+  `citations.json`). **Verificado por mí**: HTTP 200 con UA y **hash idéntico** en local
+  (`/root/ai-learning/guia/`), hosting y NAS (`AI\video\Learning\guia\`).
+- **Qué trae:** el pipeline en una página → **un capítulo por gate** (qué produce, la regla citada, pasos,
+  **prompt/plantilla copiable**, checklist de salida y cómo se ve cuando sale mal) → los **tres prompts
+  maestros íntegros** → stack y alternativas → **lo que el corpus no cubre** (costos, derechos, música,
+  doblaje, plataformas, métricas).
+- **Verificación mía de la evidencia:** el registro `assets/citations.json` declara 155 fragmentos
+  comprobados; **los busqué uno por uno en el manual y en las 10 transcripciones → 155/155 literales,
+  cero fallos**. Además comprobé a mano afirmaciones sueltas contra el manual (p. ej. «Five sentences. If a
+  beat will not fit in one sentence…», «Five beats, one sentence each, every sentence shootable»).
+- **Ejecutado por `developer`** con brief propio (`/root/ai-learning/BRIEF-guia.md`), **11 m 13 s**. Ojo: a
+  mitad de la corrida **cayó el entitlement de `gpt-6.1-sol` y siguió con `deepseek-v4.1-flash`** (la cadena
+  de respaldo funcionó); el resultado es de ese segundo modelo.
+- **Discrepancias que la guía conserva sin corregir:** el manual dice 11 s donde la transcripción dice 13 s
+  (Gate 08), ruido de ASR y la mezcla de columnas de la extracción del PDF.
