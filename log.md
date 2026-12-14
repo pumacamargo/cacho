@@ -3545,3 +3545,9 @@ Cierre del error de portada del 43B, tras la corrección de documentación del m
 - Local `/root/dus-davis/guia/`; NAS `Projects\Tiktok\Learning\dus_davis\guia\`. HTML 249 518 B, SHA-256 `62ef2ab8b617ec4cba4f3f793e939920d54806a1070db1e75032923f025c1238`; HTML y dos JSON con HTTP 200/hash idéntico, FTPS y SMB cifrado con lectura de vuelta.
 - Cobertura 130/130: 59 archivos citados, 71 identificados sin paso nuevo; 298 referencias literales (170 distintas), cero fallos. 130 hashes fuente intactos y reporte anterior preservado.
 - Navegador 320–1280 px con paneles abiertos/cerrados: sin desbordamiento ni errores JS; ocho copias exactas y persistencia verificadas. Generador/entradas en `tools/dus-davis-guide/`. Límites y detalle: [[transcripcion-dus-davis]].
+
+## [2026-12-14] report | Guía práctica de dus_davis («Qué hago hoy») publicada
+
+- **Publicada:** https://lemonsushi.com/uploads/vps2/dus-davis-guia/index.html — **200 con UA y SHA-256 idéntico** en local, hosting y NAS (249 518 B, `62ef2ab8…`), en carpeta nueva para **no pisar el reporte de estudio**. Generada por `developer` en 21 m 10 s.
+- **Es un manual de trabajo, no un mapa**: 8 etapas (producto · investigación · guion y gancho · grabación · publicación · diagnóstico con datos · variar y replicar · cuenta y marcas), cada una con pasos, umbrales citados, **plantilla copiable**, checklist de salida, errores y señal de si funcionó; más el ciclo en una página, «qué cambia para Japón», riesgos e índice de fuentes.
+- **Verificación mía:** las **165 citas en inglés** del HTML se buscaron literalmente en las 130 transcripciones → **165/165 coinciden**. Cobertura 130/130 (59 archivos aportan citas; los otros 71 quedaron marcados como «sin datos utilizables», sin inventar). Detalle en [[transcripcion-dus-davis]].

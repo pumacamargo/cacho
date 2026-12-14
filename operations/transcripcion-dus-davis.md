@@ -118,3 +118,29 @@ mismo tipo de entregable, esta vez sobre los 130 videos.
 - Navegador real: 320/390/768/1280 px, todos los desplegables cerrados/abiertos sin overflow; 8 botones copian texto exacto, marcas persistentes y 28 destinos internos válidos, sin errores JS. Evidencias locales: `verificacion-navegador.json` y `verificacion-publicacion.json`.
 - Generador y entradas editoriales respaldados en `tools/dus-davis-guide/`; ejecución: `python /root/dus-davis/guia/build_guide.py` y `node /root/dus-davis/guia/test_guide.cjs`. La revisión semántica corrigió condiciones de muestras pequeñas, repetición con ventas, identificación comercial y demostración frente a eficacia.
 - Límites explícitos: no audio/gráficas ni resultados económicos verificados; CTR/CTOR, políticas/lista oficial de claims y condiciones de Japón sin datos suficientes. Los riesgos son cautelas editoriales, no prohibiciones oficiales atribuidas al autor. No se gastaron créditos ni se tocó TikTok/Pi/ttchop3.
+
+## Guía práctica — «Qué hago hoy» (2026-12-14)
+
+Arturo, después del reporte de estudio: *«ahora un reporte de la información, no de cómo estudiarla. Toma la
+transcripción y haz una guía para poner en práctica lo que enseña.»*
+
+- **Publicada:** https://lemonsushi.com/uploads/vps2/dus-davis-guia/index.html (**249 518 B**, SHA-256
+  `62ef2ab8…c1238`) + `datos-guia.json` y `auditoria-guia.json`. Carpeta **nueva**: no pisa el reporte
+  anterior. **Verificado por mí**: HTTP 200 con UA y **hash idéntico** en local (`/root/dus-davis/guia/`),
+  hosting y NAS (`dus_davis\guia\`).
+- **Qué es:** un **manual de trabajo**, no un mapa de estudio. Ocho etapas —selección de producto ·
+  investigación de audiencia y producto · guion y gancho · grabación y formato · publicación · diagnóstico
+  con datos · variar y replicar ganadores · operar la cuenta y trabajar con marcas— y **cada una** trae:
+  pasos numerados, los umbrales que el autor da con su cita, **una plantilla copiable** (ficha de
+  oportunidad, matriz de dolores/objeciones, estructura de guion, registro de retención y ventas, ficha de
+  variación, mensaje para negociar comisión…), checklist de salida, errores y la señal de si funcionó.
+  Más: el ciclo en una página, **«qué cambia para tu mercado: Japón»**, errores y riesgos, e índice de
+  fuentes (etapa → archivos).
+- **Verificación mía de las citas:** extraje las **165 citas en inglés** del HTML y las busqué literalmente
+  en las 130 transcripciones → **165/165 coinciden, cero inventadas**.
+- **Cobertura honesta:** 130/130 archivos conciliados; **59 aportan citas** y los otros 71 están marcados
+  uno por uno como «sin datos utilizables para la guía» (no se inventó contenido para cubrirlos).
+- **Ejecutado por `developer`** con brief propio (`/root/dus-davis/BRIEF-guia.md`), **21 m 10 s**; generador
+  y auditoría en `/root/dus-davis/guia/`.
+- **Dudoso, según la propia guía:** no puede confirmar políticas, programas, fiscalidad ni umbrales de
+  Japón, ni una lista oficial de claims prohibidos, ni referencias suficientes de CTR/CTOR.
