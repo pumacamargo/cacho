@@ -3538,3 +3538,10 @@ Cierre del error de portada del 43B, tras la corrección de documentación del m
 - **Trae:** ruta de estudio en 5 fases, **«si solo tienes 1 hora»** (6 fichas, 36 min de lectura + 24 de ejercicio), **los 130 archivos por prioridad** (18 imprescindibles · 45 muy útiles · 56 útiles · 11 opcionales) y un **manual de 11 temas** con cita literal y archivo.
 - **Verificación mía:** las **502 citas** del HTML se buscaron literalmente en las 130 transcripciones → **502/502 coinciden** (cero inventadas).
 - **Sin verificar (dicho en el propio reporte):** audio, gráficas y resultados económicos del autor; políticas y fiscalidad vigentes. Detalle en [[transcripcion-dus-davis]].
+
+## [2026-12-14] done | Guía práctica dus_davis: ocho etapas operativas publicadas
+
+- https://lemonsushi.com/uploads/vps2/dus-davis-guia/index.html — manual separado del reporte anterior, con ocho plantillas copiables, decisiones, checklist persistente, Japón, riesgos y fuentes.
+- Local `/root/dus-davis/guia/`; NAS `Projects\Tiktok\Learning\dus_davis\guia\`. HTML 249 518 B, SHA-256 `62ef2ab8b617ec4cba4f3f793e939920d54806a1070db1e75032923f025c1238`; HTML y dos JSON con HTTP 200/hash idéntico, FTPS y SMB cifrado con lectura de vuelta.
+- Cobertura 130/130: 59 archivos citados, 71 identificados sin paso nuevo; 298 referencias literales (170 distintas), cero fallos. 130 hashes fuente intactos y reporte anterior preservado.
+- Navegador 320–1280 px con paneles abiertos/cerrados: sin desbordamiento ni errores JS; ocho copias exactas y persistencia verificadas. Generador/entradas en `tools/dus-davis-guide/`. Límites y detalle: [[transcripcion-dus-davis]].

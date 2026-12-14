@@ -1,0 +1,719 @@
+[
+  {
+    "id": 1,
+    "title": "Selección de producto: escoger una oportunidad que puedas defender",
+    "steps": [
+      {
+        "text": "Escribe tu ventaja antes de buscar: problemas que ya resolviste, temas que puedes enseñar y recursos que tienes. Al lado de cada candidato anota qué usarías en cámara. Es una adaptación de la autoauditoría del autor, no una prueba de eficacia.",
+        "evidence": [
+          {
+            "file": "01/20251009_Only_1_of_people_are_going_to_ACTUALLY_answer_the.txt",
+            "quote": "what problems, big or small, have you already solved for?"
+          },
+          {
+            "file": "01/20251009_Only_1_of_people_are_going_to_ACTUALLY_answer_the.txt",
+            "quote": "what can you spend hours talking about and or better yet, teach"
+          },
+          {
+            "file": "01/20251009_Only_1_of_people_are_going_to_ACTUALLY_answer_the.txt",
+            "quote": "What do you have? Write every single one of them out, literally."
+          }
+        ]
+      },
+      {
+        "text": "Delimita un nicho o subnicho y prepara una lista corta dentro de él. La propuesta del autor es concentrarse en pocos productos, no saltar sin criterio entre categorías.",
+        "evidence": [
+          {
+            "file": "01/20251008_A_year_of_hard_lessons_in_under_6_minutes_tiktok.txt",
+            "quote": "Get into a niche or even a sub niche and find one to four products"
+          }
+        ]
+      },
+      {
+        "text": "Anota la comisión por venta de cada candidato. Úsala como dimensión económica para comparar; el mínimo en dólares del autor describe su estrategia, no un requisito validado para tu mercado.",
+        "evidence": [
+          {
+            "file": "01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt",
+            "quote": "Do not work with any products that are paying you less than $3.50 in commission."
+          }
+        ]
+      },
+      {
+        "text": "Escribe el precio y la alternativa comparable que podría elegir el comprador. Pregúntate por qué pagaría por esta solución: el ejemplo del autor contrapone un producto de 50 dólares con una alternativa de tienda de 10; no es una comparación de eficacia.",
+        "evidence": [
+          {
+            "file": "01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt",
+            "quote": "Number two, product comparison."
+          },
+          {
+            "file": "01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt",
+            "quote": "If you're promoting a sleep gummy, if you're looking at a product that's a sleep gummy and it's $50, I can just go to the store, go to Walgreens and get melatonin or something for 10, wasting your time."
+          }
+        ]
+      },
+      {
+        "text": "Separa el uso continuado del ligado a una fecha. Si buscas sostener una línea de contenido, apunta si el problema sigue existiendo fuera de temporada. Es la preferencia del autor por productos perennes, no una prohibición de vender estacionales.",
+        "evidence": [
+          {
+            "file": "01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt",
+            "quote": "Four, is it evergreen?"
+          },
+          {
+            "file": "01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt",
+            "quote": "you're just going to be wasting your time and energy if you're putting all that time into a product that's only good for Halloween."
+          }
+        ]
+      },
+      {
+        "text": "Registra unidades vendidas y número de creadores competidores, con el período disponible de cada dato. El autor acaba situando la competencia en 30 días tras una autocorrección. No mezcles ese dato con ventas acumuladas ni completes un dato al que no tienes acceso.",
+        "evidence": [
+          {
+            "file": "01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt",
+            "quote": "Number six, how many units has this product sold?"
+          },
+          {
+            "file": "01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt",
+            "quote": "So to rehash, if you're a seasoned affiliate, go 400 and below creators that are on that product over the last 180 days or over the last 30 days. I'm sorry, over the last 30 days and then 250 below for the last 30 days."
+          }
+        ]
+      },
+      {
+        "text": "Mira la trayectoria, no solo el pico: anota ascenso u oscilaciones que siguen recuperándose. El autor consulta 180 días y remite a una gráfica. Si solo tienes el texto, no reconstruyas esa imagen como si la hubieras visto.",
+        "evidence": [
+          {
+            "file": "01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt",
+            "quote": "You want to catch a product that is trending up or is healthy."
+          },
+          {
+            "file": "01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt",
+            "quote": "I've drawn out a chart here"
+          },
+          {
+            "file": "01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt",
+            "quote": "You're going to go and you're going to set it for 180 days"
+          }
+        ]
+      },
+      {
+        "text": "Cierra la ficha con un problema concreto y tu ventaja para explicarlo. Revisa el precio como hipótesis según experiencia: el autor rectificó su rechazo general a productos más caros y propuso probarlos a quienes ya obtenían resultados.",
+        "evidence": [
+          {
+            "file": "01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt",
+            "quote": "Does it solve a problem that I have advantage in?"
+          },
+          {
+            "file": "02/20251225_I_was_wrong.txt",
+            "quote": "there's something that I changed my mind about."
+          },
+          {
+            "file": "02/20251225_I_was_wrong.txt",
+            "quote": "If you're making solid money on TikTok, begin testing those higher ticket products in 2026."
+          }
+        ]
+      }
+    ],
+    "numbers": [
+      {
+        "text": "3,50 USD por venta es su mínimo propuesto en septiembre; en esa pieza dice preferir 5 USD o más. Son comisiones nominales de su ejemplo, no beneficio neto, conversión esperable ni mínimo validado para Japón.",
+        "evidence": [
+          {
+            "file": "01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt",
+            "quote": "Do not work with any products that are paying you less than $3.50 in commission."
+          },
+          {
+            "file": "01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt",
+            "quote": "I prefer $5 and up."
+          }
+        ]
+      },
+      {
+        "text": "40 USD o menos aparece como su rango de compra impulsiva. En diciembre mantiene ese consejo para principiantes, pero propone probar precios superiores si ya hay resultados. No es un límite universal ni se convierte automáticamente a yenes.",
+        "evidence": [
+          {
+            "file": "01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt",
+            "quote": "Anything $40 below is impulse range."
+          },
+          {
+            "file": "02/20251225_I_was_wrong.txt",
+            "quote": "if you are a complete beginner or someone who's really struggling with TikTok Shop right now, stick to impulse range 40 and below"
+          },
+          {
+            "file": "02/20251225_I_was_wrong.txt",
+            "quote": "If you're making solid money on TikTok, begin testing those higher ticket products in 2026."
+          }
+        ]
+      },
+      {
+        "text": "1.000–9.000 unidades vendidas y hasta 250 creadores son sus referencias de entrada; menciona hasta 400 para afiliados experimentados. La competencia acaba referida a los últimos 30 días tras una autocorrección desde 180. Conservarla: no atribuir a las unidades una ventana que el pasaje no precisa.",
+        "evidence": [
+          {
+            "file": "01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt",
+            "quote": "a thousand to 9,000 units sold."
+          },
+          {
+            "file": "01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt",
+            "quote": "250 creators and below competition."
+          },
+          {
+            "file": "01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt",
+            "quote": "So to rehash, if you're a seasoned affiliate, go 400 and below creators that are on that product over the last 180 days or over the last 30 days. I'm sorry, over the last 30 days and then 250 below for the last 30 days."
+          }
+        ]
+      },
+      {
+        "text": "1–4 productos de un nicho o subnicho es la concentración sugerida en otra pieza. Es una recomendación para enfocar el trabajo, no el tamaño estadístico de una prueba.",
+        "evidence": [
+          {
+            "file": "01/20251008_A_year_of_hard_lessons_in_under_6_minutes_tiktok.txt",
+            "quote": "Get into a niche or even a sub niche and find one to four products"
+          }
+        ]
+      }
+    ],
+    "template": "Adaptación editorial de los filtros de Dus Davis, no cita ni formulario original. Completa: Producto [ ]; nicho [ ]; problema [ ]; ventaja propia utilizable [ ]; comisión por venta [ ]; precio y alternativa comparable [ ]; uso perenne o estacional [ ]; unidades y período disponible [ ]; creadores y período [ ]; tendencia observada [ ]; dato pendiente [ ]; decisión provisional [ ]. Las casillas ordenan las dimensiones del autor sin convertir sus umbrales en requisitos locales. [01/20251008_A_year_of_hard_lessons_in_under_6_minutes_tiktok.txt — «Get into a niche or even a sub niche and find one to four products»] [01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt — «Does it solve a problem that I have advantage in?»] [01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt — «Do not work with any products that are paying you less than $3.50 in commission.»] [01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt — «Anything $40 below is impulse range.»] [01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt — «Number two, product comparison.»] [01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt — «Four, is it evergreen?»] [01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt — «Number six, how many units has this product sold?»] [01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt — «Number seven, the creator count.»] [01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt — «You want to catch a product that is trending up or is healthy.»]",
+    "checklist": [
+      "¿La ficha indica un problema y una ventaja propia específica, no solo una moda? [01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt — «Does it solve a problem that I have advantage in?»]",
+      "¿Constan comisión y precio del candidato, separados de los umbrales en dólares del autor? [01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt — «Do not work with any products that are paying you less than $3.50 in commission.»] [01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt — «Anything $40 below is impulse range.»]",
+      "¿He comparado una alternativa para el mismo problema? [01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt — «Number two, product comparison.»]",
+      "¿He anotado la competencia con su período y respetado la corrección a 30 días? [01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt — «So to rehash, if you're a seasoned affiliate, go 400 and below creators that are on that product over the last 180 days or over the last 30 days. I'm sorry, over the last 30 days and then 250 below for the last 30 days.»]",
+      "¿He distinguido ascenso o recuperación de un pico aislado, sin inventar sus gráficas? [01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt — «You want to catch a product that is trending up or is healthy.»] [01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt — «I've drawn out a chart here»]"
+    ],
+    "errors": [
+      {
+        "text": "Error: convertir su criterio de precio en una ley permanente. El propio autor dice haber cambiado de opinión y plantea ensayar productos más caros bajo condiciones de experiencia.",
+        "evidence": [
+          {
+            "file": "02/20251225_I_was_wrong.txt",
+            "quote": "there's something that I changed my mind about."
+          },
+          {
+            "file": "02/20251225_I_was_wrong.txt",
+            "quote": "If you're making solid money on TikTok, begin testing those higher ticket products in 2026."
+          }
+        ]
+      },
+      {
+        "text": "Error: elegir sin una ventaja para hablar del problema. Su último filtro pregunta por esa ventaja; no equivale a exigir belleza, una profesión o un decorado.",
+        "evidence": [
+          {
+            "file": "01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt",
+            "quote": "Does it solve a problem that I have advantage in?"
+          }
+        ]
+      },
+      {
+        "text": "Error: tomar los ingresos relatados como resultado esperable. Que diga haber logrado varias cifras de ingresos es testimonio del autor, no verificación ni pronóstico para quien use la ficha.",
+        "evidence": [
+          {
+            "file": "01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt",
+            "quote": "I've done multiple five figures or multiple six figures as an affiliate."
+          }
+        ]
+      },
+      {
+        "text": "Error: tratar un nombre ASR como identificación segura de una herramienta. Esta pieza alterna «cattle data» y «Caledata»; se conservan tal cual y no se convierten en una compra necesaria para completar esta adaptación editorial.",
+        "evidence": [
+          {
+            "file": "01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt",
+            "quote": "You need to have cattle data."
+          },
+          {
+            "file": "01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt",
+            "quote": "a Caledata subscription"
+          }
+        ]
+      }
+    ],
+    "signal": {
+      "text": "Señal para pasar a investigación: puedes nombrar el problema y la ventaja que tienes para explicarlo, junto a una trayectoria que merece examinarse. Es una señal de encaje para seguir trabajando, no una promesa de ventas.",
+      "evidence": [
+        {
+          "file": "01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt",
+          "quote": "Does it solve a problem that I have advantage in?"
+        },
+        {
+          "file": "01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt",
+          "quote": "You want to catch a product that is trending up or is healthy."
+        }
+      ]
+    },
+    "japan": "Comprobar para Japón: comisión y precio efectivos; alternativa de compra comparable; si el problema y tu ventaja existen en el segmento elegido; si puedes consultar unidades, creadores y períodos comparables. No dar por disponibles esas métricas ni trasladar los dólares del autor. [01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt — «Do not work with any products that are paying you less than $3.50 in commission.»] [01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt — «Anything $40 below is impulse range.»] [01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt — «Number two, product comparison.»] [01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt — «Does it solve a problem that I have advantage in?»] [01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt — «Number six, how many units has this product sold?»] [01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt — «Number seven, the creator count.»]",
+    "decision": "Decisión editorial: llevar a investigación el candidato cuyo problema puedas explicar desde una ventaja propia; dejar pendiente el que no puedas justificar así. Usar sus datos económicos y de competencia para comparar, no para prometer éxito. [01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt — «Does it solve a problem that I have advantage in?»] [01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt — «Do not work with any products that are paying you less than $3.50 in commission.»] [01/20250916_Under_8_minutes_30_seconds_of_strategy_that_Ive_sp.txt — «250 creators and below competition.»]"
+  },
+  {
+    "id": 2,
+    "title": "Investigación de audiencia y producto: convertir opiniones dispersas en un ángulo de trabajo",
+    "steps": [
+      {
+        "text": "Abre un documento por producto o tipo de producto. Separa problemas, objeciones, motivos de compra y motivos de preferencia frente a otra solución. Son las categorías de investigación del autor; no hay una aplicación obligatoria.",
+        "evidence": [
+          {
+            "file": "03/20260205_The_system_that_changed_my_life_tiktokshopaffilia.txt",
+            "quote": "all the problems, the pain points, objections, the reason that people buy it, the reason that people buy it in comparison to a competitor."
+          },
+          {
+            "file": "03/20260205_The_system_that_changed_my_life_tiktokshopaffilia.txt",
+            "quote": "You can put it in a doc. Notion doesn't matter."
+          }
+        ]
+      },
+      {
+        "text": "Busca reseñas del producto y de su categoría en las fuentes que puedas consultar. Copia el fragmento exacto y conserva su procedencia como adaptación editorial del documento de investigación. No conviertas una reseña en una afirmación tuya sobre eficacia.",
+        "evidence": [
+          {
+            "file": "03/20260205_The_system_that_changed_my_life_tiktokshopaffilia.txt",
+            "quote": "Amazon reviews, TikTok shop reviews, and their regular brand page reviews"
+          },
+          {
+            "file": "03/20260205_The_system_that_changed_my_life_tiktokshopaffilia.txt",
+            "quote": "You can even copy and paste what people are saying and put it in a doc"
+          }
+        ]
+      },
+      {
+        "text": "Busca también vídeos orgánicos del producto o tipo de producto, no solo vídeos que venden. Anota problema y enfoque de las referencias; después revisa sus comentarios para recoger lo que pregunta o rechaza el espectador.",
+        "evidence": [
+          {
+            "file": "03/20260205_The_system_that_changed_my_life_tiktokshopaffilia.txt",
+            "quote": "you also want to look at what's worked organically."
+          },
+          {
+            "file": "03/20260205_The_system_that_changed_my_life_tiktokshopaffilia.txt",
+            "quote": "Then a level deeper, you're going to go into the comments."
+          }
+        ]
+      },
+      {
+        "text": "Amplía a soluciones comparables que resuelvan el mismo problema. Extrae posibles preguntas y enfoques, no la conclusión de que tu producto consigue el mismo resultado. El autor describe trasladar problemas entre formatos de producto.",
+        "evidence": [
+          {
+            "file": "03/20260205_The_system_that_changed_my_life_tiktokshopaffilia.txt",
+            "quote": "You can look across products or anything that solves a similar problem and pull from those as well"
+          }
+        ]
+      },
+      {
+        "text": "Marca las repeticiones y agrupa formulaciones equivalentes. Conserva el texto del cliente junto a tu resumen; la repetición sirve para elegir qué investigar, no para calcular prevalencia en toda la audiencia.",
+        "evidence": [
+          {
+            "file": "01/20251115_Do_you_want_a_video_on_just_the_connection_and_for.txt",
+            "quote": "put checkmarks next to the things that are repeated"
+          },
+          {
+            "file": "03/20260205_The_system_that_changed_my_life_tiktokshopaffilia.txt",
+            "quote": "You can even copy and paste what people are saying and put it in a doc"
+          }
+        ]
+      },
+      {
+        "text": "Reduce la lista a los problemas que más se repiten y profundiza antes de escribir. Busca la situación concreta de la persona, no solo una etiqueta amplia. El autor pide investigar de nuevo los problemas seleccionados.",
+        "evidence": [
+          {
+            "file": "01/20251115_Do_you_want_a_video_on_just_the_connection_and_for.txt",
+            "quote": "there's going to be a general one, two, three, maybe four max things that are really sticking out and are talked about all of the time."
+          },
+          {
+            "file": "01/20251115_Do_you_want_a_video_on_just_the_connection_and_for.txt",
+            "quote": "You want to dig into those problems, basically repeating the same thing you did to find the problems"
+          },
+          {
+            "file": "02/20260121_Remember_we_are_both_marketers_and_short_form_cont.txt",
+            "quote": "the reason people buy, the reason people don't buy"
+          }
+        ]
+      },
+      {
+        "text": "Escribe aparte razones para NO comprar y prioriza objeciones principales. En otra columna deja la respuesta que tendrías que demostrar, en vez de eliminar la duda con una promesa inventada. Es una adaptación de anticipar objeciones y responder con algo visible.",
+        "evidence": [
+          {
+            "file": "01/20251014_Lmk_if_yall_want_some_examples_tiktokshopaffiliat.txt",
+            "quote": "the comments and the reviews are going to be your best friend here."
+          },
+          {
+            "file": "01/20251014_Lmk_if_yall_want_some_examples_tiktokshopaffiliat.txt",
+            "quote": "check off the two to three main ones and make sure you're implementing them within your video."
+          },
+          {
+            "file": "01/20251107_Replying_to_Natalie_Gam_Mama_Mini_Fits_tiktoks.txt",
+            "quote": "not some bullshit that you make up, some shit that they can actually see"
+          }
+        ]
+      },
+      {
+        "text": "Si usas IA, trátala como lista auxiliar de preguntas y cruza ideas con contenido y reseñas. Después relaciona el problema dominante con una motivación del comprador y un ángulo de vídeo. Conserva ese vínculo como hipótesis editorial, no como prueba de causalidad o eficacia.",
+        "evidence": [
+          {
+            "file": "01/20251031_Ive_done_multiple_6_figures_and_STILL_dont_do_this.txt",
+            "quote": "You should treat AI like an assistant."
+          },
+          {
+            "file": "01/20251007_Cross_reference_with_each_and_you_should_find_a_fe.txt",
+            "quote": "cross-reference those with the other two"
+          },
+          {
+            "file": "03/20260205_The_system_that_changed_my_life_tiktokshopaffilia.txt",
+            "quote": "Obsess over product research, match them up with the eight levers, pick one, build around it and stack as you go."
+          }
+        ]
+      }
+    ],
+    "numbers": [
+      {
+        "text": "1–4 problemas destacados: el autor dice que suelen sobresalir uno, dos, tres o como máximo cuatro después de marcar repeticiones. Es orientación para priorizar, no una cuota que obligue a inventar cuatro hallazgos.",
+        "evidence": [
+          {
+            "file": "01/20251115_Do_you_want_a_video_on_just_the_connection_and_for.txt",
+            "quote": "there's going to be a general one, two, three, maybe four max things that are really sticking out and are talked about all of the time."
+          }
+        ]
+      },
+      {
+        "text": "2–3 objeciones principales: su propuesta es atender los frenos relevantes dentro del vídeo. No significa que todo producto tenga exactamente esa cantidad ni que cubrirlas duplique la conversión.",
+        "evidence": [
+          {
+            "file": "01/20251014_Lmk_if_yall_want_some_examples_tiktokshopaffiliat.txt",
+            "quote": "check off the two to three main ones and make sure you're implementing them within your video."
+          }
+        ]
+      },
+      {
+        "text": "1–2 argumentos fuertes: el autor considera suficientes unos pocos argumentos para generar variaciones. Es una propuesta creativa, no evidencia de vídeos infinitos o ingresos repetibles.",
+        "evidence": [
+          {
+            "file": "01/20251007_Cross_reference_with_each_and_you_should_find_a_fe.txt",
+            "quote": "you only need one to two really strong talking points"
+          }
+        ]
+      },
+      {
+        "text": "8 palancas: la pieza de febrero pide escribir ocho, pero remite a una lista visual. No completar esa lista a partir de este archivo ni corregir sus términos por intuición. Aquí basta identificar una motivación explícita, como cuidado de seres queridos, en calidad de hipótesis.",
+        "evidence": [
+          {
+            "file": "03/20260205_The_system_that_changed_my_life_tiktokshopaffilia.txt",
+            "quote": "So this is the list of the eight levers that you can be pulling. Screenshot this, write them down."
+          },
+          {
+            "file": "03/20260205_The_system_that_changed_my_life_tiktokshopaffilia.txt",
+            "quote": "Let's say it's the care and protection of loved ones."
+          }
+        ]
+      }
+    ],
+    "template": "Adaptación editorial del sistema de investigación de Dus Davis, no cita. Fila de trabajo: Producto o tipo [ ]; fuente de reseña/comentario [ ]; fragmento literal [ ]; problema descrito [ ]; situación concreta [ ]; motivo de compra o rechazo [ ]; comparación con otra solución [ ]; repeticiones observadas [ ]; objeción [ ]; motivación posible [ ]; ángulo a ensayar [ ]. Mantén la frase original separada de tu interpretación: la tabla ordena lo que el autor manda copiar, escribir, agrupar y conectar. [03/20260205_The_system_that_changed_my_life_tiktokshopaffilia.txt — «all the problems, the pain points, objections, the reason that people buy it, the reason that people buy it in comparison to a competitor.»] [03/20260205_The_system_that_changed_my_life_tiktokshopaffilia.txt — «You can even copy and paste what people are saying and put it in a doc»] [02/20260121_Remember_we_are_both_marketers_and_short_form_cont.txt — «the reason people buy, the reason people don't buy»] [01/20251115_Do_you_want_a_video_on_just_the_connection_and_for.txt — «put checkmarks next to the things that are repeated»] [03/20260205_The_system_that_changed_my_life_tiktokshopaffilia.txt — «Obsess over product research, match them up with the eight levers, pick one, build around it and stack as you go.»]",
+    "checklist": [
+      "¿He recogido por separado problemas, objeciones y razones de elección frente al competidor? [03/20260205_The_system_that_changed_my_life_tiktokshopaffilia.txt — «all the problems, the pain points, objections, the reason that people buy it, the reason that people buy it in comparison to a competitor.»]",
+      "¿La investigación incluye contenido orgánico y no solo vídeos comerciales? [03/20260205_The_system_that_changed_my_life_tiktokshopaffilia.txt — «you also want to look at what's worked organically.»]",
+      "¿Conservo palabras del cliente, además de mi resumen? [03/20260205_The_system_that_changed_my_life_tiktokshopaffilia.txt — «You can even copy and paste what people are saying and put it in a doc»]",
+      "¿La prioridad sale de problemas repetidos y no únicamente de una ocurrencia mía? [01/20251115_Do_you_want_a_video_on_just_the_connection_and_for.txt — «put checkmarks next to the things that are repeated»]",
+      "¿Puedo nombrar los frenos principales de compra que deberá responder el vídeo? [01/20251014_Lmk_if_yall_want_some_examples_tiktokshopaffiliat.txt — «check off the two to three main ones and make sure you're implementing them within your video.»]",
+      "¿Las ideas de IA están cruzadas con otras fuentes en vez de tratadas como evidencia final? [01/20251007_Cross_reference_with_each_and_you_should_find_a_fe.txt — «cross-reference those with the other two»]"
+    ],
+    "errors": [
+      {
+        "text": "Error: investigar solo vídeos con enlace comercial y perder los problemas del contenido orgánico. El autor señala expresamente esa limitación.",
+        "evidence": [
+          {
+            "file": "03/20260205_The_system_that_changed_my_life_tiktokshopaffilia.txt",
+            "quote": "you also want to look at what's worked organically."
+          }
+        ]
+      },
+      {
+        "text": "Error: copiar beneficios de un producto comparable como resultados del tuyo. Mirar soluciones parecidas sirve para extraer problemas y ángulos; el pasaje no demuestra equivalencia de resultados.",
+        "evidence": [
+          {
+            "file": "03/20260205_The_system_that_changed_my_life_tiktokshopaffilia.txt",
+            "quote": "You can look across products or anything that solves a similar problem and pull from those as well"
+          }
+        ]
+      },
+      {
+        "text": "Error: fabricar una experiencia para responder a una objeción. Usa algo que puedas mostrar; el propio autor distingue lo visible de lo inventado.",
+        "evidence": [
+          {
+            "file": "01/20251107_Replying_to_Natalie_Gam_Mama_Mini_Fits_tiktoks.txt",
+            "quote": "not some bullshit that you make up, some shit that they can actually see"
+          }
+        ]
+      },
+      {
+        "text": "Error: usar un escenario persuasivo como dato sanitario o aval real. En otra pieza el autor admite que su ejemplo sobre asma y una celebridad era inventado. Esa declaración impide tratar el relato como evidencia del producto.",
+        "evidence": [
+          {
+            "file": "03/20260217_Dark_truth_about_getting_shop_videos_to_convert_t.txt",
+            "quote": "This was just a made up scenario."
+          }
+        ]
+      }
+    ],
+    "signal": {
+      "text": "Señal para escribir: el documento deja ver un problema repetido, la frase concreta con que el cliente lo vive y una objeción que puedes abordar. Eso produce un ángulo investigado; no valida eficacia, representatividad ni ventas futuras.",
+      "evidence": [
+        {
+          "file": "01/20251115_Do_you_want_a_video_on_just_the_connection_and_for.txt",
+          "quote": "put checkmarks next to the things that are repeated"
+        },
+        {
+          "file": "01/20251007_Cross_reference_with_each_and_you_should_find_a_fe.txt",
+          "quote": "what the people themselves are saying and what they're interested in."
+        },
+        {
+          "file": "01/20251014_Lmk_if_yall_want_some_examples_tiktokshopaffiliat.txt",
+          "quote": "check off the two to three main ones and make sure you're implementing them within your video."
+        }
+      ]
+    },
+    "japan": "Comprobar para Japón: qué reseñas y comentarios del segmento puedes consultar; cómo expresa ese público la situación concreta; qué razones de compra y rechazo aparecen; cuáles de las soluciones comparadas responden al mismo problema. No asumir que las fuentes o patrones de otro mercado describen a compradores japoneses. [02/20260121_Remember_we_are_both_marketers_and_short_form_cont.txt — «the reason people buy, the reason people don't buy»] [02/20260121_Remember_we_are_both_marketers_and_short_form_cont.txt — «if you yourself aren't this target audience, you're not going through their problems, you have to study.»] [03/20260205_The_system_that_changed_my_life_tiktokshopaffilia.txt — «You can look across products or anything that solves a similar problem and pull from those as well»]",
+    "decision": "Decisión editorial: llevar al guion el problema que se repite y una objeción principal; si solo tienes ideas de IA, mantener abierta la investigación y cruzarlas con las otras capas antes de redactar afirmaciones. [01/20251115_Do_you_want_a_video_on_just_the_connection_and_for.txt — «put checkmarks next to the things that are repeated»] [01/20251014_Lmk_if_yall_want_some_examples_tiktokshopaffiliat.txt — «check off the two to three main ones and make sure you're implementing them within your video.»] [01/20251007_Cross_reference_with_each_and_you_should_find_a_fe.txt — «cross-reference those with the other two»]"
+  },
+  {
+    "id": 3,
+    "title": "Guion y gancho: abrir una pregunta y cumplir lo que prometes",
+    "steps": [
+      {
+        "text": "Escribe primero a quién hablas y qué situación concreta reconoce. Abre nombrando al destinatario o su problema; si usas una señal visual, explica en tu hoja qué público debería reconocerla. No supongas que cualquier música o estética identifica al mismo segmento.",
+        "evidence": [
+          {
+            "file": "02/20260121_Remember_we_are_both_marketers_and_short_form_cont.txt",
+            "quote": "First, you got to call them out in your hook, whether it's directly, indirectly, or verbally or non-verbally."
+          },
+          {
+            "file": "02/20260121_Remember_we_are_both_marketers_and_short_form_cont.txt",
+            "quote": "the music, the way you was dressed, the aesthetic of the video"
+          }
+        ]
+      },
+      {
+        "text": "Define la pregunta que quieres dejar en la mente del espectador y la respuesta real que ofrecerá el vídeo. El objetivo del inicio es que se quede, no solo que detenga el desplazamiento.",
+        "evidence": [
+          {
+            "file": "01/20251013_Dont_mind_the_air_fresheners_going_off_in_the_back.txt",
+            "quote": "your hook and your opening should get them to stay."
+          },
+          {
+            "file": "01/20251013_Dont_mind_the_air_fresheners_going_off_in_the_back.txt",
+            "quote": "create a gap between you sparking curiosity, creating a question in the viewer's mind, and then you answering it."
+          }
+        ]
+      },
+      {
+        "text": "Escribe el inicio en tres pistas: voz, imagen y texto en pantalla. Indica qué se oye, qué se ve y qué frase se lee; cada pista puede contribuir a la curiosidad. Es una adaptación de los tres canales del autor, no una obligación de llenar la pantalla.",
+        "evidence": [
+          {
+            "file": "01/20251013_Dont_mind_the_air_fresheners_going_off_in_the_back.txt",
+            "quote": "you just do it visually, verbally, and through your on-screen text."
+          }
+        ]
+      },
+      {
+        "text": "Revisa novedad, claridad y relevancia: qué resulta diferente, qué entiende el espectador y por qué le importa. Si el tema o mensaje se vuelve confuso para crear misterio, reescribe antes de grabar.",
+        "evidence": [
+          {
+            "file": "02/20251204_People_will_not_keep_watching_without_ALL_3_You_do.txt",
+            "quote": "it needs to be new, surprising or different."
+          },
+          {
+            "file": "02/20251204_People_will_not_keep_watching_without_ALL_3_You_do.txt",
+            "quote": "What you're saying needs to be extremely clear. The topic needs to be clear."
+          },
+          {
+            "file": "02/20251204_People_will_not_keep_watching_without_ALL_3_You_do.txt",
+            "quote": "Why do I care? Does it matter to me?"
+          }
+        ]
+      },
+      {
+        "text": "Dibuja la secuencia pregunta → desarrollo → respuesta. Marca dónde cierras la incógnita inicial y dónde surge la siguiente, si aporta algo al relato. No dejes la promesa sin resolver: la pieza sobre confianza exige cumplir lo anunciado.",
+        "evidence": [
+          {
+            "file": "03/20260329_The_why_behind_great_hooks_tiktokshopaffiliate_t.txt",
+            "quote": "Is there a gap between the curiosity and me giving the answer?"
+          },
+          {
+            "file": "03/20260329_The_why_behind_great_hooks_tiktokshopaffiliate_t.txt",
+            "quote": "when the loop is closed, that I immediately open another one."
+          },
+          {
+            "file": "01/20251006_Also_if_you_go_looking_for_the_video_about_unity.txt",
+            "quote": "I'm going to close that curiosity loop and fulfill on whatever promise I made at the beginning of this video"
+          }
+        ]
+      },
+      {
+        "text": "Integra la objeción principal cuando tenga sentido en una demostración, comparación o experiencia real. Escribe qué imagen permitirá comprobar la respuesta; no inventes una anécdota ni un resultado para hacer más fluido el relato.",
+        "evidence": [
+          {
+            "file": "01/20251107_Replying_to_Natalie_Gam_Mama_Mini_Fits_tiktoks.txt",
+            "quote": "The first one is comparison."
+          },
+          {
+            "file": "01/20251107_Replying_to_Natalie_Gam_Mama_Mini_Fits_tiktoks.txt",
+            "quote": "not some bullshit that you make up, some shit that they can actually see"
+          },
+          {
+            "file": "01/20251107_Replying_to_Natalie_Gam_Mama_Mini_Fits_tiktoks.txt",
+            "quote": "You want to weave it into your story."
+          }
+        ]
+      },
+      {
+        "text": "Añade las indicaciones visuales y vocales a cada tramo: imagen, acción que se puede seguir, velocidad, tono y corte. Si incluyes una acción paralela, déjala subordinada a entender el producto; el autor advierte que no debe quitarle valor al vídeo.",
+        "evidence": [
+          {
+            "file": "01/20251031_Ive_done_multiple_6_figures_and_STILL_dont_do_this.txt",
+            "quote": "It doesn't count for tonality, speed, cuts, none of that shit."
+          },
+          {
+            "file": "03/20260325_2_of_my_favorite_tricks_to_increase_Watch_time_ti.txt",
+            "quote": "While you're going through your actual script, having an action going on that the viewer can keep track of."
+          },
+          {
+            "file": "03/20260325_2_of_my_favorite_tricks_to_increase_Watch_time_ti.txt",
+            "quote": "as long as it's not taken away from the video."
+          }
+        ]
+      },
+      {
+        "text": "Ensaya en voz alta como si hablaras con alguien por videollamada. Sustituye palabras que no dirías así, comprueba que el gancho se entienda y que la respuesta prometida esté dentro del vídeo. La entrega también se trabaja, no solo el texto.",
+        "evidence": [
+          {
+            "file": "01/20251015_Is_there_One_yall_want_me_to_go_over_in_an_individ.txt",
+            "quote": "pretend you're on FaceTime with whoever you'd like to talk to"
+          },
+          {
+            "file": "01/20251015_Is_there_One_yall_want_me_to_go_over_in_an_individ.txt",
+            "quote": "your hook needs to be super clear"
+          },
+          {
+            "file": "01/20251006_Also_if_you_go_looking_for_the_video_about_unity.txt",
+            "quote": "I'm going to close that curiosity loop and fulfill on whatever promise I made at the beginning of this video"
+          }
+        ]
+      }
+    ],
+    "numbers": [
+      {
+        "text": "3 canales del gancho: imagen, voz y texto en pantalla. Es la descomposición que usa el autor para revisar el inicio; no atribuye a cada canal un porcentaje de ventas.",
+        "evidence": [
+          {
+            "file": "01/20251013_Dont_mind_the_air_fresheners_going_off_in_the_back.txt",
+            "quote": "you just do it visually, verbally, and through your on-screen text."
+          }
+        ]
+      },
+      {
+        "text": "3 preguntas de revisión: si crea curiosidad, si hay un intervalo antes de responder y si al cerrar se abre otra pregunta. Son preguntas de diseño, no una fórmula con duración universal.",
+        "evidence": [
+          {
+            "file": "03/20260329_The_why_behind_great_hooks_tiktokshopaffiliate_t.txt",
+            "quote": "Does this create curiosity?"
+          },
+          {
+            "file": "03/20260329_The_why_behind_great_hooks_tiktokshopaffiliate_t.txt",
+            "quote": "Is there a gap between the curiosity and me giving the answer?"
+          },
+          {
+            "file": "03/20260329_The_why_behind_great_hooks_tiktokshopaffiliate_t.txt",
+            "quote": "when the loop is closed, that I immediately open another one."
+          }
+        ]
+      },
+      {
+        "text": "2–3 segundos de permanencia aparecen en marzo como ejemplo de captar atención sin retener. Es una referencia del autor, no un umbral diagnóstico válido por sí solo ni un dato medido aquí.",
+        "evidence": [
+          {
+            "file": "03/20260329_The_why_behind_great_hooks_tiktokshopaffiliate_t.txt",
+            "quote": "If you look at your analytics, you'll likely see people sticking around for 2 to 3 seconds so grabbing the attention is not the problem."
+          }
+        ]
+      }
+    ],
+    "template": "Adaptación editorial del enfoque de Dus Davis, no cita ni guion suyo. Completa sin inventar vivencias: DESTINATARIO/SITUACIÓN [ ]; VOZ INICIAL: [pregunta sobre el problema real]; IMAGEN INICIAL: [lo que mostraré]; TEXTO: [pista comprensible]; DESARROLLO: [qué necesita ver para entender]; OBJECIÓN: [duda real] → [comparación o prueba visible]; RESPUESTA AL GANCHO: [qué se aclara y dónde]; SIGUIENTE PREGUNTA, SI PROCEDE: [ ]; ENTREGA: [tono, ritmo y corte]. Los corchetes son campos para redactar, no promesas del producto ni citas del corpus. [02/20260121_Remember_we_are_both_marketers_and_short_form_cont.txt — «First, you got to call them out in your hook, whether it's directly, indirectly, or verbally or non-verbally.»] [01/20251013_Dont_mind_the_air_fresheners_going_off_in_the_back.txt — «you just do it visually, verbally, and through your on-screen text.»] [03/20260329_The_why_behind_great_hooks_tiktokshopaffiliate_t.txt — «Is there a gap between the curiosity and me giving the answer?»] [03/20260329_The_why_behind_great_hooks_tiktokshopaffiliate_t.txt — «when the loop is closed, that I immediately open another one.»] [01/20251107_Replying_to_Natalie_Gam_Mama_Mini_Fits_tiktoks.txt — «not some bullshit that you make up, some shit that they can actually see»] [01/20251031_Ive_done_multiple_6_figures_and_STILL_dont_do_this.txt — «It doesn't count for tonality, speed, cuts, none of that shit.»]",
+    "checklist": [
+      "¿Un destinatario concreto puede reconocer que el vídeo le habla a él? [02/20260121_Remember_we_are_both_marketers_and_short_form_cont.txt — «First, you got to call them out in your hook, whether it's directly, indirectly, or verbally or non-verbally.»]",
+      "¿Hay una pregunta reconocible y una respuesta que realmente voy a entregar? [01/20251013_Dont_mind_the_air_fresheners_going_off_in_the_back.txt — «create a gap between you sparking curiosity, creating a question in the viewer's mind, and then you answering it.»] [01/20251006_Also_if_you_go_looking_for_the_video_about_unity.txt — «I'm going to close that curiosity loop and fulfill on whatever promise I made at the beginning of this video»]",
+      "¿Se entiende el tema y por qué importa, además de resultar diferente? [02/20251204_People_will_not_keep_watching_without_ALL_3_You_do.txt — «it needs to be new, surprising or different.»] [02/20251204_People_will_not_keep_watching_without_ALL_3_You_do.txt — «What you're saying needs to be extremely clear. The topic needs to be clear.»] [02/20251204_People_will_not_keep_watching_without_ALL_3_You_do.txt — «Why do I care? Does it matter to me?»]",
+      "¿La respuesta a la objeción puede verse, en vez de ser inventada? [01/20251107_Replying_to_Natalie_Gam_Mama_Mini_Fits_tiktoks.txt — «not some bullshit that you make up, some shit that they can actually see»]",
+      "¿He indicado voz, imagen, ritmo y cortes, y no solo redactado un párrafo? [01/20251013_Dont_mind_the_air_fresheners_going_off_in_the_back.txt — «you just do it visually, verbally, and through your on-screen text.»] [01/20251031_Ive_done_multiple_6_figures_and_STILL_dont_do_this.txt — «It doesn't count for tonality, speed, cuts, none of that shit.»]",
+      "¿La acción paralela ayuda sin distraer de lo que cuento o enseño? [03/20260325_2_of_my_favorite_tricks_to_increase_Watch_time_ti.txt — «as long as it's not taken away from the video.»]"
+    ],
+    "errors": [
+      {
+        "text": "Error: confundir un sobresalto inicial con un buen gancho. El objetivo que plantea el autor es que permanezcan hasta desarrollar la venta, no solo llamar la atención.",
+        "evidence": [
+          {
+            "file": "01/20251013_Dont_mind_the_air_fresheners_going_off_in_the_back.txt",
+            "quote": "your hook and your opening should get them to stay."
+          }
+        ]
+      },
+      {
+        "text": "Error: ocultar tanto el tema que el espectador no entienda qué le dices. El marco NCR exige claridad y relevancia además de novedad; es un marco creativo, no una ley científica.",
+        "evidence": [
+          {
+            "file": "02/20251204_People_will_not_keep_watching_without_ALL_3_You_do.txt",
+            "quote": "What you're saying needs to be extremely clear. The topic needs to be clear."
+          },
+          {
+            "file": "02/20251204_People_will_not_keep_watching_without_ALL_3_You_do.txt",
+            "quote": "Why do I care? Does it matter to me?"
+          }
+        ]
+      },
+      {
+        "text": "Error: abrir preguntas y no responderlas. Su pieza sobre confianza vincula el cierre de la curiosidad con cumplir la promesa inicial.",
+        "evidence": [
+          {
+            "file": "01/20251006_Also_if_you_go_looking_for_the_video_about_unity.txt",
+            "quote": "I'm going to close that curiosity loop and fulfill on whatever promise I made at the beginning of this video"
+          }
+        ]
+      },
+      {
+        "text": "Error: pedir un texto completo a IA y dar por resueltos imagen, tono y montaje. El autor distingue esas decisiones del texto y propone tratar la IA como asistente. No trasladar su umbral de ingresos a una acreditación de habilidad.",
+        "evidence": [
+          {
+            "file": "01/20251031_Ive_done_multiple_6_figures_and_STILL_dont_do_this.txt",
+            "quote": "It doesn't count for tonality, speed, cuts, none of that shit."
+          },
+          {
+            "file": "01/20251031_Ive_done_multiple_6_figures_and_STILL_dont_do_this.txt",
+            "quote": "You should treat AI like an assistant."
+          }
+        ]
+      },
+      {
+        "text": "Error: copiar un aval o dato sanitario de un ejemplo dramático como si fuera real. La confesión de escenario inventado en el corpus limita su reutilización factual.",
+        "evidence": [
+          {
+            "file": "03/20260217_Dark_truth_about_getting_shop_videos_to_convert_t.txt",
+            "quote": "This was just a made up scenario."
+          }
+        ]
+      }
+    ],
+    "signal": {
+      "text": "Señal para grabar: puedes señalar qué pregunta abre el inicio, qué respuesta obtiene el espectador y qué imagen responde a su objeción, con un tema inteligible. Es una comprobación editorial de guion listo, no una predicción de retención o ventas.",
+      "evidence": [
+        {
+          "file": "03/20260329_The_why_behind_great_hooks_tiktokshopaffiliate_t.txt",
+          "quote": "Does this create curiosity?"
+        },
+        {
+          "file": "03/20260329_The_why_behind_great_hooks_tiktokshopaffiliate_t.txt",
+          "quote": "Is there a gap between the curiosity and me giving the answer?"
+        },
+        {
+          "file": "01/20251107_Replying_to_Natalie_Gam_Mama_Mini_Fits_tiktoks.txt",
+          "quote": "not some bullshit that you make up, some shit that they can actually see"
+        },
+        {
+          "file": "02/20251204_People_will_not_keep_watching_without_ALL_3_You_do.txt",
+          "quote": "What you're saying needs to be extremely clear. The topic needs to be clear."
+        }
+      ]
+    },
+    "japan": "Comprobar para Japón: palabras concretas que usa el segmento; si la voz y el texto se entienden en su contexto; si música, ropa o estética identifican al público previsto; si la comparación o demostración visible corresponde a ese producto. No trasladar automáticamente referentes ni señales de otro mercado. [02/20260121_Remember_we_are_both_marketers_and_short_form_cont.txt — «if you yourself aren't this target audience, you're not going through their problems, you have to study.»] [02/20260121_Remember_we_are_both_marketers_and_short_form_cont.txt — «the music, the way you was dressed, the aesthetic of the video»] [02/20251204_People_will_not_keep_watching_without_ALL_3_You_do.txt — «What you're saying needs to be extremely clear. The topic needs to be clear.»] [01/20251107_Replying_to_Natalie_Gam_Mama_Mini_Fits_tiktoks.txt — «not some bullshit that you make up, some shit that they can actually see»]",
+    "decision": "Decisión editorial: grabar si el inicio resulta claro y puedes cumplir su promesa; reescribir si solo llama la atención o si la resolución depende de inventar una historia. Son filtros de preparación, no garantía de resultados. [01/20251013_Dont_mind_the_air_fresheners_going_off_in_the_back.txt — «your hook and your opening should get them to stay.»] [02/20251204_People_will_not_keep_watching_without_ALL_3_You_do.txt — «What you're saying needs to be extremely clear. The topic needs to be clear.»] [01/20251006_Also_if_you_go_looking_for_the_video_about_unity.txt — «I'm going to close that curiosity loop and fulfill on whatever promise I made at the beginning of this video»] [01/20251107_Replying_to_Natalie_Gam_Mama_Mini_Fits_tiktoks.txt — «not some bullshit that you make up, some shit that they can actually see»]"
+  }
+]

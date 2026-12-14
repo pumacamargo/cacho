@@ -1,0 +1,579 @@
+{
+ "chapters": [
+  {
+   "id": "grabacion-formato",
+   "title": "Grabación y formato del vídeo",
+   "steps": [
+    {
+     "text": "Antes de rodar, escribe el vídeo en tres columnas: qué se ve (imagen), qué se dice (voz) y qué aparece escrito (texto en pantalla). El autor exige ejecutar los tres canales a la vez, no solo el guion hablado.",
+     "evidence": [
+      {
+       "file": "01/20251013_Dont_mind_the_air_fresheners_going_off_in_the_back.txt",
+       "quote": "you just do it visually, verbally, and through your on-screen text."
+      }
+     ]
+    },
+    {
+     "text": "Escribe el texto en pantalla como una capa distinta del gancho hablado: no repitas en pantalla la misma frase que dices en voz. Debe reforzar, no duplicar.",
+     "evidence": [
+      {
+       "file": "01/20250919_Stuff_that_ACTUALLY_works_tiktokshopaffiliate_ti.txt",
+       "quote": "not to say the same thing that you're saying in the video as a verbal hook."
+      }
+     ]
+    },
+    {
+     "text": "Mantén el texto en pantalla muy corto; el autor trabaja con seis palabras o menos.",
+     "evidence": [
+      {
+       "file": "01/20250919_Stuff_that_ACTUALLY_works_tiktokshopaffiliate_ti.txt",
+       "quote": "generally six words and below keep them super simple"
+      }
+     ]
+    },
+    {
+     "text": "Abre una brecha de curiosidad al inicio: crea una pregunta en la cabeza del espectador y resuélvela dentro del vídeo.",
+     "evidence": [
+      {
+       "file": "01/20251013_Dont_mind_the_air_fresheners_going_off_in_the_back.txt",
+       "quote": "create a gap between you sparking curiosity, creating a question in the viewer's mind, and then you answering it."
+      }
+     ]
+    },
+    {
+     "text": "Abre y cierra bucles de curiosidad durante todo el vídeo, no solo en los primeros segundos.",
+     "evidence": [
+      {
+       "file": "03/20260329_The_why_behind_great_hooks_tiktokshopaffiliate_t.txt",
+       "quote": "Your entire video from start to finish should be you opening and closing these curiosity loops."
+      }
+     ]
+    },
+    {
+     "text": "Graba una demostración real del producto: muestra cómo funciona con pasos y tiempo medibles en vez de afirmar que es fácil.",
+     "evidence": [
+      {
+       "file": "02/20251118_These_Learned_human_desires_have_to_be_stacked_and.txt",
+       "quote": "Easiest way to show how easy the product is is by using steps and time."
+      }
+     ]
+    },
+    {
+     "text": "Añade una segunda acción visible que el cerebro pueda seguir (por ejemplo, el movimiento concreto que produce el producto).",
+     "evidence": [
+      {
+       "file": "01/20251004_Atp_with_TikTok_shop_youve_gotta_add_every_element.txt",
+       "quote": "some type of action that the brain can genuinely keep track of"
+      }
+     ]
+    },
+    {
+     "text": "No juzgues la pieza por el guion transcrito: tono, velocidad y cortes no quedan en el texto y se deciden al grabar y editar.",
+     "evidence": [
+      {
+       "file": "01/20251031_Ive_done_multiple_6_figures_and_STILL_dont_do_this.txt",
+       "quote": "It doesn't count for tonality, speed, cuts, none of that shit."
+      }
+     ]
+    }
+   ],
+   "numbers": [
+    {
+     "text": "Texto en pantalla: seis palabras o menos es la referencia que usa el autor.",
+     "evidence": [
+      {
+       "file": "01/20250919_Stuff_that_ACTUALLY_works_tiktokshopaffiliate_ti.txt",
+       "quote": "generally six words and below keep them super simple"
+      }
+     ]
+    },
+    {
+     "text": "Demostración de facilidad: el autor pone como ejemplo mostrar el uso del producto en 60 segundos o en dos pasos. Es un ejemplo de redacción, no un umbral medido.",
+     "evidence": [
+      {
+       "file": "02/20251118_These_Learned_human_desires_have_to_be_stacked_and.txt",
+       "quote": "you can somehow show that this product can be used in like 60 seconds or in two simple steps."
+      }
+     ]
+    },
+    {
+     "text": "El corpus no fija una duración objetivo de grabación ni un número de cortes; la única referencia temporal que aparece es analítica (vídeos de 15 segundos o menos), no de rodaje.",
+     "evidence": []
+    }
+   ],
+   "template": "Plantilla de grabación — ADAPTACIÓN EDITORIAL (no es una cita del autor; es mi estructura de trabajo a partir de lo que repite). Tres columnas, una fila por tramo del vídeo:\n\n| Tramo | VOZ (qué digo) | IMAGEN (qué se ve) | TEXTO EN PANTALLA (<=6 palabras, distinto del gancho) |\n|---|---|---|---|\n| 1. Apertura | gancho hablado | plano que abre la curiosidad | etiqueta corta |\n| 2. Problema | problema concreto y reconocible | la situación del problema | etiqueta corta |\n| 3. Demostración | cómo se usa, en pasos/tiempo | el producto en uso, paso a paso | etiqueta corta |\n| 4. Objeción | la duda principal, resuelta | prueba visible que la resuelve | etiqueta corta |\n| 5. Cierre | CTA indirecta | el carrito/producto en pantalla | etiqueta corta |\n\nAnota en una columna extra la palanca psicológica que activa cada tramo, y marca los bucles de curiosidad que abres (o) y cierras (x).",
+   "checklist": [
+    "El texto en pantalla NO repite la misma frase que el gancho hablado.",
+    "Cada bucle de curiosidad que se abre queda cerrado dentro del vídeo.",
+    "Hay una demostración grabada del producto con pasos y tiempo visibles.",
+    "El guion está escrito en voz/imagen/texto, no solo como texto hablado.",
+    "No hay ninguna afirmación de eficacia que no se vea en pantalla."
+   ],
+   "errors": [
+    {
+     "text": "Repetir en pantalla lo mismo que dices en voz: gastas una de las tres capas y no añades información.",
+     "evidence": [
+      {
+       "file": "01/20250919_Stuff_that_ACTUALLY_works_tiktokshopaffiliate_ti.txt",
+       "quote": "not to say the same thing that you're saying in the video as a verbal hook."
+      }
+     ]
+    },
+    {
+     "text": "Usar curiosidad que confunde al comprador en vez de curiosidad que se resuelve.",
+     "evidence": [
+      {
+       "file": "01/20250919_Stuff_that_ACTUALLY_works_tiktokshopaffiliate_ti.txt",
+       "quote": "You don't want to confuse people."
+      }
+     ]
+    },
+    {
+     "text": "Inventar la prueba en lugar de mostrarla con algo que el espectador pueda ver.",
+     "evidence": [
+      {
+       "file": "01/20251107_Replying_to_Natalie_Gam_Mama_Mini_Fits_tiktoks.txt",
+       "quote": "not some bullshit that you make up, some shit that they can actually see"
+      }
+     ]
+    },
+    {
+     "text": "Juzgar la pieza por el guion escrito, ignorando tono, velocidad y cortes.",
+     "evidence": [
+      {
+       "file": "01/20251031_Ive_done_multiple_6_figures_and_STILL_dont_do_this.txt",
+       "quote": "It doesn't count for tonality, speed, cuts, none of that shit."
+      }
+     ]
+    }
+   ],
+   "signal": {
+    "text": "Señal de que el formato funciona: el gancho y la apertura consiguen que el espectador se quede, y el vídeo cierra la brecha de curiosidad que abrió. No es prueba de ventas; la venta se diagnostica con datos (capítulo 6).",
+    "evidence": [
+     {
+      "file": "01/20251013_Dont_mind_the_air_fresheners_going_off_in_the_back.txt",
+      "quote": "your hook and your opening should get them to stay."
+     }
+    ]
+   },
+   "japan": "Sin datos en el corpus sobre grabación o formato específicos de Japón: el autor habla en inglés para su mercado. Comprobar localmente idioma, tono y cualquier requisito de contenido; no se traslada aquí ninguna cifra ni afirmación del autor.",
+   "decision": "Si el texto en pantalla repite el gancho o no hay una demostración visible grabada, no grabes todavía: reescribe la capa y diseña la prueba antes de rodar."
+  },
+  {
+   "id": "publicacion",
+   "title": "Publicación",
+   "steps": [
+    {
+     "text": "Monta un sistema de creación constante (calendario y proceso), no dependas de la motivación del día.",
+     "evidence": [
+      {
+       "file": "01/20250918_CJ_AlsoMattKahla_are_the_two_affiliates_mentione.txt",
+       "quote": "You have to build out a system for constant creation"
+      }
+     ]
+    },
+    {
+     "text": "Publica mientras aprendes, no después de dominarlo todo.",
+     "evidence": [
+      {
+       "file": "01/20250927_Master_these_4_and_youll_print_unfathomable_amount.txt",
+       "quote": "post as you learn these skills, learn them and implement them."
+      }
+     ]
+    },
+    {
+     "text": "Reparte la producción: la mayor parte del tiempo repite el mismo vídeo ganador; otra parte conserva ángulo y problema pero cambia de estilo; una minoría se reserva a probar cosas nuevas.",
+     "evidence": [
+      {
+       "file": "01/20250910_HOLD_FOR_2x_SPEED_tiktokshopaffiliate_tiktokshop.txt",
+       "quote": "70% of the time, you have to be making the same video over and over and over again."
+      },
+      {
+       "file": "01/20250910_HOLD_FOR_2x_SPEED_tiktokshopaffiliate_tiktokshop.txt",
+       "quote": "20%, you're gonna be taking the same angles, same problems, same human psyche level over another video and put that over into a different style."
+      },
+      {
+       "file": "01/20250910_HOLD_FOR_2x_SPEED_tiktokshopaffiliate_tiktokshop.txt",
+       "quote": "10% of the time, you have to try new stuff."
+      }
+     ]
+    },
+    {
+     "text": "Republica la misma pieza que ya convierte varias veces en lugar de buscar otro vídeo.",
+     "evidence": [
+      {
+       "file": "02/20251116_DISCLAIMER_Newer_affiliates_please_proceed_with_ca.txt",
+       "quote": "Make that video four more times, five in total."
+      }
+     ]
+    },
+    {
+     "text": "Cuida la descripción: no reveles el producto ni el resultado; abre otra curiosidad con una pregunta o una declaración que aluda a algo posterior del vídeo.",
+     "evidence": [
+      {
+       "file": "02/20251126_Youre_ruining_your_own_watch_time_tiktokshopaffil.txt",
+       "quote": "You just gave it away. Why don't I watch any further?"
+      }
+     ]
+    },
+    {
+     "text": "Cierra con una CTA indirecta que devuelva al espectador la sensación de decidir por sí mismo (por ejemplo, mandarlo a mirar las reseñas de cinco estrellas en lugar de decirle que compre).",
+     "evidence": [
+      {
+       "file": "01/20250914_Converting_on_TikTok_shop_is_a_skill_rooted_in_som.txt",
+       "quote": "giving the consumer, the viewer back the illusion that they have the power to make the decision."
+      },
+      {
+       "file": "01/20250914_Converting_on_TikTok_shop_is_a_skill_rooted_in_som.txt",
+       "quote": "go check out all the five star reviews"
+      }
+     ]
+    },
+    {
+     "text": "Al testear un producto, no publiques diez vídeos del mismo estilo: varía estilo, formato, ángulo y posicionamiento.",
+     "evidence": [
+      {
+       "file": "02/20251228_Some_REAL_direction_going_into_2026_tiktokshopaff.txt",
+       "quote": "Do not just do 10 videos on this product, they will all the same style. Try different styles, try different formats, different angles, different positioning"
+      }
+     ]
+    },
+    {
+     "text": "Archiva cada ganador en una o varias carpetas como banco de referencia para las réplicas.",
+     "evidence": [
+      {
+       "file": "03/20260207_See_it_as_an_Easy_layup_tiktokshopaffiliat.txt",
+       "quote": "save every winner to a folder or multiple folders."
+      }
+     ]
+    }
+   ],
+   "numbers": [
+    {
+     "text": "Reparto de producción 70/20/10: 70% repetir el mismo vídeo ganador, 20% mismo ángulo y problema en otro estilo, 10% probar cosas nuevas. Es una heurística del autor, no una ley.",
+     "evidence": [
+      {
+       "file": "01/20250910_HOLD_FOR_2x_SPEED_tiktokshopaffiliate_tiktokshop.txt",
+       "quote": "70% of the time, you have to be making the same video over and over and over again."
+      },
+      {
+       "file": "01/20250910_HOLD_FOR_2x_SPEED_tiktokshopaffiliate_tiktokshop.txt",
+       "quote": "10% of the time, you have to try new stuff."
+      }
+     ]
+    },
+    {
+     "text": "Repetir la misma pieza hasta cinco veces en total.",
+     "evidence": [
+      {
+       "file": "02/20251116_DISCLAIMER_Newer_affiliates_please_proceed_with_ca.txt",
+       "quote": "Make that video four more times, five in total."
+      }
+     ]
+    },
+    {
+     "text": "Contradicción de volumen: en un vídeo el autor prescribe publicar un mínimo de cinco veces al día, y en otro afirma que publicar todos los días no es lo que importa. Son heurísticas según la etapa, no una obligación diaria.",
+     "evidence": [
+      {
+       "file": "02/20251219_Luck_in_the_remnant_of_design_tiktokshopaffilia.txt",
+       "quote": "posting five times a day minimum"
+      },
+      {
+       "file": "02/20251203_Feel_free_to_tell_me_how_you_feel_in_the_comments.txt",
+       "quote": "posts every single day doesn't matter."
+      }
+     ]
+    },
+    {
+     "text": "Mide el progreso en iteraciones, no en horas: 100 iteraciones como objetivo de práctica.",
+     "evidence": [
+      {
+       "file": "01/20251114_millionaire_tiktokshopaffiliate_tiktokshophacks_.txt",
+       "quote": "100 iterations is what you should be shooting for."
+      }
+     ]
+    }
+   ],
+   "template": "Plan de publicación — ADAPTACIÓN EDITORIAL (no es una cita del autor; es mi tabla a partir de su reparto de producción).\n\n| Producto | Problema | Gancho | Estilo/formato | Mezcla (repetir / adaptar / nuevo) | Fecha | Resultado |\n|---|---|---|---|---|---|---|\n|  |  |  |  |  |  |  |\n\nBanco de CTA indirectas (adapta cada una con tu producto, sin prometer stock ni plazos que no puedas comprobar):\n- 'Si tienes [problema], mira las reseñas.'\n- 'Si sigues viendo el carrito, aún queda.'\n- 'Yo lo cojo aquí porque está más barato que en la tienda.'",
+   "checklist": [
+    "Hay un calendario/sistema de publicación, no publicaciones sueltas por impulso.",
+    "La descripción no revela el producto ni el resultado.",
+    "Cada publicación tiene su posición en la mezcla (repetir / adaptar / nuevo).",
+    "Cada ganador queda archivado en una carpeta.",
+    "Ninguna escasez es inventada: solo stock o plazos comprobables."
+   ],
+   "errors": [
+    {
+     "text": "Dar el producto o el resultado en la descripción y matar la retención.",
+     "evidence": [
+      {
+       "file": "02/20251126_Youre_ruining_your_own_watch_time_tiktokshopaffil.txt",
+       "quote": "You just gave it away. Why don't I watch any further?"
+      }
+     ]
+    },
+    {
+     "text": "Escasez directa y forzada que suena a estafa y pierde ventas.",
+     "evidence": [
+      {
+       "file": "02/20251127_tiktokshopaffiliate_tiktokshophacks_tiktokshop_.txt",
+       "quote": "you just potentially lost out on 15% of sales because you sound corny. You sound like a scam."
+      }
+     ]
+    },
+    {
+     "text": "Copiar palabra por palabra sin entender el porqué.",
+     "evidence": [
+      {
+       "file": "01/20250918_CJ_AlsoMattKahla_are_the_two_affiliates_mentione.txt",
+       "quote": "If you're copying bar for bar, word for word, you don't understand why."
+      }
+     ]
+    },
+    {
+     "text": "Publicar diez vídeos del mismo estilo sobre un producto.",
+     "evidence": [
+      {
+       "file": "02/20251228_Some_REAL_direction_going_into_2026_tiktokshopaff.txt",
+       "quote": "Do not just do 10 videos on this product, they will all the same style."
+      }
+     ]
+    }
+   ],
+   "signal": {
+    "text": "Señal de que la publicación funciona: la misma pieza republicada despega en una de las repeticiones, no en la primera. Si el vídeo ya convierte, se replica y se estira.",
+    "evidence": [
+     {
+      "file": "02/20251116_DISCLAIMER_Newer_affiliates_please_proceed_with_ca.txt",
+      "quote": "same exact video, and the second or the last one takes off"
+     }
+    ]
+   },
+   "japan": "El autor no describe políticas de publicación japonesas. Comprobar localmente la divulgación de afiliación, las etiquetas y las normas de TikTok Shop Japón antes de publicar; el corpus no cubre nada de esto.",
+   "decision": "Si no tienes decidida la mezcla (qué repites, qué adaptas, qué pruebas) y la descripción revela el producto, no publiques: reescribe el cierre y la mezcla primero."
+  },
+  {
+   "id": "diagnostico-datos",
+   "title": "Diagnóstico con datos",
+   "steps": [
+    {
+     "text": "Abre la analítica del vídeo y lee los dos campos base: tiempo medio de visualización (average watch time) y porcentaje que ve el vídeo completo (watch full video).",
+     "evidence": [
+      {
+       "file": "01/20251021_FREE_TikTok_shop_data_analytics_Masterclass_In_u.txt",
+       "quote": "you'll see average watch time on one side and you'll see watch full video on the other side"
+      }
+     ]
+    },
+    {
+     "text": "Localiza el punto exacto de abandono y qué dijiste o hiciste justo ahí.",
+     "evidence": [
+      {
+       "file": "01/20251021_FREE_TikTok_shop_data_analytics_Masterclass_In_u.txt",
+       "quote": "you'll see where people dropped off."
+      },
+      {
+       "file": "02/20251218_tiktokshopaffiliate_tiktokshophacks_tiktokshop_.txt",
+       "quote": "what I said there and what happened right there"
+      }
+     ]
+    },
+    {
+     "text": "Diagnostica por patrón, no por vistas sueltas: buen tiempo medio con caída brusca, mucha finalización sin ventas, atención sin ventas, o pocas vistas con una compra. Cada patrón pide una hipótesis distinta.",
+     "evidence": [
+      {
+       "file": "02/20251218_tiktokshopaffiliate_tiktokshophacks_tiktokshop_.txt",
+       "quote": "there was a hard drop somewhere and I would specifically look at what I said there and what happened right there"
+      }
+     ]
+    },
+    {
+     "text": "Atención sin ventas: no es el algoritmo; revisa posicionamiento, emoción y problemas concretos del espectador.",
+     "evidence": [
+      {
+       "file": "02/20251218_tiktokshopaffiliate_tiktokshophacks_tiktokshop_.txt",
+       "quote": "You didn't position the video well enough to give somebody a buy."
+      }
+     ]
+    },
+    {
+     "text": "Pocas vistas con una compra: haz tres a cinco iteraciones del mismo vídeo; no declares ganador con una sola venta.",
+     "evidence": [
+      {
+       "file": "01/20251021_FREE_TikTok_shop_data_analytics_Masterclass_In_u.txt",
+       "quote": "three to five iterations of the same exact video here"
+      }
+     ]
+    },
+    {
+     "text": "Cambia una variable por iteración y mueve solo lo que funciona a la siguiente pieza, cortando lo que no.",
+     "evidence": [
+      {
+       "file": "02/20251218_tiktokshopaffiliate_tiktokshophacks_tiktokshop_.txt",
+       "quote": "taking the things that are working really well and moving them up, moving them to the next video and cutting out all of the dead space."
+      }
+     ]
+    },
+    {
+     "text": "Reserva franjas fijas para revisar y recortar, en vez de grabar en exceso por adelantado.",
+     "evidence": [
+      {
+       "file": "03/20260327_Its_WAY_DEEPER_than_just_checking_commission_t.txt",
+       "quote": "easy fix is just to pick your slots."
+      },
+      {
+       "file": "01/20251019_This_is_simply_the_reality_of_competition_Speed_wi.txt",
+       "quote": "readjust, see what worked, cut out the rest."
+      }
+     ]
+    },
+    {
+     "text": "Aprende a interpretar tus propias métricas antes de escalar.",
+     "evidence": [
+      {
+       "file": "03/20260211_Exactly_what_Id_do_to_make_multiple_6-figures_agai.txt",
+       "quote": "you need to learn how to study your data and analytics"
+      }
+     ]
+    }
+   ],
+   "numbers": [
+    {
+     "text": "Tiempo medio de visualización: cinco segundos se considera bueno; para vídeos de 15 segundos o menos, al menos tres segundos.",
+     "evidence": [
+      {
+       "file": "01/20251021_FREE_TikTok_shop_data_analytics_Masterclass_In_u.txt",
+       "quote": "you want to see five seconds"
+      },
+      {
+       "file": "01/20251021_FREE_TikTok_shop_data_analytics_Masterclass_In_u.txt",
+       "quote": "If the video is 15 seconds or below, you want to see that being three seconds at least"
+      }
+     ]
+    },
+    {
+     "text": "Porcentaje que ve el vídeo completo: 1 a 2 % en general; 2 a 3 % si el vídeo dura menos de 15 segundos.",
+     "evidence": [
+      {
+       "file": "01/20251021_FREE_TikTok_shop_data_analytics_Masterclass_In_u.txt",
+       "quote": "In general, you want to see one to two percent."
+      },
+      {
+       "file": "01/20251021_FREE_TikTok_shop_data_analytics_Masterclass_In_u.txt",
+       "quote": "in general videos under 15 seconds, you want to see two to three percent stuff around for the entire video."
+      }
+     ]
+    },
+    {
+     "text": "Conversión: una venta por cada mil vistas; el propio autor avisa de que las primeras vistas (1.000-3.000) son sospechosas y que conviene empezar a medirlo hacia 4.000-5.000 vistas.",
+     "evidence": [
+      {
+       "file": "01/20251021_FREE_TikTok_shop_data_analytics_Masterclass_In_u.txt",
+       "quote": "you want to see one sale per thousand views."
+      }
+     ]
+    },
+    {
+     "text": "Like-to-view: 10 % (100.000 vistas -> 10.000 likes). El propio autor lo llama casi obsoleto, inconsistente con la distribución de GV Max.",
+     "evidence": [
+      {
+       "file": "01/20251021_FREE_TikTok_shop_data_analytics_Masterclass_In_u.txt",
+       "quote": "you want to see 10% like to view ratio."
+      }
+     ]
+    },
+    {
+     "text": "Contradicción de umbrales: en el ciclo S/I el autor da cinco segundos de tiempo medio y 1 % de finalización, mientras que en la masterclass de analítica da 1 a 2 % de finalización. Son heurísticas del autor, no estándares verificados.",
+     "evidence": [
+      {
+       "file": "03/20260219_The_SI_Cycle_tiktokshopaffiliate_tiktokshoph.txt",
+       "quote": "you want to see 5 seconds average watch time and 1% finish the full video."
+      },
+      {
+       "file": "01/20251021_FREE_TikTok_shop_data_analytics_Masterclass_In_u.txt",
+       "quote": "In general, you want to see one to two percent."
+      }
+     ]
+    },
+    {
+     "text": "Sin datos: el corpus no menciona CTR ni CTOR (ni ninguna tasa de clic sobre el carrito) en ninguna transcripción. No hay cifra que trasladar.",
+     "evidence": []
+    },
+    {
+     "text": "Iteraciones: 100 iteraciones como objetivo de práctica; 3 a 5 iteraciones del mismo vídeo cuando las señales son buenas.",
+     "evidence": [
+      {
+       "file": "01/20251114_millionaire_tiktokshopaffiliate_tiktokshophacks_.txt",
+       "quote": "100 iterations is what you should be shooting for."
+      },
+      {
+       "file": "01/20251021_FREE_TikTok_shop_data_analytics_Masterclass_In_u.txt",
+       "quote": "three to five iterations of the same exact video here"
+      }
+     ]
+    }
+   ],
+   "template": "Tabla de seguimiento — ADAPTACIÓN EDITORIAL (no es una cita del autor; es mi registro a partir de cómo él diagnostica). Una fila por versión:\n\n| Versión | Producto | Problema | Promesa | Gancho | Prueba | CTA | Fecha | Duración | Ventana (días) | Vistas | Clics (si el panel los da) | Pedidos | Comisión | Devoluciones | Hipótesis / variable cambiada |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n\nSepara siempre tasas de denominadores y anota la ventana de medición. Compara solo piezas de duración y contexto similares.",
+   "checklist": [
+    "Cada versión registra producto, problema, promesa, gancho, prueba, CTA, fecha, duración y ventana de medición.",
+    "Los denominadores (vistas) y las tasas (tiempo medio, % de finalización, ventas) están anotados por separado.",
+    "Cada iteración cambia una sola variable.",
+    "Ninguna conclusión se apoya en menos de ~2.000-4.000 vistas.",
+    "Hay una decisión escrita por vídeo: conservar, cambiar o descartar."
+   ],
+   "errors": [
+    {
+     "text": "Culpar al algoritmo o a GMV Max cuando los números son buenos pero no hay ventas.",
+     "evidence": [
+      {
+       "file": "02/20251218_tiktokshopaffiliate_tiktokshophacks_tiktokshop_.txt",
+       "quote": "Everything's working in your favor and you're blaming GMV Max."
+      }
+     ]
+    },
+    {
+     "text": "Declarar ganador con una sola venta o con pocas vistas.",
+     "evidence": [
+      {
+       "file": "01/20251021_FREE_TikTok_shop_data_analytics_Masterclass_In_u.txt",
+       "quote": "you really won't be able to tell what these should be or what they're really going to look like until you get about to two, three, 4,000 views."
+      }
+     ]
+    },
+    {
+     "text": "No revisar si el vídeo se categoriza bien (SEO) antes de culpar a la distribución.",
+     "evidence": [
+      {
+       "file": "02/20251218_tiktokshopaffiliate_tiktokshophacks_tiktokshop_.txt",
+       "quote": "Did I make sure that this video is going to get categorized in the right category"
+      }
+     ]
+    },
+    {
+     "text": "Mirar solo vistas buenas cuando el público no es comprador (rage bait, sexualización): los números se ven bien pero no convierten.",
+     "evidence": [
+      {
+       "file": "02/20251218_tiktokshopaffiliate_tiktokshophacks_tiktokshop_.txt",
+       "quote": "you have a bunch of weirdos watching your video so it doesn't matter"
+      }
+     ]
+    }
+   ],
+   "signal": {
+    "text": "Señal de seguir o descartar: si nada es bueno (mal inicio y poca finalización), descarta el vídeo; si el inicio funciona, conserva el gancho y rehaz el cuerpo.",
+    "evidence": [
+     {
+      "file": "02/20251218_tiktokshopaffiliate_tiktokshophacks_tiktokshop_.txt",
+      "quote": "This is just a bad video. Nothing here is good."
+     },
+     {
+      "file": "02/20251218_tiktokshopaffiliate_tiktokshophacks_tiktokshop_.txt",
+      "quote": "I would just scrap the video."
+     }
+    ]
+   },
+   "japan": "Sin datos en el corpus sobre qué campos expone la analítica de TikTok Shop Japón ni sobre umbrales locales. Los umbrales son del autor para su cuenta; comprobar en el panel japonés qué métricas existen antes de usarlas.",
+   "decision": "Si no puedes decir por qué un vídeo funcionó o no, no grabes el siguiente: primero escribe la hipótesis y la variable que vas a cambiar."
+  }
+ ]
+}

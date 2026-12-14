@@ -107,3 +107,14 @@ mismo tipo de entregable, esta vez sobre los 130 videos.
   Intermedios y generador en `/root/dus-davis/analisis/`.
 - **Lo que el reporte deja explícitamente sin verificar:** el audio, las gráficas y los resultados
   económicos del autor, además de políticas, fiscalidad y reglas vigentes de la plataforma.
+
+## Guía práctica separada — 2026-12-14
+
+- Arturo pidió un manual para decidir qué hacer hoy, no otra ruta de estudio. URL: https://lemonsushi.com/uploads/vps2/dus-davis-guia/index.html . El reporte anterior no se reemplazó; sus dos hashes locales siguen intactos.
+- Local: `/root/dus-davis/guia/`. NAS: `Projects\Tiktok\Learning\dus_davis\guia\` — `index.html`, `datos-guia.json`, `auditoria-guia.json`; solo la guía, no el corpus.
+- Ocho etapas: selección, investigación, guion/gancho, grabación, publicación, diagnóstico, variación y operación/marcas. Todas traen pasos, cifras contextualizadas, plantilla copiable, checklist, errores, señal y decisión. Incluye ciclo compacto, Japón, riesgos e índice de fuentes.
+- Cobertura: inventario 130/130 conciliado con la extracción; 59 archivos citados y 71 identificados individualmente sin paso nuevo seleccionado. **298 referencias literales comprobadas, 170 pares archivo/cita distintos, cero fallos**. Hashes de las 130 fuentes sin cambios.
+- HTML: **249 518 bytes**, SHA-256 `62ef2ab8b617ec4cba4f3f793e939920d54806a1070db1e75032923f025c1238`. Los tres recursos dieron HTTP 200 con User-Agent y coincidieron en bytes/hash con local; FTPS y SMB cifrado verificaron lectura de vuelta.
+- Navegador real: 320/390/768/1280 px, todos los desplegables cerrados/abiertos sin overflow; 8 botones copian texto exacto, marcas persistentes y 28 destinos internos válidos, sin errores JS. Evidencias locales: `verificacion-navegador.json` y `verificacion-publicacion.json`.
+- Generador y entradas editoriales respaldados en `tools/dus-davis-guide/`; ejecución: `python /root/dus-davis/guia/build_guide.py` y `node /root/dus-davis/guia/test_guide.cjs`. La revisión semántica corrigió condiciones de muestras pequeñas, repetición con ventas, identificación comercial y demostración frente a eficacia.
+- Límites explícitos: no audio/gráficas ni resultados económicos verificados; CTR/CTOR, políticas/lista oficial de claims y condiciones de Japón sin datos suficientes. Los riesgos son cautelas editoriales, no prohibiciones oficiales atribuidas al autor. No se gastaron créditos ni se tocó TikTok/Pi/ttchop3.
