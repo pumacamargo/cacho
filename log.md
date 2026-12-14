@@ -3695,3 +3695,32 @@ el perfil **no** estaba captchado: se pudo hacer el flujo normal **desmenuzar �
 - **Blueprint re-derivado** (gate 01): Change = la persecución vertical y el zapato; Result = se rasura, timbre a las 8, beso a la rasuradora. Un personaje menos en el kit.
 - **Shotlist nuevo (gate 02): 24 shots / 50 s (2,08 s por shot)**, 17 ráfagas de 1,5–2,0 s y 5 tomas largas; **PICO 1 = C8** (el salto en cámara lenta, el recurso del manual para una toma larga de pico), **BEAT CALLADO = C10** (se quita el zapato), **PICO 2 = C11** (el zapato le pega); dirección de pantalla fijada (sube y corre a la derecha, inversión al final en la puerta).
 - **Avisado:** el kit creció (5–6 plates con la azotea; parkour + pájaro + objeto que cae = lo que la herramienta hace peor) y sigue existiendo la versión barata dentro del cuarto. El `.md` y el tablero HTML actualizados, publicados y verificados por hash.
+
+## [2026-12-15] create | Carrusel de Hamaca Azul (contenido propio): «人生の知恵 · 小さな幸せに気づく10の言葉»
+
+Encargo de Arturo: «Ahora carrusel de Hamaca Azul» (con su autorización para llevarlo completo). Se intentó el
+flujo normal (**desmenuzar → recrear** una candidata libre de `@mottoapp`), pero el perfil volvió a abrir en el
+Chromium del Pi con el **captcha de slider** («Drag the slider to fit the puzzle») y la cuadrícula en gris. El
+agente no resuelve captchas ni reintenta; la pestaña quedó **abierta** por si Arturo la pasa. Default
+documentado → **contenido propio** (tema y frases nuevas).
+
+- **Gate del canal leído en vivo:** Hamaca Azul `myBVTyPzu5Z5Rg0OKyOg` → `imageTextMode: background-only`,
+  `imageModel: seedream-v4`; CTA propio (suscribirse + like), imagen candid B/N, un solo fondo repetido, sin
+  firma, japonés, fondo distinto del de cualquier caso anterior.
+- **Cruce de las tres fuentes:** las 15 entradas de la blacklist y las referencias del módulo 3 cubren todas las
+  candidatas guardadas (las 6 con postId están en blacklist y con caso en disco) → no quedaba referencia libre
+  que desmenuzar.
+- **Fondo:** 2 conceptos `seedream-v4` `portrait_16_9` (5 créditos cada uno, **10 en total**). Elegido
+  `B_garden_basket` (señora mayor de espaldas recogiendo verduras en una huerta de mañana, B/N, mitad inferior
+  oscura); respaldo guardado `A_park_bench_doves` (señor en un banco de parque dando pan a los gorriones).
+  Escena/encuadre/edad/luz distintos de los 5 casos anteriores.
+- **Producción:** 11 láminas **3:4 (1080×1440)**, texto **horizontal** (regla del canal), `Noto Sans CJK JP`
+  Bold 64 px, blanco con sombra, etiqueta 「小さな幸せの言葉」 al pie, «N / 11» abajo al centro, sin firma.
+  Bloque a **0.67** (no a 0.60): medido sobre NUESTRO fondo, a 0.60 el cesto claro partía las líneas y el CTA.
+- **Entrega:** 11 JPG q90 con `--photo` → Telegram **9903–9913**, todos `ok: true`.
+- **Registro ttchop3:** publicación `3YJ0qH0nCouI6bsK9PNm` (módulos **3, 8, 12, 13, 14, 15**; 1/2/4 `pending`
+  por no haber molde; `published:false`, portada puesta, **12 URLs con MIME `image/*` verificado**, 0 malas).
+  **Blacklist: no aplica** (contenido propio).
+- **Lección:** con `background-only`, el centro del bloque **se verifica sobre el fondo propio antes de tirar el
+  set** — un objeto claro en medio (aquí el cesto) parte las líneas aunque el molde midiera 0.60.
+- Caso: `/root/desmenuzados-carrusel/hamaca-azul-shiawase/` (desmenuzado + `build.py` + `tools/`). Publica Arturo.
