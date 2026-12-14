@@ -3573,3 +3573,9 @@ Cierre del error de portada del 43B, tras la corrección de documentación del m
 - **ttchop3:** publicación `carousel-1735477978855147359`, módulos **3·6·8·9·10·12·15 `complete`**, `published:false`; media verificada 200 (3 imágenes + mp3 de voz y música). **Sin blacklist** (no hay post de referencia que marcar).
 - **Entrega:** por Telegram — 3 láminas JPEG q92 + audio (mp3 + mp4) + descripción y hashtags. **Sin publicar** (Arturo publica a mano).
 - Procedimiento: skill `ttchop-content-ops` → `references/hamaca-shop-carrusel-audio.md`.
+
+## [2026-12-14] done | Transcripción de los 10 tutoriales de `P:\AI\video\Learning`
+
+- **10/10 `.txt`** en `AI\video\Learning\transcripts\` (0,8–3,2 KB cada uno), verificados leyendo el NAS y sin archivos extraños. Son los **10 «Gates»** de un flujo de video con IA (Story Blueprint → Shotlist → Style Lock → Character Masters → Vehicle Props → Location Plates → Location Sheets → Seedance Prompt → Edit Finishing → Thumbnail Captions).
+- **26,4 min de audio en 62,7 s de cómputo** en la PC con GPU; los 10 detectados como `en`. Corrió en el fondo y terminó solo.
+- La carpeta trae además un PDF (`DYYHOANG AI Animation Handbook`, 12,3 MB) y `Prompt_skills\` con 3 `.md`: **no se tocaron**. Detalle en [[transcripcion-ai-learning]].
