@@ -3444,3 +3444,27 @@ Arturo preguntó si todavía tenía el script de las transcripciones. Sí: el bu
 `workspace` del perfil `developer`. Los dos quedaron respaldados en **`tools/gerardo-transcripcion/`**
 (`pi/` y `curso24/`) con un `README.md` que explica cómo relanzarlos — antes solo existían en un workspace
 podeable y en el disco de la PC. Ver [[transcripcion-curso-gerardo-santiago]].
+
+## [2026-12-14] deliver | 43B: variación de reordenamiento de la rasuradora 2en1 — registrada y entregada
+
+Arturo: «Si dale 43 variacion de reordenamiento». Variación de **reordenamiento** del caso 43
+(`tiktok-7677875555370339605` «43 · Rasuradora 2en1 — ¿Cuál es la FALSA?»), no por producto.
+
+- **Orden nuevo:** `T1 · T5 · T2 · T6 · T3 · T4` (viejo 1→2→3→4→5→6). **Gancho (toma 1) intacto**: mismo
+  footage, ventana, línea y audio (la línea 1 es el audio ORIGINAL del 43A, reciclado). Cambian solo los
+  **insertos del gancho** (3 tarjetas de listado nuevas, mismas medidas/posiciones/ventanas) y el resto de insertos.
+- **Guion nuevo (6 líneas, JP):** solo la 1 se conserva; se quitó el descuento/urgencia
+  (「今だけ割引と送料無料」) y se conservaron las cifras del caso (7万本 / レビュー6000件) y el CTA al carrito.
+- **Voz:** gancho reciclado + 5 líneas nuevas (PumaVoice01) cuadradas con `atempo` 1.16–1.28 + `apad` a la
+  duración exacta de cada toma (22.805 s). Se probaron 2-3 largos de texto por línea hasta caer cerca de 1.25×.
+- **Montaje:** FFmpeg (trim + scale/crop 1080×1920 + insertos + drawtext del subtítulo) → concat → still de
+  portada 1.5 s → **24.28 s · 724 cuadros · 1080×1920 · 30 fps**; metadata de herramienta limpiada
+  (`-map_metadata -1`). Copia ligera CRF 22 = 15.7 MB.
+- **Insertos nuevos:** `ov_A2/ov_B2/ov_C2` (tarjetas de listado del gancho), `ov_comment2` (comentario) y
+  `ov_prodcard2` (ficha), rehechos con PIL con las fotos del catálogo del canal.
+- **Portada nueva:** frame del gancho + 「その2in1シェーバー / 偽物の見分け方」, bloque centrado (545, 378).
+- **ttchop3:** duplicado `tiktok-7677875555370339605-B` (`dup_43B.mjs`) y registrado (`reg43B.mjs`) con los
+  módulos **2,3,4,5,6,8,9,11,12,13,14,15** `complete` (el 11 ahora SÍ se llenó: captions con sus tiempos, quemados
+  en el montaje), `published:false`, portada + `previewUrl` puestas; URLs 206 con su MIME.
+- **Entregado por Telegram:** video **9815**, portada **9816**, comparación del gancho 43A/43B **9817**.
+  Publica Arturo. Runbook: [[ttchop3-variacion-reordenamiento]].

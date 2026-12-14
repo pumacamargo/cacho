@@ -77,3 +77,28 @@ para escribir); su modelo es `cacho/tools/ttchop3/tot3_registrar_montaje.mjs`.
 - Al reordenar, **los rótulos no se recalculan solos**: hay que reescribir los `start/end` siguiendo el orden nuevo.
 - Al reordenar, la **duración de cada toma sigue a su línea de voz**; si la línea nueva es más larga que la
   toma, **alargar la toma** (los clips de `recs/` tienen margen).
+
+## Ejemplo canónico 3 — caso 43B (Rasuradora 2en1 «¿cuál es la FALSA?») — COMPLETO
+
+Origen: `tiktok-7677875555370339605` «43 · Rasuradora 2en1 — ¿Cuál es la FALSA? (el cabezal que no corta)».
+Duplicado: `tiktok-7677875555370339605-B` (`dup_43B.mjs`).
+
+- **6 tomas** (clips `20261209_2044xx.mp4` en `/root/43rec`), una línea de voz por toma. **Gancho = toma 1**
+  (el gesto «falsa, falsa, falsa» con las 3 tarjetas de listado).
+- **Orden nuevo:** `T1 · T5 · T2 · T6 · T3 · T4` (T5 = la prueba de la zanahoria sube al 2.º lugar; la ficha del
+  producto y el CTA quedan al final). Duraciones de toma: 4.467 · 4.023 · 2.717 · 3.239 · 3.631 · 4.728 s.
+- **Guion nuevo** (6 líneas JP, solo la 1 se conserva). Se quitó el descuento/urgencia; se conservaron las
+  cifras del caso (7万本 / 6000件) y el CTA al carrito naranja.
+- **Voz:** la del gancho se **recicla** del original (`tts/line1_x.mp3`); las otras 5 se regeneran
+  (PumaVoice01) y se cuadran con `atempo` 1.16–1.28 + `apad=whole_dur` a la duración EXACTA de su toma
+  (probando 2-3 largos de texto por línea hasta caer cerca de 1.25×). Máster 22.805 s.
+- **Insertos nuevos** (mismas medidas/posiciones/ventanas): 3 tarjetas de listado del gancho + comentario + ficha,
+  compuestos con PIL desde las fotos del catálogo del canal.
+- **Montaje:** FFmpeg puro (no Remotion): trim + `scale/crop` 1080×1920 + overlays + `drawtext` del subtítulo por
+  segmento → concat → still de portada 1.5 s → **24.28 s · 724 fr**; limpieza `-map_metadata -1`.
+- **Módulo 11 SÍ se llenó** (el 43A lo tenía `pending`): captions con sus tiempos, con la nota de que van
+  quemados en el montaje (no hay archivo de overlay aparte).
+- **Estado:** **COMPLETO** — registrado (2,3,4,5,6,8,9,11,12,13,14,15) y entregado el 2026-12-14 (video 9815,
+  portada 9816, comparación del gancho 9817). Archivos en `vps-projects:/root/work/43_rasuradora/`
+  (`ttsB/`, `out/43B_final_clean.mp4`, `out/43B_final_web.mp4`, `portadaB_v2.png`); scripts `build_full_43b.py`,
+  `gen_insertos_43b.py`, `compose_portada_43b.py`, `fit_voice_43b.py`, `dup_43B.mjs`, `reg43B.mjs`.
