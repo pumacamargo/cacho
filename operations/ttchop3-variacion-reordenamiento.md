@@ -95,7 +95,11 @@ Duplicado: `tiktok-7677875555370339605-B` (`dup_43B.mjs`).
 - **Insertos nuevos** (mismas medidas/posiciones/ventanas): 3 tarjetas de listado del gancho + comentario + ficha,
   compuestos con PIL desde las fotos del catálogo del canal.
 - **Montaje:** FFmpeg puro (no Remotion): trim + `scale/crop` 1080×1920 + overlays + `drawtext` del subtítulo por
-  segmento → concat → still de portada 1.5 s → **24.28 s · 724 fr**; limpieza `-map_metadata -1`.
+  segmento → concat → still de portada **de 1.5 s** → **24.28 s · 724 fr**; limpieza `-map_metadata -1`.
+  ⚠️ **Ese still de 1.5 s fue un ERROR**: la portada va en **UN SOLO fotograma** (Arturo, 2026-12-14:
+  «el thumbnail solo va en el último frame…. 1 solo frame!»), y además el cuadro elegido (un frame del gancho,
+  señalando) **no mostraba el producto**. Reglas vigentes en [[estandar-thumbnail-video]]: **1 fotograma** y
+  **fondo con el producto visible**.
 - **Módulo 11 SÍ se llenó** (el 43A lo tenía `pending`): captions con sus tiempos, con la nota de que van
   quemados en el montaje (no hay archivo de overlay aparte).
 - **Estado:** **COMPLETO** — registrado (2,3,4,5,6,8,9,11,12,13,14,15) y entregado el 2026-12-14 (video 9815,

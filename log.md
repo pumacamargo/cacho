@@ -3459,7 +3459,9 @@ Arturo: «Si dale 43 variacion de reordenamiento». Variación de **reordenamien
   duración exacta de cada toma (22.805 s). Se probaron 2-3 largos de texto por línea hasta caer cerca de 1.25×.
 - **Montaje:** FFmpeg (trim + scale/crop 1080×1920 + insertos + drawtext del subtítulo) → concat → still de
   portada 1.5 s → **24.28 s · 724 cuadros · 1080×1920 · 30 fps**; metadata de herramienta limpiada
-  (`-map_metadata -1`). Copia ligera CRF 22 = 15.7 MB.
+  (`-map_metadata -1`). Copia ligera CRF 22 = 15.7 MB. ⚠️ **Dos errores corregidos después por Arturo
+  (2026-12-14):** (a) la portada va en **UN SOLO fotograma**, no en una cola de 1.5 s; (b) el cuadro de portada
+  **debe mostrar el producto** y el elegido (un frame del gancho, señalando) **no lo mostraba**.
 - **Insertos nuevos:** `ov_A2/ov_B2/ov_C2` (tarjetas de listado del gancho), `ov_comment2` (comentario) y
   `ov_prodcard2` (ficha), rehechos con PIL con las fotos del catálogo del canal.
 - **Portada nueva:** frame del gancho + 「その2in1シェーバー / 偽物の見分け方」, bloque centrado (545, 378).
@@ -3478,3 +3480,23 @@ Arturo: «necesito unas nuevas transcripciones, ahora están en inglés, en el N
 - **Pitfall del arranque:** el destino `transcripts\` no existía y `smbclient.mkdir` **no crea la jerarquía**; el fallo se registraba y se ignoraba, y el runner murió al escribir el primer `.txt` **con la transcripción ya hecha**. Arreglado (crea `transcripts\` y luego cada subcarpeta; **aborta** si queda incompleta) y relanzado.
 - **Idioma auto-detectado** por archivo, guardando `lang` y su confianza para revisar los dudosos.
 - **Vigilante** `no_agent` **`de4e743edfbb`** cada 30 min (silencioso mientras vive; una línea al cerrar o morir), probado en silencio con el runner vivo. **Quitar cuando reporte.** Detalle en [[transcripcion-dus-davis]].
+
+## [2026-12-14] fix | Portada/thumbnail de video: 1 SOLO fotograma y siempre con el producto visible
+
+Arturo: «tuviste varios errores que quiero que arregles en la documentación porque si los hiciste quiere decir
+que no está bien documentado… el thumbnail solo va en el último frame…. 1 solo frame! y también el thumbnail
+siempre necesita mostrar el producto». Salieron en la entrega del 43B.
+
+- **Error 1 — la portada iba en una cola de 1.5 s.** El estándar ([[estandar-thumbnail-video]]) ya decía «1 solo
+  fotograma» / `frames: 1`, pero **otras dos páginas lo contradecían** con un *still* de ~1.5 s y su comando
+  (`-loop 1 -t 1.5 … anullsrc …`). Corregidas: `operations/recrear-video-creadores-edits.md` §portada y el skill
+  `ttchop-content-ops` → `references/video-shot-overlays.md` §«Thumbnail / portada» (ahora: **un solo
+  `-frames:v 1`, sin `-t`**).
+- **Error 2 — el cuadro de portada no mostraba el producto.** El estándar ya lo exigía («el fotograma de fondo
+  SIEMPRE incluye el producto»); se reforzó en la Regla de [[estandar-thumbnail-video]] y se anotó en el ejemplo
+  del 43B de [[ttchop3-variacion-reordenamiento]].
+- **Por qué pasó:** la regla estaba escrita en el estándar pero **contradicha** por las páginas operativas que
+  el agente lee primero. Lección: cuando una regla nueva del estándar cambie el método, **actualizar también las
+  páginas operativas que dan el comando**, no solo el estándar.
+- **Pendiente ofrecido a Arturo:** el 43B ya está publicado; queda la opción de rehacer su portada (1 fotograma
+  + producto) y actualizar el montaje/`coverUrl` en ttchop3 si lo pide.

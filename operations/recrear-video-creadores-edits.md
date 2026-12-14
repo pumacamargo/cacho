@@ -412,17 +412,22 @@ en la zona media-alta.
 - Para sacar la portada suelta: extraer el último frame del render a PNG
   (`ffmpeg -i final.mp4 -vf "select='eq(n,833)'" -frames:v 1 cover.png`).
 
-- **REGLA (Arturo, 2026-12-10): la portada/thumbnail SIEMPRE debe mostrar el producto.** El «último
-  frame» solo vale si el video **termina** con el producto a la vista. Si el cierre termina señalando
-  sin producto (lo típico), **elige un frame donde el producto se lea claro** (p. ej. el shot donde lo
-  sostiene en mano) y **agrégalo como ÚLTIMO cuadro del video**: un *still* de ~1.5 s de la **portada
-  COMPUESTA** (ese frame + el **título JP** con el formato de [[estandar-thumbnail-video]] — **NO el
-  frame pelado**) a pantalla completa, **concatenado por copia** al final del montaje. Así el último
-  frame = la portada = el producto **con su título**. Usa un frame **sin subtítulo quemado** (del
-  material crudo). Método one-off (caso 43):
-  `ffmpeg -loop 1 -t 1.5 -i frame.png -f lavfi -t 1.5 -i anullsrc=r=44100:cl=stereo -vf "scale=1080:1920,setsar=1,fps=30,format=yuv420p" -c:v libx264 -crf 20 -c:a aac -shortest still.mp4`
-  y luego `ffmpeg -f concat -safe 0 -i lista.txt -c copy final.mp4`. Extrae la portada con
-  `ffmpeg -sseof -0.05 -i final.mp4 -frames:v 1 cover.png`. Ver [[estandar-thumbnail-video]].
+- **REGLA (Arturo, 2026-12-10; precisada 2026-12-14): la portada/thumbnail SIEMPRE debe mostrar el producto, y
+  va en UN SOLO CUADRO.** El «último frame» solo vale si el video **termina** con el producto a la vista. Si el
+  cierre termina señalando sin producto (lo típico), **elige un frame donde el producto se lea claro** (p. ej. el
+  shot donde lo sostiene en mano) y **agrégalo como ÚLTIMO cuadro del video: UN SOLO FOTOGRAMA** — **nunca un
+  still de ~1.5 s** (una cola de la misma imagen repite el cuadro y **no es el estándar**; Arturo lo corrigió:
+  «el thumbnail solo va en el último frame…. 1 solo frame!»). Coincide con `frames: 1` de
+  [[estandar-thumbnail-video]]. El cuadro es la **portada COMPUESTA** (ese frame + el **título JP** con el
+  formato del estándar — **NO el frame pelado**), a pantalla completa, y con un frame **sin subtítulo quemado**
+  (del material crudo).
+  Método (un solo cuadro, sin cola): el cuadro de portada entra como **1 fotograma final** —
+  `ffmpeg -loop 1 -i frame.png -frames:v 1 -vf "scale=1080:1920,setsar=1,fps=30,format=yuv420p" -c:v libx264 -crf 20 portada1f.mp4`
+  (**un solo `-frames:v 1`; sin `-t`, sin `anullsrc`**) y se concatena por copia al final del montaje
+  (`ffmpeg -f concat -safe 0 -i lista.txt -c copy final.mp4`). Extrae la portada con
+  `ffmpeg -sseof -0.05 -i final.mp4 -frames:v 1 cover.png` y **comprueba que el cuadro extraído sea el de
+  portada** (con `-sseof` sobre un archivo que ya no termina en el cuadro de portada puede salir otro).
+  Ver [[estandar-thumbnail-video]].
 - **Manda 2–3 candidatos** de portada (frame + segundo) y **que Arturo elija**; no elegir tú la final.
 - **Por qué se documenta:** en el caso 43 armé el video sin portada con producto (usé el último frame
   del cierre, que señala y no muestra el producto) y Arturo lo corrigió. La regla ya estaba en el skill

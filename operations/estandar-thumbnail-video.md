@@ -22,9 +22,11 @@ Aplica a **todas las vías** de video (ver [[ttchop-video-paths]]) y al paso de 
 
 ## Regla
 
-**Portada = 1 solo fotograma, el ÚLTIMO del video; imagen real del propio material con el producto
-protagonista; texto japonés corto (≤2 líneas) SIEMPRE en la misma posición: bloque centrado
-horizontalmente con su centro vertical en `y = 378 px` (19.7 % del alto).**
+**Portada = 1 solo fotograma, el ÚLTIMO del video** (y **nunca** una cola/`still` de ~1.5 s de la misma imagen:
+Arturo lo corrigió el 2026-12-14 — «el thumbnail solo va en el último frame…. 1 solo frame!»; el estándar ya
+decía «1 solo fotograma» y otras páginas lo contradecían con un *still* de 1.5 s, ya corregidas);
+**imagen real del propio material con el producto protagonista**; texto japonés corto (≤2 líneas) SIEMPRE en
+la misma posición: bloque centrado horizontalmente con su centro vertical en `y = 378 px` (19.7 % del alto).
 
 La posición del texto **nunca se mueve** entre videos: es lo que hace que todas las portadas
 coincidan. Si el texto choca con el producto o la cara, se ajusta el **encuadre/imagen** o el
