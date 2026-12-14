@@ -55,3 +55,27 @@ Win32_Process Create` para que sobreviva a la sesión SSH):
   avisando de algo ya terminado (la regla es al revés: el vigilante se pone a lo largo y se quita al cerrar).
 - **El pitfall del `mkdir` sin padre** ya viene resuelto en este runner (crea la carpeta destino y **aborta**
   si no puede), que fue lo que tumbó el primer intento de `dus_davis`.
+
+## Guía práctica publicada (2026-12-14)
+
+El manual escrito (`DYYHOANG_handbook.txt`, 39 páginas) se convirtió en una **guía operativa de los 10
+Gates**: [https://lemonsushi.com/uploads/vps2/ai-video-gates/](https://lemonsushi.com/uploads/vps2/ai-video-gates/index.html).
+HTML autónomo mobile-first (sin CDN), con copiar-al-portapapeles, citas desplegables, checklists con
+`localStorage` y los **tres prompts maestros íntegros** (`assets/*.md`, descargables).
+
+- **Generador:** `/root/ai-learning/guia/build.py` — compila `batch-01-03.json`, `batch-04-07.json`,
+  `batch-08-10.json` y `stack-gaps.json` a `index.html` + `gates.json` + `assets/`.
+  **Prueba de literalidad:** el build **aborta** si una cita no aparece tal cual en el archivo que declara
+  (y en la página del manual que declara) o si un texto de plantilla no está en el corpus.
+  Resultado: **155 citas comprobadas, 0 fallos** (120 fragmentos distintos), **10/10 gates**.
+- **Copias verificadas:** hosting (`put` con lectura de vuelta + SHA-256, HTTP 200 y hash idéntico),
+  local `/root/ai-learning/guia/` y NAS `Projects\AI\video\Learning\guia\` (lectura de vuelta OK).
+- **Criterios que quedaron fijados** (para no repetirlos): el build **advierte** si no hay 10 gates o si una
+  checklist no trae 3–6 puntos. Por eso no sirve dejar defectos en el wiki para que alguien los parchee.
+- **Lo que el corpus no cubre** (sección honesta en la guía, no rellenada): música (solo presencia parcial:
+  columna AUDIO, música provisional, `audio edit`), doblaje (solo `re-voice` e idioma por personaje),
+  plataformas (nombradas, sin upload/API), **costos**, **derechos y licencias de música**, TTS/mezcla y
+  métricas de publicación. No se inventaron umbrales: los que hay (cinco frases, tres pasadas, 60:30:10,
+  3–4 referencias por clip, rampa de 6–8 fotogramas) van citados; el resto dice «sin umbral en el corpus».
+- **Números del caso de estudio ≠ reglas:** 30 s por render, 53 s finales, 5 plates, 30 planos y el kit de
+  DROP-OFF son del ejemplo y así se marcan en cada capítulo.
