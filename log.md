@@ -3646,3 +3646,11 @@ Cierre del error de portada del 43B, tras la corrección de documentación del m
 - La carpeta **ya existía** (la había creado él); se le añadió la estructura de siempre (`input\recordings\` — que aquí sí hace falta: los planos héroe del producto se graban).
 - **Movidos** desde `AI\video\Learning\DYYHOANG AI\` (leer → escribir → **verificar hash** → borrar origen): `HISTORIA - La gaviota (borrador).md` (12 077 B, `8a5fac7b…`) y `CHECKLIST - comercial TikTok Shop.md` (8 693 B, `0fae2475…`). El folder del curso queda **solo con material del método** (manual, 10 tutoriales + transcripts, Prompt_skills, guia).
 - Espejo local: `/root/gaviota/`. Skill `ai-animation-video-production` actualizado: **el curso es material de referencia; la producción de un video vive en su carpeta de caso**.
+
+## [2026-12-14] publish | Tablero de gates de «La gaviota» (HTML) en su carpeta y en el FTP
+
+- Arturo: *«vamos a crear un html con todos los gates, que lo tengas en su carpeta y en el ftp para poder revisarlo»*.
+- **Publicado:** https://lemonsushi.com/uploads/vps2/gaviota/index.html — **HTTP 200** (con y sin UA), 30 614 B, SHA-256 `bbbd315b…` idéntico en local (`/root/gaviota/index.html`), FTP (lectura de vuelta del publicador) y NAS (`edits\52_gaviota\index.html`).
+- **Qué es:** el tablero de producción de *ese* video, no la guía del método: estado de los 10 gates (01 cerrado · 02 escrito · 03–10 pendientes, 04 condicional), y por gate su artefacto real (las 5 frases, los 18 shots con PICO 1/BEAT CALLADO/PICO 2 y la dirección de pantalla), la checklist de salida, la **auditoría** del blueprint, las **6 decisiones pendientes** con el gate que bloquean y los riesgos.
+- **QA:** abierto en Chrome a 390 px (ancho de teléfono) y revisado por screenshot; sidebar, badges, tabla de estado, shotlist y bloques de decisión renderizan bien.
+- Mismo lenguaje visual que la guía publicada del pipeline (papel/tinta, serif Georgia, monospace para los datos).
