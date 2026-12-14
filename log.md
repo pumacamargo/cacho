@@ -3609,3 +3609,8 @@ Cierre del error de portada del 43B, tras la corrección de documentación del m
 - **Creadas** en `\\100.91.254.118\Projects\Tiktok\hamaca\edits\`: **`47`, `48`, `49`, `50`**, cada una con **`input\recordings\`** (la estructura de los casos recientes 42–45). Verificado leyendo el NAS.
 - **Por qué 47–50 y no 46:** en el NAS `edits\` el máximo era `45_shaver`, pero en el catálogo del FTP (`creators-research`) el **46 ya está tomado** (`46_squishy-mimin_diet80`). Se eligen números libres en **los dos** catálogos, como manda la regla de numeración.
 - Sin nombre de producto a propósito: se renombran (`47_<producto>`) cuando Arturo diga qué producto es cada uno.
+
+## [2026-12-14] update | Material de DYYHOANG reorganizado bajo `Learning\DYYHOANG AI\`
+
+- Arturo movió todo a **`P:\AI\video\Learning\DYYHOANG AI\`**: `10_video_tutorials\`, el PDF del manual, `Prompt_skills\`, `transcripts\` (los 10 que hicimos) y `guia\`. Las rutas viejas quedaron vacías.
+- **Verificado por hash:** las 10 transcripciones son idénticas a las generadas (10/10) y el `guia\index.html` es el publicado (`375e6c39…`). El runner se actualizó a las rutas nuevas y se copió a la PC, para que un relanzamiento escriba en el lugar correcto. Detalle en [[transcripcion-ai-learning]].

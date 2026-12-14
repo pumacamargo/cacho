@@ -23,7 +23,7 @@ déjalo en el fondo.»*
 **10/10 transcritos**, verificados leyendo el NAS, en **62,7 s de cómputo** en la RTX 2060 (≈25× tiempo real).
 Los 10 salieron en **`en`**.
 
-Destino: **`AI\video\Learning\transcripts\`** (plano, sin subcarpetas):
+Destino: **`AI\video\Learning\DYYHOANG AI\transcripts\`** (plano, sin subcarpetas):
 
 ```
 Gate 01_Story Blueprint.txt      Gate 06_Location Plates.txt
@@ -46,7 +46,7 @@ Win32_Process Create` para que sobreviva a la sesión SSH):
 |---|---|
 | Runner / lanzador / vigilante | `D:\staging\ai-learning\{runner.py,launch.ps1,watch.ps1}` |
 | Estado y logs | `D:\staging\ai-learning\{state.json,events.jsonl,stdout.log,stderr.log}` |
-| Origen → destino | NAS `…\Learning\10_video_tutorials\*.mp4` → NAS `…\Learning\transcripts\<nombre>.txt` |
+| Origen → destino | NAS `…\Learning\DYYHOANG AI\10_video_tutorials\*.mp4` → NAS `…\Learning\DYYHOANG AI\transcripts\<nombre>.txt` |
 | Copia del patrón | `/root/cacho/tools/gerardo-transcripcion/pi/` |
 
 - **Idioma auto-detectado** por archivo (`lang` + `lang_prob` en el estado).
@@ -99,7 +99,7 @@ Arturo aceptó (*«si dale»*) la oferta de sacar el texto del PDF y armarle la 
 - **La guía:** https://lemonsushi.com/uploads/vps2/ai-video-gates/index.html (**288 302 B**, SHA-256
   `375e6c39…4998`) + `assets/` (los **tres prompts maestros originales** en `.md`, descargables, y
   `citations.json`). **Verificado por mí**: HTTP 200 con UA y **hash idéntico** en local
-  (`/root/ai-learning/guia/`), hosting y NAS (`AI\video\Learning\guia\`).
+  (`/root/ai-learning/guia/`), hosting y NAS (`AI\video\Learning\DYYHOANG AI\guia\`).
 - **Qué trae:** el pipeline en una página → **un capítulo por gate** (qué produce, la regla citada, pasos,
   **prompt/plantilla copiable**, checklist de salida y cómo se ve cuando sale mal) → los **tres prompts
   maestros íntegros** → stack y alternativas → **lo que el corpus no cubre** (costos, derechos, música,
@@ -113,3 +113,25 @@ Arturo aceptó (*«si dale»*) la oferta de sacar el texto del PDF y armarle la 
   de respaldo funcionó); el resultado es de ese segundo modelo.
 - **Discrepancias que la guía conserva sin corregir:** el manual dice 11 s donde la transcripción dice 13 s
   (Gate 08), ruido de ASR y la mezcla de columnas de la extracción del PDF.
+
+
+## 2026-12-14 — Arturo reorganizó la carpeta: todo bajo `Learning\DYYHOANG AI\`
+
+Movió el material a **`P:\AI\video\Learning\DYYHOANG AI\`** (una sola carpeta por autor), y quedó así:
+
+```
+DYYHOANG AI\
+├── 10_video_tutorials\   (los 10 MP4)
+├── DYYHOANG AI Animation Handbook.pdf
+├── Prompt_skills\        (los 3 .md de prompts maestros)
+├── transcripts\          (los 10 .txt que hicimos)
+└── guia\                 (index.html + citations.json + assets\)
+```
+
+- **Comprobado por hash:** las **10 transcripciones** de la carpeta nueva son **idénticas** a las que
+  generamos (10/10, mismas SHA-256) y el `guia\index.html` es **exactamente el publicado**
+  (`375e6c39…`, 288 302 B). Las rutas viejas quedaron vacías: no hay copias sueltas.
+- **Runner actualizado** a las rutas nuevas (`SRC_ROOT`/`DST_ROOT`) y **copiado a la PC**
+  (`D:\staging\ai-learning\runner.py`), para que un relanzamiento futuro —p. ej. con un modelo mejor—
+  escriba donde corresponde y no vuelva a crear `Learning\transcripts\`.
+- La copia **publicada** en el hosting no cambia: sigue en `/uploads/vps2/ai-video-gates/`.
