@@ -2,11 +2,17 @@
 """Baja los thumbnails de los productos de una corrida de /product y los deja recortados.
 
 Uso: baja_thumbs_productos.py <json> <fecha>
-Salida: /root/kalodata/productos/thumbs/<fecha>/<n>.jpg (160×160, JPG q85)
+Salida: /root/kalodata/productos/thumbs/<fecha>/<pid>.jpg (160×160, JPG q85)
+
+**El nombre del archivo es el ID del producto** (`/tiktok.product/<pid>/cover.png`), no el lugar
+que ocupó en la tabla: el ranking se mueve entre corridas y con el nombre por lugar el archivo se
+pisaba con OTRO producto (y el navegador seguía sirviendo la imagen vieja → el thumb no cuadraba
+con el título ni con el enlace). Si una fila no trae `pid`, se cae al número de fila.
 """
 import io
 import json
 import os
+import re
 import sys
 import urllib.request
 
@@ -30,6 +36,8 @@ for pos, f in enumerate(filas, 1):
         miss += 1
         print("  sin cover:", n)
         continue
+    m = re.search(r"/tiktok\.product/(\d+)/", bg)
+    nombre = m.group(1) if m else str(n)
     try:
         req = urllib.request.Request(bg, headers={"User-Agent": "Mozilla/5.0"})
         raw = urllib.request.urlopen(req, timeout=30).read()
@@ -37,9 +45,9 @@ for pos, f in enumerate(filas, 1):
         w, h = im.size
         s = min(w, h)
         im = im.crop(((w - s) // 2, (h - s) // 2, (w + s) // 2, (h + s) // 2)).resize((160, 160), Image.LANCZOS)
-        im.save(os.path.join(OUT, "%d.jpg" % n), "JPEG", quality=85)
+        im.save(os.path.join(OUT, "%s.jpg" % nombre), "JPEG", quality=85)
         ok += 1
     except Exception as e:                       # noqa: BLE001
         miss += 1
-        print("  fallo", n, type(e).__name__, str(e)[:80])
+        print("  fallo", nombre, type(e).__name__, str(e)[:80])
 print("thumbs ok=%d sin=%d en %s" % (ok, miss, OUT))

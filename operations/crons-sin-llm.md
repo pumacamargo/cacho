@@ -113,3 +113,27 @@ Encargo de Arturo: el reporte de **carruseles** más vendidos, que corra **en cu
   láminas se bajan aparte con tikwm.
 - **Verificado en vivo (2026-12-13)**: corrida real → `KALODATA CARRUSELES ENVIADO: Yesterday (12/12) ·
   10 filas · 5 carruseles · títulos ES: sí · foto: ok · lista: ok`.
+
+## 4. Investigación de productos de Kalodata — cron LISTO (job `559ae816f3e6`)
+
+Encargo de Arturo (2026-12-14): *«puedes agregar a ese cron el proceso de
+https://lemonsushi.com/uploads/vps2/kalodata/productos.html para que me mandes uno actualizado diario»* —
+o sea, la página de **investigación de productos** (`/product`) refrescada sola cada día.
+
+- **Cron**: `cronjob_manage` `no_agent`, job **`559ae816f3e6`** («Kalodata: investigación de productos»),
+  **`20 1 * * *`** = **09:20 JST**, un minuto después del de carruseles; perfil `default`.
+  A las 09:20 JST ya corrieron videos (09:05) y carruseles (09:10) y ninguno lo solapa (espera por `pgrep`
+  a los tres scrapers, hasta 30 min).
+- **Script**: `~/.hermes/scripts/kalodata-productos-cron.py` (copia en `tools/kalodata-productos/`).
+  Corre el pipeline completo —scrape CDP → thumbs → títulos ES → página del día → categoría publicada por
+  FTPS → CSV + thumbs → central— y **manda la foto de la tabla + la lista con el top 5 por score v2 y el
+  enlace**. Detalle del pipeline y del pitfall de la fecha: [[kalodata]] §«Investigación de productos».
+- **Silencio cuando no hay nada nuevo**: si el día que devuelve el filtro ya está publicado, el script no
+  imprime nada en stdout (con `no_agent`, stdout vacío = no se manda nada) y sale 0. Así el día que Kalodata
+  todavía no publica el día anterior no llega un mensaje repetido ni se republica un día duplicado.
+- **La fecha sale de la etiqueta del filtro, no del reloj** (`--forzar` para republicar un día ya publicado,
+  `--no-send` para el pipeline sin Telegram, `--solo-enviar --fecha AAAA-MM-DD` para mandar el reporte de
+  un día ya generado sin scrapear). Ver el pitfall completo en [[kalodata]].
+- **Los thumbnails se llaman por el ID del producto** (`thumbs/<fecha>/<pid>.jpg` + `?v=<hash>`): con el
+  nombre por lugar en la tabla la imagen de un producto se pisaba con la de otro y el CDN (7 días) seguía
+  sirviendo la vieja → el thumb no cuadraba con el título ni con el enlace. Detalle en [[kalodata]].

@@ -4,7 +4,8 @@
 Lee el JSON de la corrida (con la imagen de cada fila), calcula las métricas y escribe
 /root/central/kalodata/productos/<fecha>.html — autónoma y mobile-first, SIN tabla ancha:
 tarjetas para el top y una lista responsiva con TODAS las columnas.
-Los thumbnails viven en /kalodata/productos/thumbs/<n>.jpg (mismo hosting, ruta relativa).
+Los thumbnails viven en /kalodata/productos/thumbs/<fecha>/<pid>.jpg (mismo hosting, ruta relativa,
+con `?v=<hash>` para vencer el caché de 7 días del CDN).
 
 Ranking (v2, tras la auditoría): compuesto por percentiles sobre los N del día
   0.40·P(unidades) + 0.30·P(CCR) + 0.30·P(ingreso por creador = comisión × precio medio × u/creador)
@@ -13,7 +14,7 @@ por creador y castigaba el volumen absoluto (un producto de 525 u/53k円 entraba
 
 Uso: build_productos_dia.py <json> <fecha> [universo]
 """
-import base64, csv, datetime, html, json, os, re, sys
+import base64, csv, datetime, hashlib, html, json, os, re, sys
 
 JSON = sys.argv[1] if len(sys.argv) > 1 else "/root/kalodata/productos/2026-12-09_con_imagenes.json"
 FECHA = sys.argv[2] if len(sys.argv) > 2 else "2026-12-09"
@@ -118,7 +119,7 @@ for pos, f in enumerate(d["filas"], 1):
         rev=num(c[2]), growth=num(c[4]), sold=num(c[5]), rating=num(c[6]), precio=num(c[7]),
         com=num(c[9]), com_nd=not bool(re.match(r"^[\d.]+%?$", com_cruda)),
         cread=num(c[10]), ccr=num(c[11]), vidrev=num(c[12]),
-        thumb=THUMB % n, tiene_thumb=os.path.exists(os.path.join(THUMBS_DIR, "%d.jpg" % n)),
+        thumb=None, tiene_thumb=False, n_rank=n,
         bg=((f.get("bgs") or [""])[0]),
     ))
 
@@ -132,6 +133,19 @@ for r in filas:
     mm = re.search(r"/tiktok\.product/(\d+)/", r.get("bg") or "")
     r["pid"] = mm.group(1) if mm else ""
     r["shop"] = ("https://shop.tiktok.com/jp/pdp/" + r["pid"]) if r["pid"] else ""
+    # El thumbnail se nombra por el **ID del producto**, no por el lugar que ocupó en la tabla:
+    # el ranking se mueve entre corridas y con el nombre por lugar (`1.jpg`) el archivo se pisaba
+    # con OTRO producto → el navegador/CDN (max-age 7 días) seguía sirviendo la imagen vieja y el
+    # thumb no cuadraba con el título ni con el enlace. Con el `pid` un nombre = un producto, y
+    # `?v=<hash>` fuerza a revalidar el archivo cuando su contenido cambia.
+    nombre_thumb = r["pid"] or str(r["n_rank"])
+    ruta = os.path.join(THUMBS_DIR, nombre_thumb + ".jpg")
+    r["tiene_thumb"] = os.path.exists(ruta)
+    if r["tiene_thumb"]:
+        v = hashlib.sha1(open(ruta, "rb").read()).hexdigest()[:8]
+        r["thumb"] = "productos/thumbs/%s/%s.jpg?v=%s" % (FECHA, nombre_thumb, v)
+    else:
+        r["thumb"] = ""
 
 PU = [r["sold"] for r in filas]
 PC = [r["ccr"] for r in filas]

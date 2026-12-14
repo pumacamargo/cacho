@@ -1,7 +1,7 @@
 ---
 title: Kalodata — acceso, reporte diario, descarga de videos y publicación
 created: 2026-12-02
-updated: 2026-12-09
+updated: 2026-12-14
 type: runbook
 tags: [runbook, kalodata, tiktok, research, automatizacion, proceso]
 status: active
@@ -178,8 +178,43 @@ un contenedor colapsable por día). El pipeline completo, en orden:
    `…/kalodata/productos/thumbs/<fecha>/`.
 7. **Central**: `python3 /root/central/build_central.py` (regenera y publica `central/index.html`).
 
+**Cron diario (2026-12-14) — job `559ae816f3e6`**, perfil `default`, `no_agent`, **`20 1 * * *`**
+(09:20 JST = un minuto después del de carruseles; la expresión se evalúa en la zona del perfil,
+Europe/Berlin — en verano europeo cae a las 08:20 JST). Script: `~/.hermes/scripts/kalodata-productos-cron.py`
+(copia en `tools/kalodata-productos/`), que corre **todo el pipeline** (scrape → thumbs → títulos ES →
+página del día → categoría → CSV+thumbs por FTPS → central) y **manda por Telegram la foto de la tabla
++ la lista con el top 5 por score v2** y el enlace de la página.
+
+- **La fecha de los datos sale del filtro aplicado, no del reloj.** Kalodata **ancla sus presets al
+  filtro guardado** (`localStorage.pageListCategory-dateRange`, p. ej. `["2026-11-13","2026-12-12"]`): el navegador
+  puede estar en Asia/Tokyo y la etiqueta del popup seguir diciendo **«Yesterday (12/12)»** un día después.
+  Medido el 2026-12-14 09:30 JST: su «Yesterday» era **12/12**, o sea **todavía no existía el día 12/13**.
+  Por eso el scrape **graba la etiqueta** en el JSON (`fecha_label`) y el cron deriva de ahí el día:
+  **si ese día ya está publicado no toca nada** (silencio, ni página ni mensaje). Antes de esto, un
+  scrape que no re-aplicaba el filtro republicó el día 12/12 **etiquetado como 13 dic** (se detectó por
+  el SHA-256 idéntico al del día anterior) y hubo que retirarlo.
+- **Orden y CDP:** los tres jobs de Kalodata (videos 09:05, carruseles 09:10, productos 09:20 JST) van
+  escalonados y **cada uno espera a los otros** (`pgrep` de los scrapers) porque dos scripts CDP
+  solapados cierran el popup de filtros y el filtro «no commitea».
+- **El paso de fecha del scrape** (arreglado el 2026-12-14) abre el popup con el disparador real —el
+  elemento con clase `group/hasvalue` / `group/novalue` cuya etiqueta empieza con «Dates»— y de ahí
+  elige la opción `^Yesterday`. Antes buscaba por texto suelto y podía clicar cualquier cosa.
+- **El thumbnail se llama por el ID del producto, no por su lugar en la tabla** (arreglado el 2026-12-14):
+  antes el archivo era `<n>.jpg` con `n` = lugar en el ranking, así que al re-scrapear el mismo día el
+  nombre se **pisaba con OTRO producto** y el navegador/CDN —`cache-control: max-age=604800`, **7 días**—
+  seguía sirviendo la imagen vieja: el thumb no cuadraba con el título ni con el enlace de TikTok. Ahora
+  es `thumbs/<fecha>/<pid>.jpg` (un nombre = un producto para siempre) y la URL lleva **`?v=<hash>`** del
+  archivo, así que un cambio de contenido se revalida. Comprobación de que quedó bien: en la página, el
+  `pid` del thumb debe ser **el mismo** que el del enlace `shop.tiktok.com/jp/pdp/<pid>` (medido: 58/58
+  tarjetas del día 12/13 en orden).
+- `--forzar` reconstruye y republica el día aunque ya exista (reparar o refrescar datos de un día ya
+  publicado); `--no-send` hace el pipeline sin mandar nada a Telegram; **`--solo-enviar --fecha AAAA-MM-DD`**
+  manda el reporte de un día ya generado, sin scrapear ni publicar (es el “repórtame el día X”).
+
 **Verificación (obligatoria):** leer la página **renderizada** (no solo el HTTP): que el día nuevo sea el
 abierto, que los `img[src*="thumbs/<fecha>/"]` carguen (`naturalWidth>0`) y que el día anterior siga ahí.
+Además, que el **`pid` del thumbnail sea el mismo que el del enlace** `shop.tiktok.com/jp/pdp/<pid>` de
+su tarjeta (así se detecta cualquier descuadre entre imagen, título y enlace).
 
 **Pitfalls:** Cloudflare cachea 4 h los estáticos → enlazarlos con `?v=<hash>` (ya lo hace el generador) y
 comprobar `cf-cache-status`; el scraping toma ~2.5 min por corrida y **no correr dos CDP solapados**.

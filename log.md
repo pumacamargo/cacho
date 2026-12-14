@@ -3406,3 +3406,33 @@ Default documentado → **contenido propio** (tema y frases nuevas).
 - **Hashtag prioritario:** incluido `#無理しすぎない生き方のヒント` (término vigente del nicho) + `#人間関係`
   `#心に刺さる名言` `#人生の知恵` `#言葉の力` `#自己肯定感` `#気づき`.
 - Caso: `/root/desmenuzados-carrusel/hamaca-azul-hikaku/` (desmenuzado + `build.py` + `tools/`). Publica Arturo.
+
+## [2026-12-14] create | Cron de «investigación de productos» de Kalodata (job `559ae816f3e6`)
+
+Arturo: «puedes agregar a ese cron el proceso de https://lemonsushi.com/uploads/vps2/kalodata/productos.html para que me mandes uno actualizado diario» y después «déjalo a la misma hora» (una sola corrida, como los otros dos).
+
+- **Cron nuevo** (`no_agent`, perfil `default`, **`20 1 * * *` = 09:20 JST**): corre el pipeline completo de `/product` (scrape CDP → thumbs → títulos ES → página del día → categoría por FTPS → CSV + thumbs → central) y manda **foto de la tabla + lista con el top 5 por score v2 + enlace**. Script nuevo `~/.hermes/scripts/kalodata-productos-cron.py` (copia en `tools/kalodata-productos/`).
+- **Problema real encontrado al probarlo:** el paso de fecha del scrape era frágil y el primer intento **republicó el día 12/12 etiquetado como «13 dic»** — un día duplicado con datos de otro, detectado porque el JSON salió **byte-idéntico (mismo SHA-256)** al del día anterior.
+- **Causa raíz (medida):** Kalodata **ancla sus presets al filtro guardado** (`localStorage.pageListCategory-dateRange = ["2026-11-13","2026-12-12"]`): con el navegador en Asia/Tokyo, a las 09:30 JST del 2026-12-14 su popup seguía diciendo **«Yesterday (12/12)»** — el día 12/13 todavía no existía. El popup se abre con el disparador real (clase `group/hasvalue`/`group/novalue` con etiqueta «Dates»).
+- **Arreglos:** (1) el scrape abre el popup por el disparador real y elige la opción `^Yesterday`, y **graba la etiqueta aplicada** (`fecha_label`) en el JSON; (2) el cron deriva la fecha de **esa etiqueta** (no del reloj) y **si el día ya está publicado no toca nada y calla** (stdout vacío = sin mensaje); (3) `--forzar` / `--no-send` para reparar y para probar.
+- **Deshecho el día falso:** archivos del 13 en cuarentena (`/root/kalodata/productos/_cuarentena-20261214/`, `/root/central/_cuarentena-20261214/`), retirada la página, el CSV y los thumbs del hosting, y regenerados `productos.html` + central. Verificado en vivo: **HTTP 200**, solo **12 dic** y **9 dic**, y el central sin la categoría basura que se coló al meter la cuarentena dentro de `kalodata/`.
+- **Verificado:** prueba de guardia → *«sin datos nuevos — Kalodata sigue en Yesterday (12/12). No se tocó nada.»*; prueba forzada → reconstruyó y republicó el 12/12 (página viva 200, 620 943 B). Documentado en [[kalodata]] §«Investigación de productos» y [[crons-sin-llm]] §4.
+
+## [2026-12-14] fix | Thumbnails de «investigación de productos»: el nombre por lugar pisaba la imagen de otro producto
+
+Arturo: «a veces los thumbnails, el título y el link de tiktok no matchean — el que aparece número uno tenía el thumbnail de los chocolates».
+
+- **Causa:** el thumbnail se guardaba como `thumbs/<fecha>/<n>.jpg` con `n` = **lugar en la tabla**. Al re-scrapear el mismo día los lugares se mueven y el archivo se pisaba con **otro producto**; como el hosting manda `cache-control: max-age=604800` (**7 días**), el navegador/CDN seguía sirviendo la imagen vieja mientras el título y el enlace ya eran del nuevo → descuadre. (El título y el `shop.tiktok.com/.../pdp/<pid>` sí salían de la misma fila, por eso el enlace coincidía con el título y solo la imagen no.)
+- **Arreglo:** el archivo pasa a llamarse por el **ID del producto** (`thumbs/<fecha>/<pid>.jpg`, un nombre = un producto) y la URL lleva **`?v=<sha1 8>`** del contenido para revalidar el caché. `baja_thumbs_productos.py` y `build_productos_dia.py` actualizados (copias en `tools/kalodata-productos/`).
+- **Comprobado:** en la página, el `pid` del thumb = el `pid` del enlace, **58/58 tarjetas** del día 12/13; y el thumb de las gomitas ácidas (pid `1734702336512656732`) es efectivamente el de las gomitas, no el de los chocolates (revisado a ojo).
+- **De paso:** el día **12/13 ya apareció** en Kalodata (a las ~02:45 CET el scrape devolvió `Yesterday (12/13)`, 47 filas) → publicado y con el reporte enviado. La página queda con **13 dic · 12 dic · 9 dic**.
+- **Nuevos modos del script:** `--forzar` (reconstruir y republicar un día ya publicado), `--no-send`, y **`--solo-enviar --fecha AAAA-MM-DD`** (mandar el reporte de un día ya generado sin scrapear ni publicar).
+
+## [2026-12-14] report | Reporte de estudio del curso de TikTok Shop (los 62 archivos, con ranking y evaluación)
+
+Arturo pidió un reporte tipo «afiliado profesional» sobre el curso: qué video trae la información más importante, en qué orden verlos, la información misma, en HTML con buen layout, y con evaluación propia.
+
+- **Publicado:** https://lemonsushi.com/uploads/vps2/curso-gerardo/index.html — verificado **HTTP 200 con UA de navegador y SHA-256 idéntico** al local (431 583 B, `251329c0…`), con copia local (`/root/curso-gerardo/reporte/`) y en el NAS (`gerardoSantiago_course\reporte\`). QA en Chrome local a 360/390/768/1280 px sin errores JS.
+- **Trae:** ruta por fases, «solo 3 horas», **ranking de los 62 archivos** con buscador y tiers (10 imprescindibles · 29 muy útiles · 8 útiles · 15 opcionales), 12 temas con cita literal y archivo, 5 contradicciones entre sesiones, evaluación (separando testimonio de evidencia) y «qué aplicaría primero».
+- **Corrección:** el corpus son **62 archivos únicos** (24 lecciones + 38 sesiones) — los «45» eran el último lote de transcripción, no el inventario completo.
+- **Ejecutado por el perfil `developer`** vía despacho con brief self-contained (`/root/curso-gerardo/BRIEF-developer.md`), 22 m 55 s. Detalle en [[transcripcion-curso-gerardo-santiago]].

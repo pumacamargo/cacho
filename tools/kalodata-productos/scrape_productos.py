@@ -131,20 +131,31 @@ async def main():
         await ev(HELP)
         print("url:", await ev("location.href"), flush=True)
 
-        # 1) fecha
-        sel = await first(r"(\d{2}/\d{2}\s*[~-]\s*\d{2}/\d{2}|Last \d+ Days|Yesterday)")
-        if sel:
-            o = sel[0]; await click(o["x"], o["y"]); await asyncio.sleep(3)
-            d = await first(r"^dates$")
-            if d:
-                o = d[0]; await click(o["x"], o["y"]); await asyncio.sleep(3)
-            yy = await first(r"yesterday")
-            if yy:
-                o = yy[0]; await click(o["x"], o["y"]); await asyncio.sleep(3)
-            sb = await first(None, "Submit") or await first(r"^submit$")
-            if sb:
-                o = sb[0]; await click(o["x"], o["y"]); await asyncio.sleep(10)
-        print("fecha:", await ev("(()=>{const m=(document.body.innerText).replace(/\\s+/g,' ').match(/Yesterday \\(\\d+\\/\\d+\\)/);return m?m[0]:'(no)';})()"), flush=True)
+        # 1) fecha — disparador real del popup (la fila "Dates …") y opción "Yesterday"
+        trig = await ev("""(() => {
+          const els=[...document.querySelectorAll('[class*="group/hasvalue"],[class*="group/novalue"]')]
+            .filter(e=>e.getBoundingClientRect().width>0 && /^Dates/i.test((e.innerText||'').trim()));
+          if(!els.length) return null;
+          const e=els[0]; const r=e.getBoundingClientRect();
+          return JSON.stringify({x:Math.round(r.x+r.width/2), y:Math.round(r.y+r.height/2),
+                                 t:(e.innerText||'').trim().replace(/\\s+/g,' ')});
+        })()""")
+        if trig:
+            o = json.loads(trig); await click(o["x"], o["y"]); await asyncio.sleep(3)
+            print("  disparador fechas:", o["t"], flush=True)
+        else:
+            print("  !! no encontré el disparador de fechas", flush=True)
+        yy = await first(r"^yesterday")
+        if yy:
+            o = yy[0]; await click(o["x"], o["y"]); await asyncio.sleep(3)
+            print("  opción elegida:", o["t"], flush=True)
+        else:
+            print("  !! la opción Yesterday no estaba en el popup", flush=True)
+        sb = await first(None, "Submit") or await first(r"^submit$")
+        if sb:
+            o = sb[0]; await click(o["x"], o["y"]); await asyncio.sleep(10)
+        etiqueta = await ev("(()=>{const m=(document.body.innerText).replace(/\\s+/g,' ').match(/Yesterday \\(\\d+\\/\\d+\\)/);return m?m[0]:'(no)';})()")
+        print("fecha:", etiqueta, flush=True)
 
         # 2) numéricos
         await aplicar("Item Sold", minimo=200, token=">200")
@@ -194,7 +205,8 @@ async def main():
         b64 = shot.get("result", {}).get("data")
         if b64:
             open(CAPTURA, "wb").write(base64.b64decode(b64)); print("captura:", CAPTURA, flush=True)
-        json.dump({"panel": await panel(), "headers": json.loads(heads), "filas": d["datos"]},
+        json.dump({"panel": await panel(), "fecha_label": etiqueta,
+                   "headers": json.loads(heads), "filas": d["datos"]},
                   open(SALIDA, "w"), ensure_ascii=False, indent=1)
         print("json:", SALIDA, flush=True)
 

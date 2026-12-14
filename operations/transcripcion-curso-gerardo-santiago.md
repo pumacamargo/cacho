@@ -151,3 +151,27 @@ del 2026-12-13). Inventario verificado leyendo el NAS:
 - Formato: segmentos unidos por espacios, igual que los 17 que ya existían en esa carpeta.
 - **El vigilante se quitó al cerrar** (cron `7b32db8fd948`), como manda la regla: un vigilante que sigue avisando
   de algo ya terminado entrena a ignorar las alertas.
+
+## 2026-12-14 — Reporte de estudio del curso (encargo a `developer`)
+
+Arturo: *«imagínate que eres un vendedor de TikTok Shop affiliate profesional, te paso las
+transcripciones… hazme un reporte de en cuál video está la información más importante, el orden en que
+debo verlos, y dame esa información importante, en un reporte con buen layout en HTML. Y tú evalúalo.»*
+
+- **Entregable publicado:** https://lemonsushi.com/uploads/vps2/curso-gerardo/index.html
+  (431 583 B, SHA-256 `251329c0…9ed9`) + `datos-reporte.json`. **Verificado por HTTP 200 con User-Agent
+  de navegador y hash idéntico al local**; copia local en `/root/curso-gerardo/reporte/` y copia en el
+  NAS (`…\gerardoSantiago_course\reporte\`), las dos con el mismo hash. QA en Chrome local (CDP) a
+  360/390/768/1280 px, sin errores JS ni desbordes móviles.
+- **Qué trae:** decisión de estudio → ruta por fases → «solo 3 horas» (135 min de pasajes + 45 de
+  aplicación) → **ranking de los 62 archivos con buscador y tiers** (10 imprescindibles · 29 muy útiles ·
+  8 útiles · 15 opcionales) → información por 12 temas con cita literal y archivo → 5 contradicciones
+  entre sesiones → evaluación → qué aplicaría primero → método y límites.
+- **Corrección al inventario:** el corpus son **62 archivos únicos** (24 lecciones + 38 sesiones), no 45 —
+  los 45 eran el último lote de transcripción (7 lecciones de los módulos 05–06 + las 38 sesiones).
+- **Cómo se hizo:** despacho al perfil `developer` (`hermes -p developer chat -c "TAREA: …" -q "$(cat
+  /root/curso-gerardo/BRIEF-developer.md)"`, 22 m 55 s, 79 llamadas). El brief, el corpus copiado y los
+  intermedios viven en `/root/curso-gerardo/` (`analisis/` con `notas*.jsonl`, `sintesis.json`,
+  `build_report.py`, `test_report.py`).
+- **Pendiente menor:** los scripts del reporte no son repo Git; si se quiere reproducir, `build_report.py`
+  + los `.jsonl` de `analisis/` son la entrada.
