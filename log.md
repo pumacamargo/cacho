@@ -3654,3 +3654,10 @@ Cierre del error de portada del 43B, tras la corrección de documentación del m
 - **Qué es:** el tablero de producción de *ese* video, no la guía del método: estado de los 10 gates (01 cerrado · 02 escrito · 03–10 pendientes, 04 condicional), y por gate su artefacto real (las 5 frases, los 18 shots con PICO 1/BEAT CALLADO/PICO 2 y la dirección de pantalla), la checklist de salida, la **auditoría** del blueprint, las **6 decisiones pendientes** con el gate que bloquean y los riesgos.
 - **QA:** abierto en Chrome a 390 px (ancho de teléfono) y revisado por screenshot; sidebar, badges, tabla de estado, shotlist y bloques de decisión renderizan bien.
 - Mismo lenguaje visual que la guía publicada del pipeline (papel/tinta, serif Georgia, monospace para los datos).
+
+## [2026-12-14] audit | Timing y shots de «La gaviota» contra el Gate 02 (corregido)
+
+- Arturo: *«¿estás usando el timing como lo recomienda el manual? ¿Y los shots también?»* → **los shots sí (nombrado con tipo y cámara, dos picos, beat callado, dirección fijada); el timing no.**
+- **Medido:** el shotlist anterior iba a **2,39 s por shot** con **ráfagas de 2–3 s** (el manual: *bursts of 1–2 second shots, then one long hold*) y declaraba una «toma larga» en A5 que **duraba 2 s** — el documento se contradecía. La referencia va a **1,77 s por shot** (30 shots / 53 s).
+- **Corregido:** **22 shots en 43 s (1,95 s por shot)**, 18 ráfagas de **1,5–2,0 s** y 4 tomas largas (B1 3,5 s lento en el pico, B8 4,0 s abierto sostenido, B9 y C3 3,0 s), y el **cierre en cortes de 2 s** como la referencia. Picos y beat callado reetiquetados sobre la nueva numeración (PICO 1 = B1, BEAT CALLADO = B8, PICO 2 = B9).
+- Actualizados el `.md` y el tablero HTML; republicado en el FTP y copiado al NAS, verificado por hash.
