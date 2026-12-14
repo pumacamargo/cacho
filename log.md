@@ -3562,3 +3562,14 @@ Cierre del error de portada del 43B, tras la corrección de documentación del m
 - **Portada:** **un solo fotograma, el último**, y con el producto visible — cuadro de la toma 5A (la alfombra en la sala) con el texto 「厚手でふわふわ / くつろぎラグ」. Distinta de la v1 y de la v2.
 - **Entrega:** máster `carpet17_ja_var3.mp4` (36 070 438 B · SHA-256 `c14c9f581883882f644c8ab2de7a5f0cb8d04c405c22409d26dd7ea787180365`) por Telegram (**message_id 9845**) + portada (**9846**) + comparación del gancho (**9847**) + título y hashtags. **Sin publicar en TikTok.**
 - **Archivo:** a `tiktok\hamaca\edits\17_carpet\variation_ja_3` (18 archivos con `MANIFEST_var3.json` y lectura de vuelta de tamaños). Ficha del caso actualizada en [[recrear-video-creadores-edits]].
+
+## [2026-12-14] create | Carrusel de producto «ぷにぷに癒し屋 動物スクイーズ» (Hamaca Shop) — 3 láminas IA + audio
+
+- **Qué es:** primer carrusel **ORIGINAL** de Hamaca Shop (sin post de referencia). Producto `p_1735477978855147359` (ぷにぷに癒し屋 動物シリーズ スクイーズ, ¥1,079 · 31.6K vendidos · 4.7★): set de **8 piezas = 1 squishy 超水感 + 7 mini squishies**. El gancho es el regalo (los 7 mini), **real** según el propio listado (`ミニスクイーズにはミニスクイーズが七個入っております`).
+- **⚠️ Formato:** carrusel de TikTok = **3:4 (1080×1440)**, **NO 9:16**. Se tiró una prueba en 9:16 (**12 créditos**) antes de corregirlo. Fijado en la skill `ttchop-content-ops` (SKILL.md + `references/reglas-por-canal.md`, `carrusel-producto.md`, `hamaca-shop-carrusel-audio.md`). Fuente: [[ttchop3-generar-imagenes-carrusel]].
+- **Dirección de arte:** derivada **del producto** (kawaii pastel, tipografía redondeada M PLUS Rounded 1c, destellos, gotas), **no** la plantilla crema/serif del primer caso. Las entregas anteriores se veían clonadas por reusar esa receta; regla nueva: el look se deriva del molde/producto de cada caso.
+- **Imágenes:** 3 láminas con **nano-banana-2** (3:4, 2K, 12 créditos c/u = **36**), usando las **4 fotos oficiales más limpias** del listado (foca grande, conejo, gato siamés bola, gato calicó bola) como `image_input` de **producto exacto**. Se probó antes componer en local (recorte rembg + texto M PLUS) y se descartó por petición de Arturo (quería la IA).
+- **Audio:** locución **PumaVoice01** (`eleven_v3`, una toma, 114 caracteres) + cama musical **ElevenLabs Music** (`music_v2_5`, instrumental, 22 s); `atempo=1.25` (18.13→14.5 s), mezcla con ducking (`volume=0.45`) y `loudnorm I=-14` → **16.2 s**, −16.0 LUFS. MP4 de sonido con la portada de fondo (no negro).
+- **ttchop3:** publicación `carousel-1735477978855147359`, módulos **3·6·8·9·10·12·15 `complete`**, `published:false`; media verificada 200 (3 imágenes + mp3 de voz y música). **Sin blacklist** (no hay post de referencia que marcar).
+- **Entrega:** por Telegram — 3 láminas JPEG q92 + audio (mp3 + mp4) + descripción y hashtags. **Sin publicar** (Arturo publica a mano).
+- Procedimiento: skill `ttchop-content-ops` → `references/hamaca-shop-carrusel-audio.md`.
