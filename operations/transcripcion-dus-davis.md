@@ -71,3 +71,18 @@ Terminó sola en **23 min de reloj** (arrancó 04:14 CET, último evento 04:37).
   quedó **callado** (corridas con salida vacía). **Cron `de4e743edfbb` eliminado** al cerrar, como manda la
   regla: un vigilante que sigue avisando de algo terminado entrena a ignorar las alertas.
 - Estado y logs en la PC: `D:\staging\dus-davis\{state.json,events.jsonl,stdout.log}`.
+
+## Reporte de estudio publicado — 2026-12-14
+
+- URL: https://lemonsushi.com/uploads/vps2/dus-davis/index.html — mismo enfoque editorial que el reporte del curso: ranking completo, ruta por fases, seis fichas para una hora, manual de 11 temas, ocho tensiones y evaluación crítica.
+- Local (vps-tools): `/root/dus-davis/reporte/{index.html,datos-reporte.json}`.
+- NAS: `\\100.91.254.118\Projects\Tiktok\Learning\dus_davis\reporte\`, solo esos dos archivos; copia cifrada por SMB y lectura de vuelta con SHA-256.
+- Cobertura verificada: **130/130**, **88 333 palabras**, sin faltantes ni filas repetidas. Tiers globales: **18 imprescindibles / 45 muy útiles / 56 útiles / 11 opcionales**. Son prioridades editoriales, no módulos originales ni resultados garantizados.
+- HTML: **499 741 bytes**, SHA-256 `11bcffd311473eb34b83ae04a6ab96a694cbfae04b5251429b4f0fc8e444340d`. JSON: **340 010 bytes**, SHA-256 `d3af031601012bc9050d81edc0679c859b2c19203c085fd315e1c8ff630025f1`.
+- Ambos recursos: FTPS readback OK y HTTP **200** con `curl -A "Mozilla/5.0"`, bytes/hash idénticos al local. Sin User-Agent puede responder 403; no confundirlo con enlace roto.
+- Navegador: 130 fichas y 11 temas; sin errores JS detectados. Pruebas a 320/390/768/1280 px con los 130 desplegables abiertos: sin desbordamiento horizontal; buscador, tiers, progreso persistente y enlaces internos comprobados.
+- Análisis privado: `/root/dus-davis/analisis/` — `lote-{a,b,c,d}.jsonl`, `notas.jsonl`, `inventario.json`, `editorial.json`, `build_report.py`, `auditoria.json`, `verificacion-publicacion.json`. **683 comprobaciones literales de citas**, incluidas repeticiones y síntesis internas; hashes de las 130 fuentes intactos.
+- Generador respaldado en `tools/dus-davis-report/build_report.py`; entradas permanecen en vps-tools. No se publica el corpus completo ni se re-transcribe.
+- Límites: solo ASR, sin comprobar audio/gráficos/duración; testimonios no auditados; reglas, fiscalidad, enlaces de socios y funciones de Japón pendientes de verificación. Una hora es presupuesto de lectura de fichas españolas más ejercicio, no duración certificada de seis vídeos.
+- La lista completa de ocho motivaciones **sí aparece** en `02/20251120_Understanding_this_has_made_me_hundreds_of_thousan.txt`; no inferir su ausencia global porque otros clips solo remitan a la imagen.
+- Transporte documentado en [[acceso-ftps-lemon-sushi]] y [[acceso-nas-polaris]].

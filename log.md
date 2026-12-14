@@ -3523,3 +3523,11 @@ Cierre del error de portada del 43B, tras la corrección de documentación del m
 - **ttchop3:** `tiktok-7677875555370339605-B` — m12 (portada nueva), m13 (montaje, 680 fr), `coverUrl` y
   `previewUrl` actualizados y verificados (206 con su MIME). `published:false`.
 - **Entregado:** portada **9827**, video corregido **9828**. Publica Arturo.
+
+## [2026-12-14] done | Reporte de estudio dus_davis: 130/130, publicado y copiado al NAS
+
+- https://lemonsushi.com/uploads/vps2/dus-davis/index.html — HTML español, 11 temas con evidencia literal, ranking 18/45/56/11, cinco fases y seis fichas para una hora.
+- Local `/root/dus-davis/reporte/`; NAS `Projects\Tiktok\Learning\dus_davis\reporte\`, solo HTML y JSON editorial. FTPS y SMB cifrado con SHA-256 de vuelta; HTTP 200 y bytes/hash iguales al local para ambos archivos.
+- HTML 499 741 bytes, SHA-256 `11bcffd311473eb34b83ae04a6ab96a694cbfae04b5251429b4f0fc8e444340d`. 130 fuentes intactas y 683 comprobaciones literales de citas, incluidas síntesis y repeticiones.
+- Navegador 320–1280 px, 130 paneles abiertos sin desbordamiento; filtros, progreso y navegación interna comprobados. No audio/gráficos/políticas Japón verificados; duraciones y testimonios no se dan por buenos.
+- Generador respaldado en `tools/dus-davis-report/`; análisis por lote y auditoría en `/root/dus-davis/analisis/`. Detalle y huellas en [[transcripcion-dus-davis]].
