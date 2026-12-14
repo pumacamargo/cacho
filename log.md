@@ -3619,3 +3619,9 @@ Cierre del error de portada del 43B, tras la corrección de documentación del m
 
 - Arturo quiere un video como el del autor **pero para un comercial de TikTok Shop**; pidió un checklist de lo que necesita, puesto en el NAS con el resto.
 - **Quedó en** `…\Learning\DYYHOANG AI\CHECKLIST - comercial TikTok Shop.md` (8 693 B, verificado por lectura de vuelta). Cubre: insumos previos al Gate 01, decisiones a cerrar, **los 10 gates adaptados a comercial**, revisión antes de publicar, lo que el corpus no cubre (costos, música, doblaje, reglas publicitarias, fiscalidad) y los riesgos (producto IA ≠ producto real; cifras heredadas; kit grande de más; «un video bonito que no vende»). Detalle en [[transcripcion-ai-learning]].
+
+## [2026-12-14] create | Historia «La gaviota» desarrollada con el pipeline (borrador en el NAS)
+
+- Arturo propuso la historia (chico que se duerme, la gaviota le roba la rasuradora, persecución, rescate y llega afeitado a ver a su novia) y pidió desarrollarla.
+- **Documento:** `…\Learning\DYYHOANG AI\HISTORIA - La gaviota (borrador).md` (copia local `/root/ai-learning/HISTORIA-la-gaviota.md`), verificado por lectura de vuelta. Trae: blueprint de 5 frases (gate 01), **shotlist de 14 shots/~43 s** (gate 02), el kit real (**6 plates + un animal**, avisando que es tamaño DROP-OFF y no un primer intento), los gates aplicados, los 3 prompts que hay que generar, una **versión barata** (todo en el cuarto: 3 plates, ~35 s) y las 6 decisiones que faltan (shaver, actor real o IA, versión, voz, CTA, si sale la novia).
+- **Riesgo central señalado:** la gaviota — identidad constante entre shots (master + sheet) y la interacción animal-objeto resuelta **en los cortes**; reparar con 08B en vez de re-tirar.
