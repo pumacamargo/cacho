@@ -4084,6 +4084,15 @@ comprobarlo con `/proc/<pid>/io`, no darlo por colgado.
 no hay URL de TikTok → `url`/`path` apuntan a la URL del propio video subido (si no: *«Missing input»* tras subir todo).
 Ninguna publicada; publica Arturo.
 
+**Scripts y datos del caso (respaldados, versionados):** `cacho/tools/ttchop3/crear_pub_hamaca.mjs` (crea la
+publicación con el nombre de la carpeta), `registrar_caso.mjs` (sube los clips al 2 + los fotogramas al 4 y escribe
+2·3·4; acepta `<caso> <pid> [--write]`), `registrar_caso47.mjs` (la versión del primer caso, que además nombra los
+frames), `asr_caso.py` (faster-whisper; **pasa el WAV como array float32**, porque `av.open` del venv truena con
+`metadata_errors`) y `extraer_varios.sh` (audio 16k mono + fotograma central por clip, con `sed 's/,,/,/'` para el
+índice). Los insumos por caso (`index.jsonl`, `asr.json`, `desc.json`) están en `cacho/raw/ttchop3-casos-47-51/`.
+Pendiente para terminar 49–51: corregir el idioma, reconstruir los módulos **desde un listado de Storage** y limpiar
+el `_s01.jpg` duplicado del caso 49.
+
 ## [2026-12-14] doc | Estado del caso + rótulos (título y marca de agua) documentados
 
 - **Pedido:** *«ayúdame a documentar todo lo que haga falta y esto de la marca de agua y título también, lo dejamos para después, no quiero que se pierda nada ahora que está fallando Hermes»*.

@@ -1,0 +1,14 @@
+{
+ "1": {"framing": "Plano medio corto", "angle": "Frontal ligeramente contrapicado", "movement": "Muestra el paquete a cámara con las dos manos", "description": "Abre mostrando a cámara un paquete transparente con varios mini squishies (amarillos y azules) sostenido con ambas manos; cocina doméstica con luz de techo al fondo. Es el único tramo con habla clara."},
+ "2": {"framing": "Plano medio", "angle": "Frontal", "movement": "Se acerca un squishy a la cara y lo aprieta", "description": "El presentador (sudadera roja y gafas de sol) se lleva un squishy multicolor delante de la cara y lo estruja; se le ve el gesto de comprobar la textura."},
+ "3": {"framing": "Plano medio", "angle": "Frontal", "movement": "Levanta el paquete amarillo", "description": "De pie, sostiene en alto el paquete amarillo del squishy y lo presenta a cámara."},
+ "4": {"framing": "Primer plano", "angle": "Frontal", "movement": "Gira el squishy amarillo delante del objetivo", "description": "Primer plano del squishy amarillo; la cara del presentador (con gafas) queda al fondo, desenfocada."},
+ "5": {"framing": "Primerísimo plano", "angle": "Picado", "movement": "Estira y aprieta el squishy azul con los dedos", "description": "Manos en primerísimo plano estirando un squishy azul dentro de su bolsa; la sudadera roja llena el fondo."},
+ "6": {"framing": "Primerísimo plano", "angle": "Picado", "movement": "Estira el squishy blanco con etiqueta de fresa", "description": "Manos apretando un squishy blanco con etiqueta rosa de fresa, mostrando la elasticidad."},
+ "7": {"framing": "Primer plano", "angle": "Picado", "movement": "Aprieta el squishy rosa dentro del plástico", "description": "Manos apretando un squishy rosa dentro de su bolsa; el presentador al fondo, fuera de foco."},
+ "8": {"framing": "Primer plano", "angle": "Picado", "movement": "Gira el squishy rosa", "description": "Manos girando el squishy rosa dentro del plástico para mostrar el acabado."},
+ "9": {"framing": "Primer plano", "angle": "Picado", "movement": "Gira un sobre rosado con el squishy dentro", "description": "Manos girando un sobre rosado que contiene un squishy; se ve la etiqueta del sobre."},
+ "10": {"framing": "Plano detalle", "angle": "Picado", "movement": "Señala la bandeja con los squishies", "description": "Bandeja metálica con squishies amarillos (forma de gato) sobre la mesa; las manos los señalan y los mueven."},
+ "11": {"framing": "Primer plano", "angle": "Frontal", "movement": "Sostiene el paquete amarillo en alto", "description": "Sostiene el paquete amarillo con las dos manos, levantado delante del cuerpo."},
+ "12": {"framing": "Primer plano", "angle": "Picado", "movement": "Gira el squishy rosa con forma de flor", "description": "Primer plano final: manos girando un squishy rosa con forma de flor dentro de su bolsa, con la cara del presentador al fondo."}
+}

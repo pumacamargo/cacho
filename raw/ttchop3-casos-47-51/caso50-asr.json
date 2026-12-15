@@ -1,0 +1,55 @@
+{
+ "carpeta": "/root/work/caso50",
+ "clips": [
+  {
+   "n": 1,
+   "file": "20261214_223552.mp4",
+   "dur": 34.219233,
+   "language": "en",
+   "prob": 0.875,
+   "segments": [
+    {
+     "start": 0.18,
+     "end": 1.68,
+     "text": "One two three"
+    },
+    {
+     "start": 2.98,
+     "end": 6.18,
+     "text": "Did you already buy this? I told you to wait"
+    },
+    {
+     "start": 6.18,
+     "end": 12.28,
+     "text": "Yes, I bought it because it looks so good and it's so fluffy and actually I really like it"
+    },
+    {
+     "start": 12.28,
+     "end": 18.1,
+     "text": "Yeah, it's super soft and look it's super thick and and we can also watch it"
+    },
+    {
+     "start": 18.1,
+     "end": 19.42,
+     "text": "But why I have to wait?"
+    },
+    {
+     "start": 20.02,
+     "end": 24.96,
+     "text": "Because it's on a discount now. So I told you to wait. I"
+    },
+    {
+     "start": 24.96,
+     "end": 25.72,
+     "text": "saw a discount"
+    },
+    {
+     "start": 26.78,
+     "end": 32.58,
+     "text": "But it should be fine. I don't regret it, but if you want yours make sure to buy yours in the link below"
+    }
+   ],
+   "text": "One two three Did you already buy this? I told you to wait Yes, I bought it because it looks so good and it's so fluffy and actually I really like it Yeah, it's super soft and look it's super thick and and we can also watch it But why I have to wait? Because it's on a discount now. So I told you to wait. I saw a discount But it should be fine. I don't regret it, but if you want yours make sure to buy yours in the link below"
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "carpeta": "/root/work/caso51",
+ "clips": [
+  {
+   "n": 1,
+   "file": "20261214_223007.mp4",
+   "dur": 47.2943,
+   "language": "en",
+   "prob": 0.763,
+   "segments": [
+    {
+     "start": 4.79,
+     "end": 6.51,
+     "text": "Did you already want this?"
+    },
+    {
+     "start": 6.93,
+     "end": 7.21,
+     "text": "Yeah."
+    },
+    {
+     "start": 7.31,
+     "end": 8.65,
+     "text": "I told you to wait."
+    },
+    {
+     "start": 9.47,
+     "end": 15.69,
+     "text": "Ah, yeah, I really wanted to buy it because I was so stressed and it's so good to this"
+    },
+    {
+     "start": 15.69,
+     "end": 23.77,
+     "text": "and actually, just have this, they gave me this one, they gave me this one, this one,"
+    },
+    {
+     "start": 23.93,
+     "end": 29.15,
+     "text": "this one, this one and this one."
+    },
+    {
+     "start": 29.29,
+     "end": 30.53,
+     "text": "So why I have to wait?"
+    },
+    {
+     "start": 31.55,
+     "end": 38.53,
+     "text": "Because now it's on the discount, so I told you to wait."
+    },
+    {
+     "start": 38.93,
+     "end": 40.11,
+     "text": "Ah, it's on the discount."
+    },
+    {
+     "start": 40.83,
+     "end": 45.29,
+     "text": "Well, either way it was so good, so I recommend you just to click down and buy yours."
+    }
+   ],
+   "text": "Did you already want this? Yeah. I told you to wait. Ah, yeah, I really wanted to buy it because I was so stressed and it's so good to this and actually, just have this, they gave me this one, they gave me this one, this one, this one, this one and this one. So why I have to wait? Because now it's on the discount, so I told you to wait. Ah, it's on the discount. Well, either way it was so good, so I recommend you just to click down and buy yours."
+  }
+ ]
+}

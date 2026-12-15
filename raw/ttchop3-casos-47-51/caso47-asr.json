@@ -1,0 +1,182 @@
+{
+ "carpeta": "/root/work/caso47",
+ "clips": [
+  {
+   "n": 1,
+   "file": "20261214_213127.mp4",
+   "dur": 36.841489,
+   "language": "es",
+   "prob": 0.471,
+   "segments": [
+    {
+     "start": 0.0,
+     "end": 24.22,
+     "text": "Mira, compré uno, uno, dos, tres, cuatro, cinco, seis, siete, tres, dos, tres."
+    }
+   ],
+   "text": "Mira, compré uno, uno, dos, tres, cuatro, cinco, seis, siete, tres, dos, tres."
+  },
+  {
+   "n": 2,
+   "file": "20261214_213215.mp4",
+   "dur": 22.3466,
+   "language": "es",
+   "prob": 0.872,
+   "segments": [
+    {
+     "start": 0.11,
+     "end": 2.87,
+     "text": "Mira yo compre uno y un dos"
+    },
+    {
+     "start": 2.87,
+     "end": 4.17,
+     "text": "este"
+    },
+    {
+     "start": 4.17,
+     "end": 5.77,
+     "text": "me dieron este"
+    },
+    {
+     "start": 5.77,
+     "end": 7.95,
+     "text": "y luego este"
+    },
+    {
+     "start": 7.95,
+     "end": 10.29,
+     "text": "me dieron este"
+    },
+    {
+     "start": 10.95,
+     "end": 13.11,
+     "text": "me dieron este"
+    },
+    {
+     "start": 14.29,
+     "end": 16.01,
+     "text": "me dieron este"
+    },
+    {
+     "start": 16.01,
+     "end": 17.63,
+     "text": "me dieron este"
+    },
+    {
+     "start": 17.63,
+     "end": 18.55,
+     "text": "me dieron este"
+    },
+    {
+     "start": 18.55,
+     "end": 19.65,
+     "text": "y todo el resto"
+    }
+   ],
+   "text": "Mira yo compre uno y un dos este me dieron este y luego este me dieron este me dieron este me dieron este me dieron este me dieron este y todo el resto"
+  },
+  {
+   "n": 3,
+   "file": "20261214_213245.mp4",
+   "dur": 15.700589,
+   "language": "es",
+   "prob": 0.509,
+   "segments": [
+    {
+     "start": 0.56,
+     "end": 1.74,
+     "text": "Está bien chico"
+    }
+   ],
+   "text": "Está bien chico"
+  },
+  {
+   "n": 4,
+   "file": "20261214_213308.mp4",
+   "dur": 11.331411,
+   "language": "nn",
+   "prob": 0.578,
+   "segments": [
+    {
+     "start": 0.0,
+     "end": 1.58,
+     "text": "ḍක friendships"
+    }
+   ],
+   "text": "ḍක friendships"
+  },
+  {
+   "n": 5,
+   "file": "20261214_213322.mp4",
+   "dur": 5.866889,
+   "language": "en",
+   "prob": 0.334,
+   "segments": [],
+   "text": ""
+  },
+  {
+   "n": 6,
+   "file": "20261214_213331.mp4",
+   "dur": 6.551756,
+   "language": "en",
+   "prob": 0.334,
+   "segments": [],
+   "text": ""
+  },
+  {
+   "n": 7,
+   "file": "20261214_213342.mp4",
+   "dur": 7.945256,
+   "language": "en",
+   "prob": 0.334,
+   "segments": [],
+   "text": ""
+  },
+  {
+   "n": 8,
+   "file": "20261214_213354.mp4",
+   "dur": 5.444522,
+   "language": "en",
+   "prob": 0.334,
+   "segments": [],
+   "text": ""
+  },
+  {
+   "n": 9,
+   "file": "20261214_213403.mp4",
+   "dur": 5.119917,
+   "language": "en",
+   "prob": 0.334,
+   "segments": [],
+   "text": ""
+  },
+  {
+   "n": 10,
+   "file": "20261214_213422.mp4",
+   "dur": 6.389789,
+   "language": "en",
+   "prob": 0.334,
+   "segments": [],
+   "text": ""
+  },
+  {
+   "n": 11,
+   "file": "20261214_213442.mp4",
+   "dur": 11.906067,
+   "language": "en",
+   "prob": 0.334,
+   "segments": [],
+   "text": ""
+  },
+  {
+   "n": 12,
+   "file": "20261214_213505.mp4",
+   "dur": 32.319211,
+   "language": "en",
+   "prob": 0.334,
+   "segments": [],
+   "text": ""
+  }
+ ]
+}
