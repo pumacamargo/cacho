@@ -3792,3 +3792,9 @@ documentado → **contenido propio** (tema y frases nuevas).
 - Arturo: *«sale una escalera flotante de la nada, genérala de nuevo pero que esté físicamente correcta»*. La v2 se describe por partes verificables (columnas al piso sobre dados, ménsulas diagonales por descansillo, cada tramo de descansillo a descansillo, barandal continuo, escalera de mano al pretil) + negativos contra piezas flotantes. **Aprobada.** Coste: 8.11 créditos.
 - **Consecuencia anotada:** con la estructura correcta desaparece el «hueco» del salto de C2; ese brinco se resuelve sobre el barandal o **en el corte** (lo que el manual recomienda para acciones de contacto).
 - Placa final: `render\07_escalera_v2.png` (+ `.jpg`). Tablero actualizado.
+
+## [2026-12-14] approve | Azotea de «La gaviota» aprobada en v2 (sin bardas, azoteas vecinas)
+
+- Arturo: *«que no haya bardas porque va a estar brincando entre edificios corriendo, y que se vean otras azoteas de diferentes tamaños»*. La v2 quita muretes y barandales de las orillas (el piso llega al borde y cae) y llena el entorno con azoteas vecinas de distintos tamaños y alturas con los huecos visibles. **Aprobada.** Coste: 8.10 créditos.
+- **Efecto secundario resuelto:** sin pretil la gaviota no tenía dónde posarse → se dejaron como únicos puntos de posada **la estructura del tinaco y los postes del tendedero** (el tinaco sirve para B8).
+- Placa final: `render\03_azotea_v2.png` (+ `.jpg`). Tablero actualizado.
