@@ -4275,3 +4275,39 @@ Cerrado también en tt3: se registraron los módulos que faltaban — **`m6`** p
 `p_1734373200317089338`, ¥3,976) y **`m9`** voz (las dos voces con sus IDs + el máster `voz50_master.wav`), y el
 **`m8`** guion (13 líneas en japonés + `es` para su revisión + el reparto M/H y el motivo del cambio del segundo 23).
 Módulos `complete` del «50»: **2·3·4·6·8·9·11·12·13·14·15**.
+
+## [2026-12-15] create | Caso 51 (squishies) de principio a fin: video traducción con 2 voces, rótulos y portada
+
+Segundo caso hecho **solo** con el producto como insumo (Arturo: «hazlo tú solo de principio a fin»). Producto que
+dio: 「ぷにぷに癒し屋 動物シリーズ すぐ戻るスクイーズ ストレス解消になるおもちゃ 無害、食品グレードシリコーン素材」 →
+ficha del catálogo **`p_1735477978855147359`** (¥1,079 · 31.6K vendidos · 3,882 reseñas; la ficha dice ミニスクイーズが七個入り
++ おまけ, 毎日限定50個, 6歳以上). Publicación **«51»** (`LwwI12wLuQGQLsSrbiPd`), Hamaca Shop.
+
+**La toma (47.3 s, 720×1280):** el paquete amarillo con los squishies y, a media toma, **saca los minis de regalo y los
+va contando** (de ahí el «they gave me this one, this one»). Fuera la claqueta: **recorte de 4.3 s** (el habla arranca
+en 4.79 s y antes solo hay ruido de preparación) → **43.0 s**.
+
+**Ventanas (medidas palabra por palabra, `word_timestamps`):** las frases reales y las pausas internas
+(0.38 / 0.92 / 0.42 / 0.44 / 0.34 / 1.34 / 1.04 / 0.56 / 0.40 / 0.70 / 0.36 s). Cada línea se estira **hasta el arranque
+de la siguiente** (sin silencios) y se rellena con info del producto: 「ミニスクイーズが七個も入ってる」「おまけまで付いてきた」.
+**10 líneas** encadenadas 0.49 → 42.99, `atempo` 0.88–1.35 (todas naturales, ninguna forzada). Reparto: **M** (mujer,
+la escéptica) = 1, 2, 7, 10 · **H** (hombre, el comprador) = 3, 4, 5, 6, 8, 9 — el mismo patrón que quedó aprobado en el 50.
+Verificado con numpy ventana por ventana (`max|dif| = 0`) y la voz del final contra el máster (**correlación PCM
+0.999893**, ganancia ±0.01 dB, 384 muestras de relleno del bloque AAC).
+
+**Rótulos (m11):** Remotion `caption-overlay`, **10 captions** encadenados desde la voz (0.49 → 2.61 → 5.25 → 11.39 →
+19.65 → 24.99 → 27.27 → 34.63 → 36.51 → 40.99 → 43.0), píldora blanca estándar **centerY 505**, aviso
+「個人の感想です」, sin tag ni flecha. **Observación:** con la cara alta en el cuadro, la píldora **cae sobre la boca** en
+los primeros planos; el estándar dice que la píldora no se mueve (se ajusta el encuadre), así que se entregó así y se le
+avisó con las dos opciones (bajarla en este caso o recortar el encuadre).
+
+**Portada (m12):** cuadro de **25.0 s** del video base (los squishies en primer plano, la banda del texto sobre la
+pared), texto 「ぷにぷにでストレス解消 / ミニスクイーズが7個入り」. Medido con PIL: bbox x 133–948 / y 302–459 →
+**centro 540.5 · 380.5**, bloque **158 px** ✓ estándar. Sin precio, CTA, flecha ni porcentaje.
+
+**ttchop3:** «51» con **2·3·4·6·8·9·11·12·13·14·15 `complete`**, `coverUrl` y `published:false`; video, portada y voz
+responden **HEAD 200**. Copy: `ストレス解消のぷにぷにスクイーズ ミニのおまけ付き` +
+`#TikTokShopこれ買い #スクイーズ #ぷにぷに #ストレス解消グッズ #おもちゃ` (con `title_es`). Entregado en Telegram
+(video `10190` · portada `10191`). Publica Arturo.
+
+Scripts: `cacho/tools/ttchop3/{voz51.mjs,lines51.json,props51.json,registrar_caso51.mjs}`.

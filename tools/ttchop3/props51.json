@@ -1,0 +1,24 @@
+{
+  "videoSrc": "v51_render_in.mp4",
+  "duration": 43.0,
+  "pill": { "fontSize": 48, "padX": 26, "padY": 16, "radiusRatio": 0.42, "centerY": 505, "fg": "#141414", "bg": "#ffffff", "fontWeight": 400 },
+  "captions": [
+    { "text": "もう買ったの？",       "start": 0.49,  "end": 2.61 },
+    { "text": "待ってと言ったのに",   "start": 2.61,  "end": 5.25 },
+    { "text": "買って大正解",         "start": 5.25,  "end": 11.39 },
+    { "text": "ミニが7個も入ってる",   "start": 11.39, "end": 19.65 },
+    { "text": "おまけも付いてきた",   "start": 19.65, "end": 24.99 },
+    { "text": "なんで待つの？",       "start": 24.99, "end": 27.27 },
+    { "text": "今、安くなってる",     "start": 27.27, "end": 34.63 },
+    { "text": "え、安いの？",         "start": 34.63, "end": 36.51 },
+    { "text": "いい買い物だった",     "start": 36.51, "end": 40.99 },
+    { "text": "下のカートから",       "start": 40.99, "end": 43.0 }
+  ],
+  "disc": { "text": "個人の感想です", "start": 0.49, "end": 43.0, "x": 540, "y": 1830, "fontSize": 26 },
+  "endCard": {
+    "image": "v51_cover.jpg",
+    "frames": 1,
+    "scrim": { "color": "#000000", "opacity": 0.28 },
+    "text": { "lines": ["ぷにぷにでストレス解消", "ミニスクイーズが7個入り"], "fontSize": 80, "lineHeight": 1.15, "centerY": 378, "outlineWidth": 6, "color": "#ffffff", "outlineColor": "#101010" }
+  }
+}
