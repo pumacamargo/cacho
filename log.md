@@ -3816,3 +3816,9 @@ documentado → **contenido propio** (tema y frases nuevas).
 
 - Hoja de **locación** con el panel 1 reproduciendo la placa aprobada y dos posiciones de cámara nuevas (THE RUN en ángulo bajo sobre la corrida, ACROSS THE GAP hacia las azoteas vecinas), más seis cuadros de detalle (piso, orilla sin pretil, tinaco, tendederos, puerta y azoteas vecinas). Salió completa y con el texto legible; el lugar vacío y **sin bardas** en ningún panel.
 - Muestras medidas de la placa: #617884 cielo · #8a8c8f concreto · #40383e sombra · #edb686 concreto al sol.
+
+## [2026-12-14] render | Hoja de la recámara (Gate 07) — 8.25 créditos
+
+- Hoja de locación con panel 1 = la placa aprobada, panel 2 THE WINDOW (la corrediza con un panel corrido y el mueble debajo con la superficie despejada) y panel 3 THE BED (cama, silla con ropa, clóset con la guitarra, espejo, pósters), más seis cuadros (ventana, mueble, espejo, guitarra, pósters sin letras legibles, puerta con los tenis).
+- **Verificado:** ninguna rasuradora en la hoja, sin letras legibles y sin personas ni animales. Muestras medidas: #402e2b · #ac6f4c · #bbb7b9 · #dfd6c9.
+- **Gate 07 con cuatro hojas** (TAKU, UMINEKO, azotea, recámara). Pendiente solo la de la rasuradora, que espera más vistas reales del producto.
