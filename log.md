@@ -3752,3 +3752,10 @@ documentado → **contenido propio** (tema y frases nuevas).
 - Escritos los tres prompts de la prueba del estilo con el bloque de Arcane painterly: **TAKU** (personaje, `--ar 4:5`, primer master sin `--sref`), **la azotea** (placa, `--ar 16:9`, con `--sref` de TAKU, diseñada para la acción: corrida despejada, pretil donde se posa la gaviota, puerta de la escalera de emergencia, ductos y tinaco) y **el tenis** (prop, `--ar 1:1`). Archivo: `PRUEBA 03 - tres imagenes.md`.
 - **Sol fijo para toda la película:** mañana dura desde la izquierda (todas las placas llevan el mismo sol, es lo que las hace cortar como una sola mañana).
 - Incluye qué mirar en la prueba: las **dos tensiones** de la v3 (¿le falta especular? ¿le sobra fantasía industrial?) y el diagnóstico del manual (si los tres no se leen como la misma película, al bloque le falta una línea de material). La placa de azotea que salga ya sirve para el Gate 06.
+
+## [2026-12-14] tool | «La gaviota» pasa de Midjourney a GPT Image (no hay cuenta de Midjourney)
+
+- Arturo: *«no tengo Midjourney entonces usemos GPT Image»*. Los cuatro prompts de la prueba (TAKU, UMINEKO, azotea, tenis) se reescribieron para GPT Image; los tres que llevan referencia **adjuntan la imagen de TAKU** en vez de usar `--sref`.
+- **Equivalencias aplicadas y registradas:** `--sref --sw 100` → adjuntar la imagen aprobada y decir para qué se usa («solo como referencia de estilo y color; no muestra al sujeto»); `--no` → línea «Do not include:» (menos confiable: lo que se repite casi siempre está descrito); `--ar` → tamaño de la herramienta (retrato 1024×1536 / apaisado 1536×1024 / cuadrado 1024×1024); editor de Midjourney → edición con instrucción o inpainting. Se conserva el bloque de estilo **verbatim** al inicio y el sol fijo desde la izquierda.
+- **Ventaja:** en el **Gate 07 (hojas)** GPT Image es la herramienta del propio manual, así que ahí no hay desviación.
+- Los bloques de Midjourney del doc de masters se conservan marcados como **referencia del manual**; los vigentes son los de `PRUEBA 03 - tres imagenes.md`. Publicado y verificado por hash en FTP y NAS.
