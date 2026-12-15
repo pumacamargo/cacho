@@ -4165,3 +4165,9 @@ el `_s01.jpg` duplicado del caso 49.
 - **Reemplazado en ttchop3** (Storage) y en el NAS, verificado **leyendo de vuelta** (tamaño y contentType; `updated 2026-12-15T07:04:32Z`).
 - **Lección al skill:** el formato de píxel es el **último chequeo de todo montaje** — `ffprobe -show_entries stream=pix_fmt,profile` sobre **todas** las versiones que se entreguen.
 - **Detalle operativo:** un `scp` con ruta relativa después de un `cd` falla en silencio (el directorio ya cambió) — usar rutas absolutas.
+
+## [2026-12-14] entrega | Bitácora y ttchop3 actualizados con la publicación
+
+- **Añadido a la bitácora (§7 Publicación):** **título del post カミソリ泥棒** + los **8 hashtags en japonés** (#TikTokShop #メンズシェーバー #電気シェーバー #シェーバー #身だしなみ #男性ギフト #プレゼント #朝の時短), el archivo que se sube (`gaviota_cta_final_tiktok.mp4`, High/yuv420p), las portadas, y la nota de que **sin captions ni versión vertical** (decisiones de Arturo) y que **publica él**.
+- **En el NAS** (raíz + `editables\`) y en **ttchop3** (Storage), verificado leyendo de vuelta: **6 684 bytes · actualizado 2026-12-15T07:08:39Z**.
+- El video en ttchop3 ya es la versión corregida (High/yuv420p).
