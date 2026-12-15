@@ -3909,3 +3909,12 @@ desmenuzado, sirve que le sacamos si hay algo de audio»*.
 
 - **`gaviota_completo.mp4`**: parte1b (30 s) + parte2b (31 s) unidos con `concat` (h264 CRF 18, AAC 192k) → **61.08 s, 854×480, 24 fps, con audio**. Corte directo en 0:30 (la regla 1 del manual: *«cut on action»*); si el salto de luz molesta en el montaje, el manual pide **solapar 2–3 fotogramas** en la unión.
 - **Researcher despachado de fondo** (`hermes -p research chat --oneshot -Q`, brief en `/root/research/brief-separacion-audio.md`): cómo **separar la música de los efectos** en la pista mezclada de un clip de IA. Se le pidió: catálogo de kie.ai, opciones locales (Demucs/Spleeter/UVR/USS/AudioSep), de pago (Moises/LALAL/AudioShake), qué NO funciona y por qué, y método de verificación. Informe en `/root/research/gaviota-separacion-audio.md`. Sin gastar créditos.
+
+## [2026-12-14] research | Separar la música de los efectos en el audio de un clip de IA
+
+- **Pregunta de Arturo:** *«manda al researcher a buscar cómo podemos separar la música de los sfx»*.
+- **Despachado** `hermes -p research chat --oneshot -Q` con brief en `/root/research/brief-separacion-audio.md` (contexto, kie.ai, opciones locales, de pago, qué NO funciona, verificación; sin gastar créditos).
+- **Resultado (verificado por mí en la doc de kie):** existe **`bytedance/seed-audio-1-5-audio-separation`** — parte el audio en tres pistas etiquetadas **`speaker` / `sfx` (incluye ambiente) / `bgm`**; se conserva `sfx` y se tira `bgm`. Solo acepta `audio_url` (hay que extraer el audio del MP4), y **no** hay que mandar campos de otros modelos (dan error). Precio publicado: 9 cr/min de pistas de salida (a confirmar en el primer recibo). Enlaces de salida: 14 días.
+- **Local gratis:** **Bandit v2** (CASS: diálogo/música/efectos; corre en CPU, la RTX 2060 va sobrada) o su envoltorio **ELUATE**.
+- **No sirve:** Demucs/Spleeter/MDX/UVR (su «otros» es acompañamiento musical, no ambiente), filtros FFmpeg (música y efectos comparten frecuencias y tiempo), ElevenLabs audio-isolation (discontinuado y solo voz).
+- **Página nueva:** `operations/separacion-audio-clips-ia.md` (+ línea en `index.md`). Informe completo: `/root/research/gaviota-separacion-audio.md`.
