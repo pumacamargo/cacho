@@ -3746,3 +3746,9 @@ documentado → **contenido propio** (tema y frases nuevas).
 - **Dos tensiones anotadas** (a revisar en la prueba de las tres imágenes, y registradas en el changelog): (1) la biblioteca pide `blown speculars` y la checklist del gate exige `no specular highlights` — se aplicó la checklist; (2) `gritty industrial fantasy art direction` empuja el look a fantasía industrial y esto es una comedia de mañana moderna — se deja verbatim porque la biblioteca dice «paste and then make your own».
 - **Color lock** actualizado: 60% teal + fondos mate · 30% magenta de la gradación con prácticos dorados · **acento 10% coral** (pico y patas de la gaviota). El bloque nuevo entró en los **tres prompts** (TAKU, UMINEKO, tenis) y el Gate 03 quedó en **falta la prueba de las tres imágenes**.
 - Publicado y verificado por hash en FTP y NAS.
+
+## [2026-12-14] create | Prueba del Gate 03 de «La gaviota» (las tres imágenes)
+
+- Escritos los tres prompts de la prueba del estilo con el bloque de Arcane painterly: **TAKU** (personaje, `--ar 4:5`, primer master sin `--sref`), **la azotea** (placa, `--ar 16:9`, con `--sref` de TAKU, diseñada para la acción: corrida despejada, pretil donde se posa la gaviota, puerta de la escalera de emergencia, ductos y tinaco) y **el tenis** (prop, `--ar 1:1`). Archivo: `PRUEBA 03 - tres imagenes.md`.
+- **Sol fijo para toda la película:** mañana dura desde la izquierda (todas las placas llevan el mismo sol, es lo que las hace cortar como una sola mañana).
+- Incluye qué mirar en la prueba: las **dos tensiones** de la v3 (¿le falta especular? ¿le sobra fantasía industrial?) y el diagnóstico del manual (si los tres no se leen como la misma película, al bloque le falta una línea de material). La placa de azotea que salga ya sirve para el Gate 06.
