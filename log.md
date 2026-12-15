@@ -3904,3 +3904,8 @@ desmenuzado, sirve que le sacamos si hay algo de audio»*.
 - **Secuencia completa verificada:** llegada a la azotea · la gaviota con la rasuradora en el pico · la carrera · el salto · **el pico en cámara lenta (su mano y la gaviota jalando)** · la caída · quitarse el tenis · el zapato · la gaviota suelta la rasuradora · la atrapada · **el reloj · la puerta · el timbre · el beso**.
 - **Limpio:** vestido en los 31 shots, gaviota consistente, sin gente ni pájaros de más, y **sin texto ni marca de agua** (revisado en la franja superior, que es donde los modelos imprimen la línea borrosa). El objeto de los primeros planos finales ahora sí se lee como la rasuradora.
 - **Gasto del video:** 258.4 (p1 mudo) + 421.6 (p2 mudo) + 408 (p1 con audio) + 421.6 (p2 con audio) = **1 509.6 créditos**. Película: **61 s** (30 + 31).
+
+## [2026-12-14] render | Unión de las dos mitades (61 s) + researcher despachado
+
+- **`gaviota_completo.mp4`**: parte1b (30 s) + parte2b (31 s) unidos con `concat` (h264 CRF 18, AAC 192k) → **61.08 s, 854×480, 24 fps, con audio**. Corte directo en 0:30 (la regla 1 del manual: *«cut on action»*); si el salto de luz molesta en el montaje, el manual pide **solapar 2–3 fotogramas** en la unión.
+- **Researcher despachado de fondo** (`hermes -p research chat --oneshot -Q`, brief en `/root/research/brief-separacion-audio.md`): cómo **separar la música de los efectos** en la pista mezclada de un clip de IA. Se le pidió: catálogo de kie.ai, opciones locales (Demucs/Spleeter/UVR/USS/AudioSep), de pago (Moises/LALAL/AudioShake), qué NO funciona y por qué, y método de verificación. Informe en `/root/research/gaviota-separacion-audio.md`. Sin gastar créditos.
