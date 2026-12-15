@@ -3927,3 +3927,10 @@ desmenuzado, sirve que le sacamos si hay algo de audio»*.
 - **Los efectos SOBREVIVEN:** pico del original **−10.2 dB** contra **−11.6 dB** sin música (1.4 dB) → los golpes están intactos. Espectrograma antes/después: el fondo continuo y brillante desaparece y quedan los impulsos aislados.
 - **Entregado a Arturo:** `parte1b_sin_musica.mp4` (video con la mezcla, imagen sin recodificar) + la pista `sfx` sola para escucharla. Todo en `video\` del caso.
 - **Conclusión:** el camino de kie funciona y es barato (~$0.068 por 30 s). Falta decidir si se le aplica a la parte 2 y a los renders futuros.
+
+## [2026-12-14] web | Tablero de gates actualizado al estado real del render
+
+- **Gate 08 → CERRADO (render hecho)** con secciones nuevas: las dos mitades (30 s + 31 s = 61 s, 6 y 5 referencias, 408,0 y 421,6 créditos), **las cuatro lecciones del render** (el audio se genera con el clip y no cuesta extra · estirar los tiempos a ~3,0 s/shot · el candado de vestuario no gana contra la acción · el título es de post), **la separación de audio probada** (con los niveles de las tres pistas por mitad y el costo de 27,49 cr) y **los créditos gastados** (1 509,6 en video).
+- **Gate 09 → EN CURSO**: el material listo, lo que manda el manual (regla 8, audio, solape de 2–3 fotogramas, tres pasadas, 24→30 fps, títulos en Canva) y los **cuatro pendientes que bloquean el cierre**: la música, el nombre, los planos de manos/producto (su metraje) y el vestuario de la parte 1.
+- **Beats → runtime** actualizado a los tiempos del render (Situation 0:00–0:08.5 · Desire 0:08.5–0:17 · Conflict 0:17–0:26.5 · Change 0:26.5–0:50.5 · Result 0:50.5–1:01).
+- **Publicado:** `https://lemonsushi.com/uploads/vps2/gaviota/index.html` (HTTP 200, SHA-256 `e0ae2dfa…` idéntico local/hosting) y copia en el NAS, verificada por hash.
