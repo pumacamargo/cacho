@@ -4221,3 +4221,40 @@ publicación y copiar los objetos.
 - **La tarjeta:** se le pusieron `coverUrl` (póster de 720 px, 23 KB) y `previewUrl` (clip de 3 s, 480 px, 15 fps, 74 KB) — con eso la rejilla reproduce el video en miniatura.
 - **Verificación:** **las 11 URLs responden 206** con su `contentType` (video/mp4, image/jpeg, audio/mpeg, image/png).
 - **Dos errores míos, los dos documentados:** (1) a cada módulo le faltaba la envoltura `mapValue.fields` → 400 «Unknown name status»; (2) **mis sondeos de prueba escribieron sobre la publicación real y borraron la media del módulo 2** — se reconstruyó leyendo los tokens de los objetos que seguían en Storage. Regla nueva: las pruebas van sobre un documento de scratch.
+
+## [2026-12-15] update | Caso 50: doblaje a 2 voces ajustado a las ventanas del video + rótulos y portada
+
+Hamaca Shop, publicación **«50»** (`ZRPtWdrBsFbC0ILoAv7e`) — la toma de 34.2 s con la alfombra IroDori Plus
+(`p_1734373200317089338`, ficha del catálogo). Arturo pidió: guion de **hombre y mujer** promocionando el producto,
+sin precios ni descuentos concretos («puedes decir un descuentazo»), después **voz en japonés con dos voces**
+(H = `PumaVoice01` `ve7BOdejheJbgrBriBx4` · M = `Momoko's Voice01` `GRqsZfG73utHOQFmLHaY`), ajustada al hueco de cada
+toma, y finalmente **rótulos + portada**.
+
+**Voz — las ventanas salen del AUDIO, palabra por palabra.** Los segmentos del ASR no sirven: agrupan dos frases con
+pausa en medio y adelantan el inicio al hueco anterior. Medido con `faster-whisper` (`word_timestamps=True`) las 12
+frases reales (2.98–4.78, 5.20–6.18, 6.18–12.28, 12.28–15.72, 16.68–18.10, 18.10–19.42, 20.02–23.74, 24.36–25.72,
+26.78–28.00, 28.16–29.04, 29.08–32.58 + la cola) y cada línea se estira **hasta el arranque de la siguiente** (pedido
+suyo: sin silencios) rellenando el hueco con **más info del producto** (lavable, antideslizante, repelente al agua,
+calefacción de piso, 20 mm de uretano, microfibra de pelo largo). Encaje con `atempo` por línea (0.8–1.6; el canal usa
+1.25–1.5). Reparto final confirmado por él ventana por ventana: **M** = 1a/1b, 5a, 5b, 8 (la escéptica) · **H** = 2, 3a,
+3b, 4, 5c, 6, 7a, 7b.
+
+**Bug propio que costó tres previews:** en el ensamblado (`adelay` + `amix`) metí una pista de silencio (`anullsrc`)
+como entrada 0 y usé el índice de la línea tal cual → cada voz caía en la marca de la **siguiente** y dos voces se
+empalmaban (la última nunca sonaba). Se arregla con las líneas como únicas entradas. Verificación obligatoria: comparar
+ventana por ventana la rebanada del máster contra el WAV de su línea (numpy: `max|dif| = 0`).
+
+**Recorte:** el video va recortado 2 s al inicio (fuera la claqueta); 32.22 s, 720×1280 nativo escalado a 1080×1920.
+
+**Rótulos (m11):** Remotion `caption-overlay` en `ttchop-post_templates` (vps-projects), props copiados de la pieza
+aprobada: **9 rótulos** (uno por línea del guion, frase-clave corta en japonés) encadenados desde las fronteras de la
+voz, píldora blanca estándar **centerY 505**, sin tag ni flecha (no hay gesto de señalar) y el aviso 「個人の感想です」
+visible todo el video. Audio del máster remuxeado con `-c copy` (**MD5 idéntico** al aprobado).
+
+**Portada (m12):** cuadro de **18.0 s** del video base (el último no deja limpia la banda del texto), texto
+「素足がよろこぶ / 極厚さらふわラグ」, estándar `estandar-thumbnail-video.md`: verificado con PIL → bbox x 255–825 /
+y 301–459 → **centro 540.0 · 380.0** (estándar 540·378 ±4) y bloque de **159 px**. `coverUrl` del documento apunta al
+PNG.
+
+Verificado en vivo: módulos **2·3·4·11·12 `complete`**, `published:false`, video y portada responden **HEAD 200**.
+Scripts: `cacho/tools/ttchop3/{voz50.mjs,lines50.json,registrar_capas50.mjs}`.

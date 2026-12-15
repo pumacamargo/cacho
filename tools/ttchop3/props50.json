@@ -1,0 +1,23 @@
+{
+  "videoSrc": "voz50_render_in.mp4",
+  "duration": 32.219,
+  "pill": { "fontSize": 48, "padX": 26, "padY": 16, "radiusRatio": 0.42, "centerY": 505, "fg": "#141414", "bg": "#ffffff", "fontWeight": 400 },
+  "captions": [
+    { "text": "もう買っちゃったの？", "start": 0.98,  "end": 4.18 },
+    { "text": "ふわふわで気持ちいい", "start": 4.18,  "end": 10.28 },
+    { "text": "厚みがすごい",         "start": 10.28, "end": 16.10 },
+    { "text": "なんで待つの？",       "start": 16.10, "end": 18.02 },
+    { "text": "今、安くなってる",     "start": 18.02, "end": 22.36 },
+    { "text": "安くなってた",         "start": 22.36, "end": 24.78 },
+    { "text": "本当に？",             "start": 24.78, "end": 26.16 },
+    { "text": "洗える・滑らない",     "start": 26.16, "end": 30.69 },
+    { "text": "下のカートから",       "start": 30.69, "end": 32.219 }
+  ],
+  "disc": { "text": "個人の感想です", "start": 0.98, "end": 32.219, "x": 540, "y": 1830, "fontSize": 26 },
+  "endCard": {
+    "image": "voz50_cover.jpg",
+    "frames": 1,
+    "scrim": { "color": "#000000", "opacity": 0.28 },
+    "text": { "lines": ["素足がよろこぶ", "極厚さらふわラグ"], "fontSize": 80, "lineHeight": 1.15, "centerY": 378, "outlineWidth": 6, "color": "#ffffff", "outlineColor": "#101010" }
+  }
+}
