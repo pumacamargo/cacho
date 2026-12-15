@@ -3877,3 +3877,8 @@ desmenuzado, sirve que le sacamos si hay algo de audio»*.
 - **Vestuario:** sale **vestido en todo el clip** → el candado funcionó. Gaviota consistente, sin gente ni pájaros de más, sin texto ni marca de agua.
 - **Aviso honesto:** en los primeros planos finales el objeto que sostiene se lee ambiguo (parece más un celular que la rasuradora) — justo el tipo de plano (manos + producto) que **graba Arturo**, así que se reemplaza en el montaje.
 - Material en `video\` (mp4 + tiras), verificado por hash.
+
+## [2026-12-14] note | El título de «La gaviota» es de post y aún no hay nombre
+
+- Arturo: *«no lo vayas a meter en el video porque todavía no tiene nombre»*. Confirmado en el manual: Gate 09 cierra con *«title composited by hand»* y la tabla de herramientas dice *«titles set by hand»* (CapCut/Canva) — el clip **sale sin texto** (ya está en los CONSTRAINTS: `NEVER: any text on screen`) y no se compone nada encima.
+- **Anotado como pendiente** en `HISTORIA - La gaviota (borrador).md`: el nombre (el manual pide **una o dos palabras**, como *DROP-OFF*) y la toma donde aterriza, que necesita **campo limpio y claro para la letra** (*«action and a clean bright field for the title»*). Observación: A4 es la toma más ocupada de la primera mitad; B3 (la fachada con el cielo) es el campo limpio.
