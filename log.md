@@ -3943,3 +3943,10 @@ desmenuzado, sirve que le sacamos si hay algo de audio»*.
 - **Espectrograma de la parte 2:** predominan impulsos verticales (impactos, pasos, viento) sin líneas tonales sostenidas; franja oscura entre 9.7 y 11.6 s (el beat callado) y golpes fuertes en 11.6, 19.4, 21.3 y 27.1 s.
 - **Costo acumulado de la separación:** 13.52 + 13.97 = **27.49 créditos** (~$0.14) por los 61 s del video.
 - Material en `video\` del caso, verificado por hash.
+
+## [2026-12-14] música | Script de música de «La gaviota» (un solo motivo, nueve cues)
+
+- **Pedido:** *«revisando el timing del video y el audio analízalo y hazme un script de música, dependiendo las emociones que vayan pasando pero siempre siguiendo la misma melodía base»*.
+- **Análisis del audio real** (medido en Python, RMS y pico por segundo sobre el completo sin música): los cinco golpes fuertes son **12,0** (cajones) · **22,0** (el shock) · **42,0** (la caída) · **48,0** (el zapato, **el más fuerte de la película**, pico −0,7 dB) · **51,0** (la atrapada). Y **hay un vacío real de casi 3 s en 0:38–0:41** (el salto en cámara lenta baja a **−74 dB**): la música es lo único que puede sostener ese plano.
+- **Entregable:** `MUSICA - La gaviota (script).md` — **la melodía base** (5 notas, grados 5-6-5-3-1, ritmo de paso cojo, 120 BPM, 4 s), **seis transformaciones** del mismo motivo (despertar · prisa · gaviota en menor con tercera cromática · carrera en ostinato · pico en notas largas · cierre en mayor), **el script cue por cue** (9 cues con timecodes, emoción, tratamiento, dinámica y sincronías), las especificaciones técnicas (−18 LUFS, stems, los cuatro huecos de silencio escritos), **tres caminos de producción** (Suno con prompt listo, compositor, mínimo de dos notas) y **los cortes al beat** (regla 8: rejilla de 0,5 s / 2 s, y los tres puntos que no se negocian: 42,0 · 48,0 · 51,0).
+- **Documentado** en la carpeta del caso + el NAS, verificado por hash.
