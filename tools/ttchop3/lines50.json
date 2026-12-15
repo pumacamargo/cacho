@@ -1,0 +1,14 @@
+[
+  {"id": "L1a", "who": "M", "slotStart": 2.98,  "slotDur": 2.22, "text": "もう買っちゃったの？このラグマット。"},
+  {"id": "L1b", "who": "M", "slotStart": 5.20,  "slotDur": 0.98, "text": "待ってってば。"},
+  {"id": "L2",  "who": "H", "slotStart": 6.18,  "slotDur": 6.10, "text": "だって、見た目がふわふわで気持ちよさそうだったんだもん。本当に買ってよかった。もう手放せないよ。"},
+  {"id": "L3a", "who": "H", "slotStart": 12.28, "slotDur": 4.40, "text": "しかもこの厚み、見て。踏んでもへたらないし、洗えるんだよ。"},
+  {"id": "L3b", "who": "H", "slotStart": 16.68, "slotDur": 1.42, "text": "肌ざわりもすごくいい。"},
+  {"id": "L4",  "who": "H", "slotStart": 18.10, "slotDur": 1.92, "text": "なんで待たなきゃいけなかったの？もっと早く。"},
+  {"id": "L5a", "who": "M", "slotStart": 20.02, "slotDur": 4.34, "text": "今、めちゃくちゃ安くなってるんだよ。だから待ってって言ったのに。"},
+  {"id": "L5b", "who": "M", "slotStart": 24.36, "slotDur": 2.42, "text": "今なら安いんだよ。このラグ、最高だよ。"},
+  {"id": "L6",  "who": "H", "slotStart": 26.78, "slotDur": 1.38, "text": "え、本当に？うれしいな。"},
+  {"id": "L7a", "who": "H", "slotStart": 28.16, "slotDur": 0.92, "text": "後悔はしてないよ。"},
+  {"id": "L7b", "who": "H", "slotStart": 29.08, "slotDur": 3.61, "text": "洗えるし、滑らないし、床暖房にも対応。しかも撥水加工。"},
+  {"id": "L8",  "who": "M", "slotStart": 32.69, "slotDur": 1.53, "text": "下のカートからどうぞ。"}
+]
