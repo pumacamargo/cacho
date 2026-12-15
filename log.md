@@ -3767,3 +3767,10 @@ documentado → **contenido propio** (tema y frases nuevas).
 - **Desviaciones registradas (no se cambia el bloque):** la gradación salió **cálida** en vez de teal/magenta (el teal solo en el cielo de la placa); `gritty industrial fantasy` no se manifestó; queda un brillo suave en la camisa (la tensión de especulares ya anotada). Prueba del sello pasada.
 - Material: `render\` en la carpeta del caso (4 PNG + `CONTACTSHEET-tres-imagenes.png` + `CONTACTSHEET-sello.png`), todo verificado por hash en el NAS. Tablero actualizado y republicado (HTTP 200).
 - **Credencial:** la clave de kie.ai quedó en `/root/.config/kie/key` (chmod 600) leída desde el `.env` de ttchop-server en vps-projects, porque los procesos en segundo plano no heredan variables de entorno.
+
+## [2026-12-14] render | Gate 06 de «La gaviota»: las cinco placas (una a repetir)
+
+- Generadas las 4 placas restantes en kie.ai con GPT Image (`gpt-image-2-6/sunburst-image-to-image`, 16:9, 1K, TAKU adjunto): **31.95 créditos** (7.98+8.00+7.98+7.99). Con la azotea ya hecha, el set son **cinco placas**, las mismas que pide el manual.
+- **Evaluación:** recámara, fachada, escalera de emergencia y puerta pasan: todas **vacías**, sin texto ni letreros, con el detalle que la acción necesita (piso libre y ventana abierta en la recámara; la escalera de emergencia y la ventana del segundo piso abierta en la fachada; peldaños continuos y hueco saltable; puerta de frente con timbre y portanombres en blanco).
+- **⚠️ El gate NO cierra todavía:** el manual exige *«every plate is empty, and the sun is the same on all of them»*. Cuatro placas tienen el sol desde la izquierda, pero en la **recámara la luz entra por la ventana de la derecha** (invertida), y por esa ventana se ve un rascacielos reconocible. **Arreglo: repetir la recámara (~8 créditos).**
+- Material en `render\` (5 placas + `CONTACTSHEET-placas.png`), verificado por hash. Tablero republicado (HTTP 200) marcando el gate en «4 de 5 con el mismo sol».
