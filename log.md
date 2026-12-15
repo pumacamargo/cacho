@@ -3798,3 +3798,10 @@ documentado → **contenido propio** (tema y frases nuevas).
 - Arturo: *«que no haya bardas porque va a estar brincando entre edificios corriendo, y que se vean otras azoteas de diferentes tamaños»*. La v2 quita muretes y barandales de las orillas (el piso llega al borde y cae) y llena el entorno con azoteas vecinas de distintos tamaños y alturas con los huecos visibles. **Aprobada.** Coste: 8.10 créditos.
 - **Efecto secundario resuelto:** sin pretil la gaviota no tenía dónde posarse → se dejaron como únicos puntos de posada **la estructura del tinaco y los postes del tendedero** (el tinaco sirve para B8).
 - Placa final: `render\03_azotea_v2.png` (+ `.jpg`). Tablero actualizado.
+
+## [2026-12-14] render | Gate 07 de «La gaviota»: hoja de TAKU (kie.ai, 8.19 créditos)
+
+- **Gate 06 cerrado**: las cinco placas aprobadas (recámara v3, fachada v3, escalera v2, azotea v2, puerta).
+- Primera **hoja de referencia** (Gate 07) generada con GPT Image y el master de TAKU adjunto: **salió completa y con el texto legible** — columna izquierda con título a pincel, bloque de datos (ROLE/AGE/TRAIT/PROP), las cuatro muestras de color y el crédito; columna central con FRONT · SIDE · BACK de cuerpo completo; columna derecha con las **seis expresiones** que la historia necesita (PANIC, ALERT, SHOCK, STRAIN, FOCUS, SMUG).
+- **Muestras de color medidas del master** (no estimadas a ojo): #af7950 fondo · #6f7c8a camisa · #3b2a27 sombra/pantalón · #d4e5dd luz.
+- **Nota:** el crédito de la hoja lo puse yo (ENCHENAL LAB, el nombre de la tienda en la ficha); a revisar. El pantalón se fue a oliva-marrón en la gradación cálida (deriva menor respecto al master). Nuevo doc: `HOJAS - gate 07.md`.
