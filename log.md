@@ -3890,3 +3890,9 @@ desmenuzado, sirve que le sacamos si hay algo de audio»*.
 - **Reparto nuevo:** 30 s para 10 shots (media 3.0 s), con **A4 = 6 s, la toma más larga** (donde irá el título, que es de post y aún no tiene nombre). B3 = 4 s (toma larga de escala).
 - **Sigue el shotlist:** despierta → el reloj → el celular → se viste → el espejo → la gaviota con la rasuradora → el shock → la fachada → la escalera → las manos en el barandal.
 - **⚠️ El candado de vestuario NO funcionó:** sigue saliendo **sin camisa** en los beats de despertar y vestirse (≈6 fotogramas). El candado estaba en CONSTRAINTS y el modelo lo ignoró porque **la ACCIÓN misma** («yanks clothes on») implica desvestirse. **Arreglo propuesto:** cambiar la acción, no solo el candado — que duerma **con camiseta** y se ponga la camisa encima («never without a shirt»), o que arranque ya vestido.
+
+## [2026-12-14] doc | Lección de tiempos (estirar = más natural) + audio y vestuario
+
+- Arturo: *«documenta que con lo que le agregamos de tiempo funcionó mucho mejor, entonces del cálculo que le hiciste es estirarlo un poco más para que se vea más natural»*. **Documentado** en `HISTORIA - La gaviota (borrador).md` (§ «Lección de tiempos») y en el skill `ai-animation-video-production`: la media del manual (1,77 s/shot) es **suelo, no objetivo**; en este pipeline la lectura natural está en ~**3,0 s por shot** (ráfagas 1,5–2,5 · tomas largas 4–6). Efecto bueno: la parte 1 (3,0 s/shot) y la 2 (2,2 s/shot) dan ritmos distintos y la película acelera.
+- **También documentado** en `PROMPTS - gate 08.md`: el audio se genera con el clip (y en HappyWan Prime 480P **no cuesta extra**), el candado de vestuario no gana contra la acción (se arregla cambiando la acción) y el título es de post.
+- **La película pasa a 61 s** (30 + 31); los tiempos del shotlist quedaron superados por los del render.
