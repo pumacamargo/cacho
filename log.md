@@ -4090,8 +4090,11 @@ publicación con el nombre de la carpeta), `registrar_caso.mjs` (sube los clips 
 frames), `asr_caso.py` (faster-whisper; **pasa el WAV como array float32**, porque `av.open` del venv truena con
 `metadata_errors`) y `extraer_varios.sh` (audio 16k mono + fotograma central por clip, con `sed 's/,,/,/'` para el
 índice). Los insumos por caso (`index.jsonl`, `asr.json`, `desc.json`) están en `cacho/raw/ttchop3-casos-47-51/`.
-Pendiente para terminar 49–51: corregir el idioma, reconstruir los módulos **desde un listado de Storage** y limpiar
-el `_s01.jpg` duplicado del caso 49.
+**Cerrado el mismo día:** corregido `asrN[conHabla[0].n].language` y escritos los módulos de 49–51 con
+`finalizar_caso.mjs` (`<caso> <pid> [--write]`: reconstruye 2·3·4 desde el **listado de Storage**, sin volver a leer el
+NAS, y borra los fotogramas duplicados de corridas interrumpidas). Verificado en vivo: las **5 quedaron con módulos
+2·3·4 `complete`** y `published:false`, con la media respondiendo **HEAD 200**: 47 (12 tomas/12 líneas, es) · 48 (3/0,
+es) · 49 (2/15, en) · 50 (1/8, en) · 51 (1/10, en). Publica Arturo.
 
 ## [2026-12-14] doc | Estado del caso + rótulos (título y marca de agua) documentados
 
