@@ -3811,3 +3811,8 @@ documentado → **contenido propio** (tema y frases nuevas).
 - Arturo: *«creo que también necesitamos el arte de la rasuradora porque es parte importante»*. **No se generó**: se recortó el producto de la única foto real que hay en disco (`/root/desmenuzados-video/shaver18-var2-assets/product_photo_01.jpg`, 600×600, de listado) y se compuso sobre el beige de la película con sombra → `render\prop_rasuradora_master.png`. El recorte requirió pasar por varias estrategias (recorte ceñido + relleno por inundación + cierre morfológico + máscara de rectángulo redondeado metida 9 px) hasta quedar limpio.
 - **Datos del producto que confirma la foto** (para las CONSTRAINTS del Gate 08): cuerpo negro brillante en rectángulo redondeado, un botón central con icono de encendido, logo **ENCHENAL** grabado, cabezal de malla con peine arriba, **Type-C**, tamaño de palma.
 - **Límites anotados:** resolución baja (recorte 197×324 px de una foto de 600) y borde exterior recortado ~9 px. Para la hoja del Gate 07 hacen falta **más vistas reales** (lado, cabezal, en la palma): las tiene Arturo o se sacan de su storage.
+
+## [2026-12-14] render | Hoja de la azotea (Gate 07) — 8.23 créditos
+
+- Hoja de **locación** con el panel 1 reproduciendo la placa aprobada y dos posiciones de cámara nuevas (THE RUN en ángulo bajo sobre la corrida, ACROSS THE GAP hacia las azoteas vecinas), más seis cuadros de detalle (piso, orilla sin pretil, tinaco, tendederos, puerta y azoteas vecinas). Salió completa y con el texto legible; el lugar vacío y **sin bardas** en ningún panel.
+- Muestras medidas de la placa: #617884 cielo · #8a8c8f concreto · #40383e sombra · #edb686 concreto al sol.
