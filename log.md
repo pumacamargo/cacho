@@ -4100,3 +4100,10 @@ el `_s01.jpg` duplicado del caso 49.
 - **Skill `ai-animation-video-production`**: sección nueva «Rótulos sobre el video» — componer en HTML y capturar con transparencia, la trampa del **PTS 0** (`-loop 1`), el fundido que desaparece antes del corte, el logo circular con `geq`, la marca de agua móvil (PNG concatenado o expresión de tiempo) y el **OOM del cgroup** → trocear el render.
 - **Wiki**: `operations/video-ia-gates-lecciones.md` pasa a 10 secciones con los rótulos, y apunta al `ESTADO`.
 - **Pendiente inmediato (en pausa por orden de Arturo):** la versión C — título + marca discreta (17 px, 45 %, cada 3–5 s) con `marca_agua_trozos.py`.
+
+## [2026-12-14] doc | Auditoría de documentación: huecos encontrados y cerrados
+
+- **Auditoría pedida por Arturo** («¿ya está todo documentado cierto?»). Verificado: el `ESTADO - La gaviota.md` (7,3 KB) en la raíz del caso y en `editables\`; el skill con sus **dos secciones nuevas** («Después del render» y «Rótulos sobre el video»); el wiki con **10 secciones** y las **2 líneas** en el índice.
+- **Hueco 1 (cerrado):** la **imagen original del logo** que mandó Arturo (1376×768) vivía **solo en la caché temporal de Hermes** (`native-inputs`) — efímera. Copiada a `cta\logo_original.jpg` y a `editables\cta\`, verificada por hash. Sin esto, el recorte circular no se podría rehacer.
+- **Hueco 2 (cerrado):** la **foto real del producto** estaba solo en la carpeta del caso 18 (`desmenuzados-video/shaver18-var2-assets`). Copiada a `input\product_photo_01.jpg` del caso 52 para que este caso sea autosuficiente.
+- **Regla que queda:** toda **imagen que mande Arturo** y que sea fuente de algo (logo, foto de producto) se copia **al caso y al NAS** en el momento — la caché de Hermes no es un archivo.
