@@ -337,3 +337,51 @@ se vea o no**.
 
 **Nota:** el token se invalida cuando el objeto se **sobrescribe** (ver la sección de rutas repetidas):
 por eso, si se resube un archivo, **hay que volver a leer el token y reescribir la URL**.
+
+## Llenar los 17 módulos de una publicación de video (2026-12-15)
+
+**El mapa `modules` va de `"1"` a `"17"`** y el nombre de cada uno (`src/lib/modules.js`, `moduleNames`):
+Buscar media · Descargar media · Organizar media · Desmenuzar media · Grabar/registrar · Definir producto ·
+Relacionar grabaciones · Crear script/concepto · Voice over · Música · Overlays · Imágenes · Crear media ·
+Crear post · Título y descripción · Estado y URL · Auditar resultados.
+
+**La forma de CADA módulo, tal como la exige Firestore (esta es la trampa que costó un 400):**
+
+```json
+{"mapValue": {"fields": {
+   "status": {"stringValue": "complete"},        // o "pending"
+   "data":   {"mapValue": {"fields": { … }}}     // los campos del módulo
+}}}
+```
+Faltar la envoltura `{"mapValue": {"fields": …}}` da **400 «Unknown name \"status\" … Cannot find field»**.
+`status` es **texto** (`pending`/`complete`), **no** un campo `type`.
+
+**Formas reales por módulo** (sacadas de publicaciones hechas por la app — cópialas, no las inventes):
+- **2** media: `format` (`MP4`), `method`, `resolution` (**con `×`**: `854×480`), `duration`, `url`, `files[]`
+  (`url,name,kind,bytes,width,height`), `path`, `audio` (**`Sí`**), `size`.
+- **3**: `name, resolution, aspectRatio, language, type, targetDuration, script, reference`.
+- **6** producto: `name, productId, url, price, store, sku, affiliateUrl, image` (copia del catálogo
+  `channels/{cid}/products/p_<productId>`).
+- **8**: `theme, versions[{id, script}], approvedVersion`.
+- **9** voz: `inputs, model, voice, voiceId, speed, script, url, path`.
+- **10** música: `duration, tone, model, inputs, url, path, note`.
+- **11** overlays y **12** imágenes: **exigen `data.path` como salida** (`hasOutput`) — sin él quedan vacíos
+  aunque el PATCH dé 200.
+- **13** crear media: `path` (una **URL**), **`command`** (el comando de ffmpeg, tal cual), `bytes, duration,
+  fps, frames, width, height, speed, inputs, note`.
+- **14** post: `path` y `postPath` (para un video es el mismo MP4 del 13, sin re-render).
+- **15**: `title`, `title_es`, `hashtags`, `nota` — la app usa un **titular que vende**, no el nombre del caso.
+- **16**: `published` (booleano), `url`, `postId`, `date`, `nota`.
+- **17**: `at, atJst, source, views, likes, comments, saves, shares` (se **acumulan**: se agrega una entrada
+  por medición, no se pisa).
+
+**La tarjeta de la publicación necesita dos campos del documento** (si no, sale en blanco o pesada):
+`coverUrl` = un **póster** (`ffmpeg -i v.mp4 -frames:v 1 -vf scale=720:-2 poster.jpg`, 20-60 KB, subido a
+`…/publications/<pid>/media/poster/poster.jpg`) y `previewUrl` = un **clip ligero** (3 s, 480 px de ancho,
+15 fps, sin audio, ~60-180 KB, en `…/media/preview/preview.mp4`).
+
+**⚠️ Y la lección más caras de hoy: un script de PRUEBA no se corre sobre la publicación real.** Para
+averiguar por qué fallaba un PATCH hice sondeos que escribían módulos de prueba… y con eso **borré la media
+del módulo 2** (los archivos sobrevivieron en Storage, así que se pudo reconstruir leyendo sus tokens, pero
+por poco). Las pruebas van sobre un **documento de scratch** o sobre un campo inofensivo — nunca sobre el
+mapa `modules` de un trabajo real.

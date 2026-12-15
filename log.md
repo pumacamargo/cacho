@@ -4211,3 +4211,13 @@ publicación y copiar los objetos.
 - **Arreglo:** se reconstruyó el documento con **los módulos copiados de la 49** (todos `pending`, y `complete` en el 2 y el 3, que sí tienen datos), las fechas como texto, y se conservó la media ya subida. Verificado leyendo de vuelta: 17 módulos, **ninguno mal formado**, módulo 2 con 3 archivos y módulo 3 con el nombre カミソリ泥棒.
 - **Dato de paso:** la 49 se llama ahora **«49 A»** y tiene los módulos 2, 3 y 4 completos (Arturo está trabajando en el 49A/49B).
 - **Documentado** en la sección nueva de `ttchop3-llenar-publicacion.md` (la forma `{status, data}` y el tipo de las fechas), que es justo el error que la página advertía que no se cometiera escribiendo a mano.
+
+## [2026-12-14] ttchop3 | «La gaviota» llenada completa: 11 módulos, nombre real y tarjeta con video
+
+- **Arturo:** *«en vez de 52 ponle el nombre real y llena todos los módulos con la información que tengamos»*.
+- **Nombre:** la publicación pasa de «52» a **カミソリ泥棒** (y `modules.3.data.name` con el mismo, como pide la regla).
+- **11 módulos completos** con datos reales: 2 (media + convenciones de la app: `MP4`, `854×480`, `Sí`), 3 (proyecto), **6 (el producto, sacado de su propio catálogo: Enchenal Lab 往復式 1枚刃, `p_1733606417301014304`, 2 248 ¥, 6.2K vendidos, 310 reseñas)**, 8 (concepto + guion completo), 10 (música: Suno B + la toma de ElevenLabs), 11 (los tres rótulos, con sus tiempos), 12 (masters, hojas y lámina), **13 (el video + el comando de ffmpeg)**, 14 (el post), 15 (título カミソリ泥棒 + los 8 hashtags + `title_es`), 16 (estado: no publicado).
+- **Pendientes honestos (6):** 1 y 4 (no hay referencia que buscar ni desmenuzar: la película es original), 5 y 7 (no hay grabaciones reales todavía), 9 (el corto no lleva voz) y 17 (sin métricas hasta publicar).
+- **La tarjeta:** se le pusieron `coverUrl` (póster de 720 px, 23 KB) y `previewUrl` (clip de 3 s, 480 px, 15 fps, 74 KB) — con eso la rejilla reproduce el video en miniatura.
+- **Verificación:** **las 11 URLs responden 206** con su `contentType` (video/mp4, image/jpeg, audio/mpeg, image/png).
+- **Dos errores míos, los dos documentados:** (1) a cada módulo le faltaba la envoltura `mapValue.fields` → 400 «Unknown name status»; (2) **mis sondeos de prueba escribieron sobre la publicación real y borraron la media del módulo 2** — se reconstruyó leyendo los tokens de los objetos que seguían en Storage. Regla nueva: las pruebas van sobre un documento de scratch.
