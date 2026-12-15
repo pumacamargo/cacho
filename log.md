@@ -3964,3 +3964,10 @@ desmenuzado, sirve que le sacamos si hay algo de audio»*.
   - `POST https://api.elevenlabs.io/v1/music` con `prompt` (962 chars), `music_length_ms: 61000`, `force_instrumental: true`, `model_id: music_v2_5`.
   - Cuenta: plan **starter**, activo, **9319 → 10081** créditos = **762 consumidos**. Resultado: `musica_elevenlabs.mp3`, **63,02 s**, 48 kHz, media −21,5 dB, pico −1,3 dB.
 - **Entregado:** las tres pistas + el script + los prompts, en `musica\` del caso (verificado por hash).
+
+## [2026-12-14] montaje | Tres versiones con música (mismo corte, misma dinámica)
+
+- **Montaje:** música normalizada a un nivel comparable (`loudnorm I=-22`), **4 dB por debajo** del bed de efectos, y los **cuatro huecos del script** aplicados con automatización: **+8 dB en el vacío del pico (0:38,5–0:42)**, silencio en **0:47,0–0:47,5** (antes del zapato), silencio en **0:48,0–0:48,2** (el golpe solo) y **−9 dB en 0:56,5–0:58** (el timbre). Imagen sin recodificar.
+- **Verificado por medición:** en el vacío del pico el bed solo está en **−73,7 dB** y con música queda en **−20,0 / −20,8 / −20,1 dB** → **la música llena el vacío**, que era el punto del script. En los huecos el nivel cae al del bed (−28/−29 dB): los efectos quedan solos.
+- **Tres salidas:** `gaviota_musica_sunoA.mp4` (60,0 s de Suno A), `gaviota_musica_sunoB.mp4` (61,2 s de Suno B) y `gaviota_musica_elevenlabs.mp4` (63,0 s de ElevenLabs) — las tres de **61,09 s** y media ≈ **−23 dB**, pico −0,5 dB.
+- **Herramienta:** `editar_musica.py` (reutilizable para cualquier pista futura). Material en `video\` del caso, verificado por hash.
