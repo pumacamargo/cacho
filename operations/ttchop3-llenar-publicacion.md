@@ -98,7 +98,8 @@ Los valores van **tipados**: `{stringValue}`, `{integerValue}`, `{booleanValue}`
 ## Cómo saber que SÍ quedó
 
 1. **Leer el documento de vuelta** y comparar los **nombres de los campos** contra una publicación
-   hecha por la app (mismos campos, 16 módulos, cada módulo con `status` y `data`).
+   hecha por la app (mismos campos, **17 módulos** — las claves van de `"1"` a `"17"` —, cada módulo
+   con su estado y `data`).
 2. **Comprobar que las URLs sirven la media de verdad**: `GET` de cada URL debe dar **200**,
    `image/jpeg` (o `video/mp4`) y el tamaño esperado. Esto es lo que decide si los thumbnails
    cargan o salen rotos.
@@ -297,3 +298,37 @@ El módulo 13 guarda ahora **el comando de ffmpeg con el que se hizo el video**,
 (texto multilínea, se guarda **tal cual** — un comando trae `$`, `{`, `;` y `|` —, con etiquetas
 `ffmpeg command` / `Comando ffmpeg` / `ffmpeg コマンド`). Así lo pidió: **solo el campo**, sin botón de
 copiar ni nombre de receta. Se ve en la edición y en la vista estándar del módulo.
+
+## La media suelta en Storage NO se ve en la app (2026-12-15)
+
+**Síntoma:** se sube un video (o imágenes) al Storage de ttchop3, la subida responde bien y el archivo
+**se lee de vuelta** con su tamaño correcto — y **en la app no aparece por ningún lado**.
+
+**Causa:** la app **no muestra lo que hay suelto en el Storage**. Lee la media **de los módulos de una
+publicación** (`modules."2".data.files[]`). Un archivo subido a una carpeta cualquiera
+(`users/{uid}/gaviota/…`) existe de verdad, pero es **invisible para la interfaz**. Por eso la regla de
+arriba —*primero el id, después los archivos*— no es un capricho de orden: **es la diferencia entre que
+se vea o no**.
+
+**Receta verificada (caso real: la película «La gaviota» → publicación 52 de Hamaca Shop):**
+
+1. **Crear la publicación copiando la forma de una hecha por la app** (la vía buena sigue siendo importar
+   `newPublication` del repo; copiar un documento real es el plan B y funcionó):
+   `GET` de una publicación existente → reusar **todos** sus campos y su `modules` entero (el mapa
+   `"1"`…`"17"`, vacío) → cambiar `name` (el número de caso), `status: "idea"`, `schemaVersion`, las fechas
+   y vaciar `postUrl`/`notes`/`coverUrl`/`postId` + `metrics`/`costs` → `POST …/publications?documentId=<id>`.
+2. **Subir la media a la carpeta de ESA publicación:**
+   `users/{uid}/channels/{cid}/publications/{pid}/media/{archivo}` (`uploadType=media`, token del CLI).
+3. **Escribir el módulo 2** con la forma que usa la app — claves de `data`: `format`, `method`,
+   `resolution`, `duration`, `url`, `files[]`, `path`, `audio`, `size`; y cada archivo con
+   `url`, `name`, `kind` (`image`/`video`), `bytes`, `width`, `height`.
+4. **⚠️ LA TRAMPA DEL TOKEN (costó un 403):** la URL de cada archivo es
+   `…/o/{ruta-encodeada}?alt=media&token=<uuid>`, y **ese uuid NO se inventa**. Si uno hace
+   `PATCH {downloadTokens: <uuid propio>}` y arma la URL con el suyo, el objeto termina con **otro**
+   token y la URL responde **403** aunque el archivo exista. **Hay que leer el objeto después de subirlo**
+   (`GET …/o/{ruta}` → campo **`downloadTokens`**) y construir la URL **con el que devuelve**.
+5. **Verificar:** `GET` de cada URL con `Range: bytes=0-99` → **206** = sirve; **403** = roto. Un `200` de
+   la subida **no** prueba nada, y un `HEAD` da 403 incluso en las URLs buenas: **se comprueba con `GET`**.
+
+**Nota:** el token se invalida cuando el objeto se **sobrescribe** (ver la sección de rutas repetidas):
+por eso, si se resube un archivo, **hay que volver a leer el token y reescribir la URL**.

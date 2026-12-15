@@ -4194,3 +4194,11 @@ video y el fotograma que pasaron a B — cada publicación quedó con **sus 2 ob
 Script: `cacho/tools/ttchop3/dividir_caso49.mjs`. Ojo con `duplicatePublication` de la app: nombra la copia
 `«<nombre> (sufijo)»` y **comparte las rutas de media** del original, así que para separar videos conviene crear la
 publicación y copiar los objetos.
+
+## [2026-12-14] ttchop3 | Publicación 52 creada y video dentro — el archivo suelto era invisible
+
+- **Arturo:** *«no veo el video en tt3 ¿sí lo subiste?»* → sí estaba (verificado leyendo del Storage), pero **la app no muestra la media suelta**: lee los archivos de los **módulos de una publicación**. Como no existía publicación para la gaviota, el archivo era invisible.
+- **Diagnóstico de la estructura (leyendo una publicación real):** `modules` es un **mapa `"1"`…`"17"`** (no 16: la página de cacho estaba desactualizada); el **módulo 2** es la media, con `data` = `format, method, resolution, duration, url, files[], path, audio, size`; cada archivo = `url, name, kind, bytes, width, height`. Y el **módulo 3** guarda `name`, `resolution`, `aspectRatio`, `language`, `type`, `targetDuration`.
+- **Hecho (autorizado con «sí dale»):** creada la publicación **「52」 en Hamaca Shop** (`grvowSO1vdio8IrxHngY`, siguiendo la convención de que sus publicaciones llevan el número de caso) **copiando la forma de la 49** hecha por la app; subidos **el video + las dos portadas** a `…/publications/<pid>/media/`; escritos los módulos 2 y 3 (nombre del proyecto **カミソリ泥棒**). Verificado leyendo de vuelta: 3 archivos, 17 284 187 bytes.
+- **⚠️ Trampa del token (costó un 403):** la URL de descarga es `…?alt=media&token=<uuid>` y **ese uuid no se inventa** — al hacer `PATCH {downloadTokens: <uuid propio>}` el objeto queda con **otro** token y la URL responde **403** aunque el archivo exista. Se arregla **leyendo el `downloadTokens` del objeto** y reescribiendo las URLs con el real: las tres pasaron a **206**. Además: un `HEAD` da 403 **incluso en las URLs buenas** — se comprueba con `GET` y `Range: bytes=0-99`.
+- **Documentado para que no se repita:** sección nueva y verificada en `cacho/operations/ttchop3-llenar-publicacion.md` (la causa, la receta en 5 pasos y la trampa del token), corregido el conteo de módulos (17, no 16), y una regla en el skill `ttchop3-app-ops`.
