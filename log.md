@@ -4133,3 +4133,11 @@ el `_s01.jpg` duplicado del caso 49.
 - **Verificado:** el texto **カミソリ泥棒 salió bien escrito** (era el riesgo que el manual advierte) y **@hamaca.shop** también; la gaviota con la rasuradora en el pico arriba, el chico corriendo abajo (el *tease* sin el desenlace), el campo limpio para el título, sin texto de más ni marcas de agua.
 - **Nota menor:** el usuario salió en **MAYÚSCULAS** («@HAMACA.SHOP») aunque se pidió en minúsculas. Se puede rehacer el texto en post (la salida que el propio manual recomienda).
 - Guardada en `portada\` (PNG 2K + JPG) y el spec en `editables\portada\`.
+
+## [2026-12-14] portada | Portada vertical 3:4 (para el feed)
+
+- **Pedido:** *«y haz el thumbnail vertical 3:4»* → segunda portada en **3:4** para el feed (donde el cover se muestra vertical aunque el video sea landscape).
+- **Generada:** mismo método y referencias, `aspect 3:4`, 2K. **19,59 créditos.**
+- **Composición apilada** según la fórmula adaptada al vertical: **arriba** la gaviota con la rasuradora en el pico (mirando a cámara, gesto de ladrona), **en medio** el campo limpio con **カミソリ泥棒** (bien escrito) y **@hamaca.shop**, **abajo** el chico corriendo y estirándose hacia ella, dentro de la recámara (ventana, cómputo, silla, ropa, cama — coherente con la placa del corto).
+- **Nota:** el usuario vuelve a salir en MAYÚSCULAS («@HAMACA.SHOP»). Se puede recomponer en post.
+- Guardadas las dos portadas en `portada\` (16:9 y 3:4) + los dos specs en `editables\portada\`.
