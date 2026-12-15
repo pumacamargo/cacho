@@ -4083,3 +4083,11 @@ comprobarlo con `/proc/<pid>/io`, no darlo por colgado.
 + `imageTextMode`/`imageModel` del canal al 12 y `videoModel` al 13. El **módulo 2 exige `url`** y con grabación propia
 no hay URL de TikTok → `url`/`path` apuntan a la URL del propio video subido (si no: *«Missing input»* tras subir todo).
 Ninguna publicada; publica Arturo.
+
+## [2026-12-14] doc | Estado del caso + rótulos (título y marca de agua) documentados
+
+- **Pedido:** *«ayúdame a documentar todo lo que haga falta y esto de la marca de agua y título también, lo dejamos para después, no quiero que se pierda nada ahora que está fallando Hermes»*.
+- **Documento nuevo `ESTADO - La gaviota.md`** (raíz del caso + `editables\`, verificado por hash): índice de **todo lo hecho** (8 entregables con su ruta), **lo que falta con el comando exacto** (versión C de la marca discreta, unión del CTA con `xfade`, versión vertical 9:16, montaje fino, decisiones abiertas), **los assets carpeta por carpeta**, **los créditos gastados** y **los siete scripts** que quedaron.
+- **Skill `ai-animation-video-production`**: sección nueva «Rótulos sobre el video» — componer en HTML y capturar con transparencia, la trampa del **PTS 0** (`-loop 1`), el fundido que desaparece antes del corte, el logo circular con `geq`, la marca de agua móvil (PNG concatenado o expresión de tiempo) y el **OOM del cgroup** → trocear el render.
+- **Wiki**: `operations/video-ia-gates-lecciones.md` pasa a 10 secciones con los rótulos, y apunta al `ESTADO`.
+- **Pendiente inmediato (en pausa por orden de Arturo):** la versión C — título + marca discreta (17 px, 45 %, cada 3–5 s) con `marca_agua_trozos.py`.

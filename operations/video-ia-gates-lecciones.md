@@ -125,7 +125,26 @@ culpar al artefacto**.
 **Regla de oro del presupuesto: 13,6 créditos por segundo de video a 480P**, con audio incluido. Lo caro es
 **volver a tirar el video**; lo barato es todo lo demás (audio, música, separación).
 
-## 9 · El kit reutilizable
+## 9 · Rótulos sobre el video (título, marca de agua, lámina de cierre)
+
+- **Se componen en HTML y se capturan con el navegador**, no con ffmpeg `drawtext`: así la tipografía y el
+  color son exactos y se rehacen en segundos. Para transparencia real: fondo `transparent` **y**
+  `Emulation.setDefaultBackgroundColorOverride` con alfa 0, más el tamaño del video y `Page.captureScreenshot`.
+- **⚠️ Trampa de ffmpeg que cuesta un render silencioso:** una imagen como entrada es **un fotograma con PTS 0**,
+  así que `overlay=enable`, `fade=st=…` y `xfade` **nunca se activan y no dan error** — el video sale sin el
+  rótulo y parece que funcionó. Se arregla con **`-loop 1`**.
+- **El rótulo de presentación** (logo + «@usuario presents») entra con fundido y **desaparece antes del corte**
+  (en el caso: 0:06,05 → 0:08,20, 0,3 s antes del cambio de shot). Se coloca en la **zona limpia** del shot,
+  buscada con los fotogramas delante.
+- **Logo circular** desde una imagen rectangular: cuadrado centrado + máscara `geq`/`hypot`.
+- **Marca de agua móvil** (seguridad de autoría): el texto salta de posición cada X–Y segundos; disimulada pero
+  legible (17–22 px en 854×480, blanco al 45–66 % con sombra). Dos implementaciones: PNGs concatenados con
+  `qtrle`, o una pasada de `drawtext` con expresión de tiempo leída de `-filter_script:v`.
+- **⚠️ El cgroup del worker mata los renders grandes:** el OOM killer corta ffmpeg sin mensaje (`Killed`, 137)
+  y un render que ayer funcionó hoy falla. **Trocear** (render por segmentos + concatenar) y bajar hilos
+  (`-threads 2 -filter_threads 1 -preset veryfast`).
+
+## 10 · El kit reutilizable
 
 - `gen_kie.py` — generación de imagen con la clave leída de `/root/.config/kie/key` (los procesos de fondo
   **no heredan** las variables de entorno).
@@ -134,3 +153,9 @@ culpar al artefacto**.
   efectos, con limitador para que la suma no sature).
 - `poll_stems.py` / `poll_musica.py` — sondeo de tareas de kie con descarga de resultados.
 - `poll_*.py` + manifiestos: **el `taskId` se guarda antes de sondear**, siempre.
+
+
+---
+
+**Estado del caso y pendientes con el comando exacto:** `52_gaviota\ESTADO - La gaviota.md` (en el NAS y en el
+espejo local `/root/gaviota/`). Ahí está el índice de todos los assets, los créditos gastados y lo que falta.
