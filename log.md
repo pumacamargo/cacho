@@ -3882,3 +3882,11 @@ desmenuzado, sirve que le sacamos si hay algo de audio»*.
 
 - Arturo: *«no lo vayas a meter en el video porque todavía no tiene nombre»*. Confirmado en el manual: Gate 09 cierra con *«title composited by hand»* y la tabla de herramientas dice *«titles set by hand»* (CapCut/Canva) — el clip **sale sin texto** (ya está en los CONSTRAINTS: `NEVER: any text on screen`) y no se compone nada encima.
 - **Anotado como pendiente** en `HISTORIA - La gaviota (borrador).md`: el nombre (el manual pide **una o dos palabras**, como *DROP-OFF*) y la toma donde aterriza, que necesita **campo limpio y claro para la letra** (*«action and a clean bright field for the title»*). Observación: A4 es la toma más ocupada de la primera mitad; B3 (la fachada con el cielo) es el campo limpio.
+
+## [2026-12-14] render | Parte 1 con audio y 30 s (HappyWan) — 408 créditos, audio SIN recargo
+
+- **Medido:** `creditsConsumed` = **408.0** = 30 s × 13.6 créditos/s **exactos** → **el audio no costó nada extra** en HappyWan Prime a 480P (la pregunta abierta queda contestada con la medición, no con la tarifa).
+- **El clip trae audio real:** pista AAC 48 kHz estéreo, 30.04 s, media −21.5 dB, picos a 0 dB y niveles variables por segundo (−35.7 a −28.6 dB en los primeros 10 s) → hay sonido, no silencio.
+- **Reparto nuevo:** 30 s para 10 shots (media 3.0 s), con **A4 = 6 s, la toma más larga** (donde irá el título, que es de post y aún no tiene nombre). B3 = 4 s (toma larga de escala).
+- **Sigue el shotlist:** despierta → el reloj → el celular → se viste → el espejo → la gaviota con la rasuradora → el shock → la fachada → la escalera → las manos en el barandal.
+- **⚠️ El candado de vestuario NO funcionó:** sigue saliendo **sin camisa** en los beats de despertar y vestirse (≈6 fotogramas). El candado estaba en CONSTRAINTS y el modelo lo ignoró porque **la ACCIÓN misma** («yanks clothes on») implica desvestirse. **Arreglo propuesto:** cambiar la acción, no solo el candado — que duerma **con camiseta** y se ponga la camisa encima («never without a shirt»), o que arranque ya vestido.
