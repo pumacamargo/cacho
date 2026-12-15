@@ -3934,3 +3934,12 @@ desmenuzado, sirve que le sacamos si hay algo de audio»*.
 - **Gate 09 → EN CURSO**: el material listo, lo que manda el manual (regla 8, audio, solape de 2–3 fotogramas, tres pasadas, 24→30 fps, títulos en Canva) y los **cuatro pendientes que bloquean el cierre**: la música, el nombre, los planos de manos/producto (su metraje) y el vestuario de la parte 1.
 - **Beats → runtime** actualizado a los tiempos del render (Situation 0:00–0:08.5 · Desire 0:08.5–0:17 · Conflict 0:17–0:26.5 · Change 0:26.5–0:50.5 · Result 0:50.5–1:01).
 - **Publicado:** `https://lemonsushi.com/uploads/vps2/gaviota/index.html` (HTTP 200, SHA-256 `e0ae2dfa…` idéntico local/hosting) y copia en el NAS, verificada por hash.
+
+## [2026-12-14] audio | Parte 2 sin música + video completo (61 s) sin la música del modelo
+
+- **Separación de la parte 2:** 13.97 créditos (31 s). Pistas: `speaker` −30.0 dB (sin voz) · `sfx` −27.3 dB · `bgm` −23.6 dB (otra vez la música era lo más fuerte).
+- **Mezcla (speaker+sfx) pegada al video:** media **−25.0 dB** contra **−21.2 dB** del original; **pico −0.3 dB contra −0.0 dB** → **los efectos intactos** (mejor aún que en la parte 1, donde la diferencia fue 1.4 dB).
+- **`gaviota_completo_sin_musica.mp4`**: las dos mitades unidas → **61.08 s, 854×480, 24 fps**, media −25.9 dB, pico −0.5 dB.
+- **Espectrograma de la parte 2:** predominan impulsos verticales (impactos, pasos, viento) sin líneas tonales sostenidas; franja oscura entre 9.7 y 11.6 s (el beat callado) y golpes fuertes en 11.6, 19.4, 21.3 y 27.1 s.
+- **Costo acumulado de la separación:** 13.52 + 13.97 = **27.49 créditos** (~$0.14) por los 61 s del video.
+- Material en `video\` del caso, verificado por hash.
