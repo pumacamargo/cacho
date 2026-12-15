@@ -4263,3 +4263,15 @@ en el último cuadro, 1080×1920, 32.233 s, 33.7 MB), `m14` = el mismo MP4 como 
 video y portada responden **HEAD 200**. Documentado y pusheado; publica Arturo a mano.
 
 Scripts: `cacho/tools/ttchop3/{voz50.mjs,lines50.json,registrar_capas50.mjs,registrar_montaje50.mjs,props50.json}`.
+
+**Tipo de video (nombrado por Arturo, 2026-12-15):** estos casos son **video traducción** — su grabación hablada
+(skit, una o varias tomas completas) doblada al idioma del canal **línea por línea**, encajada en la ventana de habla
+medida de su audio, con **una voz por personaje**; no es recreación (no imita a nadie) ni video de producto del
+Producer. Queda en la página propia [[video-traduccion]] (con la tabla que lo separa de las otras vías), enganchada
+desde [[ttchop-video-paths]] (vía 5) y desde el índice. **En ttchop3 el tipo se marca en el `theme` del módulo 8**,
+que empieza con «VIDEO TRADUCCIÓN …»; las publicaciones siguen llamándose como la carpeta (`50`, `49 A`).
+
+Cerrado también en tt3: se registraron los módulos que faltaban — **`m6`** producto (ficha del catálogo,
+`p_1734373200317089338`, ¥3,976) y **`m9`** voz (las dos voces con sus IDs + el máster `voz50_master.wav`), y el
+**`m8`** guion (13 líneas en japonés + `es` para su revisión + el reparto M/H y el motivo del cambio del segundo 23).
+Módulos `complete` del «50»: **2·3·4·6·8·9·11·12·13·14·15**.

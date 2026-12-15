@@ -11,8 +11,9 @@ related: [ttchop-video-generation, recrear-video-creadores-edits, ttchop-raw-ass
 
 # Vías para hacer un video (punto de entrada)
 
-**Empezar por aquí.** Hay **3 vías distintas** para producir un video (más 1 sub-caso y 1 entorno
-alternativo), y todas comparten piezas. Esta página dice **cuál usar, qué necesitas y dónde está el
+**Empezar por aquí.** Hay **3 vías distintas** para producir un video (más 1 sub-caso, 1 entorno
+alternativo y el **tipo «video traducción»** — tu propia grabación hablada doblada al idioma del canal,
+[[video-traduccion]]), y todas comparten piezas. Esta página dice **cuál usar, qué necesitas y dónde está el
 paso a paso**; cada vía sigue teniendo su runbook propio.
 
 ## Las 3 herramientas (y cómo se combinan)
@@ -39,6 +40,7 @@ Y la diferencia entre vías son los **pasos previos al montaje**:
 | 1 · Automática | ninguno: los crons recorren scout→producer y renderizan | total |
 | 2 / 3b · Manuales | resolver producto y clips → diálogo/canción o voz → receta | media |
 | 3 · Recrear un creador | transcripción → **lista de shots** → **grabar** → plan → receta → tiempos de captions | la cadena más larga |
+| **5 · Video traducción** | **su grabación hablada** (skit propio) → producto → guion → **doblaje por línea** a las ventanas medidas de su audio → rótulos y portada | media (voz por línea) |
 | 4 · FilmCraft | lo mismo que 2/3, pero la edición final se hace en la PC a mano | manual |
 
 ## Las vías
@@ -50,6 +52,7 @@ Y la diferencia entre vías son los **pasos previos al montaje**:
 | **3** | **Recrear el video de un creador** | partir del video de un creador (ASU/Sora) y hacer tu propia versión: transcripción → **lista de shots** → tus grabaciones → montaje → captions | el video de referencia + tus grabaciones (y la lista de shots para grabar) | [[recrear-video-creadores-edits]] (incluye **§8 variaciones** de un video ya entregado) |
 | **3b** | *(sub-caso de 2)* **Manual Producer-style sin catálogo** | cuando **no hay catálogo/ficha**, solo audio y videos (casos Juice Discount, ELLISS, Ellis if01) | audio aprobado + clips, sin producto en sistema | [[ttchop-raw-asset-manual-edit]] |
 | **4** | *(entorno alternativo)* **FilmCraft en la PC** | editar el timeline/overlays **a mano** en FilmCraft en vez del CLI (layout de pistas, texto nativo, paquete portable) | el material y el montaje de la vía 2 o 3 | [[ttchop-filmcraft-video-tests]] |
+| **5** | **Video traducción** | tu **grabación hablada** (skit propio, una o varias tomas completas) que sale **doblada al idioma del canal**, línea por línea y con **una voz por personaje** | la grabación + el producto (ficha) + el reparto de voces | [[video-traduccion]] |
 
 ## Cómo elegir
 
@@ -58,6 +61,7 @@ Y la diferencia entre vías son los **pasos previos al montaje**:
 - ¿**No hay catálogo**, solo el audio y los videos? → **3b** (sub-caso de 2)
 - ¿Partes del **video de un creador** que quieres recrear? → **3**; si ya existe y quieres **cambiarle guion/voz/edición**, su **§8** (y su manifiesto en el NAS)
 - ¿Quieres **tocar el timeline o los overlays a mano** (o el paquete portable)? → **4**, sobre el material de la 2 o la 3
+- ¿Ya tienes **tu grabación hablada** y quieres el doblaje al idioma del canal, frase por frase? → **5** ([[video-traduccion]]); no lo trates como recreación: aquí **no se imita a nadie** y no se remonta el video
 
 ## Dónde montar el video (VPS o PC)
 
