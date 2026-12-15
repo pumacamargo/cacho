@@ -3896,3 +3896,11 @@ desmenuzado, sirve que le sacamos si hay algo de audio»*.
 - Arturo: *«documenta que con lo que le agregamos de tiempo funcionó mucho mejor, entonces del cálculo que le hiciste es estirarlo un poco más para que se vea más natural»*. **Documentado** en `HISTORIA - La gaviota (borrador).md` (§ «Lección de tiempos») y en el skill `ai-animation-video-production`: la media del manual (1,77 s/shot) es **suelo, no objetivo**; en este pipeline la lectura natural está en ~**3,0 s por shot** (ráfagas 1,5–2,5 · tomas largas 4–6). Efecto bueno: la parte 1 (3,0 s/shot) y la 2 (2,2 s/shot) dan ritmos distintos y la película acelera.
 - **También documentado** en `PROMPTS - gate 08.md`: el audio se genera con el clip (y en HappyWan Prime 480P **no cuesta extra**), el candado de vestuario no gana contra la acción (se arregla cambiando la acción) y el título es de post.
 - **La película pasa a 61 s** (30 + 31); los tiempos del shotlist quedaron superados por los del render.
+
+## [2026-12-14] render | Parte 2 con audio (HappyWan, 31 s) — 421.6 créditos, sin recargo de audio (2ª medición)
+
+- **Medido:** 421.6 = 31 × 13.6 exactos → **segunda vez que el audio no añade costo** en HappyWan Prime a 480P.
+- **Trae audio real:** AAC 48 kHz estéreo, media −21.2 dB, picos a 0 dB.
+- **Secuencia completa verificada:** llegada a la azotea · la gaviota con la rasuradora en el pico · la carrera · el salto · **el pico en cámara lenta (su mano y la gaviota jalando)** · la caída · quitarse el tenis · el zapato · la gaviota suelta la rasuradora · la atrapada · **el reloj · la puerta · el timbre · el beso**.
+- **Limpio:** vestido en los 31 shots, gaviota consistente, sin gente ni pájaros de más, y **sin texto ni marca de agua** (revisado en la franja superior, que es donde los modelos imprimen la línea borrosa). El objeto de los primeros planos finales ahora sí se lee como la rasuradora.
+- **Gasto del video:** 258.4 (p1 mudo) + 421.6 (p2 mudo) + 408 (p1 con audio) + 421.6 (p2 con audio) = **1 509.6 créditos**. Película: **61 s** (30 + 31).
