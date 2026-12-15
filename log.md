@@ -3786,3 +3786,9 @@ documentado → **contenido propio** (tema y frases nuevas).
 - Fachada **aprobada** tras dos correcciones de Arturo: v2 (ventanas **corredizas** y abiertas, porque en la v1 estaban cerradas y no había por dónde salir en B3) y v3 (**mismo tamaño y abiertas del mismo lado** en segundo y tercer piso — el panel derecho corrido a la izquierda, la abertura a la derecha, que además coincide con la dirección de pantalla). Coste: 8.06 + 8.10 créditos.
 - **Detalle anotado:** la ropa tendida incluye una toalla **coral**, que es el color de acento reservado de la gaviota (la regla del manual: el acento es el 10% y nada más lo usa). No se corrige en esta placa; queda dicho para saber por qué la gaviota podría no "saltar" a la vista cuando lleve la rasuradora.
 - Placa final: `render\06_fachada_v3.png` (+ `.jpg` para enviar). Tablero actualizado.
+
+## [2026-12-14] approve | Escalera de emergencia de «La gaviota» aprobada en v2
+
+- Arturo: *«sale una escalera flotante de la nada, genérala de nuevo pero que esté físicamente correcta»*. La v2 se describe por partes verificables (columnas al piso sobre dados, ménsulas diagonales por descansillo, cada tramo de descansillo a descansillo, barandal continuo, escalera de mano al pretil) + negativos contra piezas flotantes. **Aprobada.** Coste: 8.11 créditos.
+- **Consecuencia anotada:** con la estructura correcta desaparece el «hueco» del salto de C2; ese brinco se resuelve sobre el barandal o **en el corte** (lo que el manual recomienda para acciones de contacto).
+- Placa final: `render\07_escalera_v2.png` (+ `.jpg`). Tablero actualizado.
