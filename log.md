@@ -3774,3 +3774,9 @@ documentado → **contenido propio** (tema y frases nuevas).
 - **Evaluación:** recámara, fachada, escalera de emergencia y puerta pasan: todas **vacías**, sin texto ni letreros, con el detalle que la acción necesita (piso libre y ventana abierta en la recámara; la escalera de emergencia y la ventana del segundo piso abierta en la fachada; peldaños continuos y hueco saltable; puerta de frente con timbre y portanombres en blanco).
 - **⚠️ El gate NO cierra todavía:** el manual exige *«every plate is empty, and the sun is the same on all of them»*. Cuatro placas tienen el sol desde la izquierda, pero en la **recámara la luz entra por la ventana de la derecha** (invertida), y por esa ventana se ve un rascacielos reconocible. **Arreglo: repetir la recámara (~8 créditos).**
 - Material en `render\` (5 placas + `CONTACTSHEET-placas.png`), verificado por hash. Tablero republicado (HTTP 200) marcando el gate en «4 de 5 con el mismo sol».
+
+## [2026-12-14] close | Gate 06 de «La gaviota» CERRADO (recámara v3 aprobada)
+
+- Arturo aprobó la **recámara v3** (ventana **corrediza** — es la ventana de cualquier departamento japonés —, mueble de cajones bajo la ventana con la superficie despejada para la rasuradora, y el cuarto habitado: guitarra, pósters sin letras legibles, ropa, silla, librero, ventilador, cables). Iteraciones: v1 (sol invertido y cuarto vacío) → v2 (ventana abatible) → **v3** (corrediza). Coste de las iteraciones: 7.98 + 8.11 + 8.13.
+- **Gate 06 cerrado:** cinco placas **vacías y con el mismo sol desde la izquierda** → cumple el criterio del manual. `03_azotea` · `05_recamara_v3` · `06_fachada` · `07_escalera` · `08_puerta`.
+- **Detalle de envío:** los PNG de ~2.4 MB no llegaban por Telegram; se generaron copias `*.jpg` (calidad 92) de las cinco placas en `render\`, subidas al NAS. Tablero republicado con el Gate 06 en verde.
