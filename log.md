@@ -4148,3 +4148,10 @@ el `_s01.jpg` duplicado del caso 49.
 - **Entregable final: `video\gaviota_cta_final.mp4`** — 66,5 s, landscape, con la música elegida (Suno B), el título «@hamaca.shop presents» sobre A3, la **marca de agua móvil discreta** y la **lámina del CTA** unida con transición difuminada de 0,2 s. Portadas en `portada\` (16:9 y 3:4) con el título **カミソリ泥棒**.
 - **Lo único pendiente es publicarlo** (de Arturo; el agente no publica en TikTok).
 - **ESTADO actualizado**: los puntos abiertos pasan a «cerrado por decisión» y queda documentado qué se dejó sin tocar y por qué.
+
+## [2026-12-14] entrega | Bitácora de «La gaviota» + subida a ttchop3
+
+- **Pedido:** *«bitácora y súbelo a tt3»*.
+- **Bitácora escrita:** `BITACORA - La gaviota.md` — qué se hizo gate por gate, **las decisiones de Arturo** (producto, chico IA, azoteas, solo texto, CTA, sin novia, **nombre カミソリ泥棒**, landscape, sin captions, música Suno B), **los créditos medidos**, **las ocho lecciones que costaron algo** y la tabla de entregables. En el caso + `editables\` + el NAS, verificada por hash.
+- **Subida al Storage de ttchop3** (desde vps-projects, con el token del CLI; el token no se imprimió): `users/o5FEYE85OOfn6KRYBdGO6TIKPmy1/gaviota/` con **el video final (15 099 479 B), la bitácora, y las dos portadas** — **leídos de vuelta** desde Storage para confirmar tamaño y `contentType` (no basta el 200).
+- **Pendiente de Arturo:** la media en ttchop3 vive por publicación (`users/{uid}/channels/{cid}/publications/{pid}/media/`) y **el canal lo decide él** (Hamaca Shop / Hamaca Azul / Totocha). La documentación además advierte que subir antes de tener el id cae en `nuevo/`, así que se dejó en una carpeta con nombre propio hasta que diga el canal.
