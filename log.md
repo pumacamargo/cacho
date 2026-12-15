@@ -4040,3 +4040,46 @@ desmenuzado, sirve que le sacamos si hay algo de audio»*.
 - **Versión A · título:** `video\gaviota_musica_sunoB_titulo.mp4` — logo + «@hamaca.shop presents» sobre A3, con fundido (0:06,05 → 0:08,20).
 - **Versión B · marca de agua:** `video\gaviota_musica_sunoB_marca.mp4` — solo el texto móvil (42 posiciones aleatorias de 1–2 s), **sin** el título. Verificado en 0:07 y 0:20: la marca está, el título no.
 - **La combinada** (`gaviota_sunoB_titulo_marca.mp4`) queda en el NAS solo como referencia, **no es entregable**.
+
+## [2026-12-15] update | Casos 47–51 (videos nuevos del NAS) a ttchop3: 47 y 48 terminados, 49–51 a un PATCH de distancia
+
+Continuación de la entrada de hoy sobre el caso 47. Arturo aclaró que **son 5 videos nuevos** (uno por carpeta del NAS),
+que deben quedar en **Hamaca Shop** con el **nombre de la carpeta** y cada uno con **sus videos como video de entrada
+(módulo 2) + desmenuzado (módulo 4)**. Encargo detenido por él a las 14:35 para documentar («detén todo lo que estás
+haciendo y documéntalo»).
+
+**Insumo (NAS `edits/`, todos del 12-14):** `47` 12 clips · `48` 3 · `49` 2 · `50` 1 · `51` 1 — todos 1280×720 con
+`rotation=-90` → **720×1280** reales. Productos vistos en los fotogramas: 47 **squishies ぷにぷに**, 48 **mochila
+negra**, 49 **frasco de vidrio con piezas**, 50 **colchón/funda enrollado blanco**, 51 **objeto pequeño en bolsa**.
+49/50/51 comparten el **mismo diálogo EN INGLÉS** («Did you already buy this? — I told you to wait…», ASR 0.76–0.88):
+es el mismo skit con tres productos distintos; 47 tiene voz en español solo en los clips 1–3 y 48 no tiene voz
+inteligible.
+
+**Estado real (leído en vivo):**
+
+| carpeta | pid | módulos | media |
+|---|---|---|---|
+| 47 | `I3ltze63FZNXi6qWfhqw` | **2·3·4 complete** | 12 mp4 + 12 jpg |
+| 48 | `wIcc6g2TjlFDkBTrRP4i` | **2·3·4 complete** | 3 mp4 + 3 jpg |
+| 49 | `EclyBe9VSUIJDJNG9Icn` | ninguno (m3 pendiente, `language: es` por defecto) | **2 mp4 + 3 jpg ya en Storage** |
+| 50 | `ZRPtWdrBsFbC0ILoAv7e` | ninguno | **1 mp4 + 1 jpg ya en Storage** |
+| 51 | `LwwI12wLuQGQLsSrbiPd` | ninguno | **1 mp4 + 1 jpg ya en Storage** |
+
+**Por qué 49–51 quedaron a medias:** los 3 **subieron toda su media** y validaron sus módulos en memoria, pero el
+PATCH final tronó con `valor no soportado` (`encode` → `undefined`): la causa es que el script tomaba el idioma de
+`index.jsonl` (`conHabla[0].language`), que **no tiene ese campo** — el idioma vive en `asr.json`
+(`clips[].language`). En 47 y 48 no se vio porque ahí `conHabla` quedó **vacío** y caía en el fallback `es`.
+**Arreglo de una línea**: `asrN[conHabla[0].n].language`; y como la media ya está en Storage, se termina
+reconstruyendo los módulos **desde un listado de Storage** (sin otra pasada al NAS).
+
+**Otras trampas de la corrida (todas al skill `ttchop-content-ops` → `references/ttchop3-modulos-video.md`):**
+(1) el **token del CLI caduca** a media tanda → refrescar (`firebase projects:list`) **antes de cada caso** (49 y 50
+fallaron con `401 Invalid Credentials`); (2) con `ifGenerationMatch=0`, re-subir contesta **412** → el script debe
+reutilizar el objeto y su token; (3) el **NAS por CIFS** va a ~0.2 MB/s y **se atasca una lectura** (`fs.readFile` quedó
+25 min con 61 KB, mientras `dd` leía: la lectura volvió sola y los siguientes casos fueron 3× más rápidos) —
+comprobarlo con `/proc/<pid>/io`, no darlo por colgado.
+
+**Creadas con la lógica de la app** (`createActions.createPublication`): `newPublication(nombre)` + `defaults` en el 3
++ `imageTextMode`/`imageModel` del canal al 12 y `videoModel` al 13. El **módulo 2 exige `url`** y con grabación propia
+no hay URL de TikTok → `url`/`path` apuntan a la URL del propio video subido (si no: *«Missing input»* tras subir todo).
+Ninguna publicada; publica Arturo.
