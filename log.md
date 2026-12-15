@@ -4174,3 +4174,23 @@ es) · 49 (2/15, en) · 50 (1/8, en) · 51 (1/10, en). Publica Arturo.
 - **Añadido a la bitácora (§7 Publicación):** **título del post カミソリ泥棒** + los **8 hashtags en japonés** (#TikTokShop #メンズシェーバー #電気シェーバー #シェーバー #身だしなみ #男性ギフト #プレゼント #朝の時短), el archivo que se sube (`gaviota_cta_final_tiktok.mp4`, High/yuv420p), las portadas, y la nota de que **sin captions ni versión vertical** (decisiones de Arturo) y que **publica él**.
 - **En el NAS** (raíz + `editables\`) y en **ttchop3** (Storage), verificado leyendo de vuelta: **6 684 bytes · actualizado 2026-12-15T07:08:39Z**.
 - El video en ttchop3 ya es la versión corregida (High/yuv420p).
+
+## [2026-12-15] update | Caso 49 separado en «49 A» y «49 B» (dos videos completos, dos voces)
+
+Arturo: *«estos videos tienen 2 voces la de Pumas Voice y Momoko Voice, entonces en esa 49 hay 2 videos completos,
+vamos a hacer una versión que sea 49A con un video y 49B con el segundo video»*. La 49 tenía **2 grabaciones
+completas** (20261214_221927, 46.58 s · 20261214_222216, 43.37 s), cada una con el diálogo de las **dos voces**
+(Pumas Voice y Momoko Voice) en inglés.
+
+**Nombres:** siguiendo la convención que ya usan las publicaciones de la app (`33 · … A`, `41 · … AR glasses B`,
+`42 · … la ORIGINAL A`), la letra va **con espacio**: `49 A` y `49 B` (no `49A`). A = primera grabación
+(46.58 s, 6 líneas), B = segunda (43.37 s, 9 líneas); 6 + 9 = las 15 líneas que tenía la 49 junta.
+
+**Hecho:** `EclyBe9VSUIJDJNG9Icn` → **«49 A»** (recortada a su video: 1 archivo, 1 toma) y publicación nueva
+`Yfnqv5OOsMdYfmIVZzUU` → **«49 B»** (misma receta). Las dos con **módulos 2·3·4 `complete`**, `language: en`,
+`published: false`, y media verificada **HEAD 200** (mp4 y fotograma). La media de B **no se volvió a subir**: se
+**copió server-side en Storage** (`copyTo` dentro del bucket, con token de descarga nuevo) y de A se borraron el
+video y el fotograma que pasaron a B — cada publicación quedó con **sus 2 objetos** (1 mp4 + 1 jpg).
+Script: `cacho/tools/ttchop3/dividir_caso49.mjs`. Ojo con `duplicatePublication` de la app: nombra la copia
+`«<nombre> (sufijo)»` y **comparte las rutas de media** del original, así que para separar videos conviene crear la
+publicación y copiar los objetos.
