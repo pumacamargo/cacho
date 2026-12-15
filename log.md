@@ -4002,3 +4002,11 @@ desmenuzado, sirve que le sacamos si hay algo de audio»*.
 - **Texto (japonés, mercado JP):** ENCHENAL LAB · 往復式 1枚刃 メンズシェーバー · 0.05mm 極薄メッシュ · 高速駆動・長時間稼働 · 小型で旅行・出張・携帯に · CTA «TikTok Shop でチェック →».
 - **Sin claims:** no se usa el 【年末大感謝祭！】 del título del listado (oferta no verificada) — regla de honestidad.
 - **Pendiente:** el fade y la unión al video (solo cuando Arturo lo diga), el texto del CTA si quiere otro, y la versión vertical para el Gate 10.
+
+## [2026-12-14] cta | Logo del canal (@hamaca.shop) en la lámina
+
+- **Logo:** Arturo mandó su imagen de canal (1376×768, personaje con lentes y sudadera roja sosteniendo la rasuradora). **Recortado en círculo:** cuadrado centrado (`crop=ih:ih:(iw-ih)/2:0`), escalado a 600 y máscara circular por `geq` con `hypot` (alfa 255 dentro del radio, 0 fuera) → PNG con transparencia. En la lámina va a 118 px con **anillo dorado** (#f5b662) y sombra.
+- **Usuario:** **@hamaca.shop** en dorado, junto al logo, arriba a la izquierda (el filete dorado que había se quitó: el logo ocupa ese lugar).
+- **Ajuste de layout:** el bloque de texto bajó de 50% a 57% de altura para que no choque con el canal.
+- **Entregado:** `cta_1920.png` (1920×1080) y su JPG. En `cta\` del caso, verificado por hash.
+- **Sigue sin unirse al video** (orden de Arturo).
