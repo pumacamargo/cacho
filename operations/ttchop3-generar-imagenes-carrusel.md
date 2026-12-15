@@ -53,6 +53,19 @@ Antes de generar, lee el doc `users/<uid>/channels/<cid>` ([[ttchop3-acceso-agen
    en cada lámina revisada** (además de palabras partidas/repetidas) y **regenerar** la que los traiga:
    costó 12 créditos más. Alternativa si reaparece: usar como IMAGE 1 una lámina del caso anterior **sin
    numerar** (de `complete/`, no de `complete_num/`).
+9. **No reusar `/root/gen_slide_<n>.json` entre casos.** El script v2 guardaba el JSON de reanudación en una
+   ruta fija; al correr el slide 1 de un caso nuevo **leyó el JSON viejo de otro caso** y descargó su imagen
+   (pareció que la generación había salido mal cuando era la de otro caso). Y si la descarga con `urllib` se
+   cuelga y se mata el proceso, **se pierde la URL del taskId**. Fix: script **`gen_slide_ttchop3_v3.py`** —
+   escribe el JSON **justo después de obtener la URL** (antes de descargar), descarga con **`curl`** y usa un
+   **prefijo de reanudación por caso** (`RESUME_PREFIX`).
+10. **Contenido propio: NO pasar como IMAGE 1 la portada del caso anterior.** El modelo **clona su escena** (el
+   caso «paz», 2026-12-16, salió idéntico a «sanando» hasta que la portada se regeneró **sin IMAGE 1**, solo con
+   la identidad del canal). En contenido propio la maqueta/tipografía ya viene en los assets de identidad.
+11. **El `content-type` del objeto subido queda `application/octet-stream`** con el `paso1` multipart: se pasa a
+   `image/png` con un `PATCH` de metadata (`…/storage/v1/b/<bucket>/o/<ruta>`, body `{"contentType":"image/png"}`)
+   **sin tocar `downloadTokens`** (tocarlo rompe la URL). Sin esto la app/TikTok puede no mostrar la imagen
+   aunque la URL responda 200.
 
 ## ✅ El procedimiento que funcionó
 

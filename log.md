@@ -4311,3 +4311,25 @@ responden **HEAD 200**. Copy: `ストレス解消のぷにぷにスクイーズ 
 (video `10190` · portada `10191`). Publica Arturo.
 
 Scripts: `cacho/tools/ttchop3/{voz51.mjs,lines51.json,props51.json,registrar_caso51.mjs}`.
+
+## [2026-12-16] create | Totocha: carrusel «5 señales de que estás en paz contigo misma» (contenido propio)
+
+Arturo: *«has carrusel de totocha»* (con autorización). El flujo de la cuenta es desmenuzar → recrear una
+candidata de `@atraccionfemenina`, pero al leer el perfil desde el Chromium del Pi TikTok devolvió el
+**captcha de slider** (cabecera sí, cuadrícula vacía) → **default documentado: contenido propio**. La pestaña
+quedó abierta en el Pi por si quiere pasar el deslizador.
+
+- **7 láminas 1792×2400 (3:4)**, `nano-banana-2` modo **complete** (la IA hace la lámina entera con el texto),
+  identidad del canal fresca como `image_input`, insignia «N / 7», CTA propio (seguir + like). Coste **96
+  créditos** (saldo antes 673.69; la portada se regeneró una vez).
+- **Dirección de arte:** la primera portada (con la portada de «sanando» como IMAGE 1) salió **clon de ese
+  caso**; se regeneró **sin IMAGE 1** (solo identidad) → escena nueva. Regla nueva en
+  [[ttchop3-generar-imagenes-carrusel]] (§ errores 9-11).
+- **Entrega** Telegram **3238–3244** (7 JPG q90, `--photo`, `ok: true`). **ttchop3:** publicación
+  `knRHT8Vc8GdfP66XuvmZ`, módulos **3,8,12,13,14,15** `complete` (el 4 queda pendiente: *Missing input:
+  reference*), `published:false`, cover = lámina 1 numerada, **14 URLs verificadas (200, `image/png`)**.
+  **Sin publicar** (publica Arturo). Blacklist: no aplica.
+- **Herramientas:** `gen_slide_ttchop3_v3.py` (JSON de reanudación **antes** de descargar + descarga con
+  `curl` + `RESUME_PREFIX` por caso) — corrige el bug de leer el `/root/gen_slide_<n>.json` de otro caso y
+  perder el taskId si la descarga se cuelga. Caso en `/root/desmenuzados-carrusel/totocha-paz/` (scripts en
+  `vps-projects:/root/car_totocha_paz/`). Ver [[nicho-totocha]].
