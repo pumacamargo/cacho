@@ -4033,3 +4033,10 @@ desmenuzado, sirve que le sacamos si hay algo de audio»*.
 - **Detalle:** la marca **evita la banda del título** entre 0:05,5 y 0:08,6 — comprobado en 0:07: el título grande va arriba-centro y la marca cae en el centro, sin estorbarse.
 - **Verificado** en 8 fotogramas (2, 9, 16, 23, 31, 39, 47 y 55 s): aparece en los ocho, en posiciones distintas, legible.
 - **Entregado:** `video\gaviota_sunoB_titulo_marca.mp4` (61,09 s). Script en `editables\marca_agua.py`.
+
+## [2026-12-14] video | SEPARADOS: título (A3) y marca de agua móvil, cada uno en su archivo
+
+- **Arturo:** *«no quiero las 2 — el título que hiciste está bien. Aparte quiero el texto que esté moviéndose como seguridad que no lo usen sin mi permiso»* → **dos entregables separados**, no combinados.
+- **Versión A · título:** `video\gaviota_musica_sunoB_titulo.mp4` — logo + «@hamaca.shop presents» sobre A3, con fundido (0:06,05 → 0:08,20).
+- **Versión B · marca de agua:** `video\gaviota_musica_sunoB_marca.mp4` — solo el texto móvil (42 posiciones aleatorias de 1–2 s), **sin** el título. Verificado en 0:07 y 0:20: la marca está, el título no.
+- **La combinada** (`gaviota_sunoB_titulo_marca.mp4`) queda en el NAS solo como referencia, **no es entregable**.
