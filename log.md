@@ -3845,3 +3845,26 @@ documentado → **contenido propio** (tema y frases nuevas).
 - **El clip (854×480, 24 fps, 19.04 s):** sigue el shotlist en orden, el personaje y la gaviota se mantienen, sin gente ni pájaros de más, **sin texto ni marca de agua** (comprobado con la tira de la franja superior, que es el método del pipeline).
 - **⚠️ Problema detectado:** el chico sale **sin camisa** en los primeros segundos → viola la regla de Arturo («siempre con ropa»). HappyWan **no tiene campo `nsfw_checker`**, así que el arreglo es el prompt: candado explícito de vestuario. Propuesto rehacer la parte 1 con el candado (~258 créditos).
 - Material en `video\` de la carpeta del caso (mp4 + tira + tira superior), verificado por hash.
+
+## [2026-12-15] create | Caso 47 al NAS → ttchop3 como «video input + desmenuzado» (procedimiento nuevo)
+
+Arturo: *«Ayer subí nuevos videos al NAS, ¿me ayudas a subirlos al tt3? Empecemos con solo 1»* + *«Estos van a ser
+videos nuevos»* + *«Le pones en el nombre el nombre del folder»* + *«Súbelos como si fuera el video input y
+desmenuzado, sirve que le sacamos si hay algo de audio»*.
+
+- **Insumo:** 5 carpetas nuevas del NAS (12-14) sin nombre de producto: `47` (12 clips), `48` (3), `49` (2), `50` (1),
+  `51` (1). Hecho **solo la 47** («empecemos con solo 1»). Clips 1280×720 con `rotation=-90` → **720×1280** reales,
+  5–37 s, AAC 48 kHz estéreo.
+- **Publicación nueva en ttchop3** (canal Hamaca Shop) con el **nombre del folder**: **`I3ltze63FZNXi6qWfhqw`** = «47»,
+  creada con la lógica de la app (`createActions.createPublication`). Módulos **2 · 3 · 4 `complete`** (12 archivos de
+  video en el 2, 12 tomas y 12 líneas en el 4), 5 vacío → etapa **DESMENUZADO**.
+- **Audio:** los 12 clips **sí traen audio** pero muy bajo (pico −6 a −29 dB); solo los **clips 1–3** tienen habla clara
+  en español (ASR: faster-whisper small). En 4–12 no hay palabras detectables (ruido de manipulación) — **no se
+  inventó texto**. Producto en cuadro: **squishies ぷにぷに** en paquete.
+- **Pitfalls nuevos:** (1) el módulo 2 **exige `url`** y con grabación propia no hay URL de TikTok → se apunta a la URL
+  del propio video subido, si no corta con *«Missing input»* **después** de subir los ~256 MB; (2) la media ya subida se
+  recupera listando `media/` y `modules/4/` en la API de Storage (el token va en el metadata) y se rearman los módulos
+  sin re-subir. Documentado en el skill `ttchop-content-ops` → `references/ttchop3-modulos-video.md`.
+- **Tiempos:** el NAS por CIFS es el cuello (~2 min por clip de 30 MB): extracción 30 min + subida 20 min.
+- Enlace: https://ttchop3.web.app/channel/Fbf0gEmVBtRtNbe6NP6M/publication/I3ltze63FZNXi6qWfhqw · Sin publicar.
+- **Pendiente:** las carpetas `48`–`51` (y decidir si la 49–51 entran igual, una por una).
