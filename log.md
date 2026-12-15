@@ -4025,3 +4025,11 @@ desmenuzado, sirve que le sacamos si hay algo de audio»*.
 - **Fundido:** entra en **0:06.05** (0.4 s), se sostiene, y se disuelve en **0:07.70** (0.5 s) → desaparece en **0:08.20**, o sea **0.3 s antes** del cambio de shot.
 - **⚠️ Trampa de ffmpeg aprendida:** una imagen como entrada es **un solo fotograma con PTS 0**, así que `overlay=enable='between(t,…)'` y `fade=st=…` **nunca se activan** (el título salía invisible y sin error). Se arregla con **`-loop 1`** en la entrada de la imagen (y `-t` para acotar la salida).
 - **Entregado:** `video\gaviota_musica_sunoB_titulo.mp4` (61,09 s) + los assets en `titulo\` y en `editables\titulo\`.
+
+## [2026-12-14] video | Marca de agua móvil «@hamaca.shop» (posiciones aleatorias cada 1–2 s)
+
+- **Pedido:** *«el texto de @hamaca.shop moviéndose en un tiempo random entre 1 y 2 segundos, por toda la pantalla… en chiquito disimulado pero que se pueda leer»*.
+- **Implementación (`marca_agua.py`):** **42 segmentos** con duración aleatoria **1,0–2,0 s** (semilla fija → reproducible), cada uno en una **posición distinta** con un salto mínimo de 190 px (para que se note el cambio), margen de 46/34 px para que nunca se corte. Texto a **22 px, blanco al 66 % con sombra negra** (disimulado y legible). Cada posición se rasteriza a un PNG transparente, se concatenan con sus duraciones (`concat` + `qtrle` para conservar alfa) y se monta con `overlay`. Audio copiado.
+- **Detalle:** la marca **evita la banda del título** entre 0:05,5 y 0:08,6 — comprobado en 0:07: el título grande va arriba-centro y la marca cae en el centro, sin estorbarse.
+- **Verificado** en 8 fotogramas (2, 9, 16, 23, 31, 39, 47 y 55 s): aparece en los ocho, en posiciones distintas, legible.
+- **Entregado:** `video\gaviota_sunoB_titulo_marca.mp4` (61,09 s). Script en `editables\marca_agua.py`.
