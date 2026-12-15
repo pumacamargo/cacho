@@ -3780,3 +3780,9 @@ documentado → **contenido propio** (tema y frases nuevas).
 - Arturo aprobó la **recámara v3** (ventana **corrediza** — es la ventana de cualquier departamento japonés —, mueble de cajones bajo la ventana con la superficie despejada para la rasuradora, y el cuarto habitado: guitarra, pósters sin letras legibles, ropa, silla, librero, ventilador, cables). Iteraciones: v1 (sol invertido y cuarto vacío) → v2 (ventana abatible) → **v3** (corrediza). Coste de las iteraciones: 7.98 + 8.11 + 8.13.
 - **Gate 06 cerrado:** cinco placas **vacías y con el mismo sol desde la izquierda** → cumple el criterio del manual. `03_azotea` · `05_recamara_v3` · `06_fachada` · `07_escalera` · `08_puerta`.
 - **Detalle de envío:** los PNG de ~2.4 MB no llegaban por Telegram; se generaron copias `*.jpg` (calidad 92) de las cinco placas en `render\`, subidas al NAS. Tablero republicado con el Gate 06 en verde.
+
+## [2026-12-14] approve | Fachada de «La gaviota» aprobada en v3
+
+- Fachada **aprobada** tras dos correcciones de Arturo: v2 (ventanas **corredizas** y abiertas, porque en la v1 estaban cerradas y no había por dónde salir en B3) y v3 (**mismo tamaño y abiertas del mismo lado** en segundo y tercer piso — el panel derecho corrido a la izquierda, la abertura a la derecha, que además coincide con la dirección de pantalla). Coste: 8.06 + 8.10 créditos.
+- **Detalle anotado:** la ropa tendida incluye una toalla **coral**, que es el color de acento reservado de la gaviota (la regla del manual: el acento es el 10% y nada más lo usa). No se corrige en esta placa; queda dicho para saber por qué la gaviota podría no "saltar" a la vista cuando lleve la rasuradora.
+- Placa final: `render\06_fachada_v3.png` (+ `.jpg` para enviar). Tablero actualizado.
