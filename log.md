@@ -4202,3 +4202,12 @@ publicación y copiar los objetos.
 - **Hecho (autorizado con «sí dale»):** creada la publicación **「52」 en Hamaca Shop** (`grvowSO1vdio8IrxHngY`, siguiendo la convención de que sus publicaciones llevan el número de caso) **copiando la forma de la 49** hecha por la app; subidos **el video + las dos portadas** a `…/publications/<pid>/media/`; escritos los módulos 2 y 3 (nombre del proyecto **カミソリ泥棒**). Verificado leyendo de vuelta: 3 archivos, 17 284 187 bytes.
 - **⚠️ Trampa del token (costó un 403):** la URL de descarga es `…?alt=media&token=<uuid>` y **ese uuid no se inventa** — al hacer `PATCH {downloadTokens: <uuid propio>}` el objeto queda con **otro** token y la URL responde **403** aunque el archivo exista. Se arregla **leyendo el `downloadTokens` del objeto** y reescribiendo las URLs con el real: las tres pasaron a **206**. Además: un `HEAD` da 403 **incluso en las URLs buenas** — se comprueba con `GET` y `Range: bytes=0-99`.
 - **Documentado para que no se repita:** sección nueva y verificada en `cacho/operations/ttchop3-llenar-publicacion.md` (la causa, la receta en 5 pasos y la trampa del token), corregido el conteo de módulos (17, no 16), y una regla en el skill `ttchop3-app-ops`.
+
+## [2026-12-14] fix | La publicación 52 no se veía: los módulos van con `status`, no con `type`
+
+- **Arturo:** *«todavía no la veo»* → comparación campo por campo contra la 49 (la regla de la propia página: comparar contra una hecha por la app) y aparecieron **dos diferencias**, las dos mías:
+  1. **Cada entrada de módulo es `{status, data}`** con `status` como **cadena** (`pending`/`complete`…). Yo había escrito un campo **`type`** que no existe → los módulos 2 y 3 quedaron mal formados y **la publicación no se renderiza**.
+  2. **`createdAt`/`updatedAt` van como `stringValue`** (`"2026-…Z"`), no como `timestampValue`.
+- **Arreglo:** se reconstruyó el documento con **los módulos copiados de la 49** (todos `pending`, y `complete` en el 2 y el 3, que sí tienen datos), las fechas como texto, y se conservó la media ya subida. Verificado leyendo de vuelta: 17 módulos, **ninguno mal formado**, módulo 2 con 3 archivos y módulo 3 con el nombre カミソリ泥棒.
+- **Dato de paso:** la 49 se llama ahora **«49 A»** y tiene los módulos 2, 3 y 4 completos (Arturo está trabajando en el 49A/49B).
+- **Documentado** en la sección nueva de `ttchop3-llenar-publicacion.md` (la forma `{status, data}` y el tipo de las fechas), que es justo el error que la página advertía que no se cometiera escribiendo a mano.

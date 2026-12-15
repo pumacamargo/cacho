@@ -322,6 +322,11 @@ se vea o no**.
 3. **Escribir el módulo 2** con la forma que usa la app — claves de `data`: `format`, `method`,
    `resolution`, `duration`, `url`, `files[]`, `path`, `audio`, `size`; y cada archivo con
    `url`, `name`, `kind` (`image`/`video`), `bytes`, `width`, `height`.
+   **Cada entrada de módulo es `{status, data}`** — `status` es una **cadena** (`"pending"`,
+   `"complete"`…), **no** un campo `type`: poner `type` deja el módulo mal formado y **la publicación
+   no se ve en la app** (error real del 2026-12-15, corregido copiando los módulos de una publicación
+   hecha por la app). Y `createdAt`/`updatedAt` van como **texto** (`{stringValue: "2026-…Z"}`), **no**
+   como `{timestampValue: …}`.
 4. **⚠️ LA TRAMPA DEL TOKEN (costó un 403):** la URL de cada archivo es
    `…/o/{ruta-encodeada}?alt=media&token=<uuid>`, y **ese uuid NO se inventa**. Si uno hace
    `PATCH {downloadTokens: <uuid propio>}` y arma la URL con el suyo, el objeto termina con **otro**
