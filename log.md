@@ -4010,3 +4010,10 @@ desmenuzado, sirve que le sacamos si hay algo de audio»*.
 - **Ajuste de layout:** el bloque de texto bajó de 50% a 57% de altura para que no choque con el canal.
 - **Entregado:** `cta_1920.png` (1920×1080) y su JPG. En `cta\` del caso, verificado por hash.
 - **Sigue sin unirse al video** (orden de Arturo).
+
+## [2026-12-14] nas | Todos los editables del caso subidos al NAS (`editables\`)
+
+- **Pedido:** *«guarda todos los archivos editables en el NAS también por si los necesito después»*.
+- **Qué se subió:** **55 archivos** en `52_gaviota\editables\` (misma subruta que en local) — **verificados por SHA-256 uno a uno: 55/55 idénticos**: los **scripts** (`gen_kie.py`, `mezclar.py`, `mezclar_sin_musica.py`, `editar_musica.py`, `editar_musica_simple.py`, los siete `poll_*.py`), los **manifiestos y payloads** de cada generación (imagen, video parte 1/2, separación de audio, Suno), los **specs** de placas/hojas/masters, el **bloque de estilo** con su changelog, los **prompts** (Suno/ElevenLabs), el **análisis de audio** (`rms_por_segundo.json`), el **HTML del tablero** y el **HTML de la lámina del CTA**.
+- **Ya estaban en el NAS:** los documentos del caso (HISTORIA, CHECKLIST, PROMPTS, PLACAS, HOJAS, GATES 04-05, PRUEBA 03, MUSICA script, index.html), `video\` (mp4s, pistas `sfx`/`bgm`, espectrogramas), `musica\` (las tres pistas + espectros + el script + el prompt), `cta\` (lámina + logo + HTML), `render\` (40 imágenes: masters, placas, hojas) y `ref\` (los recortes de la rasuradora).
+- **Trampa de SMB aprendida:** `smbclient.mkdir` **no crea rutas anidadas** — hay que crear nivel por nivel (el primer intento falló entero por eso: 0/55).
