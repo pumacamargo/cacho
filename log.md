@@ -3978,3 +3978,11 @@ desmenuzado, sirve que le sacamos si hay algo de audio»*.
 - **Rehecho con `editar_musica_simple.py`:** **sin loudnorm, sin volúmenes, sin huecos** — la pista tal cual salió del generador + el bed de efectos tal cual, sumados con `amix normalize=0` y **solo un limitador** (`alimiter 0.95`) para que la suma no sature. Imagen recodificada (CRF 18, `+faststart`).
 - **Verificado por medición:** **0 segundos por debajo de −60 dB** en las tres → audio **continuo, sin cortes** (era la causa de las trabas). Niveles: media −16,0 / −15,9 / −19,6 dB, pico −0,0 / −0,1 / −0,4 dB.
 - **Consecuencia honesta:** sin tocar niveles, **la música queda ~10 dB por encima del bed**, así que los efectos casi no se oyen. Si quiere los efectos por encima, es **un solo número** (bajar la música o subir el bed); no hace falta automatización.
+
+## [2026-12-14] música | ELEGIDA: Suno variación B (`suno_pista2.mp3`)
+
+- Arturo mandó el video que le gustó y preguntó cuál era. **Identificado por comparación de firma de audio** (envolvente RMS + cruces por cero por segundo, contra los tres candidatos):
+  **sunoB → correlación 1,000 y distancia 0,00** (idéntico); sunoA 0,647; ElevenLabs 0,656.
+- **Es `musica/suno_pista2.mp3`** — la variación de **61,22 s**, la única que coincide con los 61,09 s del video sin recortar.
+- **Costo:** 12,0 créditos por las dos variaciones (kie). ElevenLabs quedó descartada (762 créditos ya gastados).
+- **Criterio que sirve para la próxima:** entre variaciones del mismo prompt, la que coincide con la duración del corte gana sola — no hay que estirar ni recortar.
