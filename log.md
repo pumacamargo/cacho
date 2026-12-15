@@ -3950,3 +3950,17 @@ desmenuzado, sirve que le sacamos si hay algo de audio»*.
 - **Análisis del audio real** (medido en Python, RMS y pico por segundo sobre el completo sin música): los cinco golpes fuertes son **12,0** (cajones) · **22,0** (el shock) · **42,0** (la caída) · **48,0** (el zapato, **el más fuerte de la película**, pico −0,7 dB) · **51,0** (la atrapada). Y **hay un vacío real de casi 3 s en 0:38–0:41** (el salto en cámara lenta baja a **−74 dB**): la música es lo único que puede sostener ese plano.
 - **Entregable:** `MUSICA - La gaviota (script).md` — **la melodía base** (5 notas, grados 5-6-5-3-1, ritmo de paso cojo, 120 BPM, 4 s), **seis transformaciones** del mismo motivo (despertar · prisa · gaviota en menor con tercera cromática · carrera en ostinato · pico en notas largas · cierre en mayor), **el script cue por cue** (9 cues con timecodes, emoción, tratamiento, dinámica y sincronías), las especificaciones técnicas (−18 LUFS, stems, los cuatro huecos de silencio escritos), **tres caminos de producción** (Suno con prompt listo, compositor, mínimo de dos notas) y **los cortes al beat** (regla 8: rejilla de 0,5 s / 2 s, y los tres puntos que no se negocian: 42,0 · 48,0 · 51,0).
 - **Documentado** en la carpeta del caso + el NAS, verificado por hash.
+
+## [2026-12-14] música | Dos motores, tres opciones: Suno (kie) y ElevenLabs Music
+
+- **Pedido:** *«manda uno a suno y otro a elevenlabs»*.
+- **Suno (kie) — 12,0 créditos, dos variaciones:**
+  - Endpoint `POST /api/v1/jobs/createTask`, `model: ai-music-api/generate` **+ `input.model: "V6_1"`** (¡ojo! el submodelo va dentro de `input`, y **`duration` solo lo aceptan V5_5/V6/V6_*/V6_1/V6_1_WILD** — con el modelo genérico da 422).
+  - `custom_mode: true`, `instrumental: true`, `title`, `style` (921 chars, ≤1000), `negative_tags`, `duration: 61`.
+  - **Resultado:** `pista0.mp3` **60,02 s** y `pista2.mp3` **61,22 s**, 48 kHz estéreo, media −16,9/−16,8 dB, pico −0,1/−0,3 dB. El `duration: 61` **se respetó**.
+  - La descarga usa el campo `audio_url`; los `stream_audio_url` (audiostream.kie.ai) dan **403** — no sirven para bajar.
+- **ElevenLabs Music — 762 créditos de suscripción:**
+  - Se corrió **en vps-projects**, donde vive la clave (`ELEVENLABS_API_KEY` en el `.env` de `ttchop-server`); **nunca se copió ni se imprimió**.
+  - `POST https://api.elevenlabs.io/v1/music` con `prompt` (962 chars), `music_length_ms: 61000`, `force_instrumental: true`, `model_id: music_v2_5`.
+  - Cuenta: plan **starter**, activo, **9319 → 10081** créditos = **762 consumidos**. Resultado: `musica_elevenlabs.mp3`, **63,02 s**, 48 kHz, media −21,5 dB, pico −1,3 dB.
+- **Entregado:** las tres pistas + el script + los prompts, en `musica\` del caso (verificado por hash).
