@@ -60,6 +60,7 @@
 - [[navegador-pi-cdp]] — **navegador del Pi (Chromium)**: leer TikTok y bajar carruseles por CDP
 - [[incubadora-creadores]] — **Incubadora Creadores**: URLs, qué contiene y cómo se entra (sesión en el Pi)
 - [[costo-tokens-ia]] — **costo de tokens de IA**: dónde se va el gasto (medido en las DBs de Hermes), el modelo mental (costo = llamadas × contexto), los cambios aplicados (cron de Claude apagado, cadena de respaldo de proveedor) y el plan de optimización
+- [[video-ia-gates-lecciones]] — todo lo aprendido produciendo «La gaviota»: tiempos, audio con el clip, separación música/efectos, música (Suno vs ElevenLabs), reglas de prompt, verificación y costos medidos
 - [[separacion-audio-clips-ia]] — separar la música de los efectos/ambiente en el audio de un clip de IA (kie `seed-audio-1-5-audio-separation`, Bandit v2 local)
 - [[recording-cuts]] — cortes por toma exact/copy, preflight sin sobrescritura, 12 tests y ffmpeg 9.1 portátil en la PC (NAS→PC→NAS sin copiar MP4 al VPS); código respaldado en `tools/recording-cuts/`, aceptación técnica y pendientes editoriales.
 - [[cuentas-tiktok-shop-affiliate]] — las cuentas de TikTok Shop affiliate: **hamaca shop** (principal; **todo el contenido hasta el 2026-11-26 es exclusivo de ella**), **hamaca azul** (secundaria, **nueva**, arranca desde cero con objetivo de **crecer seguidores primero** y vender después) y **totocha** (cuenta nueva de su mamá)

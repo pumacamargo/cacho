@@ -3986,3 +3986,9 @@ desmenuzado, sirve que le sacamos si hay algo de audio»*.
 - **Es `musica/suno_pista2.mp3`** — la variación de **61,22 s**, la única que coincide con los 61,09 s del video sin recortar.
 - **Costo:** 12,0 créditos por las dos variaciones (kie). ElevenLabs quedó descartada (762 créditos ya gastados).
 - **Criterio que sirve para la próxima:** entre variaciones del mismo prompt, la que coincide con la duración del corte gana sola — no hay que estirar ni recortar.
+
+## [2026-12-14] doc | Lecciones de «La gaviota» documentadas (wiki + skill)
+
+- **Pedido:** *«documenta hasta ahorita lo que hemos aprendido con este video»*.
+- **Página nueva en el wiki: `operations/video-ia-gates-lecciones.md`** (+ línea en `index.md`), en nueve secciones: **tiempos** (estirar a ~3,0 s/shot; la referencia del manual es suelo), **audio** (se genera con el clip, sin costo extra en HappyWan 480P; el título es de post), **separación música/efectos** (modelo, precio, qué sobrevive, qué NO sirve), **música** (el script de un solo motivo, los dos motores con precios medidos, la variación que coincide con la duración gana), **reglas de prompt** (estilo verbatim, cámara por shot, el candado de vestuario pierde contra la acción, el producto se fotografía, los planos de manos son del humano), **verificación** (tira completa + franja superior + ffprobe + triple pasada + manifiesto antes de sondear, y que **una comprobación que falla se revisa antes de culpar al artefacto**), **trampas de APIs** (subida de kie gratis y 24 h, el 403 por user-agent, `input.model` y `duration` en Suno, la clave de ElevenLabs, no cortar música con silencios secos, sin numpy), **costos medidos** (tabla completa) y **el kit reutilizable** de scripts.
+- **Skill `ai-animation-video-production` ampliado** con una sección «Después del render: audio, música y montaje» (procedimiento, precios, trampas y presupuesto).
