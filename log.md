@@ -3971,3 +3971,10 @@ desmenuzado, sirve que le sacamos si hay algo de audio»*.
 - **Verificado por medición:** en el vacío del pico el bed solo está en **−73,7 dB** y con música queda en **−20,0 / −20,8 / −20,1 dB** → **la música llena el vacío**, que era el punto del script. En los huecos el nivel cae al del bed (−28/−29 dB): los efectos quedan solos.
 - **Tres salidas:** `gaviota_musica_sunoA.mp4` (60,0 s de Suno A), `gaviota_musica_sunoB.mp4` (61,2 s de Suno B) y `gaviota_musica_elevenlabs.mp4` (63,0 s de ElevenLabs) — las tres de **61,09 s** y media ≈ **−23 dB**, pico −0,5 dB.
 - **Herramienta:** `editar_musica.py` (reutilizable para cualquier pista futura). Material en `video\` del caso, verificado por hash.
+
+## [2026-12-14] montaje | Rehechas sin edición: la música tal cual (Arturo: «se traba»)
+
+- **Qué pasó:** la automatización de los huecos (los silencios en 0:47–0:47,5 y 0:48–0:48,2, y los saltos de +8 y −9 dB) **se oye como trabas**: cortes secos sin fundido. Arturo: *«quítale la edición que tú le hiciste, se traba. déjalos con el sonido original.»*
+- **Rehecho con `editar_musica_simple.py`:** **sin loudnorm, sin volúmenes, sin huecos** — la pista tal cual salió del generador + el bed de efectos tal cual, sumados con `amix normalize=0` y **solo un limitador** (`alimiter 0.95`) para que la suma no sature. Imagen recodificada (CRF 18, `+faststart`).
+- **Verificado por medición:** **0 segundos por debajo de −60 dB** en las tres → audio **continuo, sin cortes** (era la causa de las trabas). Niveles: media −16,0 / −15,9 / −19,6 dB, pico −0,0 / −0,1 / −0,4 dB.
+- **Consecuencia honesta:** sin tocar niveles, **la música queda ~10 dB por encima del bed**, así que los efectos casi no se oyen. Si quiere los efectos por encima, es **un solo número** (bajar la música o subir el bed); no hace falta automatización.
