@@ -4124,3 +4124,12 @@ el `_s01.jpg` duplicado del caso 49.
 - **⚠️ Trampa del `xfade`:** exige **el mismo timebase** en las dos entradas; si no, falla con *«First input link main timebase (1/12288) do not match … (1/24)»*. Arreglo: **`settb=AVTB`** en ambas ramas antes del `xfade`.
 - **Audio:** el de la película (la música resuelve justo en el corte) + silencio para la lámina, con `concat` de un `anullsrc`.
 - Renderizado en **vps-projects** (0 créditos, solo cómputo).
+
+## [2026-12-14] portada | Portada generada con GPT Image (método del manual)
+
+- **Arturo:** *«no del video»* + *«revisa la documentación, ¿dice del video?»* → **verificado en el manual**: Gate 10 dice **TOOL / GPT IMAGE** y su estructura es *«Attach: Image 1…5 — SCENE · TITLE · STYLE · NEVER»*. La portada **se genera con los masters y hojas como referencia**, no se recorta del video.
+- **Nombre elegido por Arturo: カミソリ泥棒** («el ladrón de rasuradoras»).
+- **Generada:** modelo `gpt-image-2-6/sunburst-image-to-image`, 16:9, **2K**, 4 referencias (hoja de UMINEKO, la rasuradora en estilo, hoja de TAKU, placa de la recámara). **15,16 créditos.**
+- **Verificado:** el texto **カミソリ泥棒 salió bien escrito** (era el riesgo que el manual advierte) y **@hamaca.shop** también; la gaviota con la rasuradora en el pico arriba, el chico corriendo abajo (el *tease* sin el desenlace), el campo limpio para el título, sin texto de más ni marcas de agua.
+- **Nota menor:** el usuario salió en **MAYÚSCULAS** («@HAMACA.SHOP») aunque se pidió en minúsculas. Se puede rehacer el texto en post (la salida que el propio manual recomienda).
+- Guardada en `portada\` (PNG 2K + JPG) y el spec en `editables\portada\`.
