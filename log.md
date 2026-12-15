@@ -3822,3 +3822,10 @@ documentado → **contenido propio** (tema y frases nuevas).
 - Hoja de locación con panel 1 = la placa aprobada, panel 2 THE WINDOW (la corrediza con un panel corrido y el mueble debajo con la superficie despejada) y panel 3 THE BED (cama, silla con ropa, clóset con la guitarra, espejo, pósters), más seis cuadros (ventana, mueble, espejo, guitarra, pósters sin letras legibles, puerta con los tenis).
 - **Verificado:** ninguna rasuradora en la hoja, sin letras legibles y sin personas ni animales. Muestras medidas: #402e2b · #ac6f4c · #bbb7b9 · #dfd6c9.
 - **Gate 07 con cuatro hojas** (TAKU, UMINEKO, azotea, recámara). Pendiente solo la de la rasuradora, que espera más vistas reales del producto.
+
+## [2026-12-14] render | Hoja de la rasuradora (Gate 07) — GATE 07 CERRADO
+
+- Arturo: *«sin las vistas del producto está bien, tú genera las vistas con AI»* → hoja generada con dos referencias (foto real = forma y tipografía; versión estilizada = render). 8.32 créditos.
+- Datos adaptados del bloque de vehículo (el manual no define stats de prop): CLASS / handheld electric shaver · DRIVE / one reciprocating blade · CONTACT / 0.05 mm mesh head with comb · STATUS / brand new, in his hand. Paneles FRONT · SIDE · HEAD y cuadros THE HEAD · THE BUTTON · THE LETTERING (ENCHENAL, correcto) · THE TRIM · THE GRIP · IN THE PALM.
+- **Cotejo con la foto real:** coinciden forma, botón, cabezal con peine, cromo, costillas y tipografía; la única deriva es que el cuerpo sale algo más ancho/cuadrado. **Salvaguarda:** los planos héroe (D2, D5) siguen grabándose con el producto real.
+- **Gate 07 cerrado con cinco hojas.** Siguiente: Gate 08 (un prompt de animación por shot).
