@@ -4256,5 +4256,10 @@ visible todo el video. Audio del máster remuxeado con `-c copy` (**MD5 idéntic
 y 301–459 → **centro 540.0 · 380.0** (estándar 540·378 ±4) y bloque de **159 px**. `coverUrl` del documento apunta al
 PNG.
 
-Verificado en vivo: módulos **2·3·4·11·12 `complete`**, `published:false`, video y portada responden **HEAD 200**.
-Scripts: `cacho/tools/ttchop3/{voz50.mjs,lines50.json,registrar_capas50.mjs}`.
+**Montaje y copy (cerrado el mismo día):** `m13` = el máster final (video de la toma + voz + rótulos quemados + portada
+en el último cuadro, 1080×1920, 32.233 s, 33.7 MB), `m14` = el mismo MP4 como post (sin re-render) y `m15` = el copy:
+「素足がよろこぶ極厚さらふわラグマット 洗える滑らない」 + `#TikTokShopこれ買い #ラグマット #カーペット #模様替え #一人暮らし`
+(con `title_es` para su revisión). Verificado en vivo: módulos **2·3·4·11·12·13·14·15 `complete`**, `published:false`,
+video y portada responden **HEAD 200**. Documentado y pusheado; publica Arturo a mano.
+
+Scripts: `cacho/tools/ttchop3/{voz50.mjs,lines50.json,registrar_capas50.mjs,registrar_montaje50.mjs,props50.json}`.
