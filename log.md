@@ -4116,3 +4116,11 @@ el `_s01.jpg` duplicado del caso 49.
   2. **Tramo degenerado:** `-ss 61.09 -t 0.1` sobre un video de 61.09 s deja a ffmpeg **esperando para siempre** (no falla: se queda dormido). Se evitó juntando los 16 tramos válidos, que cubren 0→61.09.
 - **Dónde se renderizó y por qué:** **en vps-projects** (7,1 GB libres), porque **este host mata el render** (exit 137) incluso en primer plano. Se lanzó con `nohup` **desacoplado** de la sesión SSH, y se vigiló por el log. Detalle: `pkill -f <patrón>` **mata también la propia conexión SSH** si el patrón aparece en su línea de comando — matar por PID.
 - **Costo del proceso:** 0 créditos (solo cómputo). Duración final 61,69 s (0,6 s de relleno por el corte de cada tramo, inaudible).
+
+## [2026-12-14] video | CTA unido al final con transición difuminada de 0.2 s
+
+- **Entregable: `video\gaviota_cta_final.mp4`** (66,5 s) — la película con título y marca de agua + **la lámina del CTA** al final, unida con **`xfade=transition=hblur:duration=0.2`** (la transición «difuminada suave corta» que pidió Arturo). La lámina se sostiene **5 s** al final.
+- **Verificado fotograma a fotograma:** 61,3 y 61,5 s = película; **61,62 s = la mezcla difuminada** (la estela horizontal del `hblur`); 61,9 y 64 s = lámina completa y legible **incluso a 854×480** (logo, usuario, titular, los tres puntos y el botón del CTA).
+- **⚠️ Trampa del `xfade`:** exige **el mismo timebase** en las dos entradas; si no, falla con *«First input link main timebase (1/12288) do not match … (1/24)»*. Arreglo: **`settb=AVTB`** en ambas ramas antes del `xfade`.
+- **Audio:** el de la película (la música resuelve justo en el corte) + silencio para la lámina, con `concat` de un `anullsrc`.
+- Renderizado en **vps-projects** (0 créditos, solo cómputo).
