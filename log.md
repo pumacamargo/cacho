@@ -4141,3 +4141,10 @@ el `_s01.jpg` duplicado del caso 49.
 - **Composición apilada** según la fórmula adaptada al vertical: **arriba** la gaviota con la rasuradora en el pico (mirando a cámara, gesto de ladrona), **en medio** el campo limpio con **カミソリ泥棒** (bien escrito) y **@hamaca.shop**, **abajo** el chico corriendo y estirándose hacia ella, dentro de la recámara (ventana, cómputo, silla, ropa, cama — coherente con la placa del corto).
 - **Nota:** el usuario vuelve a salir en MAYÚSCULAS («@HAMACA.SHOP»). Se puede recomponer en post.
 - Guardadas las dos portadas en `portada\` (16:9 y 3:4) + los dos specs en `editables\portada\`.
+
+## [2026-12-14] cierre | «La gaviota» CERRADA — el video se queda como está
+
+- **Arturo:** *«este video no lleva [captions]. Todo lo demás así déjalo.»* → **sin captions**, sin versión vertical, y sin tocar los planos de producto, el balance, los fps ni el vestuario.
+- **Entregable final: `video\gaviota_cta_final.mp4`** — 66,5 s, landscape, con la música elegida (Suno B), el título «@hamaca.shop presents» sobre A3, la **marca de agua móvil discreta** y la **lámina del CTA** unida con transición difuminada de 0,2 s. Portadas en `portada\` (16:9 y 3:4) con el título **カミソリ泥棒**.
+- **Lo único pendiente es publicarlo** (de Arturo; el agente no publica en TikTok).
+- **ESTADO actualizado**: los puntos abiertos pasan a «cerrado por decisión» y queda documentado qué se dejó sin tocar y por qué.
