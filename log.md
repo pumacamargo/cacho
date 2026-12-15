@@ -4107,3 +4107,12 @@ el `_s01.jpg` duplicado del caso 49.
 - **Hueco 1 (cerrado):** la **imagen original del logo** que mandó Arturo (1376×768) vivía **solo en la caché temporal de Hermes** (`native-inputs`) — efímera. Copiada a `cta\logo_original.jpg` y a `editables\cta\`, verificada por hash. Sin esto, el recorte circular no se podría rehacer.
 - **Hueco 2 (cerrado):** la **foto real del producto** estaba solo en la carpeta del caso 18 (`desmenuzados-video/shaver18-var2-assets`). Copiada a `input\product_photo_01.jpg` del caso 52 para que este caso sea autosuficiente.
 - **Regla que queda:** toda **imagen que mande Arturo** y que sea fuente de algo (logo, foto de producto) se copia **al caso y al NAS** en el momento — la caché de Hermes no es un archivo.
+
+## [2026-12-14] video | Versión C lista: título + marca de agua discreta (renderizada en vps-projects)
+
+- **Resultado:** `video\gaviota_titulo_marca_discreta.mp4` — el título sobre A3 (con fundido) **más** la marca de agua móvil **discreta**: 17 px, blanco al 45 %, cambio cada **3–5 s**, 17 posiciones. Verificado en 6 fotogramas: la marca aparece tenue en sitios distintos y **no choca con el título** en 0:07.
+- **⚠️ Dos bugs/trampas encontrados y corregidos:**
+  1. **Bucle infinito** en `marca_agua_trozos.py`: cuando el último tramo calculaba duración 0 por redondeo, `t += 0` y el bucle no avanzaba. Síntoma: python en estado R sin imprimir nada y sin lanzar ffmpeg. Arreglo: `d = max(0.1, min(...))` y `while t < DUR - 0.2`.
+  2. **Tramo degenerado:** `-ss 61.09 -t 0.1` sobre un video de 61.09 s deja a ffmpeg **esperando para siempre** (no falla: se queda dormido). Se evitó juntando los 16 tramos válidos, que cubren 0→61.09.
+- **Dónde se renderizó y por qué:** **en vps-projects** (7,1 GB libres), porque **este host mata el render** (exit 137) incluso en primer plano. Se lanzó con `nohup` **desacoplado** de la sesión SSH, y se vigiló por el log. Detalle: `pkill -f <patrón>` **mata también la propia conexión SSH** si el patrón aparece en su línea de comando — matar por PID.
+- **Costo del proceso:** 0 créditos (solo cómputo). Duración final 61,69 s (0,6 s de relleno por el corte de cada tramo, inaudible).
