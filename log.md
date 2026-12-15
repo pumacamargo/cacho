@@ -3918,3 +3918,12 @@ desmenuzado, sirve que le sacamos si hay algo de audio»*.
 - **Local gratis:** **Bandit v2** (CASS: diálogo/música/efectos; corre en CPU, la RTX 2060 va sobrada) o su envoltorio **ELUATE**.
 - **No sirve:** Demucs/Spleeter/MDX/UVR (su «otros» es acompañamiento musical, no ambiente), filtros FFmpeg (música y efectos comparten frecuencias y tiempo), ElevenLabs audio-isolation (discontinuado y solo voz).
 - **Página nueva:** `operations/separacion-audio-clips-ia.md` (+ línea en `index.md`). Informe completo: `/root/research/gaviota-separacion-audio.md`.
+
+## [2026-12-14] audio | Separación música/efectos PROBADA en la parte 1 — funciona (13.52 cr)
+
+- **Método:** `bytedance/seed-audio-1-5-audio-separation` en kie (audio subido por la File Upload API de kie, que es gratis; borra a las 24 h). **Precio confirmado: 13.52 créditos** para 30 s (1.5 min de pistas × 9 cr/min) — el estimado era 13.5.
+- **Devolvió las tres pistas etiquetadas** `speaker` / `sfx` / `bgm` (30 s cada una). Niveles: **speaker −31.6 dB (sin voz, como se esperaba) · sfx −29.2 dB · bgm −24.0 dB** → **la música era lo más fuerte de la mezcla**, por eso el clip sonaba con música por encima.
+- **Mezcla sin música** (speaker+sfx, `amix` con `normalize=0`): media **−27.1 dB** contra **−21.5 dB** del original (la diferencia ≈ la música que se fue).
+- **Los efectos SOBREVIVEN:** pico del original **−10.2 dB** contra **−11.6 dB** sin música (1.4 dB) → los golpes están intactos. Espectrograma antes/después: el fondo continuo y brillante desaparece y quedan los impulsos aislados.
+- **Entregado a Arturo:** `parte1b_sin_musica.mp4` (video con la mezcla, imagen sin recodificar) + la pista `sfx` sola para escucharla. Todo en `video\` del caso.
+- **Conclusión:** el camino de kie funciona y es barato (~$0.068 por 30 s). Falta decidir si se le aplica a la parte 2 y a los renders futuros.
