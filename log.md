@@ -3868,3 +3868,12 @@ desmenuzado, sirve que le sacamos si hay algo de audio»*.
 - **Tiempos:** el NAS por CIFS es el cuello (~2 min por clip de 30 MB): extracción 30 min + subida 20 min.
 - Enlace: https://ttchop3.web.app/channel/Fbf0gEmVBtRtNbe6NP6M/publication/I3ltze63FZNXi6qWfhqw · Sin publicar.
 - **Pendiente:** las carpetas `48`–`51` (y decidir si la 49–51 entran igual, una por una).
+
+## [2026-12-14] render | Parte 2 de «La gaviota» en HappyWan — 421.6 créditos (total 680)
+
+- **Medido:** `creditsConsumed` = **421.6** = 31 s × 13.6 créditos/s → el precio de HappyWan Prime a 480P queda confirmado por segunda vez. **Total del video: 680 créditos (≈$3.40)**, exactamente lo cotizado.
+- **Triple verificación antes de mandar** (V1 documentación · V2 manual · V3 lo que se manda): todo en verde; se añadió el **candado de vestuario** que faltaba en la parte 1.
+- **El clip (854×480, 24 fps, 31.04 s):** sigue el shotlist — llegada a la azotea, la gaviota con la rasuradora en el pico, la carrera, el salto, **la cámara lenta del pico**, la caída, quitarse el tenis (beat callado), el zapato, la atrapada, el afeitado, **el reloj, la puerta y el timbre**, y **el beso a la rasuradora**. Verificado fotograma a fotograma en los últimos 9 s (la primera lectura de la hoja de contacto era imprecisa; el acercamiento confirmó que los shots están).
+- **Vestuario:** sale **vestido en todo el clip** → el candado funcionó. Gaviota consistente, sin gente ni pájaros de más, sin texto ni marca de agua.
+- **Aviso honesto:** en los primeros planos finales el objeto que sostiene se lee ambiguo (parece más un celular que la rasuradora) — justo el tipo de plano (manos + producto) que **graba Arturo**, así que se reemplaza en el montaje.
+- Material en `video\` (mp4 + tiras), verificado por hash.
