@@ -104,6 +104,11 @@ culpar al artefacto**.
   **`audio_url`**; los `stream_audio_url` dan **403**.
 - **ElevenLabs:** la clave vive en el **`.env` de `ttchop-server` en vps-projects** — se corre allí y
   **nunca se copia ni se imprime**. El gasto se mide leyendo `/v1/user/subscription` antes y después.
+- **El formato de píxel decide si la plataforma acepta el archivo.** Una cadena con `xfade` puede devolver
+  **4:4:4** (`yuv444p`) **aunque las entradas fijen `format=yuv420p`**; TikTok, Instagram y X solo aceptan
+  **4:2:0**, y el rechazo es **silencioso** («couldn't decode»). Se fuerza en la **salida** (`-pix_fmt yuv420p
+  -profile:v high -level 4.0`) y se comprueba con `ffprobe -show_entries stream=pix_fmt,profile` **en todas** las
+  versiones que se entreguen.
 - **No cortar música con silencios secos.** Automatizar huecos (bajar a −60 dB en un instante, subir +8 dB
   de golpe) **se oye como trabas**. Si el montaje necesita un hueco, va con **fundido**, no con un corte.
 - **Este host no tiene `numpy`** y su `ffmpeg` no trae `aspectralstats`: el análisis de audio se hace con
