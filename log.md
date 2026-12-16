@@ -4557,3 +4557,26 @@ analiza bien los videos para ver cómo los puedes organizar»*.
   `published:false`. **Sin publicar** (publica Arturo).
 - Scripts: `cacho/tools/ttchop3/{bajar47.mjs, contacto47.py, verif_tomas47.py, guion47.mjs, voz47.mjs,
   build_base_47.sh, props_47.json, registrar_47.mjs}`.
+
+## [2026-12-17] create | Carrusel Totocha «Consejos para ser una mujer más fuerte y egocéntrica» — recreación de @atraccionfemenina
+
+- **Referencia (molde):** `@atraccionfemenina/photo/7715328007568624917` — 2 890 vistas · 113 ❤ · 72 guardados;
+  **3 láminas** (lienzos mixtos 1086×1448 / 1024×1536), sin CTA. **Primera libre por popularidad** tras cruzar el
+  ranking de **37 posts** contra la blacklist (8), las referencias del m3 de las publicaciones y los casos en disco.
+- **Hueco reportado:** `7712956738693057813` (2 347 ❤) tiene caso en disco **hecho y entregado** pero **no** está
+  ni registrado en tt3 ni en la blacklist → sigue saliendo como libre; se salta a mano.
+- **Set:** **4 láminas 3:4 (1792×2400)** = gancho + consejos 1–5 + consejos 6–10 + **CTA propio** (el molde no traía).
+  `nano-banana-2` modo `complete` (12 créditos/lámina), numeradas «N / 4» con `numerar.py`. Escena nueva compartida
+  (mujer de ropa oscura en café europeo cálido al atardecer), distinta de la de cualquier caso anterior.
+- **Corrida:** las **4 láminas salieron completas a la primera** (QA con visión línea por línea, sin omisiones ni
+  insignias horneadas). **Portada rehecha** por indicación de Arturo (misma escena, encuadre nuevo de pie junto al
+  ventanal): 60 créditos totales (4×12 + 12).
+- **Entrega Telegram:** JPG q90 con `--photo` — **10244–10247** (inicial 10229–10232; portada rehecha 10240).
+- **tt3:** publicación **`carousel-7715328007568624917`** = «Consejos para ser una mujer más fuerte y egocéntrica 🤍»,
+  `published:false`, cover = lámina 1 numerada; módulos **1,2,3,4,8,12,13,14,15 `complete`**. **Blacklist 8→9**
+  («ya lo hicimos», verificado). **Sin publicar** (publica Arturo).
+- **Caso local:** `/root/desmenuzados-carrusel/totocha-7715328007568624917/` (`tools/` con `gen_slide_ttchop3_v2.py`,
+  `numerar.py`, `run_set.sh`, `reg_tot_771532_paso1/2.mjs`, `reg_tot_771532_replace.mjs`). Lección: al rehacer UNA
+  lámina ya subida, reemplazar el objeto en Storage **conservando el token** (`reg_tot_771532_replace.mjs`) para que
+  las URLs guardadas sigan válidas — `paso1` con `ifGenerationMatch=0` falla si el objeto ya existe.
+- **Página del nicho actualizada:** `operations/nicho-totocha.md` (tabla de diciembre + estado de referencias).
