@@ -4333,3 +4333,24 @@ quedó abierta en el Pi por si quiere pasar el deslizador.
   `curl` + `RESUME_PREFIX` por caso) — corrige el bug de leer el `/root/gen_slide_<n>.json` de otro caso y
   perder el taskId si la descarga se cuelga. Caso en `/root/desmenuzados-carrusel/totocha-paz/` (scripts en
   `vps-projects:/root/car_totocha_paz/`). Ver [[nicho-totocha]].
+
+## [2026-12-16] create | Hamaca Azul: carrusel «自分を後回しにしてしまう人へ贈る10の言葉» (contenido propio, guion nuevo)
+
+Arturo: *«ahora carrusel de Hamaca Azul; como estás bloqueado por el captcha crea el script tú, usa como
+referencia todos los scripts pasados de esa cuenta»*. El perfil de referencia `@mottoapp` está con el captcha
+de slider, así que se escribió un **guion nuevo** (10 frases + CTA) tomando como referencia los guiones previos
+de la cuenta. Flujo documentado: contenido propio.
+
+- **11 láminas 1080×1440 (3:4)**, texto **horizontal** (Gothic `Noto Sans CJK JP` Bold 64 px, blanco con sombra),
+  bloque a ≈0.67 de la altura, etiqueta 「自分のための言葉」 al pie, «N / 11», **sin firma**. **Un solo fondo**
+  B/N candid repetido: señora mayor de espaldas en el mostrador de una tienda de barrio en un callejón al
+  atardecer (`seedream-v4`, 10 créditos: 2 conceptos × 5; el otro —pescador en un rompeolas al amanecer— se
+  guardó de respaldo). Composición en local (`build.py`).
+- **Hashtag prioritario** del nicho incluido: `#無理しすぎない生き方のヒント` (piezas sobre aliviar la
+  autoexigencia) + `#自分を大切に #心に響く言葉 #人生 #気づき`. Ver [[nicho-frases-hamaca-azul]].
+- **Entrega** Telegram **3262–3272** (11 JPG q90, `--photo`, `ok: true`). **ttchop3:** publicación
+  `hCHK1Frkf8vqN85K3hH5`, módulos **3,8,12,13,14,15** `complete` (1, 2 y 4 pendientes: no hay post de
+  referencia), `published:false`, cover = lámina 1, **12 URLs verificadas (200, `image/*`)**. **Sin publicar**
+  (publica Arturo). Blacklist: no aplica.
+- Caso en `/root/desmenuzados-carrusel/hamaca-azul-jibun/` (scripts en `vps-projects:/root/car_hamaca_jibun/`).
+  Ver [[desmenuzado-carrusel]].
