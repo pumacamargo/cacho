@@ -4426,3 +4426,27 @@ del módulo 5 es el primer video del módulo 4; ayúdame a posicionar los otros 
 - **Faltan tomas 4 y 5 sin grabación** (señalar hacia abajo + taparse los ojos, y el cierre señalando el
   carrito): no hay ningún gesto equivalente en los tres clips. Queda anotado en el campo `notes`.
 - Script: `cacho/tools/ttchop3/relacion_7684.mjs`.
+
+## [2026-12-16] create | 7684309639982337301: guion v2 (clon traducido), producto (m6) y voz (m9)
+
+Sigue el caso de la referencia @elcapitanc1 (corrector de postura). Arturo: *«¿cómo me tienes que dar el
+guion?»* (y antes *«cómo quedaría el puro script propuesto»*, con *«si dale»* al final).
+
+- **Corrección de forma:** el guion se entrega como **cotejo copiable en español, pares numerados
+  `Original → Adaptación` en orden, con los cambios puntuales marcados y la justificación fuera del bloque**
+  (skill `ttchop-content-ops` → `references/recreated-video-montage-and-captions.md`, «Puerta de guion
+  primero»). La **v1 era una paráfrasis** (reordenaba y positivizaba el «no porque… tampoco porque…») y quedó
+  **descartada**; la **v2 es clon traducido línea por línea**: se quitan el precio con cifras, el «envío
+  gratis» y la urgencia del cierre; se conservan gancho, orden y giro.
+- **m8 v2** con `original_es` + `es` (revisión) + `script` (JP de producción). **m6** = ficha del catálogo
+  (インビジブルオープンショルダーストラップ `p_1738069904921036492`) — **asunción pendiente de su
+  confirmación** (es el único producto de postura del catálogo).
+- **m9 voz:** UNA toma continua con **PumaVoice01** en japonés, `atempo=1.25×` (defecto de la casa):
+  1.00× = 26.36 s · **1.25× = 21.11 s** · 1.50× = 17.58 s (el molde dura 21.408 s). **Verificada por ASR**:
+  el audio dice el guion (solo discrepancias de partículas del propio ASR). Enviada a Arturo (Telegram
+  **3360**) **para su OK antes de montar**, como manda el runbook.
+- **Bug repetido (ya documentado y aun así repetido):** en la subida multipart la metadata `name` debe ser la
+  **ruta completa**; con el nombre del archivo el objeto nace en la raíz del bucket y el `path` responde
+  **403**. Se corrigió y se borró el objeto suelto.
+- Scripts: `cacho/tools/ttchop3/{guion_7684.mjs, producto_7684.mjs, voz_7684.mjs, side_by_side_7684.py}` +
+  `voz_7684.mjs` con los tres tempos calculados.
