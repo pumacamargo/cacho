@@ -1,7 +1,7 @@
 ---
 title: Kalodata — acceso, reporte diario, descarga de videos y publicación
 created: 2026-12-02
-updated: 2026-12-14
+updated: 2026-12-16
 type: runbook
 tags: [runbook, kalodata, tiktok, research, automatizacion, proceso]
 status: active
@@ -10,6 +10,13 @@ related: [acceso-ftps-lemon-sushi, dashboards-hosting, cuentas-tiktok-shop-affil
 ---
 
 # Kalodata — runbook completo
+
+> **Idioma: INGLÉS (2026-12-16).** Arturo pidió que **todo** salga en inglés, no en español: los reportes de
+> Telegram, la página del día, las páginas de categoría, el CSV y el dashboard central del grupo Kalodata.
+> Los títulos japoneses se traducen JP→**EN**, el sidecar de títulos es **`<fecha>_en.json`** (antes `_es.json`)
+> y las cabeceras del CSV van en inglés (`Product (JP)`, `Product (EN)`, `Commission% (n/a=unknown)`,
+> `SCORE v2 (composite)`…). Si renombras una columna, actualiza `top_del_csv()` en `kalodata-productos-cron.py`.
+> Nombres de variables, comentarios y logs internos siguen en español: no los ve el usuario.
 
 Todo lo necesario para sacar datos de **Kalodata** (TikTok Shop Japón) sin intervención manual repetida: entrar, filtrar, sacar el reporte diario, **descargar los videos** y **publicarlos** en el dashboard central.
 
@@ -48,7 +55,7 @@ Opciones del popup: `Yesterday` · `Last 7 Days` · `Last 30 Days` · `Customize
 2. Aplicar el filtro de fechas (arriba) → `Yesterday`.
 3. Ordenar por **Item Sold** descendente. **La cabecera alterna el orden en cada clic** → verificar los valores (no asumir); el primero debe ser el mayor.
 4. Capturar la tabla (JPEG 88–90).
-5. Entregar: **imagen + traducción de los títulos al español + números clave** (vendidos, ingresos 円, vistas, **GPM**).
+5. Entregar: **imagen + traducción de los títulos al inglés + números clave** (vendidos, ingresos 円, vistas, **GPM**).
 
 ## Descargar un video
 
@@ -165,9 +172,9 @@ un contenedor colapsable por día). El pipeline completo, en orden:
 2. **Thumbnails** (`baja_thumbs_productos.py`): baja cada cover, recorta 160×160 y guarda en
    `thumbs/<fecha>/<n>.jpg`. **La carpeta es POR DÍA** — la página del día se embebe en `productos.html` y los
    días anteriores siguen visibles: un nombre plano pisaría sus imágenes (era el comportamiento viejo).
-3. **Títulos ES** (`traducir_productos.py`): traduce/condensa los nombres JP con **UNA llamada** a
-   `google/gemini-2.5-flash-lite` por OpenRouter (12 por llamada) → `<fecha>_es.json`. `build_productos_dia.py`
-   lo lee como **sidecar**; el diccionario `ES` hardcodeado quedó solo de respaldo.
+3. **Títulos EN** (`traducir_productos.py`): traduce/condensa los nombres JP con **UNA llamada** a
+   `google/gemini-2.5-flash-lite` por OpenRouter (12 por llamada) → `<fecha>_en.json`. `build_productos_dia.py`
+   lo lee como **sidecar**; el diccionario `TITULOS` hardcodeado quedó solo de respaldo del día viejo.
 4. **Página del día**: `python3 /root/central/build_productos_dia.py <json> <fecha> [universo]` →
    `/root/central/kalodata/productos/<fecha>.html`.
    - **`<fecha>` es la fecha de los DATOS** (la del filtro `Yesterday`), no la de la corrida: la plantilla
@@ -181,7 +188,7 @@ un contenedor colapsable por día). El pipeline completo, en orden:
 **Cron diario (2026-12-14) — job `559ae816f3e6`**, perfil `default`, `no_agent`, **`20 1 * * *`**
 (09:20 JST = un minuto después del de carruseles; la expresión se evalúa en la zona del perfil,
 Europe/Berlin — en verano europeo cae a las 08:20 JST). Script: `~/.hermes/scripts/kalodata-productos-cron.py`
-(copia en `tools/kalodata-productos/`), que corre **todo el pipeline** (scrape → thumbs → títulos ES →
+(copia en `tools/kalodata-productos/`), que corre **todo el pipeline** (scrape → thumbs → títulos EN →
 página del día → categoría → CSV+thumbs por FTPS → central) y **manda por Telegram la foto de la tabla
 + la lista con el top 5 por score v2** y el enlace de la página.
 

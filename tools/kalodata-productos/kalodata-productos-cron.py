@@ -4,8 +4,8 @@
 Reproduce el pipeline documentado en Cacho `operations/kalodata.md` §«Investigación de productos»:
 
   1) scrape por CDP al Chromium del Pi  → <fecha>_50.json + <fecha>_tabla.jpg
-  2) thumbnails 160×160                  → /root/kalodata/productos/thumbs/<fecha>/<n>.jpg
-  3) títulos JP→ES (UNA llamada a gemini-2.5-flash-lite) → <fecha>_es.json
+  2) thumbnails 160×160                  → /root/kalodata/productos/thumbs/<fecha>/<pid>.jpg
+  3) títulos JP→EN                       → <fecha>_en.json
   4) página del día                      → /root/central/kalodata/productos/<fecha>.html
   5) categoría (publica por FTPS)        → /kalodata/productos.html
   6) estáticos (CSV + thumbs) por FTPS   → /kalodata/productos/…
@@ -13,6 +13,9 @@ Reproduce el pipeline documentado en Cacho `operations/kalodata.md` §«Investig
 
 Después **envía**: el JPEG de la tabla (evidencia) + un mensaje de TEXTO con el enlace de la
 página y el top N por score v2. Imprime UNA línea para que el cron `no_agent` la entregue.
+
+**Idioma: INGLÉS** (Arturo pidió que la información salga en inglés). El mensaje de Telegram y la
+PÁGINA publicada van los dos en inglés, y comparten los títulos del sidecar `<fecha>_en.json`.
 
 **La fecha de los datos sale del filtro aplicado, no del reloj.** Kalodata publica el día con
 retraso: a las 9:25 JST su «Yesterday» puede seguir siendo el día anterior (visto 2026-12-14:
@@ -57,7 +60,7 @@ PAGE = "https://lemonsushi.com/uploads/vps2/kalodata/productos.html"
 PI = "root@100.117.79.114"
 CDP_OTROS = r"scrape_video_yesterday\.py|kalodata-videos\.py|scrape_carousels_yesterday\.py"
 ESPERA_CDP_MAX = 1800          # 30 min
-SCORE_COL = "SCORE v2 (compuesto)"
+SCORE_COL = "SCORE v2 (composite)"
 RELABEL = re.compile(r"Yesterday \((\d{2})/(\d{2})\)")
 
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
@@ -120,17 +123,25 @@ def run(cmd, timeout=900):
     return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
 
 
+def ruta_en(fecha: str) -> str:
+    """Sidecar con los títulos en inglés del día (lo escribe `traducir_productos.py`)."""
+    return os.path.join(WORK, "%s_en.json" % fecha)
+
+
 def top_del_csv(csv_path: str, n: int):
-    """Lee el CSV del día (ya ordenado por score v2) y devuelve el top N."""
+    """Lee el CSV del día (ya ordenado por score v2) y devuelve el top N.
+
+    El título sale de la columna `Product (EN)`; si el CSV fuera viejo, cae a `Product (JP)`.
+    """
     out = []
     with open(csv_path, encoding="utf-8") as fh:
         for row in csv.DictReader(fh):
             out.append({
-                "es": (row.get("Producto (ES)") or row.get("Producto (JP)") or "").strip(),
+                "titulo": (row.get("Product (EN)") or row.get("Product (JP)") or "").strip(),
                 "sold": (row.get("Item Sold") or "").strip(),
                 "cread": (row.get("Creator Count") or "").strip(),
                 "ccr": (row.get("CCR%") or "").strip(),
-                "com": (row.get("Comision%(n/d=desconocida)") or "").strip(),
+                "com": (row.get("Commission% (n/a=unknown)") or "").strip(),
                 "score": (row.get(SCORE_COL) or "").strip(),
             })
             if len(out) >= n:
@@ -141,20 +152,20 @@ def top_del_csv(csv_path: str, n: int):
 def reportar(fecha: str, etiqueta: str, n_filas: int, jcsv: str, jpg: str, trad_ok: bool) -> int:
     """Arma el mensaje (foto + lista con el top N) y lo manda. Devuelve el código de salida."""
     top = top_del_csv(jcsv, N)
-    cab = ("Investigación de productos · Kalodata /product · %s · Item Sold>200 · Creator Number>10 · "
-           "Commission <10%% · %d productos") % (etiqueta, n_filas)
+    cab = ("Product research · Kalodata /product · %s · Item Sold>200 · Creator Number>10 · "
+           "Commission <10%% · %d products") % (etiqueta, n_filas)
     lineas = [cab, PAGE, ""]
     for k, it in enumerate(top, 1):
-        lineas.append("%d. %s" % (k, it["es"][:110]))
-        lineas.append("   %s u · %s creadores · CCR %s%% · comisión %s%% · score %s"
+        lineas.append("%d. %s" % (k, it["titulo"][:110]))
+        lineas.append("   %s u · %s creators · CCR %s%% · commission %s%% · score %s"
                       % (it["sold"], it["cread"], it["ccr"], it["com"], it["score"]))
     lineas.append("")
-    lineas.append("Foto: tabla de Kalodata del día · títulos ES: %s" % ("sí" if trad_ok else "NO (falló)"))
+    lineas.append("Photo: Kalodata table for the day · EN titles: %s" % ("yes" if trad_ok else "NO (failed)"))
     texto = "\n".join(lineas)
     caption = texto[:1024]
 
     if not SEND:
-        log("KALODATA PRODUCTOS (dry-run): día %s · %s · %d filas\n%s" % (fecha, etiqueta, n_filas, texto))
+        log("KALODATA PRODUCTS (dry-run): day %s · %s · %d rows\n%s" % (fecha, etiqueta, n_filas, texto))
         return 0
 
     p = run([sys.executable, SENDER_PHOTO, jpg, caption], timeout=300)
@@ -162,10 +173,10 @@ def reportar(fecha: str, etiqueta: str, n_filas: int, jcsv: str, jpg: str, trad_
     t = run([sys.executable, SENDER_TEXT, texto], timeout=120)
     ok_text = "ok: True" in (t.stdout or "")
 
-    log("KALODATA PRODUCTOS %s: %s · día %s · %d productos · títulos ES: %s · foto: %s · lista: %s · %s"
-        % ("ENVIADO" if (ok_photo and ok_text) else "ERROR DE ENVÍO", etiqueta, fecha, n_filas,
-           "sí" if trad_ok else "NO (falló)", "ok" if ok_photo else "FALLO",
-           "ok" if ok_text else "FALLO", PAGE))
+    log("KALODATA PRODUCTS %s: %s · day %s · %d products · EN titles: %s · photo: %s · list: %s · %s"
+        % ("SENT" if (ok_photo and ok_text) else "SEND ERROR", etiqueta, fecha, n_filas,
+           "yes" if trad_ok else "NO (failed)", "ok" if ok_photo else "FAIL",
+           "ok" if ok_text else "FAIL", PAGE))
     return 0 if (ok_photo and ok_text) else 1
 
 
@@ -173,14 +184,13 @@ def solo_enviar(fecha: str) -> int:
     """Manda el reporte de un día YA generado, sin scrapear ni publicar (repórtame el día X)."""
     jcsv = os.path.join(WORK, "%s_productos.csv" % fecha)
     jpg = os.path.join(WORK, "%s_tabla.jpg" % fecha)
-    jes = os.path.join(WORK, "%s_es.json" % fecha)
     for p in (jcsv, jpg):
         if not os.path.isfile(p):
-            log("KALODATA PRODUCTOS FALLO: no tengo los archivos del día %s (%s)" % (fecha, p))
+            log("KALODATA PRODUCTS FAILED: no files for day %s (%s)" % (fecha, p))
             return 1
     mm, dd = int(fecha[5:7]), int(fecha[8:10])
     return reportar(fecha, "Yesterday (%02d/%02d)" % (mm, dd), len(top_del_csv(jcsv, 10**6)),
-                    jcsv, jpg, os.path.isfile(jes))
+                    jcsv, jpg, os.path.isfile(ruta_en(fecha)))
 
 
 def main() -> int:
@@ -190,41 +200,41 @@ def main() -> int:
 
     if SOLO_ENVIAR:
         if not FECHA_FIJA:
-            log("KALODATA PRODUCTOS FALLO: --solo-enviar necesita --fecha AAAA-MM-DD")
+            log("KALODATA PRODUCTS FAILED: --solo-enviar needs --fecha YYYY-MM-DD")
             return 1
         return solo_enviar(FECHA_FIJA)
 
     if not esperar_cdp_libre():
-        log("KALODATA PRODUCTOS: los jobs CDP de videos/carruseles no soltaron el Chromium en 30 min — no se hizo nada")
+        log("KALODATA PRODUCTS: the CDP video/carousel jobs did not release Chromium in 30 min — nothing done")
         return 1
     if not abrir_tunel():
-        log("KALODATA PRODUCTOS FALLO: no pude abrir el túnel CDP al Pi (¿viva la sesión de Chromium?)")
+        log("KALODATA PRODUCTS FAILED: could not open the CDP tunnel to the Pi (is the Chromium session alive?)")
         return 1
 
     # 0) scrape a nombres temporales: hasta saber QUÉ día devolvió el filtro
     r = run([sys.executable, SCRAPE, tmp_json, tmp_jpg], timeout=900)
     if r.returncode != 0 or not os.path.isfile(tmp_json):
-        ult = ((r.stderr or r.stdout or "sin salida").strip().splitlines() or ["sin salida"])[-1][:300]
-        log("KALODATA PRODUCTOS FALLO en el scrape: " + ult)
+        ult = ((r.stderr or r.stdout or "no output").strip().splitlines() or ["no output"])[-1][:300]
+        log("KALODATA PRODUCTS FAILED in the scrape: " + ult)
         return 1
     bruto = (r.stdout or "").strip()
     if re.search(r"captcha|verify", bruto, re.I):
-        log("KALODATA PRODUCTOS: el scrape reportó captcha/verificación — NO se reintenta. Revisar la sesión del Pi.")
+        log("KALODATA PRODUCTS: the scrape reported captcha/verification — NOT retrying. Check the Pi session.")
         return 1
     try:
         datos = json.load(open(tmp_json, encoding="utf-8"))
     except ValueError:
-        log("KALODATA PRODUCTOS FALLO: el JSON del scrape salió ilegible")
+        log("KALODATA PRODUCTS FAILED: the scrape JSON came out unreadable")
         return 1
 
     etiqueta = datos.get("fecha_label") or "(no)"
     fecha = fecha_de_etiqueta(etiqueta)
     hoy = hoy_jst().strftime("%Y-%m-%d")
     if not fecha:
-        log("KALODATA PRODUCTOS FALLO: no pude aplicar el filtro de fecha (etiqueta: %s)" % etiqueta)
+        log("KALODATA PRODUCTS FAILED: could not apply the date filter (label: %s)" % etiqueta)
         return 1
     if fecha == hoy:
-        log("KALODATA PRODUCTOS FALLO: la etiqueta dice HOY (%s) — el filtro no quedó en Yesterday" % etiqueta)
+        log("KALODATA PRODUCTS FAILED: the label says TODAY (%s) — the filter did not stay on Yesterday" % etiqueta)
         return 1
     n_filas = len(datos.get("filas", []))
 
@@ -232,13 +242,13 @@ def main() -> int:
     if os.path.isfile(dia_html) and not FORZAR:
         # Silencio a propósito: con `no_agent`, stdout vacío = no se manda nada al chat.
         # El día todavía no existe en Kalodata (o ya está publicado): no hay nada que entregar.
-        print("KALODATA PRODUCTOS: sin datos nuevos — Kalodata sigue en %s (ya publicado). No se tocó nada." % etiqueta,
-              file=sys.stderr, flush=True)
+        print("KALODATA PRODUCTS: no new data — Kalodata is still on %s (already published). Nothing touched."
+              % etiqueta, file=sys.stderr, flush=True)
         return 0
 
     jjson = os.path.join(WORK, "%s_50.json" % fecha)
     jpg = os.path.join(WORK, "%s_tabla.jpg" % fecha)
-    jes = os.path.join(WORK, "%s_es.json" % fecha)
+    jen = ruta_en(fecha)
     jcsv = os.path.join(WORK, "%s_productos.csv" % fecha)
     os.replace(tmp_json, jjson)
     os.replace(tmp_jpg, jpg)
@@ -246,14 +256,14 @@ def main() -> int:
     # 2) thumbnails
     run([sys.executable, THUMBS, jjson, fecha], timeout=900)
 
-    # 3) títulos ES (una llamada; si falla, sigue con el diccionario de respaldo)
-    trad = run([sys.executable, TRAD, jjson, jes], timeout=300)
-    trad_ok = os.path.isfile(jes) and trad.returncode == 0
+    # 3) títulos EN (los usan la página y el reporte)
+    trad = run([sys.executable, TRAD, jjson, jen], timeout=300)
+    trad_ok = os.path.isfile(jen) and trad.returncode == 0
 
     # 4) página del día
     r = run([sys.executable, BUILD_DIA, jjson, fecha], timeout=300)
     if r.returncode != 0 or not os.path.isfile(jcsv):
-        log("KALODATA PRODUCTOS FALLO al construir el día: " +
+        log("KALODATA PRODUCTS FAILED building the day: " +
             ((r.stderr or r.stdout or "?").strip().splitlines() or ["?"])[-1][:200])
         return 1
 

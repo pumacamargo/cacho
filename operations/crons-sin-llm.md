@@ -39,7 +39,7 @@ multiplica el gasto. El agente **sólo entra si el paso falla**. Contexto del ga
 ## 2. Reporte diario de Kalodata — script LISTO (falta cablear el cron, requiere OK)
 
 Hoy se hace como **sesión de agente**. El scrape y el formateo son deterministas; la
-traducción de los títulos JP→ES necesita modelo — pero **una llamada suelta**, no un agente.
+traducción de los títulos JP→EN necesita modelo — pero **una llamada suelta**, no un agente.
 
 - **`tools/kalodata-report/`** (hecho y probado): `kalodata-report.sh` + `scrape_video_yesterday.py`
   no usan LLM. Abren el túnel CDP al Chromium del Pi, filtran **Yesterday**, ordenan por
@@ -76,13 +76,14 @@ traducción de los títulos JP→ES necesita modelo — pero **una llamada suelt
     e incluye su resultado en la misma línea de recibo. Es el camino de [[crons-sin-llm]] §«bajar videos».
     Los videos se bajan y se mandan sin LLM; la única llamada a modelo es la traducción del caption (§abajo).
   - Si el scrape falla o sale CAPTCHA, **no envía** y sale con código ≠ 0 → el cron manda el aviso de error.
-  - **Traducción JP→ES de los títulos (2026-12-10, en el mismo script):** los títulos del top vienen en
+  - **Traducción de los títulos (2026-12-10; JP→EN desde el 2026-12-16, en el mismo script):** los títulos del top vienen en
     japonés **dentro de la imagen**. El script los traduce con **UNA llamada directa** a un modelo barato
     por OpenRouter (`google/gemini-2.5-flash-lite`, `OPENROUTER_API_KEY` de `~/.hermes/.env`) y los pone en
-    el **caption** (`1. <título ES>`, los 6 primeros). Sigue siendo `no_agent` y sin sesión de agente: una
+    el **caption** (`1. <título EN>`, los 6 primeros). El idioma del reporte es INGLÉS: el prompt al
+    modelo y todas las etiquetas van en inglés (`JP→EN translation: FAILED`, `(+N more rows)`…). Sigue siendo `no_agent` y sin sesión de agente: una
     llamada suelta son unos cientos de tokens; un turno de agente reenviaría todo su contexto.
     - Si el modelo falla, **se manda el reporte igual** (sin traducción) y la línea de recibo lo dice
-      (`títulos ES: NO (falló)`) — nunca deja a Arturo sin su lista ni sus videos.
+      (`EN titles: NO (failed)`) — nunca deja a Arturo sin su lista ni sus videos.
     - Si una fila no trae título, el caption dice `(sin título)`; no se inventa.
     - Se quitan los hashtags del título (decoración) para que los 6 quepan en el caption (límite 1,024).
 
@@ -98,8 +99,8 @@ Encargo de Arturo: el reporte de **carruseles** más vendidos, que corra **en cu
     Item Sold ↓ → JPEG + JSON (con el ID de cada cover).
   - `kalodata-carousels.sh` — abre el túnel y corre el scraper.
   - `kalodata-carousels-cron.py` — orquesta: espera a que el cron de videos suelte el Chromium, scrapea,
-    traduce los títulos JP→ES (UNA llamada a `gemini-2.5-flash-lite`), manda el **JPEG** (caption =
-    encabezado + títulos ES) y un **mensaje de texto** con la lista (creador, vendidos, ingresos, vistas,
+    traduce los títulos JP→EN (UNA llamada a `gemini-2.5-flash-lite`), manda el **JPEG** (caption =
+    encabezado + títulos EN en inglés) y un **mensaje de texto** con la lista (creador, vendidos, ingresos, vistas,
     GPM) y el enlace `tiktok.com/@usuario/photo/<ID>`; imprime una línea de recibo.
   - `tg_send_text.py` — envío de texto verificable (`ok` + `message_id`), hermano de `tg_send_photo.py`.
 - **Cron**: `cronjob_manage` `no_agent`, job **`95166098f89b`**, **`10 1 * * *`** (9:10 JST, 5 min después del
@@ -125,7 +126,7 @@ o sea, la página de **investigación de productos** (`/product`) refrescada sol
   A las 09:20 JST ya corrieron videos (09:05) y carruseles (09:10) y ninguno lo solapa (espera por `pgrep`
   a los tres scrapers, hasta 30 min).
 - **Script**: `~/.hermes/scripts/kalodata-productos-cron.py` (copia en `tools/kalodata-productos/`).
-  Corre el pipeline completo —scrape CDP → thumbs → títulos ES → página del día → categoría publicada por
+  Corre el pipeline completo —scrape CDP → thumbs → títulos EN → página del día → categoría publicada por
   FTPS → CSV + thumbs → central— y **manda la foto de la tabla + la lista con el top 5 por score v2 y el
   enlace**. Detalle del pipeline y del pitfall de la fecha: [[kalodata]] §«Investigación de productos».
 - **Silencio cuando no hay nada nuevo**: si el día que devuelve el filtro ya está publicado, el script no

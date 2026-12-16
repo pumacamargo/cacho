@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genera el HTML del día de «Investigación de productos» (Kalodata /product).
+"""Genera el HTML del día de «Product research» (Kalodata /product). **Idioma: INGLÉS.**
 
 Lee el JSON de la corrida (con la imagen de cada fila), calcula las métricas y escribe
 /root/central/kalodata/productos/<fecha>.html — autónoma y mobile-first, SIN tabla ancha:
@@ -30,45 +30,47 @@ THUMBS_DIR = "/root/kalodata/productos/thumbs/%s" % FECHA
 OUTDIR = "/root/central/kalodata/productos"
 OUT = os.path.join(OUTDIR, FECHA + ".html")
 
-ES = {
- 1:"Alfombra antideslizante extra gruesa IroDori Plus (hasta 185×240 cm), lavable",
- 2:"Bolso 3 en 1 retro de gran capacidad Zzmm Select (tote / hombro / cruzado)",
- 3:"Mini squishies antiestrés «PuniPuni», pack de 7",
- 4:"Butter squishy GIGANTE taonini (juguete antiestrés de silicona)",
- 5:"Perfume Sound Skin #SAYU 50 ml / 8 ml (AHRES)",
- 6:"Chocolate troceado «con desperfecto» 200 g (Ohama Sweets Academy)",
- 7:"Limpiaparabrisas SoftExPure con 4 paños de microfibra y mango extensible",
- 8:"Dock para Switch 2 Lemorele L100 (USB-C→HDMI 2 m, 4K@60Hz, PD 100W)",
- 9:"Colorete JOOCYEE «AURA» (brillo perlado, alta pigmentación)",
- 10:"Aceite limpiador desmaquillante Skin Clear Cleanse Oil",
- 11:"Alga nori sazonada de Ariake, 200 hojas (envío tipo carta)",
- 12:"Mandarinas Arida (Wakayama) 10 kg — 50% 1.ª compra / 45% repetidores",
- 13:"Pasta de dientes blanqueadora V CRYSTAL (marca japonesa con dentista)",
- 14:"Repuestos de cepillo de WC desechables, hasta 108 uds (≈1 año), con detergente",
- 15:"Botas de nieve de invierno para mujer (3 colores, forro polar)",
- 16:"Dadawoca Nanoglass: cuidado del vello «nanovidrio» (2×1, sin electricidad)",
- 17:"Squishies de animales «PuniPuni» (vuelven rápido a su forma)",
- 18:"Set champú + tratamiento Derma:U (oficial)",
- 19:"Gyoza de cerdo negro, 100 uds / 1,9 kg / ~17 raciones (Ichiryudo)",
- 20:"Butter squishy taonini (versión normal, 299円)",
- 21:"Vieira cocida gigante de Hokkaido 800 g (Kōragumi)",
- 22:"Tinte de labios en 2 minutos chamini (6 colores nuevos, con CICA)",
- 23:"Chocolates Lindor surtidos, 60 uds · 7 sabores",
- 24:"Plantillas amortiguadoras unisex (1+1 gratis, envío gratis)",
- 25:"Memoria USB doble USB-A / Type-C 3.0 (OTG)",
- 26:"Mascarillas 3D bifásicas HANAMI (22 o 56 uds)",
- 27:"Rizador automático TYMO CURLPRO (32 mm, 1 año de garantía)",
- 28:"Cangrejo de nieve cortado, 600 g / 750 g (apto sashimi)",
- 29:"Snack de borde de vieira asado de Hokkaido, 200 g",
- 30:"Arroz blanco «Tochigi no Hoshi» (nueva cosecha, envase neutro)",
- 31:"Juguete antiestrés SnowCake (capas tipo «soufflé», pasta de arroz)",
+# Fallback titles for the old 2026-12-09 run. The real source is the `<fecha>_en.json` sidecar
+# written by `traducir_productos.py`; this dict only survives as a backup for that one day.
+TITULOS = {
+ 1:"Extra-thick non-slip rug IroDori Plus (up to 185×240 cm), washable",
+ 2:"Zzmm Select retro 3-in-1 large-capacity bag (tote / shoulder / crossbody)",
+ 3:"«PuniPuni» mini stress squishies, 7-pack",
+ 4:"GIANT taonini butter squishy (silicone stress toy)",
+ 5:"Sound Skin #SAYU perfume 50 ml / 8 ml (AHRES)",
+ 6:"«Imperfect» chopped chocolate 200 g (Ohama Sweets Academy)",
+ 7:"SoftExPure squeegee with 4 microfiber cloths and extendable handle",
+ 8:"Lemorele L100 dock for Switch 2 (USB-C→HDMI 2 m, 4K@60Hz, PD 100W)",
+ 9:"JOOCYEE «AURA» blush (pearl shimmer, high pigmentation)",
+ 10:"Skin Clear Cleanse Oil cleansing oil",
+ 11:"Ariake seasoned nori seaweed, 200 sheets (letter-type shipping)",
+ 12:"Arida mandarins (Wakayama) 10 kg — 50% first purchase / 45% repeat buyers",
+ 13:"V CRYSTAL whitening toothpaste (Japanese brand with a dentist)",
+ 14:"Disposable toilet-brush refills, up to 108 pcs (≈1 year), with detergent",
+ 15:"Women's winter snow boots (3 colors, fleece lining)",
+ 16:"Dadawoca Nanoglass: «nanoglass» hair removal (2×1, no electricity)",
+ 17:"«PuniPuni» animal squishies (bounce back fast)",
+ 18:"Derma:U shampoo + treatment set (official)",
+ 19:"Black pork gyoza, 100 pcs / 1.9 kg / ~17 servings (Ichiryudo)",
+ 20:"taonini butter squishy (regular version, 299円)",
+ 21:"Hokkaido giant cooked scallop 800 g (Kōragumi)",
+ 22:"chamini 2-minute lip tint (6 new colors, with CICA)",
+ 23:"Lindor assorted chocolates, 60 pcs · 7 flavors",
+ 24:"Unisex cushioning insoles (1+1 free, free shipping)",
+ 25:"Dual USB-A / Type-C 3.0 flash drive (OTG)",
+ 26:"HANAMI 3D two-phase masks (22 or 56 pcs)",
+ 27:"TYMO CURLPRO automatic curler (32 mm, 1-year warranty)",
+ 28:"Cut snow crab, 600 g / 750 g (sashimi grade)",
+ 29:"Hokkaido roasted scallop-edge snack, 200 g",
+ 30:"«Tochigi no Hoshi» white rice (new crop, plain package)",
+ 31:"SnowCake stress toy («soufflé»-style layers, rice paste)",
 }
 
-# Títulos ES por día: si hay un sidecar `<fecha>_es.json` junto al JSON de la corrida, manda él
+# Títulos EN por día: si hay un sidecar `<fecha>_en.json` junto al JSON de la corrida, manda él
 # (el diccionario de arriba es el del 2026-12-09 y queda solo como respaldo).
-_side = os.path.join(os.path.dirname(os.path.abspath(JSON)), "%s_es.json" % FECHA)
+_side = os.path.join(os.path.dirname(os.path.abspath(JSON)), "%s_en.json" % FECHA)
 if os.path.exists(_side):
-    ES = {int(k): v for k, v in json.load(open(_side, encoding="utf-8")).items()}
+    TITULOS = {int(k): v for k, v in json.load(open(_side, encoding="utf-8")).items()}
 
 
 def num(s):
@@ -82,7 +84,7 @@ def num(s):
 
 def yen(v):
     if v is None:
-        return "n/d"
+        return "n/a"
     if v >= 1_000_000:
         return ("%.1f" % (v / 1_000_000)).replace(".0", "") + " M円"
     if v >= 1000:
@@ -91,7 +93,7 @@ def yen(v):
 
 
 def f2(v, d=1):
-    return ("%%.%df" % d) % v if v is not None else "n/d"
+    return ("%%.%df" % d) % v if v is not None else "n/a"
 
 
 def pct(vals, v):
@@ -115,7 +117,7 @@ for pos, f in enumerate(d["filas"], 1):
     n = int(c[0]) if c[0].strip().isdigit() else pos
     com_cruda = c[9].strip()
     filas.append(dict(
-        n=n, jp=c[1].split("\n")[0].strip(), es=ES.get(n, ""),
+        n=n, jp=c[1].split("\n")[0].strip(), en=TITULOS.get(n, ""),
         rev=num(c[2]), growth=num(c[4]), sold=num(c[5]), rating=num(c[6]), precio=num(c[7]),
         com=num(c[9]), com_nd=not bool(re.match(r"^[\d.]+%?$", com_cruda)),
         cread=num(c[10]), ccr=num(c[11]), vidrev=num(c[12]),
@@ -164,14 +166,14 @@ top1 = rank[0] if rank else None
 csv_path = "/root/kalodata/productos/%s_productos.csv" % FECHA
 with open(csv_path, "w", newline="", encoding="utf-8") as fh:
     w = csv.writer(fh)
-    w.writerow(["#", "Producto (JP)", "Producto (ES)", "Revenue円(aprox)", "Crecimiento%", "Item Sold",
-                "Valoracion", "Precio medio円", "Comision%(n/d=desconocida)", "Creator Count", "CCR%",
-                "Video Revenue円(aprox)", "% ingresos de video", "Unidades por creador", "Creadores vendiendo",
-                "Ingreso por creador円", "SCORE v2 (compuesto)", "SCORE v1 (CCR x u/creador)",
-                "Score original (CCR / creadores)", "Thumbnail"])
+    w.writerow(["#", "Product (JP)", "Product (EN)", "Revenue (approx)", "Growth%", "Item Sold",
+                "Rating", "Avg price", "Commission% (n/a=unknown)", "Creator Count", "CCR%",
+                "Video Revenue (approx)", "% video revenue", "Units per creator", "Creators selling",
+                "Revenue per creator", "SCORE v2 (composite)", "SCORE v1 (CCR x u/creator)",
+                "Original score (CCR / creators)", "Thumbnail"])
     for r in todos:
-        w.writerow([r["n"], r["jp"], r["es"], r["rev"], r["growth"], r["sold"], r["rating"],
-                    r["precio"], ("n/d" if r["com_nd"] else r["com"]), r["cread"], r["ccr"], r["vidrev"],
+        w.writerow([r["n"], r["jp"], r["en"], r["rev"], r["growth"], r["sold"], r["rating"],
+                    r["precio"], ("n/a" if r["com_nd"] else r["com"]), r["cread"], r["ccr"], r["vidrev"],
                     round(r["pct_video"], 1) if r["pct_video"] is not None else "",
                     round(r["upc"], 2) if r["upc"] else "",
                     round(r["vendiendo"], 1) if r["vendiendo"] else "",
@@ -193,9 +195,9 @@ def cards():
     for i, r in enumerate(rank[:12], 1):
         extra = ""
         if r["score_parcial"]:
-            extra += '<span class="c w">comisión n/d → score parcial</span>'
+            extra += '<span class="c w">commission n/a → partial score</span>'
         if r["pct_video"] is not None and r["pct_video"] >= 60:
-            extra += '<span class="c w">%d%% de sus ingresos es video/pauta</span>' % round(r["pct_video"])
+            extra += '<span class="c w">%d%% of its revenue comes from video/ads</span>' % round(r["pct_video"])
         link = ('<a class="shop" href="%s" target="_blank" rel="noopener">TikTok Shop ↗</a>' % r["shop"]) if r.get("shop") else ""
         out.append("""<article class="card">
   <div class="left">%s</div>
@@ -204,16 +206,16 @@ def cards():
     <p class="jp">%s</p>
     <div class="chips">
       <span class="c b">%s u</span>
-      <span class="c">%s creadores</span>
+      <span class="c">%s creators</span>
       <span class="c g">CCR %s%%</span>
-      <span class="c">%s u/creador</span>
-      <span class="c e">%s por creador</span>
+      <span class="c">%s u/creator</span>
+      <span class="c e">%s per creator</span>
       <span class="c s">score %s</span>
       %s
     </div>
     %s
   </div>
-</article>""" % (img(r, "th", 72), html.escape(r["es"]),
+</article>""" % (img(r, "th", 72), html.escape(r["en"]),
                  html.escape(r["jp"][:60]) + ("…" if len(r["jp"]) > 60 else ""),
                  f2(r["sold"], 0), f2(r["cread"], 0), f2(r["ccr"], 1), f2(r["upc"]),
                  yen(r["eco"]), f2(r["score"], 1), extra, link))
@@ -224,19 +226,19 @@ def lista():
     out = []
     for i, r in enumerate(todos, 1):
         kv = [
-            "<b>%s</b> uds" % f2(r["sold"], 0),
-            "<b>%s</b> creadores" % f2(r["cread"], 0),
+            "<b>%s</b> units" % f2(r["sold"], 0),
+            "<b>%s</b> creators" % f2(r["cread"], 0),
             "<b>CCR %s%%</b>" % f2(r["ccr"], 2),
-            "<b>%s</b> u/creador" % f2(r["upc"]),
-            "<b>%s</b> creadores vendiendo" % f2(r["vendiendo"], 0),
+            "<b>%s</b> u/creator" % f2(r["upc"]),
+            "<b>%s</b> creators selling" % f2(r["vendiendo"], 0),
             '<span class="sc"><b>score %s</b></span>' % f2(r["score"], 1),
-            "<b>%s</b> por creador" % yen(r["eco"]),
-            "%s ingresos (aprox)" % yen(r["rev"]),
-            "%s%% crec." % f2(r["growth"]),
-            "%s precio medio" % yen(r["precio"]),
-            ("comisión n/d" if r["com_nd"] else "%s%% comisión" % f2(r["com"], 0)),
+            "<b>%s</b> per creator" % yen(r["eco"]),
+            "%s revenue (approx)" % yen(r["rev"]),
+            "%s%% growth" % f2(r["growth"]),
+            "%s avg price" % yen(r["precio"]),
+            ("commission n/a" if r["com_nd"] else "%s%% commission" % f2(r["com"], 0)),
             "%s ★" % f2(r["rating"]),
-            "%s en video (%s%%)" % (yen(r["vidrev"]), f2(r["pct_video"], 0)),
+            "%s in video (%s%%)" % (yen(r["vidrev"]), f2(r["pct_video"], 0)),
             "score v1 %s" % f2(r["score_v1"], 2),
         ]
         if r.get("shop"):
@@ -248,7 +250,7 @@ def lista():
     <p class="jp">%s</p>
     <div class="kv">%s</div>
   </div>
-</article>""" % (img(r, "th sm", 56), i, html.escape(r["es"]),
+</article>""" % (img(r, "th sm", 56), i, html.escape(r["en"]),
                  html.escape(r["jp"][:80]) + ("…" if len(r["jp"]) > 80 else ""),
                  "".join("<span>%s</span>" % k for k in kv)))
     return "\n".join(out)
@@ -299,10 +301,10 @@ li{margin:3px 0}
 
 BODY = """
 <div class="wrap">
-<h1>Investigación de productos — Kalodata</h1>
-<p class="mut">TikTok Shop Japón · ranking <b>/product</b> · filtro <b>Yesterday (@@FECHA@@)</b> (horario de Kalodata, EE.UU.) · consulta hecha el @@CONSULTA@@ · <b>versión 2</b> (ranking rehecho tras la auditoría)</p>
+<h1>Product research — Kalodata</h1>
+<p class="mut">TikTok Shop Japan · <b>/product</b> ranking · filter <b>Yesterday (@@FECHA@@)</b> (Kalodata time, US) · run on @@CONSULTA@@ · <b>version 2</b> (ranking rebuilt after the audit)</p>
 
-<h2>1 · Filtros usados (los que pediste)</h2>
+<h2>1 · Filters used (the ones you asked for)</h2>
 <div class="chips">
   <span class="c ok">Dates: Yesterday (@@FECHA@@)</span>
   <span class="c ok">Item Sold: 200 ~ ∞</span>
@@ -310,110 +312,110 @@ BODY = """
   <span class="c ok">Commission Rate: &lt; 10%</span>
   <span class="c ok">50 / Page</span>
 </div>
-<p class="mut">Con estos filtros el día trae <b>@@UNIVERSO@@ productos</b> (la página completa de 50; puede haber más).</p>
+<p class="mut">With these filters the day brings <b>@@UNIVERSO@@ products</b> (the full 50-per-page view; there may be more).</p>
 <div class="box warn">
-<p><b>Aviso sobre los filtros (importante para el objetivo):</b></p>
+<p><b>Warning about the filters (important for the goal):</b></p>
 <ul>
-<li><b>Commission Rate &lt; 10% va contra el objetivo</b> de un afiliado: deja fuera justo lo que <i>mejor paga</i> por venta — en el top de esta corrida todas las comisiones son ≤10% — y recorta el conjunto (aquí quedan <b>@@UNIVERSO@@</b> productos). Para un afiliado lo normal es <code>&gt; 10%</code>.</li>
-<li>Faltan tres filtros que ya existen en Kalodata y apuntan justo a «probabilidad de funcionar»: <b>Is Affiliate Product</b> (¿se puede promocionar?), <b>Revenue Growth Rate</b> (¿está subiendo o ya explotó?) y <b>Product Rating</b>.</li>
-<li>El filtro quedó como <b>200 ~ ∞</b> (lo normaliza Kalodata), así que un producto con exactamente 200 u entra.</li>
+<li><b>Commission Rate &lt; 10% goes against the goal</b> for an affiliate: it leaves out exactly what <i>pays best</i> per sale — in this run's top every commission is ≤10% — and shrinks the set (here it leaves <b>@@UNIVERSO@@</b> products). For an affiliate the normal thing is <code>&gt; 10%</code>.</li>
+<li>Three filters that already exist in Kalodata and point right at «chance of working» are missing: <b>Is Affiliate Product</b> (can it be promoted?), <b>Revenue Growth Rate</b> (is it rising or has it already blown up?) and <b>Product Rating</b>.</li>
+<li>The filter ended up as <b>200 ~ ∞</b> (Kalodata normalizes it), so a product with exactly 200 u slips in.</li>
 </ul>
 </div>
 
-<h2>2 · Cómo se elige ahora (y qué cambió)</h2>
+<h2>2 · How it is picked now (and what changed)</h2>
 <div class="box">
-<p><b>Tu fórmula</b> <code>CCR / Creator Count</code>: descartada — es una tasa dividida por un conteo, así que la domina el denominador y ordena casi solo por «menos creadores».</p>
-<p><b>La v1</b> <code>CCR × (Item Sold / Creator Count)</code>: premiaba el reparto por creador, pero <b>castigaba el volumen absoluto</b> (entraba al top-4 un producto de 525 u y solo 53k円) y no miraba la economía. Se conserva como columna de referencia.</p>
-<p><b>La v2 (la que ordena esta página)</b>: compuesto por percentiles sobre los @@UNIVERSO@@ del día —<br>
-<code>score = 0.40·P(unidades) + 0.30·P(CCR) + 0.30·P(ingreso por creador)</code></p>
+<p><b>Your formula</b> <code>CCR / Creator Count</code>: discarded — it is a rate divided by a count, so the denominator dominates and it orders almost only by «fewest creators».</p>
+<p><b>v1</b> <code>CCR × (Item Sold / Creator Count)</code>: it rewarded spread per creator, but <b>punished absolute volume</b> (a product with 525 u and only 53k円 entered the top 4) and ignored the economics. Kept as a reference column.</p>
+<p><b>v2 (the one ordering this page)</b>: a percentile composite over the @@UNIVERSO@@ of the day —<br>
+<code>score = 0.40·P(units) + 0.30·P(CCR) + 0.30·P(revenue per creator)</code></p>
 <ul>
-<li><b>P(unidades)</b> = se está vendiendo mucho.</li>
-<li><b>P(CCR)</b> = casi cualquiera que lo promociona vende.</li>
-<li><b>P(ingreso por creador)</b> = comisión × precio medio × unidades por creador → lo que se lleva un creador medio, ya con el reparto y la economía dentro.</li>
+<li><b>P(units)</b> = it is selling a lot.</li>
+<li><b>P(CCR)</b> = almost anyone promoting it sells.</li>
+<li><b>P(revenue per creator)</b> = commission × average price × units per creator → what an average creator takes home, with both the spread and the economics inside.</li>
 </ul>
-<p class="f">Los percentiles (0-100) evitan que una sola cifra aplaste al resto. Si un producto no tiene comisión publicada, su score sale <b>parcial</b> (se avisa en su tarjeta).</p>
+<p class="f">Percentiles (0-100) keep a single figure from crushing the rest. If a product has no published commission, its score comes out <b>partial</b> (flagged on its card).</p>
 </div>
 
 @@TOP1@@
 
-<h2>4 · Top 12 por el score v2</h2>
+<h2>4 · Top 12 by score v2</h2>
 @@CARDS@@
 
-<h2>5 · Los @@LEIDAS@@ productos, con todas las columnas</h2>
+<h2>5 · All @@LEIDAS@@ products, with every column</h2>
 @@LISTA@@
 
-<h2>6 · Qué NO dice este reporte (límites reales)</h2>
+<h2>6 · What this report does NOT say (real limits)</h2>
 <div class="box warn">
 <ul>
-<li><b>No separa pauta de orgánico.</b> «Video Revenue» es un agregado: un producto con mucho video puede estar vendiendo por videos de afiliados o por anuncios, y eso cambia si tú podrías replicarlo. Se muestra el <b>% de ingresos que viene de video</b> como señal de riesgo.</li>
-<li><b>No conoce tu margen neto</b> (falta coste y comisiones de plataforma) ni el stock disponible.</li>
-<li><b>No sabe si saturará:</b> sin historial no se ve si el pico es de hoy o lleva meses; el <b>crecimiento %</b> es solo el del día.</li>
-<li><b>Los ingresos vienen redondeados</b> por Kalodata (k/m), así que no cuadran exactos con unidades × precio medio.</li>
-<li><b>Comisión n/d</b> en los productos donde Kalodata no la publica (se marcan).</li>
+<li><b>It does not separate paid ads from organic.</b> «Video Revenue» is an aggregate: a product with lots of video may be selling through affiliate videos or through ads, and that changes whether you could replicate it. The <b>% of revenue coming from video</b> is shown as a risk signal.</li>
+<li><b>It does not know your net margin</b> (cost and platform fees are missing) or the available stock.</li>
+<li><b>It does not know whether it will saturate:</b> without history there is no way to see whether the spike is today's or has been running for months; the <b>growth %</b> is only for the day.</li>
+<li><b>Revenues come rounded</b> by Kalodata (k/m), so they do not match units × average price exactly.</li>
+<li><b>Commission n/a</b> on the products where Kalodata does not publish it (they are flagged).</li>
 </ul>
-<p class="f">Para cerrarlo: filtrar con <b>Is Affiliate Product</b>, comisión <b>&gt;10%</b> y crecimiento; y para el top-3 abrir su ficha (stock, nº de videos, si el video es ad o afiliado).</p>
+<p class="f">To close it out: filter with <b>Is Affiliate Product</b>, commission <b>&gt;10%</b> and growth; and for the top 3 open each listing (stock, number of videos, whether the video is an ad or an affiliate).</p>
 </div>
 
-<h2>7 · Evidencia de la consulta</h2>
-<details><summary>Captura de la tabla tal como salió de Kalodata</summary>
+<h2>7 · Query evidence</h2>
+<details><summary>Screenshot of the table exactly as it came out of Kalodata</summary>
 @@IMG@@
-<p class="f">Consulta hecha por CDP en el Chromium del Pi; los cuatro filtros se verificaron leyendo el panel antes de leer la tabla.</p>
+<p class="f">Query run over CDP in the Pi's Chromium; the four filters were verified by reading the panel before reading the table.</p>
 </details>
 
-<h2>8 · Datos</h2>
-<p><a href="@@CSV@@">Descargar el CSV con todas las columnas</a> (JP + ES, más <code>u/creador</code>, <code>creadores vendiendo</code>, <code>ingreso por creador</code>, <code>% video</code>, <code>SCORE v2</code>, <code>SCORE v1</code>, tu <code>score original</code> y la ruta del thumbnail).</p>
+<h2>8 · Data</h2>
+<p><a href="@@CSV@@">Download the CSV with every column</a> (JP + EN, plus <code>u/creator</code>, <code>creators selling</code>, <code>revenue per creator</code>, <code>% video</code>, <code>SCORE v2</code>, <code>SCORE v1</code>, your <code>original score</code> and the thumbnail path).</p>
 
-<h2>9 · Si quieres…</h2>
+<h2>9 · If you want…</h2>
 <div class="box">
-<p class="f">· <b>el mismo reporte con <code>Commission Rate &gt; 10%</code></b> (y con <code>Is Affiliate Product</code> + <code>Revenue Growth Rate</code>) → 5 minutos, misma página.<br>
-· <b>otra fecha</b> (día concreto o rango) → se reaplica el filtro en el Pi y se regenera.<br>
-· <b>otro peso</b> (p. ej. más unidades y menos reparto) → cambio los coeficientes y reordeno sin volver a consultar Kalodata.<br>
-· <b>el top-3 a fondo</b> (stock, nº de videos, ad vs afiliado, comisión exacta) → abro cada ficha y te lo resumo.</p>
+<p class="f">· <b>the same report with <code>Commission Rate &gt; 10%</code></b> (and with <code>Is Affiliate Product</code> + <code>Revenue Growth Rate</code>) → 5 minutes, same page.<br>
+· <b>another date</b> (a specific day or a range) → the filter is re-applied on the Pi and the page is rebuilt.<br>
+· <b>different weights</b> (e.g. more units and less spread) → I change the coefficients and re-sort without querying Kalodata again.<br>
+· <b>the top 3 in depth</b> (stock, number of videos, ad vs affiliate, exact commission) → I open each listing and summarize it for you.</p>
 </div>
 </div>
 """
 
 TOP1 = ""
 if top1:
-    TOP1 = """<h2>3 · La recomendación</h2>
+    TOP1 = """<h2>3 · The pick</h2>
 <div class="box">
-<p><b>#1 — %s</b> (score %s de 100)</p>
-<p class="mut">%s u · %s creadores · CCR %s%% · %s u/creador · %s por creador · %s ingresos · comisión %s · ★ %s</p>
-<p><b>Por qué:</b> %s.</p>
-<p><b>Riesgos a mirar antes de decidir:</b></p>
+<p><b>#1 — %s</b> (score %s out of 100)</p>
+<p class="mut">%s u · %s creators · CCR %s%% · %s u/creator · %s per creator · %s revenue · commission %s · ★ %s</p>
+<p><b>Why:</b> %s.</p>
+<p><b>Risks to look at before deciding:</b></p>
 <ul>%s</ul>
-</div>""" % (html.escape(top1["es"]), f2(top1["score"], 1), f2(top1["sold"], 0), f2(top1["cread"], 0),
+</div>""" % (html.escape(top1["en"]), f2(top1["score"], 1), f2(top1["sold"], 0), f2(top1["cread"], 0),
              f2(top1["ccr"], 1), f2(top1["upc"]), yen(top1["eco"]), yen(top1["rev"]),
-             ("n/d" if top1["com_nd"] else "%s%%" % f2(top1["com"], 0)), f2(top1["rating"]),
+             ("n/a" if top1["com_nd"] else "%s%%" % f2(top1["com"], 0)), f2(top1["rating"]),
              " · ".join(x for x in [
-                 "percentil %s en volumen del día" % f2(pct(PU, top1["sold"]), 0),
-                 "percentil %s en facilidad (CCR)" % f2(pct(PC, top1["ccr"]), 0),
-                 ("percentil %s en ingreso por creador" % f2(pct(PE, top1["eco"]), 0)) if pct(PE, top1["eco"]) is not None
-                 else "sin percentil de ingreso (comisión no publicada)",
+                 "percentile %s in volume for the day" % f2(pct(PU, top1["sold"]), 0),
+                 "percentile %s in ease (CCR)" % f2(pct(PC, top1["ccr"]), 0),
+                 ("percentile %s in revenue per creator" % f2(pct(PE, top1["eco"]), 0)) if pct(PE, top1["eco"]) is not None
+                 else "no revenue percentile (commission not published)",
              ]),
              "".join("<li>%s</li>" % x for x in [
-                 ("<b>Comisión %s</b> sobre un precio medio de %s: el ingreso por creador es %s." %
-                  ("n/d (no publicada)" if top1["com_nd"] else "%s%%" % f2(top1["com"], 0), yen(top1["precio"]), yen(top1["eco"]))),
-                 ("<b>Dependencia de video/pauta:</b> el %s%% de sus ingresos viene de video." % f2(top1["pct_video"], 0)
-                  if top1["pct_video"] is not None else "Sin dato de video."),
-                 ("<b>Crecimiento %s%%</b> en el día: puede ser un pico reciente (riesgo de saturación)." % f2(top1["growth"], 0)),
-                 "<b>Reposición:</b> revisar si el producto se recompra o si el valor está solo en la primera venta.",
-                 "<b>Competencia:</b> %s creadores ya lo están moviendo; %s están vendiendo con él." % (f2(top1["cread"], 0), f2(top1["vendiendo"], 0)),
+                 ("<b>Commission %s</b> on an average price of %s: revenue per creator is %s." %
+                  ("n/a (not published)" if top1["com_nd"] else "%s%%" % f2(top1["com"], 0), yen(top1["precio"]), yen(top1["eco"]))),
+                 ("<b>Video/ads dependence:</b> %s%% of its revenue comes from video." % f2(top1["pct_video"], 0)
+                  if top1["pct_video"] is not None else "No video data."),
+                 ("<b>Growth %s%%</b> on the day: this may be a recent spike (saturation risk)." % f2(top1["growth"], 0)),
+                 "<b>Repurchase:</b> check whether the product is bought again or whether the value is only in the first sale.",
+                 "<b>Competition:</b> %s creators are already pushing it; %s are selling with it." % (f2(top1["cread"], 0), f2(top1["vendiendo"], 0)),
              ]))
 
 doc = CSS + (BODY
-              .replace("@@FECHA@@", FECHA)
-              .replace("@@CONSULTA@@", datetime.datetime.now().strftime("%d/%m/%Y %H:%M"))
-              .replace("@@UNIVERSO@@", uni)
-              .replace("@@LEIDAS@@", str(len(filas)))
-              .replace("@@TOP1@@", TOP1)
-              .replace("@@CARDS@@", cards())
-              .replace("@@LISTA@@", lista())
-              .replace("@@CSV@@", CSVURL + "?v=" + __import__("hashlib").sha256(open(csv_path,"rb").read()).hexdigest()[:8])
-              .replace("@@IMG@@", ('<img class="shot" src="%s" alt="Tabla de Kalodata">' % cap_b64) if cap_b64 else "<p class='f'>sin captura</p>"))
+             .replace("@@FECHA@@", FECHA)
+             .replace("@@CONSULTA@@", datetime.datetime.now().strftime("%d/%m/%Y %H:%M"))
+             .replace("@@UNIVERSO@@", uni)
+             .replace("@@LEIDAS@@", str(len(filas)))
+             .replace("@@TOP1@@", TOP1)
+             .replace("@@CARDS@@", cards())
+             .replace("@@LISTA@@", lista())
+             .replace("@@CSV@@", CSVURL + "?v=" + __import__("hashlib").sha256(open(csv_path, "rb").read()).hexdigest()[:8])
+             .replace("@@IMG@@", ('<img class="shot" src="%s" alt="Kalodata table">' % cap_b64) if cap_b64 else "<p class='f'>no screenshot</p>"))
 
 os.makedirs(OUTDIR, exist_ok=True)
 open(OUT, "w", encoding="utf-8").write(doc)
-print("día:", OUT, len(doc), "bytes | productos:", len(filas), "| thumbs:", sum(1 for r in filas if r["tiene_thumb"]))
+print("day:", OUT, len(doc), "bytes | products:", len(filas), "| thumbs:", sum(1 for r in filas if r["tiene_thumb"]))
 print("top5 v2:", [(r["n"], round(r["score"], 1)) for r in rank[:5]])
 print("top5 v1:", [(r["n"], round(r["score_v1"], 2)) for r in sorted([x for x in filas if x["score_v1"]], key=lambda x: -x["score_v1"])[:5]])

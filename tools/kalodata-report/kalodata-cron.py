@@ -5,14 +5,17 @@ Corre `tools/kalodata-report/kalodata-report.sh` (scrape + formateo, sin modelo)
 por la Bot API, verificando la entrega. Imprime UNA línea para que el cron `no_agent` la entregue.
 
 Los títulos del top vienen **en japonés dentro de la imagen**. Antes de enviar, el script traduce esos
-títulos JP→ES con **UNA llamada directa** a un modelo barato por OpenRouter (no una sesión de agente:
+títulos JP→**EN** con **UNA llamada directa** a un modelo barato por OpenRouter (no una sesión de agente:
 un turno de agente reenviaría todo su contexto; una llamada suelta son unos cientos de tokens) y los
-pone en el **caption** del JPEG (tipo `1. <título ES>`). El JPEG sigue siendo la evidencia visual.
+pone en el **caption** del JPEG (tipo `1. <título EN>`). El JPEG sigue siendo la evidencia visual.
+
+**Idioma del reporte: INGLÉS** (Arturo pidió que la información salga en inglés, no en español). Todo
+el texto que ve el usuario —caption, etiquetas y avisos— va en inglés.
 
 Reglas de robustez:
   - Si el modelo falla, **se manda el reporte igual** (sin traducción) y queda constancia en la línea
     de recibo. Un fallo de traducción nunca deja a Arturo sin su lista ni sus videos.
-  - Nunca se inventan traducciones: si el JSON no trae el título de una fila, se marca `(sin título)`.
+  - Nunca se inventan traducciones: si el JSON no trae el título de una fila, se marca `(no title)`.
 
 Si el scrape falla o sale CAPTCHA, NO envía y sale con código ≠ 0 (el cron manda el aviso de error).
 """
@@ -29,7 +32,7 @@ import urllib.request
 TOOL = "/root/cacho/tools/kalodata-report"
 SENDER = os.path.join(TOOL, "tg_send_photo.py")
 
-# Traducción JP→ES: UNA llamada directa a un modelo barato (OpenRouter), NO una sesión de agente.
+# Traducción JP→EN: UNA llamada directa a un modelo barato (OpenRouter), NO una sesión de agente.
 ENV_OPENROUTER = "/root/.hermes/.env"
 MODELO_TRAD = "google/gemini-2.5-flash-lite"
 TOP_TITULOS = 6            # cuántos títulos del top se traducen y van en el caption
@@ -88,15 +91,15 @@ def titulos_top(json_path: str, n: int = TOP_TITULOS) -> tuple[list[str], int]:
 
 
 def traducir(titulos: list[str], timeout: int = 45) -> list[str] | None:
-    """UNA llamada directa al modelo barato por OpenRouter. Devuelve ES (misma longitud) o None si falla."""
+    """UNA llamada directa al modelo barato por OpenRouter. Devuelve EN (misma longitud) o None si falla."""
     if not titulos:
         return []
     key = _openrouter_key()
     if not key:
         return None
-    pide = ("Traduce al español (México) estos títulos de videos de TikTok Shop japoneses. "
-            "Devuelve SOLO un arreglo JSON de cadenas, exactamente una traducción por elemento, "
-            "en el mismo orden y sin texto fuera del JSON.\n\n" + json.dumps(titulos, ensure_ascii=False))
+    pide = ("Translate these Japanese TikTok Shop video titles into English. "
+            "Return ONLY a JSON array of strings, exactly one translation per element, "
+            "in the same order, with no text outside the JSON.\n\n" + json.dumps(titulos, ensure_ascii=False))
     cuerpo = json.dumps({
         "model": MODELO_TRAD,
         "temperature": 0,
@@ -115,23 +118,23 @@ def traducir(titulos: list[str], timeout: int = 45) -> list[str] | None:
     txt = txt.strip()
     if txt.startswith("```"):
         txt = re.sub(r"^```[a-zA-Z]*\s*|\s*```$", "", txt).strip()
-    es = None
+    en = None
     try:
-        es = json.loads(txt)
+        en = json.loads(txt)
     except ValueError:
         m = re.search(r"\[.*\]", txt, re.S)
         if m:
             try:
-                es = json.loads(m.group(0))
+                en = json.loads(m.group(0))
             except ValueError:
-                es = None
-    if not isinstance(es, list):
+                en = None
+    if not isinstance(en, list):
         return None
     out = []
     for i in range(len(titulos)):
-        v = es[i] if i < len(es) else None
+        v = en[i] if i < len(en) else None
         s = str(v).strip() if isinstance(v, (str, int, float)) else ""
-        out.append(s or "(sin traducción)")
+        out.append(s or "(no translation)")
     return out
 
 
@@ -142,28 +145,28 @@ def _corta(t: str) -> str:
 
 
 def lineas_titulos(titulos: list[str]) -> tuple[list[str], bool | None]:
-    """Traduce (una llamada) y arma las líneas `N. <título ES>`. Devuelve (líneas, trad_ok)."""
+    """Traduce (una llamada) y arma las líneas `N. <título EN>`. Devuelve (líneas, trad_ok)."""
     if not titulos:
         return [], None
     idx = [i for i, t in enumerate(titulos) if t]
-    es = traducir([titulos[i] for i in idx]) if idx else []
+    en = traducir([titulos[i] for i in idx]) if idx else []
     lineas = []
-    if es is None:
+    if en is None:
         for i, t in enumerate(titulos):
-            lineas.append(f"{i + 1}. " + ("(sin traducción)" if t else "(sin título)"))
+            lineas.append(f"{i + 1}. " + ("(no translation)" if t else "(no title)"))
         return lineas, False
     for i, t in enumerate(titulos):
         if not t:
-            lineas.append(f"{i + 1}. (sin título)")
+            lineas.append(f"{i + 1}. (no title)")
         else:
-            lineas.append(f"{i + 1}. {_corta(es[idx.index(i)])}")
+            lineas.append(f"{i + 1}. {_corta(en[idx.index(i)])}")
     return lineas, True
 
 
 def caption(filtro: str, orden: str, lineas: list[str], total: int, nota: str) -> str:
     cabe = [f"Kalodata · {filtro} · {orden}"] + lineas
     if total > len(lineas):
-        cabe.append(f"(+{total - len(lineas)} filas más)")
+        cabe.append(f"(+{total - len(lineas)} more rows)")
     if nota:
         cabe.append(nota)
     return "\n".join(cabe)[:CAPTION_MAX]
@@ -174,7 +177,7 @@ def main() -> int:
                        capture_output=True, text=True, timeout=900)
     salida = (r.stdout or "").strip().splitlines()
     if r.returncode != 0:
-        print("KALODATA FALLO: " + ((r.stderr or r.stdout or "").strip().splitlines() or ["sin salida"])[-1][:300])
+        print("KALODATA FAILED: " + ((r.stderr or r.stdout or "").strip().splitlines() or ["no output"])[-1][:300])
         return 1
 
     outdir = salida[-1] if salida else ""
@@ -186,19 +189,19 @@ def main() -> int:
             except Exception:
                 pass
     if resumen.get("error"):
-        print(f"KALODATA: {resumen['error']} — no se envió nada")
+        print(f"KALODATA: {resumen['error']} — nothing sent")
         return 1
 
     jpg = resumen.get("jpeg") or os.path.join(outdir, "top-videos.jpg")
     if not os.path.isfile(jpg):
-        print(f"KALODATA: no encuentro el JPEG en {jpg}")
+        print(f"KALODATA: JPEG not found at {jpg}")
         return 1
 
-    # Títulos del top + traducción JP→ES (una sola llamada al modelo; si falla, se manda igual).
+    # Títulos del top + traducción JP→EN (una sola llamada al modelo; si falla, se manda igual).
     jpath = resumen.get("json") or os.path.join(outdir, "top-videos.json")
     titulos, total = titulos_top(jpath)
     lineas, trad_ok = lineas_titulos(titulos)
-    nota = "" if trad_ok in (True, None) else "· traducción JP→ES: FALLO (se manda sin traducir)"
+    nota = "" if trad_ok in (True, None) else "· JP→EN translation: FAILED (sent untranslated)"
     cap = caption(resumen.get("filtro", "?"), resumen.get("orden", "?"), lineas, total, nota)
 
     env = subprocess.run([sys.executable, SENDER, jpg, cap], capture_output=True, text=True, timeout=300)
@@ -212,11 +215,11 @@ def main() -> int:
         vlin = [l for l in (v.stdout or "").strip().splitlines() if l.strip().startswith("{")]
         videos = vlin[-1] if vlin else f"rc={v.returncode}"
     except subprocess.TimeoutExpired:
-        videos = "timeout bajando los videos"
+        videos = "timeout downloading the videos"
 
-    trad = "n/a" if trad_ok is None else ("sí" if trad_ok else "NO (falló)")
-    print(f"KALODATA {'LISTA ENVIADA' if ok else 'ERROR DE ENVÍO'}: {resumen.get('filtro','?')} · "
-          f"{total or resumen.get('filas','?')} filas · {len(titulos)} títulos ES: {trad} · videos: {videos}"
+    trad = "n/a" if trad_ok is None else ("yes" if trad_ok else "NO (failed)")
+    print(f"KALODATA {'LIST SENT' if ok else 'SEND ERROR'}: {resumen.get('filtro','?')} · "
+          f"{total or resumen.get('filas','?')} rows · {len(titulos)} EN titles: {trad} · videos: {videos}"
           + ("" if ok else f" · {(env.stdout or env.stderr or '').strip()[:200]}"))
     return 0 if ok else 1
 

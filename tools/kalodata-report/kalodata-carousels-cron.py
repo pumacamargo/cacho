@@ -2,16 +2,18 @@
 """Cron sin LLM: CARRUSELES más vendidos de Kalodata → Telegram de Arturo.
 
 Corre `tools/kalodata-report/kalodata-carousels.sh` (scrape + formateo, sin modelo) y **envía**:
-  1) el JPEG de la tabla, con un caption (encabezado + los títulos del top traducidos JP→ES);
+  1) el JPEG de la tabla, con un caption (encabezado + los títulos del top traducidos JP→EN);
   2) un mensaje de TEXTO con la lista (creador, vendidos, ingresos, vistas, GPM) y el enlace
      `tiktok.com/@usuario/photo/<ID>` de cada carrusel.
 Imprime UNA línea para que el cron `no_agent` la entregue.
 
 Los carruseles **no se descargan de Kalodata** (su modal no trae Download): el entregable es el
-enlace. Las láminas se bajan aparte con tikwm (skill `ttchop-kalodata`).
+enlace. Las láminas se bajan aparte con tikwm (skill `tiktok-media-download`).
 
 Los títulos vienen en japonés **dentro de la imagen**: se traducen con **UNA llamada directa** a un
 modelo barato por OpenRouter (no una sesión de agente). Si el modelo falla, se manda igual.
+
+**Idioma del reporte: INGLÉS** (Arturo pidió que la información salga en inglés, no en español).
 
 **Orden respecto al cron de videos:** antes de scrapear, espera a que el job de videos termine
 (poll de `scrape_video_yesterday.py` / `kalodata-videos.py`) para no solapar dos scripts CDP — el
@@ -108,15 +110,15 @@ def items(rows, n):
 
 
 def traducir(titulos, timeout=45):
-    """UNA llamada directa al modelo barato por OpenRouter. Devuelve ES (misma longitud) o None."""
+    """UNA llamada directa al modelo barato por OpenRouter. Devuelve EN (misma longitud) o None."""
     if not titulos:
         return []
     key = _openrouter_key()
     if not key:
         return None
-    pide = ("Traduce al español (México) estos títulos de posts de TikTok Shop japoneses. "
-            "Devuelve SOLO un arreglo JSON de cadenas, exactamente una traducción por elemento, "
-            "en el mismo orden y sin texto fuera del JSON.\n\n" + json.dumps(titulos, ensure_ascii=False))
+    pide = ("Translate these Japanese TikTok Shop post titles into English. "
+            "Return ONLY a JSON array of strings, exactly one translation per element, "
+            "in the same order, with no text outside the JSON.\n\n" + json.dumps(titulos, ensure_ascii=False))
     cuerpo = json.dumps({
         "model": MODELO_TRAD, "temperature": 0, "max_tokens": 1200,
         "messages": [{"role": "user", "content": pide}],
@@ -133,23 +135,23 @@ def traducir(titulos, timeout=45):
     txt = txt.strip()
     if txt.startswith("```"):
         txt = re.sub(r"^```[a-zA-Z]*\s*|\s*```$", "", txt).strip()
-    es = None
+    en = None
     try:
-        es = json.loads(txt)
+        en = json.loads(txt)
     except ValueError:
         m = re.search(r"\[.*\]", txt, re.S)
         if m:
             try:
-                es = json.loads(m.group(0))
+                en = json.loads(m.group(0))
             except ValueError:
-                es = None
-    if not isinstance(es, list):
+                en = None
+    if not isinstance(en, list):
         return None
     out = []
     for i in range(len(titulos)):
-        v = es[i] if i < len(es) else None
+        v = en[i] if i < len(en) else None
         s = str(v).strip() if isinstance(v, (str, int, float)) else ""
-        out.append(s or "(sin traducción)")
+        out.append(s or "(no translation)")
     return out
 
 
@@ -159,8 +161,8 @@ def main() -> int:
     r = subprocess.run(["bash", SH], capture_output=True, text=True, timeout=900)
     salida = (r.stdout or "").strip().splitlines()
     if r.returncode != 0:
-        print("KALODATA CARRUSELES FALLO: " +
-              (((r.stderr or r.stdout or "").strip().splitlines() or ["sin salida"])[-1][:300]))
+        print("KALODATA CAROUSELS FAILED: " +
+              (((r.stderr or r.stdout or "").strip().splitlines() or ["no output"])[-1][:300]))
         return 1
     outdir = salida[-1] if salida else ""
     resumen = {}
@@ -171,11 +173,11 @@ def main() -> int:
             except ValueError:
                 pass
     if resumen.get("error"):
-        print(f"KALODATA CARRUSELES: {resumen['error']} — no se envió nada")
+        print(f"KALODATA CAROUSELS: {resumen['error']} — nothing sent")
         return 1
     jpg = resumen.get("jpeg") or os.path.join(outdir, "top-carousels.jpg")
     if not os.path.isfile(jpg):
-        print(f"KALODATA CARRUSELES: no encuentro el JPEG en {jpg}")
+        print(f"KALODATA CAROUSELS: JPEG not found at {jpg}")
         return 1
 
     jpath = resumen.get("json") or os.path.join(outdir, "top-carousels.json")
@@ -187,36 +189,36 @@ def main() -> int:
     total = len(data.get("rows", []))
     filtro = data.get("filtro", "?")
 
-    # Traducción JP→ES (una sola llamada; si falla, se manda igual).
-    es = traducir([i["titulo"] for i in top if i["titulo"]])
-    trad_ok = es is not None
+    # Traducción JP→EN (una sola llamada; si falla, se manda igual).
+    en = traducir([i["titulo"] for i in top if i["titulo"]])
+    trad_ok = en is not None
     if trad_ok:
-        for it, tr in zip([i for i in top if i["titulo"]], es):
-            it["titulo_es"] = tr
+        for it, tr in zip([i for i in top if i["titulo"]], en):
+            it["titulo_en"] = tr
     for it in top:
-        it.setdefault("titulo_es", it["titulo"] or "(sin título)")
+        it.setdefault("titulo_en", it["titulo"] or "(no title)")
 
-    cab = f"Kalodata · carruseles más vendidos · {filtro} · Duration {data.get('duracion','?')} · Item Sold ↓"
+    cab = f"Kalodata · best-selling carousels · {filtro} · Duration {data.get('duracion','?')} · Item Sold ↓"
     pie = []
     if total > len(top):
-        pie.append(f"(+{total - len(top)} carruseles más en la tabla)")
+        pie.append(f"(+{total - len(top)} more carousels in the table)")
     if not trad_ok:
-        pie.append("· traducción JP→ES: FALLO (títulos en japonés)")
+        pie.append("· JP→EN translation: FAILED (titles in Japanese)")
     # Reparte el límite del caption (1024) entre las N líneas de título.
     fijo = len(cab) + sum(len(p) + 1 for p in pie) + 1
     cap_linea = max(40, min(LINEA_MAX, (CAPTION_MAX - fijo) // max(1, len(top)) - 4))
-    lineas = [cab] + [f"{k}. {_corta(it['titulo_es'], cap_linea)}" for k, it in enumerate(top, 1)] + pie
+    lineas = [cab] + [f"{k}. {_corta(it['titulo_en'], cap_linea)}" for k, it in enumerate(top, 1)] + pie
     caption = "\n".join(lineas)[:CAPTION_MAX]
 
     # Lista con enlaces (mensaje de texto aparte: el caption no da para tanto).
     def _corta_lista(t):
         t = t.strip()
         return t if len(t) <= 120 else t[:119].rstrip() + "…"
-    lista = [f"Carruseles más vendidos · {filtro}"]
+    lista = [f"Best-selling carousels · {filtro}"]
     for k, it in enumerate(top, 1):
-        lista.append(f"{k}. {_corta_lista(it['titulo_es'])}")
-        lista.append(f"   @{it['user']} · {it['vendidos']} vendidos · {it['ingresos']} · "
-                     f"{it['vistas']} vistas · GPM {it['gpm']}")
+        lista.append(f"{k}. {_corta_lista(it['titulo_en'])}")
+        lista.append(f"   @{it['user']} · {it['vendidos']} sold · {it['ingresos']} · "
+                     f"{it['vistas']} views · GPM {it['gpm']}")
         lista.append(f"   {it['link']}")
     texto = "\n".join(lista)
 
@@ -229,14 +231,14 @@ def main() -> int:
                            capture_output=True, text=True, timeout=120)
         ok_text = "ok: True" in (t.stdout or "")
 
-    trad = "sí" if trad_ok else "NO (falló)"
+    trad = "yes" if trad_ok else "NO (failed)"
     if not SEND:
-        print(f"KALODATA CARRUSELES (dry-run): {filtro} · {total} filas · {len(top)} carruseles · "
-              f"títulos ES: {trad}\nCAPTION:\n{caption}\nTEXTO:\n{texto}")
+        print(f"KALODATA CAROUSELS (dry-run): {filtro} · {total} rows · {len(top)} carousels · "
+              f"EN titles: {trad}\nCAPTION:\n{caption}\nTEXT:\n{texto}")
         return 0
-    print(f"KALODATA CARRUSELES {'ENVIADO' if (ok_photo and ok_text) else 'ERROR DE ENVÍO'}: "
-          f"{filtro} · {total} filas · {len(top)} carruseles · títulos ES: {trad} · "
-          f"foto: {'ok' if ok_photo else 'FALLO'} · lista: {'ok' if ok_text else 'FALLO'}")
+    print(f"KALODATA CAROUSELS {'SENT' if (ok_photo and ok_text) else 'SEND ERROR'}: "
+          f"{filtro} · {total} rows · {len(top)} carousels · EN titles: {trad} · "
+          f"photo: {'ok' if ok_photo else 'FAIL'} · list: {'ok' if ok_text else 'FAIL'}")
     return 0 if (ok_photo and ok_text) else 1
 
 
