@@ -4354,3 +4354,37 @@ de la cuenta. Flujo documentado: contenido propio.
   (publica Arturo). Blacklist: no aplica.
 - Caso en `/root/desmenuzados-carrusel/hamaca-azul-jibun/` (scripts en `vps-projects:/root/car_hamaca_jibun/`).
   Ver [[desmenuzado-carrusel]].
+
+## [2026-12-16] create | Video traducción del caso 49 B (Hamaca Shop): doblaje JA de dos voces + rótulos + portada
+
+Arturo: *«me ayudas a hacer el video de traducción del 49 B? revisa la documentación y la bitácora y las recetas
+pasadas, antes de preguntarme; tienes mi autorización de hacerlo de principio a fin»*. Producto dado por él:
+**インビジブルオープンショルダーストラップ** (`p_1738069904921036492`, ¥1,354 · 24.3K vendidos).
+
+- **Insumo:** grabación propia (toma del NAS `edits/49`, segundo video) de **43.37 s**, 1280×720 con
+  `rotation=-90` → 720×1280; skit de dos personajes en la cocina (lleva puesta la correa de hombros y
+  sostiene un frasco), diálogo en inglés. El video se cortó **2.5 s** del inicio (la mano que da la señal de
+  «acción»); todas las marcas quedan en la línea de tiempo del corte.
+- **Ventanas del doblaje:** nuevo **`asr_words.py`** (faster-whisper con `word_timestamps=True` y las marcas
+  por palabra guardadas) → **13 líneas**, cada una del arranque de su primera palabra al arranque de la
+  siguiente (sin silencios).
+- **Voces:** H = `PumaVoice01`, M = `Momoko's Voice01` — mismo reparto que 50/51 (M = «待ってって言ったのに»).
+  `atempo` final **0.87–1.21**, sin aire: hubo que **alargar el texto** de las líneas que salían con
+  atempo <0.85 (regenerando **solo** esas, borrando su mp3 crudo). Máster `voz49b_master.wav` (40.867 s).
+- **Montaje:** `ffmpeg -ss 2.5 -vf scale=1080:1920` → `npx remotion render index.ts caption-overlay
+  --props=props49b.json --crf=18` → mux del máster (aac 192k) → recompresión a **44.3 MB** (copia de chat) →
+  **limpieza de metadata de herramienta** en su propia pasada `-c copy`. 13 rótulos encadenados + píldora
+  blanca `centerY 505` + aviso 「個人の感想です」.
+- **Portada:** cuadro de **t=36 s**. En TODO el material la cabeza va alta en el cuadro, así que la banda
+  estándar (y 301–459) pisa la cabeza en todos los fotogramas → se eligió el que deja el texto sobre el
+  **pelo**, sin tapar ningún rasgo de la cara. bbox medido sobre el PNG: x 268–810 / y 300–458 → centro
+  **539 · 379** ✓. Texto `薄型ストラップで` / `姿勢が変わる`.
+- **Entrega** Telegram: video `message_id` **3313** (44.3 MB) + portada PNG **3314**. **ttchop3:**
+  `Yfnqv5OOsMdYfmIVZzUU` «49 B · Strap de hombros invisible — skit EN», módulos
+  **2,3,4,6,8,9,11,12,13,14,15** `complete`, `published:false`. **Sin publicar** (publica Arturo).
+- **Pitfalls nuevos:** el intérprete de faster-whisper en vps-projects es **`/root/.venvs/whisper/bin/python`**
+  (la página decía `/root/.venvs/fw/…`, que no existe); **PIL está en el `python3` del sistema**; `ffmpeg` con
+  `select`+`tile` exige `-frames:v 1 -update 1`; el `staticFile()` de Remotion resuelve desde
+  `ttchop-post_templates/public/` (ahí van el video base y el jpg de la portada).
+- Scripts: `cacho/tools/ttchop3/{asr_words.py, lines49b.json, voz49b.mjs, props49b.json, test_cover49b.py,
+  registrar_caso49b.mjs}`. Ver [[video-traduccion]].

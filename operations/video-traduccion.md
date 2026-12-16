@@ -22,9 +22,24 @@ remonta el video ni se imita a nadie.
 **diálogo hablado por dos personajes**, y el producto entra como afirmación dentro de ese diálogo. Puede llevar **una
 voz por personaje** (p. ej. `PumaVoice01` para el hombre y `Momoko's Voice01` para la mujer).
 
-**Los nombres no cambian:** la publicación en ttchop3 se sigue llamando como la carpeta del NAS (`47`, `50`, `51`…), y
-las variantes con letra (`49 A` / `49 B`). El tipo se marca **en el `theme` del módulo 8**, que empieza con
-«VIDEO TRADUCCIÓN …», para que no se confunda al abrir el caso.
+**Los nombres de las publicaciones:** Arturo pidió (2026-12-16) **conservar el número de la carpeta y añadirle el
+nombre del producto** al estilo de Hamaca Shop (`50 · Alfombra ultragruesa extra suave — lavable y
+antideslizante`), en vez de dejar solo el número pelado. El tipo se marca **en el `theme` del módulo 8**, que
+empieza con «VIDEO TRADUCCIÓN …», para que no se confunda al abrir el caso.
+
+## Herramientas (vps-projects)
+
+- **ASR con marcas de palabra:** `/root/.venvs/whisper/bin/python asr_words.py <wav16k> <out.json> [idioma]`
+  (`cacho/tools/ttchop3/asr_words.py`) — faster-whisper `small`, `word_timestamps=True`, guarda
+  `segments[].words[]`. **Es el intérprete correcto** (`/root/.venvs/fw/...` de una nota vieja no existe).
+- **PIL:** está en el **`python3` del sistema** de vps-projects (paquete `PIL`, no en el venv de whisper).
+- **TTS + encaje + máster:** `node voz<caso>.mjs <lines.json> <dir> <video.mp4> --write` (copia de
+  `voz50.mjs`; lee `ELEVENLABS_API_KEY` del `.env` de `ttchop-server`).
+- **Rótulos + portada:** en `ttchop-post_templates` → `npx remotion render index.ts caption-overlay
+  --props=props<caso>.json --crf=18 <out>.mp4`. El `staticFile()` del compositor resuelve **desde
+  `ttchop-post_templates/public/`**: hay que **copiar ahí** el video base y el `.jpg` de la portada.
+- `ffmpeg` con `select`/`tile` exige **`-frames:v 1 -update 1`** (si no: «Cannot write more than one file
+  with the same name»).
 
 ## Qué NO es (para no confundir tipos)
 
@@ -74,6 +89,23 @@ entrada por voz) → `11` rótulos (`caption-overlay`) → `12` portada → `13`
 
 ## Casos
 
-- **47** (12 tomas, squishies) · **48** (3 tomas, mochila) · **49** (2 tomas → `49 A` / `49 B`, alfombra) ·
-  **50** (1 toma, alfombra IroDori Plus — el caso documentado a fondo) · **51** (1 toma, objeto pequeño en bolsa).
-  Todos en Hamaca Shop, canal japonés, con las mismas voces.
+- **47** (12 tomas, squishies) · **48** (3 tomas, mochila) · **49** (2 tomas → `49 A` / `49 B`, **strap de
+  hombros invisible**) · **50** (1 toma, alfombra IroDori Plus — el caso documentado a fondo) · **51** (1 toma,
+  objeto pequeño en bolsa). Todos en Hamaca Shop, canal japonés, con las mismas voces.
+- **49 B** (2026-12-16, entregado): 13 líneas, `atempo` 0.87–1.21, corte de 2.5 s, portada t=36 s. Receta
+  completa en la bitácora (`log.md`, entrada del 2026-12-16) y scripts en `cacho/tools/ttchop3/`
+  (`asr_words.py`, `lines49b.json`, `voz49b.mjs`, `props49b.json`, `test_cover49b.py`, `registrar_caso49b.mjs`).
+
+## Pitfalls de la 2ª corrida (49 B)
+
+- **El texto tiene que medir lo que mide la ventana.** Si el TTS crudo es más corto que el hueco (`atempo`
+  resultante <0.85), la línea se **rellena con silencio** y hay aire. Arreglo: **alargar el texto** de esa
+  línea (≈**7 caracteres japoneses por segundo** de ventana), borrar **solo** su `raw/<id>.mp3` y volver a
+  correr `voz<caso>.mjs` (regenera únicamente lo que falta).
+- **La banda del texto estándar puede pisar la cabeza en TODO el material.** Cuando la persona va alta en el
+  cuadro, `y 301–459` cae sobre el pelo/cara en todos los fotogramas: **la posición del texto NO se mueve**
+  (regla del estándar) → se elige el cuadro donde la banda cae sobre el **pelo** y **no tapa ningún rasgo**
+  de la cara, y se deja constancia en el `m12`.
+- **Limpieza de metadata de herramienta antes de entregar** (ffmpeg + Remotion salen con `encoder=Lavf…`,
+  `Made with Remotion` y la cadena de x264): **su propia pasada `-c copy`**, después de recomprimir. Ver
+  `[[entrega-de-videos-telegram]]`.
