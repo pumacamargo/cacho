@@ -4503,3 +4503,24 @@ el producto; el inicio del shot lo haría más tarde»*. Solo se tocó el shot 1
   son los segundos del clip: para verificar una toma hay que extraer **dentro de su ventana en el máster**
   (shot 1 = 0–2.054 s) o del clip original. Me equivoqué de tiempos en la primera comprobación.
 - El registro volvió a fallar con **401** a media tanda → refrescar el token OAuth antes de re-intentar.
+
+## [2026-12-16] delete | tt3: borrada la publicación del caso 48 (Mochila negra) — grabaciones preservadas en el 7684
+
+Arturo: *«48 · Mochila negra — grabación propia (3 tomas), esa publicación la puedes borrar de tt3?»*.
+
+- **Era `wIcc6g2TjlFDkBTrRP4i`** (canal Hamaca Shop): contenedor temporal de sus **3 grabaciones propias**
+  (`media/20261214_2241{25,57,21}.mp4`, 1280×720, sin habla) + **m3** (ficha esqueleto, `name «48»`) + **m4**
+  (3 tomas descritas). `published:false`, sin portada; el resto de módulos `pending`.
+- **Comprobado ANTES de borrar que no rompe nada:** el **m5 del `tiktok-7684309639982337301`** apunta a objetos
+  **propios** (`modules/5/<uuid>.mp4` bajo su prefijo) con **los mismos md5** (`RsCteDg8` / `DWg9BWWs` /
+  `1+wGDqIn`) → son **copias independientes**, no los mismos objetos. Tras el borrado, sus 3 `HEAD` siguen en
+  **200**.
+- **Rescatado lo único que no estaba en otro sitio** antes de borrar: el desmenuzado (m3 + las 3 descripciones de
+  tomas) quedó en **`/root/desmenuzados/caso48-mochila-negra.md`** (los cuadros `shots[].frames[0].jpg` sí se
+  borraron; son fotogramas de esas grabaciones y se re-sacan cuando haga falta).
+- **Borrado:** 6 objetos de Storage (`DELETE` **204** cada uno: 3 vídeos + 3 jpg) + el documento (`DELETE`
+  **200**). **Verificado:** 0 objetos bajo el prefijo y `GET` del doc → **404**.
+- Scripts: `cacho/tools/ttchop3/{borrar_caso48.mjs, comprobar_m5_7684.mjs}`.
+- **Ojo con el patrón:** las publicaciones «N · <producto> — grabación propia» (47, 48, …) son contenedores de
+  material propio; al borrar una, primero **comprobar que sus binarios ya viven en otra publicación** (comparar
+  **md5**, no solo el tamaño) y **rescatar el análisis** fuera de tt3.
