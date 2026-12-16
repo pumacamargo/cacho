@@ -4524,3 +4524,36 @@ Arturo: *«48 · Mochila negra — grabación propia (3 tomas), esa publicación
 - **Ojo con el patrón:** las publicaciones «N · <producto> — grabación propia» (47, 48, …) son contenedores de
   material propio; al borrar una, primero **comprobar que sus binarios ya viven en otra publicación** (comparar
   **md5**, no solo el tamaño) y **rescatar el análisis** fuera de tt3.
+
+## [2026-12-16] create | Caso 47 (Squishies ぷにぷに) — video con material propio y guion escrito por el agente
+
+Arturo: *«me ayudas a hacer otro video? pero este video quiero que el script lo hagas tú, basándote en todos
+los scripts anteriores que hemos hecho para ese canal […] 47 · Squishies ぷにぷに — grabación propia (12 tomas),
+analiza bien los videos para ver cómo los puedes organizar»*.
+
+- **Material:** las 12 grabaciones del m2 (20261214 21:31–21:35, 720×1280, 167.8 s, **sin usar** hasta ahora).
+  Ojo: el **51** («Squishy antiestrés — con mini de regalo») usa **otra grabación** (un solo clip de las 22:30,
+  skit de dos personas) — no es el mismo material. Las tomas 01-03 traen habla (ES, «compré uno y me dieron
+  este…»), 04-12 son manipulación sin habla.
+- **Guion escrito por el agente** (11 líneas JP + ES) siguiendo el patrón del canal: gancho del regalo → textura
+  → formas → ficha → CTA al carrito. Registrado en **m8** con el reparto por toma; **ficha en m6**
+  (ぷにぷに癒し屋 · ¥1,079 · 31.6K · 3,882 reseñas). Aprobado con un «si dale».
+- **Voz (m9):** PumaVoice01, **una sola toma continua** (eleven_v3) → 1.00× 32.99 s · **1.25× 26.41 s**.
+  Verificada por ASR (las 11 líneas). Enviada a Telegram (3423) **antes** de montar, como manda el runbook.
+- **Corte (11 tomas, orden nuevo):** `01(6.0) · 01(18.0) · 02(3.0) · 05(1.5) · 06(1.5) · 04(2.5) · 07(1.5) ·
+  10(1.0) · 11(2.0) · 03(4.0) · 12(26.0)`, duraciones = las de cada línea.
+  **Las fronteras de las líneas NO salen de `silencedetect`** (la voz v3 sale casi sin pausas: solo detectó una
+  de 0.2 s) → se sacaron de las **marcas de palabra del ASR** (`asr_words.py`), emparejando las palabras de
+  cada línea; las fusiones del ASR (L4+L5, L6+L7) se parten en la palabra que arranca la siguiente.
+- **Rótulos (m11):** 11 píldoras encadenadas a esas fronteras + aviso `※個人の感想です` todo el video; sin tag ni
+  flecha. Render `caption-overlay` **--crf=14** (83.2 MB — el estándar; sin `--crf` sale flojo).
+- **Portada (m12):** cuadro de 25.9 s (toma 11: el gato amarillo en la bolsa, producto a la vista); bbox medido
+  x 264-818 / y 302-458 → **541 · 380** ✓. Texto `ミニスクイーズ / 7個も付いてきた`.
+- **Máster (m13/14):** 1080×1920 · 30 fps · 794 cuadros · **26.467 s** · 83.2 MB · `DECODE_OK` · audio
+  verificado por volumedetect (mean −18.1 dB, max −1.0 dB). **Copia ligera para el chat** (`-crf 25 -maxrate 4M`):
+  14.1 MB. Entrega Telegram: video **3436** + portada **3437**.
+- **tt3:** módulos **2,3,4,6,8,9,11,12,13,14,15 `complete`**; **5 y 7 quedan `pending`** porque el caso entró como
+  «grabación propia» con las 12 grabaciones en el **m2** (igual que el 48) — es el estado que deja la app.
+  `published:false`. **Sin publicar** (publica Arturo).
+- Scripts: `cacho/tools/ttchop3/{bajar47.mjs, contacto47.py, verif_tomas47.py, guion47.mjs, voz47.mjs,
+  build_base_47.sh, props_47.json, registrar_47.mjs}`.

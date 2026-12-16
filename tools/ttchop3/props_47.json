@@ -1,0 +1,25 @@
+{
+  "videoSrc": "v47_base.mp4",
+  "duration": 26.466667,
+  "pill": { "fontSize": 48, "padX": 26, "padY": 16, "radiusRatio": 0.42, "centerY": 505, "fg": "#141414", "bg": "#ffffff", "fontWeight": 400 },
+  "captions": [
+    { "text": "ミニが7個も付いてきた",   "start": 0.0,   "end": 3.0 },
+    { "text": "数えたら全部で7個",       "start": 3.0,   "end": 6.72 },
+    { "text": "もう手放せない",           "start": 6.72,  "end": 8.74 },
+    { "text": "引っ張ると伸びる",         "start": 8.74,  "end": 10.86 },
+    { "text": "すぐ元に戻る",             "start": 10.86, "end": 12.3 },
+    { "text": "黄色はふわふわ",           "start": 12.3,  "end": 14.16 },
+    { "text": "ずっと触ってられる",       "start": 14.16, "end": 16.02 },
+    { "text": "ネコに、お花、イチゴ",     "start": 16.02, "end": 18.76 },
+    { "text": "食品グレードで安心",       "start": 18.76, "end": 21.38 },
+    { "text": "レビュー3,882件",         "start": 21.38, "end": 24.32 },
+    { "text": "下のカートから",           "start": 24.32, "end": 26.466667 }
+  ],
+  "disc": { "text": "※個人の感想です", "start": 0.0, "end": 26.466667, "x": 540, "y": 1830, "fontSize": 26 },
+  "endCard": {
+    "image": "v47_cover.jpg",
+    "frames": 1,
+    "scrim": { "color": "#000000", "opacity": 0.28 },
+    "text": { "lines": ["ミニスクイーズ", "7個も付いてきた"], "fontSize": 80, "lineHeight": 1.15, "centerY": 378, "outlineWidth": 6, "color": "#ffffff", "outlineColor": "#101010" }
+  }
+}
