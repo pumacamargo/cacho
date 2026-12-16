@@ -4496,3 +4496,10 @@ el producto; el inicio del shot lo haría más tarde»*. Solo se tocó el shot 1
   los archivos nuevos).
 - Lección: en las ventanas de una toma, **verificar la acción completa** (inicio y fin del gesto), no solo un
   cuadro; la tira a 4 cuadros/s es lo que dejó ver dónde empieza y acaba el quitárselo.
+- **Ajuste posterior (mismo día):** Arturo pidió *«muévela 0.7 segundos más tarde»* → in-point del shot 1
+  **1.8 → 2.5 s**. Queda el corrector **doblado en las manos mostrándolo a cámara** (la función exacta del shot
+  1 del molde), sin el gesto de quitárselo. Recadena completa y re-entrega: video **3393** + portada **3394**
+  (reemplazan a 3383/3384). **Trampa al revisar:** el máster es un `concat`, así que `-ss` dentro de él **no**
+  son los segundos del clip: para verificar una toma hay que extraer **dentro de su ventana en el máster**
+  (shot 1 = 0–2.054 s) o del clip original. Me equivoqué de tiempos en la primera comprobación.
+- El registro volvió a fallar con **401** a media tanda → refrescar el token OAuth antes de re-intentar.
