@@ -4571,7 +4571,12 @@ analiza bien los videos para ver cómo los puedes organizar»*.
 - **Corrida:** las **4 láminas salieron completas a la primera** (QA con visión línea por línea, sin omisiones ni
   insignias horneadas). **Portada rehecha** por indicación de Arturo (misma escena, encuadre nuevo de pie junto al
   ventanal): 60 créditos totales (4×12 + 12).
-- **Entrega Telegram:** JPG q90 con `--photo` — **10244–10247** (inicial 10229–10232; portada rehecha 10240).
+- **Entrega Telegram:** JPG q90 con `--photo` — **10258–10261** (final, insignia «N / 4» en la **esquina superior
+  derecha**; antes: inicial 10229–10232, portada rehecha 10240, orden con insignia centrada 10244–10247).
+- **Corrección de la insignia:** con el bloque de la lámina 2 llegando abajo, la insignia centrada (fy 0.89) se le
+  encimaba; Arturo pidió **solo para estas láminas** la numeración **en una esquina de todas** → esquina superior
+  derecha, idéntica en las 4 (`numerar.py … 0.89 tr`). La lámina 2 se regeneró además con la instrucción `EXTRA`
+  (dejar libre la franja inferior).
 - **tt3:** publicación **`carousel-7715328007568624917`** = «Consejos para ser una mujer más fuerte y egocéntrica 🤍»,
   `published:false`, cover = lámina 1 numerada; módulos **1,2,3,4,8,12,13,14,15 `complete`**. **Blacklist 8→9**
   («ya lo hicimos», verificado). **Sin publicar** (publica Arturo).
