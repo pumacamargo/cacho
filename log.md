@@ -4478,3 +4478,21 @@ Arturo: *«si dale»* (al cotejo del guion) y *«si dale»* (a la voz). Cadena c
   **2,3,4,5,6,7,8,9,11,12,13,14,15 `complete`** (1, 10, 16, 17 pendientes: candidatas, música, estado y
   auditoría), `published:false`. **Sin publicar** (publica Arturo).
 - Scripts: `cacho/tools/ttchop3/{build_base_7684.sh, props_7684.json, registrar_7684.mjs}`.
+
+## [2026-12-16] fix | 7684309639982337301: el shot 1 arranca más tarde (1.8 s) — se ve el quitárselo y el producto en las manos
+
+Arturo: *«el shot 1 la duración está bien, solo que el contenido se corta muy rápido, no se ve cuando se quita
+el producto; el inicio del shot lo haría más tarde»*. Solo se tocó el shot 1.
+
+- **Cómo es la grabación 03** (medido a 4 cuadros/s): puesto y ajustando hasta ~0.75 s → **se lo quita por la
+  cabeza entre ~0.75 y 2.3 s** → desde ~2.5 s lo trae **en las manos y lo muestra hacia cámara** (que es justo
+  la función del shot 1 del molde) → ~6.5 s ya sin él.
+- **Cambio:** in-point del shot 1 de **0.8 → 1.8 s** (misma duración 2.054 s). El shot arranca con los brazos
+  arriba quitándoselo y termina con el corrector en las manos hacia cámara.
+- **Recadena completa** (el video cambió, así que se re-renderizó todo): base → Remotion `caption-overlay` →
+  mux de la voz aprobada → limpieza de metadata. **22.533 s · 676 cuadros · 36.5 MB · `DECODE_OK`**; portada
+  re-extraída, bbox **540 · 380** ✓.
+- **Entrega:** video **3383** + portada **3384** (corrige a 3371/3372). ttchop3 re-registrado (m11/m12/m13 con
+  los archivos nuevos).
+- Lección: en las ventanas de una toma, **verificar la acción completa** (inicio y fin del gesto), no solo un
+  cuadro; la tira a 4 cuadros/s es lo que dejó ver dónde empieza y acaba el quitárselo.

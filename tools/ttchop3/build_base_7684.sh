@@ -9,7 +9,7 @@ C1=20261214_224125.mp4   # grab 01 (26.0 s) — gira/muestra correas
 C2=20261214_224157.mp4   # grab 02 (15.3 s) — frontal, se toca el pecho
 C3=20261214_224221.mp4   # grab 03 (11.6 s) — levanta el corrector
 ffmpeg -v error -y \
-  -ss 0.8  -i "$C3" \
+  -ss 1.8  -i "$C3" \
   -ss 6.0  -i "$C1" \
   -ss 1.0  -i "$C2" \
   -ss 14.0 -i "$C1" \
