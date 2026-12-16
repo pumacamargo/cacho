@@ -4410,3 +4410,19 @@ wIcc6g2TjlFDkBTrRP4i; ayúdame a pasarle esos 3 videos»*.
   permiso». Se borraron los 3 objetos sueltos de la raíz (204).
 - Script: `cacho/tools/ttchop3/pasar_grabaciones_a_7684.mjs` (`--force` si el m5 ya trae grabaciones y hay que
   rehacer). Nota puesta en el campo `notes` de la publicación.
+
+## [2026-12-16] fix | Módulo 7 de tiktok-7684309639982337301: grabaciones → tomas (propuesta)
+
+Continuación del fix anterior. Arturo: *«en el módulo 7 vas a tener que relacionar 3 videos con 5; el tercero
+del módulo 5 es el primer video del módulo 4; ayúdame a posicionar los otros dos y mándame la relación»*.
+
+- **Cómo funciona el módulo 7** (`src/lib/recordings.js`): **una fila por grabación** del m5 (no una por
+  toma); cada fila lleva `{shot, path, finalName, approvedBy, corrections:[{nota}]}`. Las tomas ofrecidas como
+  opción son las del m4 más las que ya traiga cada grabación.
+- **Propuesta escrita** (leída en vivo, `m7 complete`): **grab 01 → toma 2** (gira de perfil y muestra las
+  correas de la espalda: t≈4, 8, 10, 12 y 22-24 s) · **grab 02 → toma 3** (de frente, se ajusta y se toca las
+  correas del pecho, 0-12 s) · **grab 03 → toma 1** (abre levantando el corrector; lo indicó él).
+  `approvedBy` se dejó **vacío a propósito**: es propuesta, la aprueba él.
+- **Faltan tomas 4 y 5 sin grabación** (señalar hacia abajo + taparse los ojos, y el cierre señalando el
+  carrito): no hay ningún gesto equivalente en los tres clips. Queda anotado en el campo `notes`.
+- Script: `cacho/tools/ttchop3/relacion_7684.mjs`.
