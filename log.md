@@ -4388,3 +4388,25 @@ pasadas, antes de preguntarme; tienes mi autorización de hacerlo de principio a
   `ttchop-post_templates/public/` (ahí van el video base y el jpg de la portada).
 - Scripts: `cacho/tools/ttchop3/{asr_words.py, lines49b.json, voz49b.mjs, props49b.json, test_cover49b.py,
   registrar_caso49b.mjs}`. Ver [[video-traduccion]].
+
+## [2026-12-16] fix | tiktok-7684309639982337301 (Referencia @elcapitanc1 · Corrector de postura): sus grabaciones propias al módulo 5
+
+Arturo: *«el video de tiktok-7684309639982337301 debe tener como grabaciones los 3 videos que están en
+wIcc6g2TjlFDkBTrRP4i; ayúdame a pasarle esos 3 videos»*.
+
+- **Las grabaciones propias viven en el MÓDULO 5** («Grabar / registrar media»), **no** en el 2: en las
+  publicaciones `tiktok-<id>` el **módulo 2 es el video de ENTRADA = la referencia** descargada. La ruta de
+  Storage se construye fija a `modules/5` (`src/lib/recordings.js`: «reusing another module's path would
+  invalidate its token and break that module's media»). El **módulo 7** relaciona grabaciones → tomas.
+- **Hecho:** copiadas las **3 tomas de la 48** (`20261214_224125/224157/224221.mp4`, 1280×720, 26.0 / 15.3 /
+  11.6 s) a `…/tiktok-7684309639982337301/modules/5/` como **objetos nuevos con su propio token**, y escrito
+  `m5 = {recordings:[…]}` con la forma exacta `{name, path, shot, variant, tag, date, size, resolution,
+  duration}`. **HEAD 200 en las tres.** El **m2 quedó intacto** (la referencia, 576×1024, 21.4 s) y **la 48 no
+  se tocó**. Falta el **módulo 7** (relacionar grabaciones → tomas).
+- **Bug que costó una vuelta:** en `uploadType=multipart` la **metadata `name` tiene que ser la RUTA completa**
+  del objeto; si le pasas solo el nombre del archivo, el objeto nace en la **raíz del bucket**
+  (`20261214_224*.mp4`) y el reintento contesta **412** (con `ifGenerationMatch=0` el objeto ya existe).
+  Síntoma engañoso: el `path` del módulo devuelve **403** — Firebase no distingue «no existe» de «sin
+  permiso». Se borraron los 3 objetos sueltos de la raíz (204).
+- Script: `cacho/tools/ttchop3/pasar_grabaciones_a_7684.mjs` (`--force` si el m5 ya trae grabaciones y hay que
+  rehacer). Nota puesta en el campo `notes` de la publicación.
