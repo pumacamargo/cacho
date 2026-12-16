@@ -4450,3 +4450,31 @@ guion?»* (y antes *«cómo quedaría el puro script propuesto»*, con *«si dal
   **403**. Se corrigió y se borró el objeto suelto.
 - Scripts: `cacho/tools/ttchop3/{guion_7684.mjs, producto_7684.mjs, voz_7684.mjs, side_by_side_7684.py}` +
   `voz_7684.mjs` con los tres tempos calculados.
+
+## [2026-12-16] create | Video recreado del 7684309639982337301 (corrector de postura, JP) — entregado
+
+Arturo: *«si dale»* (al cotejo del guion) y *«si dale»* (a la voz). Cadena completa, cerrada y entregada.
+
+- **Corte base** (`build_base_7684.sh`): las 3 grabaciones cortadas en **5 tomas**, encadenadas a las líneas de
+  la voz: **1** levanta el corrector ← grab 03 · **2** gira y muestra las correas ← grab 01 · **3** de frente se
+  toca el pecho ← grab 02 · **4** frontal ← grab 01 · **5** cierre mirando a cámara ← grab 02.
+  Tomas 4 y 5 son **sustitutas** (el molde pedía señalar hacia abajo/taparse los ojos, que él no grabó).
+  **Error mío detectado y corregido en el momento:** puse la toma 4 con la grabación 03 a partir de 6 s, donde
+  **ya se había quitado el corrector** (el producto no se ve): la tira de verificación lo delató y volvió a la
+  grabación 01. Lección: **verifica que el producto siga puesto** en la ventana elegida, no solo el gesto.
+- **Ventanas de la voz** (`silencedetect`, `-35dB/0.18s`): 0.000 / 2.054 / 8.462 / 14.113 / 19.277 → audio
+  21.11 s. Tomas = 2.054 · 6.408 · 5.651 · 5.164 · 3.223 = **22.533 s (676 cuadros)**; la última se estira
+  1.4 s más allá del audio para que el cierre respire.
+- **Rótulos (m11):** 5 píldoras encadenadas a esas ventanas (`返品します😭` · `猫背が気にならない` ·
+  `服の見え方も良くなる` · `唯一の不満は値段` · `下のカートから`) + aviso `※個人の感想です` desde la toma 2.
+  Sin tag ni flecha: el molde no trae insertos. Remotion `caption-overlay` (37 MB con overlays).
+- **Portada (m12):** cuadro de **20.0 s** (cierre, correas visibles); la banda del texto (y 301-459) cae sobre
+  **la pared** en los cuatro cuadros candidatos, así que no hubo que sacrificar el producto. bbox medido
+  x 208-872 / y 302-458 → **540 · 380** ✓.
+- **Máster:** voz remuxeada (`-c:v copy` + AAC 192k, sin `-shortest`) → **limpieza de metadata** en su propia
+  pasada `-c copy` → 1080×1920 · 30 fps · 676 cuadros · 22.533 s · **36.5 MB** (< 50) · `DECODE_OK` · el ASR del
+  audio del máster **coincide con el guion aprobado**.
+- **Entrega** Telegram: video **3371** + portada PNG **3372** (`ok: true`). **ttchop3:** módulos
+  **2,3,4,5,6,7,8,9,11,12,13,14,15 `complete`** (1, 10, 16, 17 pendientes: candidatas, música, estado y
+  auditoría), `published:false`. **Sin publicar** (publica Arturo).
+- Scripts: `cacho/tools/ttchop3/{build_base_7684.sh, props_7684.json, registrar_7684.mjs}`.

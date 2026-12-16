@@ -1,0 +1,19 @@
+{
+  "videoSrc": "v7684_base.mp4",
+  "duration": 22.533333,
+  "pill": { "fontSize": 48, "padX": 26, "padY": 16, "radiusRatio": 0.42, "centerY": 505, "fg": "#141414", "bg": "#ffffff", "fontWeight": 400 },
+  "captions": [
+    { "text": "返品します😭",           "start": 0.0,    "end": 2.054 },
+    { "text": "猫背が気にならない",     "start": 2.054,  "end": 8.462 },
+    { "text": "服の見え方も良くなる",   "start": 8.462,  "end": 14.113 },
+    { "text": "唯一の不満は値段",       "start": 14.113, "end": 19.277 },
+    { "text": "下のカートから",         "start": 19.277, "end": 22.533 }
+  ],
+  "disc": { "text": "※個人の感想です", "start": 2.054, "end": 22.533, "x": 540, "y": 1830, "fontSize": 26 },
+  "endCard": {
+    "image": "v7684_cover.jpg",
+    "frames": 1,
+    "scrim": { "color": "#000000", "opacity": 0.28 },
+    "text": { "lines": ["猫背が気にならない", "薄型ストラップ"], "fontSize": 80, "lineHeight": 1.15, "centerY": 378, "outlineWidth": 6, "color": "#ffffff", "outlineColor": "#101010" }
+  }
+}
