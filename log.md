@@ -4623,3 +4623,31 @@ analiza bien los videos para ver cómo los puedes organizar»*.
   ronda ¥25,000/año) frente a una GK que cuesta **¥70,000/año de 均等割 aunque haya pérdidas**. Pendiente de
   verificar aparte (no comprobado): que su 在留資格 permita ser 事業主.
 - **Relacionado:** [[tiktok-shop-seller-cumplimiento]], [[acceso-nas-polaris]], [[categoria-tts]].
+
+## [2026-12-17] create | Hamaca Azul: carrusel «人間関係に疲れたときに読みたい10の言葉» (contenido propio)
+
+Arturo: *«Ayudame a hacer carrusel de Hamaca Azul»* (con su autorización para llevarlo completo). El perfil de
+referencia `@mottoapp` sigue con el **captcha de slider** → default documentado: **contenido propio** (tema y
+frases nuevas escritas por el agente), igual que los casos previos de la cuenta (nemurenai-yoru, hikaku,
+shiawase, jibun).
+
+- **Gate del canal leído en vivo (2026-12-17):** Hamaca Azul `myBVTyPzu5Z5Rg0OKyOg` → `imageTextMode:
+  background-only`, `imageModel: seedream-v4`; CTA propio (suscribirse + like), imagen candid B/N, un solo fondo
+  repetido, sin firma, japonés, fondo distinto del de cualquier caso anterior.
+- **Tema nuevo:** 「人間関係に疲れたときに読みたい10の言葉」 — 10 frases propias + CTA. Etiqueta 「人間関係の言葉»,
+  «N / 11» abajo al centro, **1080×1440** horizontal, bloque a 0.67, sin firma.
+- **Fondo nuevo:** 2 conceptos `seedream-v4` (5 créditos c/u, **10 en total**): elegido `A_stairs_dusk` (señor
+  mayor de espaldas subiendo escaleras de piedra en un barrio en la ladera al atardecer, mitad inferior oscura);
+  respaldo `B_rooftop_laundry` (mujer mayor tendiendo ropa en una azotea). Escena/encuadre/luz distintos de los
+  casos previos de la cuenta.
+- **Producción:** 11 láminas **3:4**, texto horizontal `Noto Sans CJK JP` Bold 64 px, blanco con sombra.
+  **Pitfall medido:** a 64 px el tope real de ancho es **≤14 caracteres por línea** — la línea más larga
+  («ために、無理をする必要はない。», 15) reventó el `assert` del render y se partió a 3 líneas.
+- **Entrega:** 11 JPG q90 con `--photo` → Telegram **3467–3477**, todos `ok: true`.
+- **ttchop3:** publicación **`vPJExbA03j5eusADdBwT`** = «人生の知恵 · 人間関係に疲れたときに読みたい10の言葉»,
+  `published:false`, portada = lámina 1, **13 URLs con MIME `image/*` verificado** (0 malas). Módulos `complete`:
+  **3, 8, 12, 13, 14, 15**; 1/2/4 `pending` (sin molde). **Blacklist: no aplica.** Costo 10 créditos.
+- **Nota de flujo:** el token OAuth del CLI de Firebase estaba vencido (401 en el `paso1`) → se refrescó con
+  `node /root/token_refresh.mjs` en vps-projects y se reintentó. La media se registró desde vps-projects
+  (`/root/ham_nk_media`); la composición (`build.py`) corrió en vps-tools.
+- Caso: `/root/desmenuzados-carrusel/hamaca-azul-ningenkankei/` (desmenuzado + `build.py` + `tools/`). Publica Arturo.
