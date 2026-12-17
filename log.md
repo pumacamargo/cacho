@@ -4669,3 +4669,36 @@ shiawase, jibun).
   («photo: ok · list: ok»), sin scrapear ni publicar. También se comprobó que **no queda ninguna pestaña de
   Kalodata** abierta en el Pi y se borraron los temporales de diagnóstico.
 - **Relacionado:** [[kalodata]], [[crons-sin-llm]].
+
+## [2026-12-17] create | Video traducción del caso 49 A (Hamaca Shop): doblaje JA de dos voces + rótulos + portada
+
+Arturo: *«ayúdame a hacer el video de 49 A · Strap de hombros invisible — skit EN … tienes mi autorización de
+hacerlo completo»*. Es la **toma 1** del mismo skit del 49 B (mismo producto: インビジブルオープンショルダーストラップ,
+`p_1738069904921036492`).
+
+- **Insumo:** grabación propia `20261214_221927.mp4` (46.58 s, 1280×720 rot -90 → 720×1280), skit de dos
+  personajes en la cocina (correa de hombros puesta + frasco en mano), diálogo en inglés. Se recortaron
+  **13.93 s** del inicio (habla de dirección «it's okay to start…» + claqueta): la primera palabra del diálogo
+  queda a **0.49 s** del corte; todas las marcas en la línea de tiempo del corte.
+- **Ventanas:** `asr_words.py` (faster-whisper, `word_timestamps`) → **8 líneas**, del arranque de su primera
+  palabra al arranque de la siguiente (sin silencios).
+- **Voces:** H = PumaVoice01, M = Momoko's Voice01 (mismo reparto que 49 B/50/51). `atempo` **0.850–0.967**
+  (L2 salía 0.740 → se **alargó el texto** a «うん、買っちゃった。ずっと欲しかったんだ。» y se regeneró **solo** esa
+  línea). Máster `voz49a_master.wav` (32.633 s).
+- **Montaje:** `ffmpeg -ss 13.93 -vf scale=1080:1920` → `npx remotion render index.ts caption-overlay
+  --props=props49a.json --crf=14` → mux del máster (aac 192k) → recompresión a **37.6 MB** → limpieza de
+  metadata en su propia pasada `-c copy`. 8 rótulos encadenados + píldora blanca `centerY 505` + aviso
+  「個人の感想です」.
+- **Pitfall nuevo (costó un re-mux):** el `-shortest` del mux **corta el último fotograma**, que es justo el
+  `endCard` de la portada (`frame >= durationInFrames-1`); el render trae **979** fotogramas y el audio
+  32.633 s, así que `-shortest` dejaba **978** y la portada salía **sin el título**. Se rehízo el mux **sin**
+  `-shortest` y se verificó `nb_read_frames=979`. Documentado en [[video-traduccion]].
+- **Portada:** último cuadro (n=978). Como en el 49 B, la cabeza va alta en el cuadro en todo el material → la
+  banda estándar (y 301–459) pisa la cabeza; el texto cae sobre el pelo/frente por encima de las gafas. bbox
+  x 272–816 / y 302–460 → centro **544·381** ✓. Texto 「薄型ストラップで」「姿勢が変わる」.
+- **Entrega** Telegram: video `message_id` **3518** (37.6 MB) + portada PNG **3519**. **ttchop3:**
+  `EclyBe9VSUIJDJNG9Icn` «49 A · Strap de hombros invisible — skit EN», módulos
+  **2,3,4,6,8,9,11,12,13,14,15** `complete` (mismo set que el 49 B), `published:false`, media verificada
+  **GET+Range 206** (video/mp4, image/png, audio/wav). **Sin publicar** (publica Arturo).
+- Scripts: `cacho/tools/ttchop3/{lines49a.json, voz49a.mjs, props49a.json, registrar_caso49a.mjs,
+  verif_media49a.mjs}` (trabajo en `vps-projects:/root/voz49a/`). Ver [[video-traduccion]].

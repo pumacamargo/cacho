@@ -95,6 +95,20 @@ entrada por voz) → `11` rótulos (`caption-overlay`) → `12` portada → `13`
 - **49 B** (2026-12-16, entregado): 13 líneas, `atempo` 0.87–1.21, corte de 2.5 s, portada t=36 s. Receta
   completa en la bitácora (`log.md`, entrada del 2026-12-16) y scripts en `cacho/tools/ttchop3/`
   (`asr_words.py`, `lines49b.json`, `voz49b.mjs`, `props49b.json`, `test_cover49b.py`, `registrar_caso49b.mjs`).
+- **49 A** (2026-12-17, entregado): la **toma 1** del mismo skit (46.58 s), 8 líneas, `atempo` 0.850–0.967,
+  corte de **13.93 s** (habla de dirección + claqueta), portada = último cuadro (n=978). Mismo set de módulos
+  que el 49 B. Scripts: `lines49a.json`, `voz49a.mjs`, `props49a.json`, `registrar_caso49a.mjs`,
+  `verif_media49a.mjs`.
+
+## Pitfall crítico (49 A, 2026-12-17): el `-shortest` del mux corta la portada
+
+El render de Remotion trae **un fotograma más** que el audio del máster (el `endCard` va en el **último**
+cuadro: el compositor lo pinta cuando `frame >= durationInFrames-1`). Si el mux usa `-shortest`, el video se
+recorta a la duración del audio y **se pierde ese último fotograma** → la portada sale **sin el título**.
+Muxea **sin** `-shortest` (manda la duración del video) y comprueba con `-count_frames` que el MP4 final tenga
+el mismo `nb_read_frames` que el render. Además, `durationInFrames = round(props.duration × fps)` debe ser
+**≤** el conteo de fotogramas del video base; si redondea por encima, el cuadro del `endCard` no existe.
+
 
 ## Pitfalls de la 2ª corrida (49 B)
 

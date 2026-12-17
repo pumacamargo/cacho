@@ -1,0 +1,22 @@
+{
+  "videoSrc": "v49a_render_in.mp4",
+  "duration": 32.633,
+  "pill": { "fontSize": 48, "padX": 26, "padY": 16, "radiusRatio": 0.42, "centerY": 505, "fg": "#141414", "bg": "#ffffff", "fontWeight": 400 },
+  "captions": [
+    { "text": "もう買ったの？",     "start": 0.49,  "end": 4.00 },
+    { "text": "買っちゃった",       "start": 4.00,  "end": 6.54 },
+    { "text": "姿勢も伸びる",       "start": 6.54,  "end": 10.10 },
+    { "text": "肩が楽になった",     "start": 10.10, "end": 14.76 },
+    { "text": "安くなってるのに",   "start": 14.76, "end": 20.68 },
+    { "text": "安いの？",           "start": 20.68, "end": 22.80 },
+    { "text": "返そうかな",         "start": 22.80, "end": 26.80 },
+    { "text": "下のカートから",     "start": 26.80, "end": 32.633 }
+  ],
+  "disc": { "text": "個人の感想です", "start": 0.49, "end": 32.633, "x": 540, "y": 1830, "fontSize": 26 },
+  "endCard": {
+    "image": "v49a_cover.jpg",
+    "frames": 1,
+    "scrim": { "color": "#000000", "opacity": 0.28 },
+    "text": { "lines": ["薄型ストラップで", "姿勢が変わる"], "fontSize": 80, "lineHeight": 1.15, "centerY": 378, "outlineWidth": 6, "color": "#ffffff", "outlineColor": "#101010" }
+  }
+}
