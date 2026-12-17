@@ -1,0 +1,20 @@
+{
+  "campaign": {
+    "client": "Aato",
+    "number": "01",
+    "brand": "Tastebuds (MrBeast)",
+    "platform": "Vyro",
+    "rules_doc": "\\\\100.91.254.118\\Projects\\Clipping\\Aato\\01\\REGLAS-campana-01.md"
+  },
+  "input": "\\\\100.91.254.118\\Projects\\Clipping\\Aato\\01\\input",
+  "language": "en",
+  "video": {
+    "name": "OV MASTER_YT Kitchens3.0.mp4",
+    "bytes": 520185854,
+    "mtime_ns": 1797520778840813000,
+    "ffprobe_duration_hint": 1002.475
+  },
+  "outputs": ["<basename>.txt", "<basename>.srt"],
+  "model": "D:\\staging\\hermes-transcription\\model",
+  "frozen": "2026-12-17 desde vps-tools"
+}

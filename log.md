@@ -4872,3 +4872,24 @@ que generen. Pasó las reglas de la primera campaña para dejarlas registradas e
   el repo (la línea entró en el commit `c18d7b5` como «publicada»; `git log --all --diff-filter=AD -- '*guia-the-pipeline*'` no devuelve nada). Se deja la línea y se reporta, en vez de inventar la página o borrar el
   lead. `operations/recrear-video-creadores-edits.indice.md` es un índice generado y no se cataloga (igual que
   `log-resumen.md`). `Total pages` recalculado: **119**.
+
+## [2026-12-17] entrega | Transcripción del material de la campaña de clipping 01 (Tastebuds) en la PC con GPU
+
+Arturo pidió ir transcribiendo el material «en el fondo». El video ya estaba en el NAS (mi listado anterior
+lo había dado por ausente: ver corrección abajo).
+
+- **Material**: `\\Polaris\Projects\Clipping\Aato\01\input\OV MASTER_YT Kitchens3.0.mp4` — 520 185 854 bytes,
+  **16:42**, inglés (MrBeast / Tastebuds). SHA-256 `6ca079f6…`.
+- **Runner nuevo** (patrón del runner del curso, artefacto en [[cacho]] `tools/clipping-transcripcion/`):
+  credenciales por stdin (respaldo `NAS_CRED_FILE`), copia al staging local con hash verificado, GPU
+  `int8_float16`, publicación `.txt` + `.srt` con `tmp` + `rename` y **lectura de vuelta**.
+- **Resultado** (verificado desde el VPS leyendo el NAS, no por el reporte del runner): `…Kitchens3.0.txt`
+  **16 432 bytes**, SHA-256 `4f72eda8…`, **564 segmentos**; `…Kitchens3.0.srt` **36 063 bytes**, SHA-256
+  `4e253c6d…`. 74 s de inferencia (~13.5× el tiempo real) en la RTX 2060.
+- **Pitfalls nuevos, al skill `nas-gpu-transcription`**: (1) el hijo lanzado con `Start-Process` **muere al
+  cerrar la sesión SSH** — usar `Invoke-CimMethod` o `Start-Process` + `Wait-Process` en la misma sesión;
+  (2) `ffprobe` **no resuelve la UNC** en un subproceso nativo (medir sobre la copia local);
+  (3) `ImportError … Application Control policy has blocked this file` de ctranslate2 fue **transitorio** —
+  el reintento idéntico importó bien.
+- **Corrección**: [[proyecto-clipping]] afirmaba que `input\` estaba vacío; el listado que lo sustentaba se
+  hizo con profundidad insuficiente y no mostró el archivo. Corregido en la página, con la nota del porqué.

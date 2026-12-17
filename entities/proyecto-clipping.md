@@ -25,9 +25,12 @@ En el NAS, bajo la carpeta `Clipping`:
     REGLAS-campana-<nn>.md    # las reglas de la campaña tal como las publica la plataforma
 ```
 
-- Cliente **Aato**, campaña **01**: `\\Polaris\Projects\Clipping\Aato\01\` — creada el 2026-12-17. A esa
-  fecha `input\` está **vacío** (falta descargar el material fuente) y las reglas ya están registradas ahí
-  (`REGLAS-campana-01.md`, SHA-256 `0e6edaa8…`, verificado por lectura de vuelta vía SMB directo).
+- Cliente **Aato**, campaña **01**: `\\Polaris\Projects\Clipping\Aato\01\` — creada el 2026-12-17. Contiene
+  `REGLAS-campana-01.md` (SHA-256 `0e6edaa8…`) y, en `input\`, el material de la campaña
+  `OV MASTER_YT Kitchens3.0.mp4` (520 185 854 bytes, 16:42) **ya transcrito**: `OV MASTER_YT Kitchens3.0.txt`
+  (16 432 bytes, SHA-256 `4f72eda8…`) y `.srt` con tiempos (36 063 bytes). Verificado por lectura de vuelta vía
+  SMB directo. *(Corrección 2026-12-17: una versión anterior de esta página decía que `input\` estaba vacío —
+  el listado que lo sustentaba se hizo con profundidad insuficiente y no mostró el archivo.)*
 - Cómo llegar al share desde el VPS: [[acceso-nas-polaris]] — la receta y las credenciales no se repiten aquí.
 
 ## Campañas registradas

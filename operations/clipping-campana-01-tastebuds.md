@@ -63,5 +63,8 @@ pegado por Arturo.
 
 ## Estado
 
-- 2026-12-17: reglas registradas (NAS + esta página). **Sin clips hechos**; el material fuente todavía no está
-  en `input\`.
+- 2026-12-17: reglas registradas (NAS + esta página) y **material transcrito**: `input\` tiene el video
+  (`OV MASTER_YT Kitchens3.0.mp4`, 16:42, inglés) más `OV MASTER_YT Kitchens3.0.txt` (texto, 564 segmentos) y
+  `.srt` (con tiempos, para cortar los clips). Transcripción en la PC con GPU (RTX 2060, whisper `small`,
+  inglés forzado), 74 s de cómputo; verificada por lectura de vuelta en el NAS.
+- **Sin clips hechos todavía.**
