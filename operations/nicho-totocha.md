@@ -1,7 +1,7 @@
 ---
 title: Research de nicho — cuenta totocha
 created: 2026-11-27
-updated: 2026-12-15
+updated: 2026-12-18
 type: runbook
 tags: [tiktok, nicho, research, totocha, affiliate]
 status: draft
@@ -44,6 +44,7 @@ Arturo confirmó el 2026-12-04 el destino de las cuatro versiones **en español*
 | 2026-12-15 | **«Cómo ignorar a un hombre para que te busque más»** (RECREACIÓN de `@atraccionfemenina/photo/7715125922860371221`) | `totocha-7715125922860371221/complete_num/`; 4 PNG numerados 1/4–4/4, CTA seguir+like al cierre (el del molde era promo de su guía «Método Imán Femenino» y no se copió), Telegram **9883–9886** verificado. Publicación ttchop3 `carousel-7715125922860371221` (módulos 1,2,3,4,8,12,13,14,15; `published:false`, portada puesta, 12 URLs con MIME `image/*` verificado) y referencia marcada «ya lo hicimos» (7→8). Se regeneró la lámina 3 (había omitido dos líneas del texto largo). Sin publicar. |
 | 2026-12-16 | **«5 señales de que estás en paz contigo misma»** (contenido propio; @atraccionfemenina con captcha de slider) | `totocha-paz/complete_num/`; 7 PNG numerados 1/7–7/7, CTA seguir+like al cierre, Telegram **3238–3244** verificado. Publicación ttchop3 `knRHT8Vc8GdfP66XuvmZ` (módulos 3,8,12,13,14,15; `published:false`, portada puesta, 14 URLs con MIME `image/png` verificado). La portada se regeneró una vez (la primera salió clon de «sanando»). Sin publicar. |
 | 2026-12-17 | **«Consejos para ser una mujer más fuerte y egocéntrica»** (RECREACIÓN de `@atraccionfemenina/photo/7715328007568624917`) | `totocha-7715328007568624917/complete_num/`; 4 PNG numerados 1/4–4/4 (gancho + 10 consejos en dos láminas + CTA propio; el molde NO traía CTA), Telegram **10258–10261** verificado (final, insignia «N / 4» en la **esquina superior derecha**; antes: 10229–10232 inicial, 10240 portada rehecha). Publicación ttchop3 `carousel-7715328007568624917` (módulos 1,2,3,4,8,12,13,14,15; `published:false`, portada puesta) y referencia marcada «ya lo hicimos» (8→9). Las 4 láminas salieron completas a la primera; la portada y la lámina 2 se rehicieron a indicación de Arturo (portada: encuadre nuevo; lámina 2: la insignia centrada se le encimaba → numeración en esquina). Sin publicar. |
+| 2026-12-18 | **«Cómo atraer un hombre desde tu energía femenina»** (RECREACIÓN de `@atraccionfemenina/photo/7714540567782231317`) | `totocha-7714540567782231317/complete_num/`; 4 PNG numerados 1/4–4/4 (gancho + 5 consejos en dos láminas + CTA propio; el molde NO traía CTA), Telegram **10326–10329** verificado (insignia «N / 4» en la **esquina superior derecha**, porque el texto de las láminas 2–3 llega a ≈0.90). Publicación ttchop3 `carousel-7714540567782231317` (módulos 1,2,3,4,8,12,13,14,15; `published:false`, portada puesta) y referencia marcada «ya lo hicimos» (9→10). 60 créditos (4 láminas ×12 + 1 rehecha: el cierre tiraba una línea inventada «energía femenina»). Sin publicar. |
 
 El guion de Adler quedó en pausa sin montar y el borrador C25 fue descartado; ninguno forma parte de este lote.
 
@@ -147,6 +148,7 @@ El guion de Adler quedó en pausa sin montar y el borrador C25 fue descartado; n
 | `7714438649877679366` | «4 actitudes para hacer que un hombre te extrañe» (2 337) | **Hecho y registrado el 2026-12-07**: publicación `AJILYPClPA9HWSR2w93p` en ttchop3 (módulos 1, 2, 3, 4, 8, 12, 13, 14, 15), 6 láminas «N / 6», entregadas en Telegram 8128–8133, y referencia marcada «ya lo hicimos». Carpeta: `desmenuzados-carrusel/totocha-7714438649877679366/` |
 | `7715125922860371221` | «Cómo ignorar a un hombre para que te busque más» (5 135 vistas · 203 ❤ · 119 guardados) | **Hecho y registrado el 2026-12-15**: publicación `carousel-7715125922860371221` en ttchop3 (módulos 1, 2, 3, 4, 8, 12, 13, 14, 15), 4 láminas «N / 4», entregadas en Telegram 9883–9886, y referencia marcada «ya lo hicimos» (7→8). Carpeta: `desmenuzados-carrusel/totocha-7715125922860371221/` |
 | `7715328007568624917` | «Consejos para ser una mujer más fuerte y egocéntrica» (2 890 vistas · 113 ❤ · 72 guardados) | **Hecho y registrado el 2026-12-17**: publicación `carousel-7715328007568624917` en ttchop3 (módulos 1, 2, 3, 4, 8, 12, 13, 14, 15), 4 láminas «N / 4», entregadas en Telegram 10244–10247, y referencia marcada «ya lo hicimos» (8→9). Carpeta: `desmenuzados-carrusel/totocha-7715328007568624917/` |
+| `7714540567782231317` | «Cómo atraer un hombre en su energía masculina desde tu energía femenina» (89 ❤ · 2 945 vistas · 45 guardados) | **Hecho y registrado el 2026-12-18**: publicación `carousel-7714540567782231317` en ttchop3 (módulos 1, 2, 3, 4, 8, 12, 13, 14, 15), 4 láminas «N / 4», entregadas en Telegram 10326–10329, y referencia marcada «ya lo hicimos» (9→10). Carpeta: `desmenuzados-carrusel/totocha-7714540567782231317/` |
 
 La blacklist vive **en la app** (ver [[blacklist-posts]]); esta tabla es el estado de **esta** cuenta, que es
 lo que hay que consultar antes de proponer la siguiente referencia.

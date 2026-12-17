@@ -4993,3 +4993,35 @@ que le faltaba era el copy.
   «en español» siguen siendo los carruseles de **Totocha**, que es el canal en español (correcto).
 - **Recuento final del canal Hamaca Shop:** la copia del 42 queda en **Grabado**; el resto igual. Respaldo del copy
   retirado en `/root/work/33_pelapapas_C/backup_copy_tiktok-7716592916902268178-copy.json`.
+
+## [2026-12-18] create | Carrusel Totocha «Cómo atraer un hombre desde tu energía femenina» — RECREACIÓN de @atraccionfemenina
+
+Encargo de Arturo: *«Ayudame a hacer el carrusel de totocha»* (con su autorización para llevarlo completo). Canal
+`7TLUfw9lTfP7PYVUj4ID`; gate leído en vivo: `imageTextMode: complete`, `imageModel: nano-banana-2`, `concept` =
+CTA SIEMPRE (seguir + like), español de México, nada religioso.
+
+- **Referencia (molde):** `@atraccionfemenina/photo/7714540567782231317` — 89 ❤ · 2 945 vistas · 45 guardados;
+  **3 láminas** (lienzos mixtos 1090×1446 / 1126×1398 / 1024×1536), **sin CTA**. **Primera libre por popularidad**
+  tras cruzar el ranking de **37 posts** contra la blacklist (9), las referencias del m3 de las publicaciones y los
+  casos en disco (las **11 primeras** del ranking caen por una de esas tres razones). Audio = canción, no hay
+  locución que recrear.
+- **Set:** **4 láminas 3:4 (1792×2400)** = gancho + 5 consejos en dos láminas (1–2 y 3–5) + **CTA propio** (el molde
+  no traía). `nano-banana-2` modo `complete` (12 créditos/lámina), numeradas «N / 4» con `numerar.py` en la
+  **esquina superior derecha** (el texto de las láminas 2–3 llega a ≈0.90 y la insignia centrada se le encimaba).
+  Escena nueva compartida (mujer con blusa de seda marfil junto a un ventanal de arco, hora dorada) repetida en las 4.
+- **Corrida:** láminas 1–3 completas a la primera (QA con visión línea por línea); **la lámina de cierre se rehízo**
+  (12 créditos): la primera tiró una **línea inventada** («energía femenina», copiada de la referencia) → regenerada
+  con `EXTRA` prohibiendo repetir palabras de las imágenes. Rechazada en `complete/rechazadas/`. **60 créditos** totales.
+- **Entrega Telegram:** JPG q90 con `--photo` — **10326–10329**, todos `ok:true`.
+- **tt3:** publicación **`carousel-7714540567782231317`** = «Cómo atraer un hombre desde tu energía femenina 🤍»,
+  `published:false`, cover = lámina 1 numerada; módulos **1,2,3,4,8,12,13,14,15 `complete`** (leído de vuelta).
+  **Blacklist 9→10** («ya lo hicimos», verificado; `url`/`platform`/`tags` intactos). **Media verificado** bajando
+  las URLs (MIME `image/png` / `image/jpeg`). **Sin publicar** (publica Arturo).
+- **Hueco reportado:** `7712956738693057813` (2 347 ❤) tiene caso en disco **hecho y entregado** pero **no** está
+  ni registrado en tt3 ni en la blacklist → sigue saliendo como libre; se salta a mano.
+- **Caso local:** `/root/desmenuzados-carrusel/totocha-7714540567782231317/` (`README`, `desmenuzado.md`,
+  `guion_es_v1.md`, `tools/` con `gen_slide_ttchop3_v2.py`, `numerar.py`, `run_set.sh`, `reg_tot_7714_paso1/2.mjs`).
+  Generación en `vps-projects:/root/car_totocha_7714540567782231317/`.
+- **Lección (skill):** la copia de `numerar.py` del `tools/` de vps-projects puede ser la **vieja** (sin `pos` de
+  esquina) y dibuja la insignia abajo al centro → copiar la versión con `pos` desde un caso reciente antes de numerar.
+- **Página del nicho actualizada:** [[nicho-totocha]] (tabla de diciembre + estado de referencias).
