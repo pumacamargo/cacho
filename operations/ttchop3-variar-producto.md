@@ -245,11 +245,18 @@ Caso que había quedado **a medias** y se cerró. `tiktok-7715482989517458695` �
   producto — y se detecta mirando el cuadro final extraído, no el `endCard` del props.
 - Registrado (9·11·12·13·14 + póster y preview, 6 medios 206) y entregado por Telegram (`message_id` 9484).
   Archivos en el NAS: `Tiktok/hamaca/edits/40_dobleCabezal/variante-C-20261211/` (SHA-256 verificado).
-- **Copy (15):** propuesta **propia del C** (no la del A): título `返品する理由は商品じゃない。定価で買った日に
-  セールになってた` + `#ボディシェーバー #電動シェーバー #多機能トリマー #ムダ毛処理 #TikTokショップ`
-  (sin precio, sin porcentaje, sin urgencia). Queda marcado como **PROPUESTA** hasta que Arturo lo apruebe.
-  Los hashtags del A (`#メンズシェーバー #髭剃り`) son del producto masculino y **no** sirven para el C
-  (男女兼用, cara y cuerpo): al variar de producto hay que revisar los hashtags aunque el guion no cambie.
+- **Copy (15):** propuesta del C con `#ボディシェーバー #電動シェーバー #多機能トリマー #ムダ毛処理 #TikTokショップ`
+  (sin precio, sin porcentaje, sin urgencia). Los hashtags del A (`#メンズシェーバー #髭剃り`) son del producto
+  masculino y **no** sirven para el C (男女兼用, cara y cuerpo): al variar de producto hay que revisar los hashtags
+  aunque el guion no cambie.
+  ⚠️ **Corregido el 2026-12-17:** el C quedó con **el título exacto del A** (`返品する理由は商品じゃない。定価で
+  買った日にセールになってた`), es decir dos publicaciones distintas con el mismo título. Ahora lleva el suyo:
+  `顔も全身もこれ1台。返品する理由は商品じゃなくて、定価で買った日にセールになってただけ` (mismo gag + gancho del
+  producto C). **Aunque el guion no cambie, el título sí tiene que ser propio de cada variante.**
+- **Guion (8): aclarado el mismo 2026-12-17.** El C solo tenía la versión `v1` (la del A) y su `theme` decía
+  «producto A» → se añadió **`v2`** con el mismo guion y la nota de que se revisó claim por claim. **Si el guion no
+  cambia, hay que dejarlo dicho igual**: si no, en la app parece «guion pendiente» y meses después nadie sabe si se
+  revisó.
 
 ## Cómo revisar los clips sin equivocarse (lección del caso 40)
 

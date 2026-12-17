@@ -4770,11 +4770,32 @@ duplicar no se completaron, y la entrada de la 2ª corrida (2026-12-11) ya lo de
 - Verificado por relectura: `m8` v1,v2,v3 `approved: v3` · `m15` complete. Script: `tools/ttchop3/upd_33B_textos.mjs`.
 
 **Auditoría de las 11 publicaciones multiproducto de los 3 canales** (`tools/ttchop3/audit_copy_multiproducto.py`,
-`m3.data.multiproduct`, ojo: **la marca NO está en la raíz del documento**): 33 A/B/C, 36 A/B/C y 42 A/B/copy tienen
-**títulos distintos por variante**; el único que **comparte título** es el **40 (A y C)** — el C (多機能トリマー
-unisex) sigue con el título del A `返品する理由は商品じゃない。定価で買った日にセールになってた`, aunque sus
-hashtags sí se cambiaron a los del C. Además, **el `m8` del 40 (A y C) y el del 42-copy solo tienen la versión en
-español (v1), sin guion japonés**. Queda avisado a Arturo; no se toca sin su OK.
+`m3.data.multiproduct` — ojo: **la marca NO está en la raíz del documento**, vive en `modules.3.data`).
+
+⚠️ **Corrección de dos afirmaciones mías (eran falsas):** (1) **no** es cierto que el `m8` del 40 (A y C) y del
+42-copy «solo tengan la versión en español»: en este proyecto el **mismo objeto de versión lleva el japonés en
+`script` y el español en `es`** (con `language:'ja'`), así que esas publicaciones **sí tienen guion japonés**. Al
+auditar `m8` hay que mirar **las claves de cada versión**, no contar versiones. (2) **Compartir el título no era un
+descuido en el 40**: el guion del A **no** depende del producto (malla/sin rastrillos/recargable son del vídeo) y
+está documentado que en el 40 C **no** cambian ni guion, ni voz, ni rótulos, ni portada — el título salía del mismo
+gag. Aun así se separó (ver abajo) porque dos publicaciones distintas con el título idéntico no conviene.
+
+**Estado real tras la auditoría:** 33 A/B/C, 36 A/B/C, 42 A/B/copy y 40 A tienen **título distinto por variante**.
+Único arreglo pendiente: el **40 C**.
+
+### 2026-12-17 — Fix del 40 C (título propio + constancia de la revisión del guion)
+
+- **m8 → v2** (marcada `approvedVersion`): el mismo guion del A, con la nota que **faltaba**: revisado claim por
+  claim («lo que toca la piel es la malla y no la cuchilla», «sin rastrillos», «recargable»: los tres son del
+  vídeo y valen para el C) → **sin cambios de guion, voz, rótulos ni portada**. El `theme` decía «producto A» y
+  ahora dice la verdad.
+- **m15:** el C compartía el **título exacto** con el A (`返品する理由は商品じゃない。定価で買った日に…`). Ahora
+  `顔も全身もこれ1台。返品する理由は商品じゃなくて、定価で買った日にセールになってただけ` (mantiene el gag del
+  vídeo y añade el gancho del producto C). Hashtags sin tocar (ya eran los del C). **PROPUESTA.**
+- Verificado por relectura. Script: `tools/ttchop3/upd_40C.mjs`.
+- **Regla que queda:** al duplicar una publicación, **el `m8` y el `m15` hay que decidirlos explícitamente en la
+  variante nueva** — si nadie los toca, la copia hereda los de la madre y la app muestra datos que no son del
+  producto. Vale tanto si el guion cambia (33 B/C) como si no cambia (40 C): si no cambia, se deja dicho.
 
 ## 2026-12-17 · «Gaviota Liveaction» (caso 53) — la misma historia contada como película de acción foto-real
 
