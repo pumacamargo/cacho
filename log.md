@@ -4585,3 +4585,41 @@ analiza bien los videos para ver cómo los puedes organizar»*.
   lámina ya subida, reemplazar el objeto en Storage **conservando el token** (`reg_tot_771532_replace.mjs`) para que
   las URLs guardadas sigan válidas — `paso1` con `ifGenerationMatch=0` falla si el objeto ya existe.
 - **Página del nicho actualizada:** `operations/nicho-totocha.md` (tabla de diciembre + estado de referencias).
+
+## [2026-12-16] docs | Cumplimiento del seller de TikTok Shop JP documentado (playeras impresas)
+
+- **Página nueva:** [[tiktok-shop-seller-cumplimiento]] (`operations/`). Nace de revisar los términos y
+  políticas *vigentes* del seller JP, no de memoria: 12 documentos bajados sin login con `curl` y
+  guardados como fuentes inmutables en `raw/tiktok-shop-terminos-2026-12-16/` (índice y hashes en
+  [[tiktok-shop-terminos-2026-12-16]]).
+- **Dos hallazgos que cambian lo que se hace:** (1) la obligación de etiqueta de la prenda la activa el
+  **estampado** —la definición de «シャツ» cubre el T-shirt con なせん加工 aunque la tela sea de una sola
+  fibra— y el FAQ de la 消費者庁 dice, para el caso exacto «compro lisas, imprimo y vendo», que la etiqueta
+  del blanco **no se reusa** y el **表示者 pasa a ser quien imprime**; (2) la Content Policy declara la AIGC
+  prohibida, pero las guías AIGC dedicadas la **permiten** con etiqueta obligatoria y con la condición de que
+  la imagen generada coincida con el producto real — el matiz decide si se puede usar IA para arte y contenido.
+- **Cifras verificadas en la fuente:** comisión de ropa en JP **12%** = 12% × (pago del cliente + descuento
+  de plataforma − reembolsos) (`fees.txt`, 2026/12/07); despacho «Awaiting Collection» en **2 días hábiles**
+  y «Shipped» en **3**, con la entrega de 5 días hábiles **excluyendo made-to-order** (`ship-policy.txt`);
+  devolución del comprador a **30 días** y respuesta del vendedor en **2 días hábiles** o se aprueba sola
+  (`return-policy.txt`).
+- **Pitfall de la captura:** `出品ポリシー` y `禁止商品と対象外商品` devolvieron una página anti-bot de 12
+  caracteres por `curl` — esas dos **no** quedaron en la captura y hay que abrirlas en un navegador real.
+- **Relacionado:** [[proyecto-lemon-sushi]], [[categoria-tts]], [[ttchop]].
+
+## [2026-12-16] logro | Proyecto Lemon Sushi: revisado el material y fijadas sus decisiones
+
+- **Lo que hay de verdad:** en el NAS (`\\Polaris\Projects`), `Playeras\` tiene 18 imágenes (16
+  `ComfyUI_0xxxx` + 2 «Triforce» de 2025-07-11) y `LemonSushi\` el logo (limón sobre nigiri) mezclado con
+  material de otros experimentos. **Medido, no supuesto:** todas son **1024×1024, RGB y sin canal alfa** →
+  8.7 cm a 300 dpi, inservibles para un estampado de pecho. La serie existente es de animales con nombre en
+  **español**, así que quedó fuera del arte en japonés que decidió Arturo.
+- **Decisiones de Arturo (2026-12-16):** mercado **Japón**, diseño **en japonés y para japoneses**, **diseños
+  propios** (el «estilo Threadless» era el modelo, no la fuente del arte) y venta como **個人事業主 ya dado de
+  alta**.
+- **Juicio que se le entregó y quedó escrito:** vender como individuo no es el riesgo del proyecto — lo
+  probable (devoluciones, métricas de TikTok, un reclamo de IP, sus datos personales en cada etiqueta de
+  envío) no lo arregla una 法人, y el **PL保険** desde ~¥500/mes es el escudo real (¥100 M por accidente
+  ronda ¥25,000/año) frente a una GK que cuesta **¥70,000/año de 均等割 aunque haya pérdidas**. Pendiente de
+  verificar aparte (no comprobado): que su 在留資格 permita ser 事業主.
+- **Relacionado:** [[tiktok-shop-seller-cumplimiento]], [[acceso-nas-polaris]], [[categoria-tts]].

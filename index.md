@@ -2,7 +2,7 @@
 
 > Catálogo de contenido. Toda página listada bajo su tipo con un resumen de una línea.
 > Léeme primero para encontrar páginas relevantes para cualquier consulta.
-> Last updated: 2026-12-10 | Total pages: 106
+> Last updated: 2026-12-16 | Total pages: 117
 
 ## Persona
 - [[arturo]] — perfil: biografía, carrera (rigger), ubicación, gustos y preferencias
@@ -24,7 +24,7 @@
 - [[proyecto-travel]] — automatización de viajes + potencial vlog (Macanishi)
 - [[proyecto-farmers]] — booth de tacos en farmers markets (Macanishi)
 - [[ttchop]] — TikTok Shop affiliate, pipeline scout→producer (TT's)
-- [[proyecto-lemon-sushi]] — TikTok Shop seller, playeras impresas (TT's)
+- [[proyecto-lemon-sushi]] — **TikTok Shop seller: playeras impresas a mano** (TT's). Mercado **Japón**, arte en japonés y **diseños propios**; vende como 個人事業主 y produce sobre pedido. Estado **pre-arranque**: material de diseño en el NAS (1024² sin alfa, inservible para imprimir) y ninguna tienda abierta
 - [[proyecto-moon-sto]] — portafolio de inversiones (Moon)
 - [[proyecto-moon-fut]] — daytrading de futuros (Moon)
 - [[proyecto-app-development]] — desarrollo de apps (Sandbox)
@@ -65,6 +65,7 @@
 - [[recording-cuts]] — cortes por toma exact/copy, preflight sin sobrescritura, 12 tests y ffmpeg 9.1 portátil en la PC (NAS→PC→NAS sin copiar MP4 al VPS); código respaldado en `tools/recording-cuts/`, aceptación técnica y pendientes editoriales.
 - [[cuentas-tiktok-shop-affiliate]] — las cuentas de TikTok Shop affiliate: **hamaca shop** (principal; **todo el contenido hasta el 2026-11-26 es exclusivo de ella**), **hamaca azul** (secundaria, **nueva**, arranca desde cero con objetivo de **crecer seguidores primero** y vender después) y **totocha** (cuenta nueva de su mamá)
 - [[mensajes-a-marcas-tiktok]] — **plantillas de mensaje a las marcas** (TikTok Shop afiliado): el tono fan/casual sin presión, las reglas (no decir «hace unos días» porque el historial muestra que publica casi a diario; enviar en japonés) y los dos textos — primer contacto y segundo video
+- [[tiktok-shop-seller-cumplimiento]] — **cumplimiento del seller de TikTok Shop JP para las playeras impresas**: la etiqueta de la prenda que exige la 家庭用品品質表示法 (composición + símbolos JIS L0001:2024 + 表示者; imprimir la activa y la etiqueta del blanco no se reusa), plazos de despacho (2/3 días hábiles), devoluciones de 30 días, comisión de 12% en ropa, licencia perpetua del contenido, la regla AIGC con su matiz, y el análisis de riesgo de vender como individuo (PL保険 vs 法人) con las fuentes capturadas
 - [[codigos-video-hamaca-shop]] — **códigos de video (ad authorization) de @hamaca.shop**: los «video codes» de los videos de los últimos 2 días con su tienda (XREAL Japan公式 / Enchenal Lab), cómo se sacan y cómo se llega a la tienda por el chat (☰ → «Message shop»)
 - [[blacklist-posts]] — **blacklist de posts por canal de referencia** (vive en ttchop3, `channels/{cid}/references/{refId}.blacklist`): **la regla de dos pasos** — revisarla antes de proponer una candidata y marcarla como «ya lo hicimos» cuando el post se hace o se publica —, el mecanismo, el `refId` de cada canal y el estado al 2026-12-06
 - [[nicho-cabello-tiktok]] — research de nicho para hamaca azul: extracción y agrupación de **56 temas** de Creator Search Insights (video del 2026-11-26); cabello concentra el **87 %** de la demanda y los 12 de los 15 primeros puestos; nicho elegido = **accesorios y herramientas de peinado** (pinzas 293K ▲1,000 %+, cabello ondulado 221K ▲1,000 %+), plan B bolsos/hogar, y las advertencias (mide demanda, no competencia)
@@ -133,6 +134,7 @@
 - [[creator-search-insights-totocha-2026-11-27]] — datos crudos: Creator Search Insights de la cuenta totocha (2026-11-27)
 - [[tiktok-shop-jp-keywords-hamaca-shop-2026-12-02]] — datos crudos: palabras clave de TikTok Shop JP para hamaca shop (2026-12-02)
 - [[totocha-solo-espanol-2026-11-27]] — datos crudos: contenido solo en espanol para totocha (2026-11-27)
+- [[tiktok-shop-terminos-2026-12-16]] — datos crudos: términos y políticas del seller de TikTok Shop JP (12 documentos, captura 2026-12-16, con versión y hash de cada uno)
 
 ## Concepts
 
