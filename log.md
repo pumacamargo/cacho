@@ -5040,3 +5040,32 @@ CTA SIEMPRE (seguir + like), español de México, nada religioso.
 - **Lección (skill):** la copia de `numerar.py` del `tools/` de vps-projects puede ser la **vieja** (sin `pos` de
   esquina) y dibuja la insignia abajo al centro → copiar la versión con `pos` desde un caso reciente antes de numerar.
 - **Página del nicho actualizada:** [[nicho-totocha]] (tabla de diciembre + estado de referencias).
+
+## [2026-12-18] create | Hamaca Azul: carrusel «人生の知恵 · 焦らず、自分のペースで生きる10の言葉» (contenido propio)
+
+Arturo: *«Ahora has el carrusel de Hamaca azul»* (con autorización para llevarlo completo). Se siguió el flujo
+de la cuenta (desmenuzar → recrear una candidata de `@mottoapp`), pero **el perfil de referencia no se pudo
+leer** → se aplicó el **default documentado: contenido propio**.
+
+- **Bloqueo del perfil:** una primera captura mostró la rejilla, pero `perfil_tiktok.py`,
+  `leer_grilla_abierta.py` y `leer_perfil_frente.py` devolvieron **0 posts** (carga diferida) y luego apareció
+  el **captcha** «Drag the slider to fit the puzzle» sobre `@mottoapp`. Se **detuvo todo** (sin resolverlo, sin
+  refresh, sin reintentos) y se siguió con contenido propio. ⚠️ **Error propio a registrar:** una expresión de
+  lectura (`grid_long.js`) hizo **scroll** en esa pestaña cuando el captcha **ya estaba presente** — señal que
+  suma en contra de la cuenta; se detectó al terminar y **no hubo más toques**. Pestaña izquierda abierta y
+  quieta para que Arturo pase el deslizador.
+- **Set:** **11 láminas 3:4 (1080×1440)** = 10 frases sobre no apresurarse + **CTA propio** (登録 + いいね).
+  Texto **HORIZONTAL** blanco con sombra, `Noto Sans CJK JP` Bold 64 px, bloque a **0.63** (verificado con visión
+  sobre el fondo elegido), etiqueta 「ゆっくり生きる言葉」 al pie, «N / 11» abajo al centro, **sin firma**.
+- **Fondo nuevo (10 créditos):** 2 conceptos `seedream-v4` (5 c/u) — elegido **`B_home_sewing`** (mujer mayor de
+  perfil cosiendo junto a la ventana de una casa antigua; **mitad inferior casi negra** → texto legible);
+  respaldo **`A_veranda_bonsai`** (hombre mayor regando bonsáis en la veranda al alba). Escena, encuadre, edad y
+  luz distintos de los casos previos (puerto de redes, arrozal en bicicleta, escaleras de ladera, azotea).
+- **Entrega:** 11 JPG q90 con `--photo` → Telegram **10344–10354**, todos `ok: true`.
+- **ttchop3:** publicación **`Ayk6t0peYwxosu2KYtpb`** = «人生の知恵 · 焦らず、自分のペースで生きる10の言葉»,
+  `published:false`, cover = lámina 1; módulos **3, 8, 12, 13, 14, 15 `complete`**, **1/2/4 `pending`** (no hay
+  post de referencia). MIME de las URLs verificado bajándolas (`image/jpeg`/`image/png`). **Blacklist: no aplica.**
+  **Sin publicar** (publica Arturo).
+- Caso: `/root/desmenuzados-carrusel/hamaca-azul-pace/` (`README`, `build.py`, `ai/` + `manifest.json`,
+  `tools/gen_backgrounds.py`, `tools/ham_pace_paso1/2.mjs`). Staging: `vps-projects:/root/car_hamaca_pace/`.
+- **Regla del captcha aplicada** y anotada en [[tiktok-captcha-regla]].

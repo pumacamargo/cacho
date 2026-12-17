@@ -1,7 +1,7 @@
 ---
 title: TikTok — captcha: es señal de peligro, detener todo y avisar
 created: 2026-12-07
-updated: 2026-12-12
+updated: 2026-12-18
 type: operation
 tags: [ttchop, tiktok, seguridad, regla]
 status: active
@@ -94,6 +94,15 @@ Y otra vez el **2026-12-07** ✗, al leer el perfil de **Totocha (@menteclara64)
 información a ttchop3: salió el mismo rompecabezas ✗ y el guardia del script lo cazó ✓ — no se
 hizo clic, ni scroll, ni refresh ✗. Causa probable: **la sesión del Pi está sin login** ✗, y TikTok
 reta a los perfiles leídos sin sesión ✗.
+
+**2026-12-18 — @mottoapp (lectura de referencia para un carrusel de Hamaca Azul):** el perfil cargó la cabecera
+y una captura mostró miniaturas, pero los lectores (`perfil_tiktok.py`, `leer_grilla_abierta.py`,
+`leer_perfil_frente.py`) devolvieron **0 posts** y, a fuerza de lecturas, apareció el modal
+«Drag the slider to fit the puzzle» ✓ (captura tomada por CDP **sin navegar**). Se **detuvo todo** y se siguió
+con el **default documentado (contenido propio)**, avisando en la entrega ✓. ⚠️ **Error propio a no repetir:**
+esa corrida hizo **scroll** en la pestaña cuando el captcha **ya estaba presente** (una expresión de lectura
+lanzada antes de saberlo) — suma señales en contra. **Regla añadida:** el chequeo de captcha va **antes de
+cualquier scroll o clic**, y si el lector devuelve 0 posts no se insiste más de 1–2 veces.
 
 ## Pendientes al 2026-12-07 (Arturo: «déjalo pendiente, lo resuelvo más tarde»)
 
