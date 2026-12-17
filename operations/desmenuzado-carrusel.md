@@ -374,8 +374,10 @@ Lo que quedó como formato propio:
   orden ni el nombre original.
 - El **fondo puede ser una sola imagen** repetida en todos los slides: comprobarlo por
   diferencia de píxeles, no a ojo (el zoom aparente engaña).
-- **Dos líneas largas se salen del ancho:** a 64 px, cada carácter CJK mide 64 px, así que
-  ninguna línea puede pasar de ~16 caracteres. Medir los márgenes antes de entregar.
+- **Dos líneas largas se salen del ancho:** a 64 px, cada carácter CJK mide 64 px y el `assert` del compositor
+  corta en `W − 150` (= 930 px a 1080 de ancho), así que ninguna línea puede pasar de **14 caracteres**
+  (medido: dos líneas de 15 reventaron el render en el carrusel «心に効く心理学11の話»). Medir los márgenes
+  antes de entregar.
 - Al centrar texto en PIL, **no** usar `anchor="mm"` y restar `ancho/2` a la vez: se
   desplaza a la izquierda. Con `anchor="mm"`, la x es el centro del lienzo.
 - La **traducción es de revisión**, no un hecho verificado: marcar matices (p. ej. 不機嫌 =

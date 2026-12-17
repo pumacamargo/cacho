@@ -4775,3 +4775,34 @@ del caso 33 (ya existían A y B); con ella el caso 33 queda **A + B + C**.
 - **Post:** título **奪還** · #TikTokShop #メンズシェーバー #電気シェーバー #シェーバー #身だしなみ #朝の時短
   #男性ギフト #プレゼント #AI生成. **Publica Arturo.**
 - Lecciones al documento de gates: `operations/video-ia-gates-lecciones.md` §11.
+
+## [2026-12-17] create | Hamaca Azul: carrusel «人生の知恵 · 心に効く心理学11の話» — RECREACIÓN de @mottoapp
+
+Arturo: *«Ayudame a hacer un carrusel de Hamaca azul»* (con autorización para llevarlo completo). A diferencia
+de los casos previos de la cuenta (que fueron **contenido propio** porque `@mottoapp` estaba con el captcha de
+slider), **hoy el perfil sí se leyó** → esta vez es **recreación** de una candidata libre.
+
+- **Referencia:** `@mottoapp/photo/7608495441382083847` — **75 350 ❤ · 1 214 810 vistas · 17 155 guardados**;
+  **12 láminas** (11 de contenido 960×1280 + la promo de la app Motto 1180×1574). **Primera libre por
+  popularidad**: del ranking **Popular** (36 posts) caen las **14 primeras** por blacklist (15), referencias del
+  módulo 3 o caso en disco.
+- **Gate del canal leído en vivo:** `imageTextMode: background-only`, `imageModel: seedream-v4`,
+  `referenceClosenessPercent: 95`; CTA propio (suscribirse + like), fondo candid B/N **uno solo** repetido, sin
+  firma, japonés, fondo distinto del de cualquier caso anterior.
+- **Set:** **12 láminas 3:4 (1080×1440)** = **11 hechos de psicología recreados** + **CTA propio** (el molde NO
+  traía CTA: su última lámina es la promo de su app). Texto **horizontal** blanco con sombra, `Noto Sans CJK JP`
+  Bold 64 px, bloque a **0.50** (verificado con visión sobre el fondo elegido), etiqueta 「心理学の言葉」 al pie,
+  «N / 12» abajo al centro, sin firma.
+- **Fondo nuevo (10 créditos):** 2 conceptos `seedream-v4` (5 c/u) — elegido **`A_harbour_nets`** (señor mayor de
+  espaldas remendando redes en una barca en un puerto pesquero al amanecer, franja central/baja oscura);
+  respaldo **`B_ricefield_bike`** (mujer mayor empujando una bicicleta entre arrozales con niebla). Escena,
+  encuadre y luz distintos de los casos previos.
+- **Pitfall medido (otra vez):** a 64 px el tope es **≤14 caracteres por línea** — dos líneas de 15
+  («仲間にだけは優しかったりする。», «仲のいい人にイライラするとき、») reventaron el `assert`; se partieron.
+- **Entrega:** 12 JPG q90 con `--photo` → Telegram **10294–10305**, todos `ok: true`.
+- **ttchop3:** publicación **`JPmZn0jmYj2R3QZHry3U`** = «人生の知恵 · 心に効く心理学11の話», `published:false`,
+  cover = lámina 1; módulos **1, 2, 3, 4, 8, 12, 13, 14, 15 `complete`** (m12 = el fondo generado, m14 = las 12
+  numeradas). MIME de las URLs verificado bajándolas (`image/jpeg`/`image/png`). **Blacklist 15 → 16**
+  («ya lo hicimos», verificado). Costo **10 créditos**. **Sin publicar** (publica Arturo).
+- Caso: `/root/desmenuzados-carrusel/hamaca-azul-7608495441382083847/` (`desmenuzado.md`, `guion_ja_v1.md`,
+  `build.py`, `ai/`, `tools/ham_7608_paso1.mjs` + `ham_7608_paso2.mjs`). Staging: `vps-projects:/root/car_ham_7608/`.
