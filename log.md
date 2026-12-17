@@ -4754,3 +4754,24 @@ del caso 33 (ya existían A y B); con ella el caso 33 queda **A + B + C**.
   verificada **206** (m9/m11/m12/m13 + cover + preview), `published:false`. **Sin publicar** (publica Arturo).
 - Scripts y artefactos: `cacho/tools/ttchop3/{variar_33C.mjs, upd_33C_textos.mjs, props33C.json, registro33C.json,
   montaje_33C.sh, post_33C_v2.sh}`; trabajo en `vps-projects:/root/work/33_pelapapas_C/`. Ver [[ttchop3-variar-producto]].
+
+## 2026-12-17 · «Gaviota Liveaction» (caso 53) — la misma historia contada como película de acción foto-real
+
+- **Qué es:** la historia de «La gaviota» (caso 52) con **otro estilo**: foto-real de acción, actores japoneses,
+  locaciones japonesas. Caso independiente: `53_gaviota_liveaction` (NAS + espejo local).
+- **Pipeline:** estilo escrito desde cero (ninguno de los diez del manual es foto-real) · masters y placas
+  japonesas (la escalera se rehizo porque se leía **de un solo piso**) · siete hojas · **dos mitades** en
+  HappyWan Prime 480P con audio (408,0 + 421,6) · audio separado (`speaker`/`sfx`/`bgm`, 27,52) · música de
+  Suno (12,0, variación 2 aprobada) · título, marca de agua y **lámina de CTA** compuestos en post.
+- **El arreglo fino:** un error de continuidad del modelo (la gaviota soltaba y «re-atrapaba» la rasuradora
+  teletransportándola) se **reparó cortando el shot**, no re-generando: el corte se localizó por detección de
+  escena y cuadro por cuadro, y el usuario lo aprobó nombrando los cuadros (`A10` / `B06`).
+- **Medido:** 1 063,72 créditos en total (imágenes 194,60 · video 829,60 · separación 27,52 · música 12,00),
+  saldo 1 485,69 → **421,97**. Todo el montaje fue local: **0 créditos**.
+- **Entregable:** `render/FINAL_gaviota_liveaction.mp4` (62,12 s, 854×480, High/**yuv420p** verificado con
+  `ffprobe`). Documentos del caso: bitácora + los `.md` de cada gate con sus prompts íntegros.
+- **ttchop3:** publicación **`53 · Gaviota Liveaction — 奪還`** (`Fmc496XbweLIxrMKaMQA`) con el video, la música,
+  el bed de efectos, la lámina, la tarjeta de título, los masters, las placas y las hojas subidos a su carpeta.
+- **Post:** título **奪還** · #TikTokShop #メンズシェーバー #電気シェーバー #シェーバー #身だしなみ #朝の時短
+  #男性ギフト #プレゼント #AI生成. **Publica Arturo.**
+- Lecciones al documento de gates: `operations/video-ia-gates-lecciones.md` §11.

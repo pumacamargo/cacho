@@ -164,3 +164,34 @@ culpar al artefacto**.
 
 **Estado del caso y pendientes con el comando exacto:** `52_gaviota\ESTADO - La gaviota.md` (en el NAS y en el
 espejo local `/root/gaviota/`). Ahí está el índice de todos los assets, los créditos gastados y lo que falta.
+
+---
+
+## 11 · Caso 53 («Gaviota Liveaction», foto-real de acción) — lecciones nuevas
+
+- **Un error de continuidad de un clip generado se ARREGLA CORTANDO, no re-generando.** En «La gaviota» la
+  gaviota soltaba la rasuradora y la pieza se teletransportaba de vuelta al pico. Se localizaron los cuadros
+  exactos (35,00 sujeta · 35,25 pico vacío · 35,75 suelta en el aire · 36,00 otra vez firme) y el shot se
+  recortó para arrancar donde ya la lleva. **Cuesta 0 créditos** y se ve mejor que el clip original.
+- **El corte se localiza midiendo:** detección de escena (`select='gt(scene,0.1..0.25)',showinfo`) para los
+  límites del plano, y tiras de fotogramas **con el tiempo quemado** para el instante exacto. Después el
+  usuario nombra el corte sobre una numeración acordada (`A10`, `B06`) — para eso se le mandan **cuadros
+  etiquetados**, 10 del final del primer shot y 10 del inicio del segundo.
+- **Al cortar trozos de una película, rearmarla en UNA SOLA PASADA** (`trim` + `concat` en el mismo comando):
+  los empalmes hechos con `-c copy` sobre pedazos cortados mid-GOP dejan cuadros sin referencia y se ve un
+  parpadeo o un micro-congelamiento **que no da error en ninguna parte**.
+- **La marca de agua móvil por la vía del `.mov` RGBA la mata el OOM killer** (60 s de RGBA son gigabytes).
+  La vía que funciona en este host es **una sola pasada de `drawtext` leída de `-filter_script:v`** con las
+  posiciones como `enable='between(t,a,b)'` por tramo: 16 tramos en **11 segundos**.
+- **El rótulo de presentación va donde el usuario dice, y su texto se confirma.** El de este caso acabó sobre
+  el **shot del producto** (segundo 7) y con el texto **japonés + « / » + inglés** (`@hamaca.shop 提供 /
+  presents`): el `提供` es la fórmula de credenciales japonesa.
+- **La música generada viene ~9 dB por encima del bed** (medido: −15,3/−16,1 contra −24,2 dB). Ajustarla es
+  **un solo número**; si el usuario la quiere «más arriba», se sube y se comprueba que **los golpes que no se
+  negocian** sigan por encima de la media de picos por segundo.
+- **ttchop3: la media suelta en Storage NO se ve en la app.** El orden es **primero la publicación (su id),
+  después los archivos**, cada módulo en su carpeta (`media/imagenes/`, `media/musica/`, `media/poster/`…) y la
+  URL con el **`downloadTokens` que devuelve el objeto** (inventarlo da 403). Se verifica con `GET` + `Range`
+  (206 = sirve; un `HEAD` da 403 incluso en las buenas).
+- **La lámina de CTA en un corto foto-real se apoya en una placa de la propia película** (apagada + velo
+  pizarra + grano + viñeta) en vez de un degradado pintado: así el cierre se lee como del mismo mundo.
