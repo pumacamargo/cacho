@@ -4651,3 +4651,21 @@ shiawase, jibun).
   `node /root/token_refresh.mjs` en vps-projects y se reintentó. La media se registró desde vps-projects
   (`/root/ham_nk_media`); la composición (`build.py`) corrió en vps-tools.
 - Caso: `/root/desmenuzados-carrusel/hamaca-azul-ningenkankei/` (desmenuzado + `build.py` + `tools/`). Publica Arturo.
+
+## [2026-12-17] corrección | El silencio del cron de productos de Kalodata era correcto (deriva de la herramienta)
+
+- **Síntoma reportado:** «el de productos no me llegó ningún mensaje en Telegram». **No fue una falla.**
+  La corrida (09:20 JST) terminó `completed` y se calló a propósito: el scrape devolvió
+  `fecha_label = Yesterday (12/15)`, día **ya publicado**, y el guardián del script imprime a *stderr* y
+  sale con 0 — con `no_agent`, stdout vacío = no se envía nada al chat.
+- **Verificación:** dos scrapes manuales repetidos (a temporales, sin publicar ni enviar) y el panel del
+  propio Kalodata dice `Dates Last 30 Days (11/16 ~ 12/15)`; la opción del popup que el scrape elige es
+  `Yesterday (12/15)`. O sea **el día 12/16 todavía no existe en la herramienta** (09:56 JST del 17).
+  El atraso no es fijo: el 12/16 el más nuevo era 12/14. Es deriva de Kalodata, no del cron ni del scrape.
+- **Hallazgo de paso:** los jobs de videos y carruseles **no** tienen ese guardián, así que en un día con
+  deriva **repiten un día ya enviado** (12/16 «(12/14)», 12/17 «(12/15)»). Pendiente de decidir con Arturo
+  si se les pone y si la corrida se mueve a más tarde en el día. Detalle en [[kalodata]].
+- **Enviado a petición:** el reporte del día 12/15 se reenvió con `--solo-enviar --fecha 2026-12-15`
+  («photo: ok · list: ok»), sin scrapear ni publicar. También se comprobó que **no queda ninguna pestaña de
+  Kalodata** abierta en el Pi y se borraron los temporales de diagnóstico.
+- **Relacionado:** [[kalodata]], [[crons-sin-llm]].

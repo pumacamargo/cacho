@@ -1,7 +1,7 @@
 ---
 title: Kalodata — acceso, reporte diario, descarga de videos y publicación
 created: 2026-12-02
-updated: 2026-12-16
+updated: 2026-12-17
 type: runbook
 tags: [runbook, kalodata, tiktok, research, automatizacion, proceso]
 status: active
@@ -200,6 +200,18 @@ página del día → categoría → CSV+thumbs por FTPS → central) y **manda p
   **si ese día ya está publicado no toca nada** (silencio, ni página ni mensaje). Antes de esto, un
   scrape que no re-aplicaba el filtro republicó el día 12/12 **etiquetado como 13 dic** (se detectó por
   el SHA-256 idéntico al del día anterior) y hubo que retirarlo.
+- **La deriva de Kalodata no es fija, y el silencio del cron es la conducta correcta.** Medido de nuevo el
+  **2026-12-17 09:56 JST**: el rango del panel era `Last 30 Days (11/16 ~ 12/15)` y «Yesterday» resolvía a
+  **12/15**, o sea el día 16 **no existía** todavía (el 12/16 el más nuevo era 12/14: dos días de atraso;
+  el 12/17, uno). Por eso el job de productos no mandó mensaje ese día: su guardián vio que el 12/15 ya
+  estaba publicado y se calló a propósito (`print` a *stderr* → con `no_agent`, stdout vacío = no se envía
+  nada). **No es una falla y no hay que «arreglarlo»**; el día se reenvía cuando se pida con
+  `--solo-enviar --fecha 2026-12-15`.
+- **Los otros dos jobs NO tienen ese guardián.** El de videos y el de carruseles mandan la etiqueta que
+  salga, así que en un día con deriva **repiten un día ya enviado** (el 12/16 mandaron «(12/14)» otra vez y
+  el 12/17 «(12/15)») y a esos dos sí les llega mensaje mientras el de productos calla. Pendiente de
+  decidir con Arturo si se les pone el mismo guardián y si la corrida se mueve más tarde en el día para
+  alcanzar los datos el mismo día.
 - **Orden y CDP:** los tres jobs de Kalodata (videos 09:05, carruseles 09:10, productos 09:20 JST) van
   escalonados y **cada uno espera a los otros** (`pgrep` de los scrapers) porque dos scripts CDP
   solapados cierran el popup de filtros y el filtro «no commitea».
