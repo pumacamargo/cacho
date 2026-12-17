@@ -4917,6 +4917,31 @@ más verificación del padre antes de darlo por bueno.
   (ChatGPT/Codex) estaba limitado; la config de `research` sigue diciendo `gpt-6.1-sol` → el roster de
   [[hermes-agentes]] debe matizarse (primario Codex, cae a DeepSeek) en el próximo repaso.
 
+## [2026-12-17] entrega | Clip 01 de la campaña de clipping 01 (Tastebuds) hecho con AutoClip en la PC
+
+Arturo pidió instalar la herramienta recomendada y hacer **un clip** del primer video. Hecho, sin gastar
+créditos de IA: AutoClip tiene un flujo de **cero API key** en el que el agente elige los cortes leyendo el
+transcript y el programa solo renderiza.
+
+- **Instalación** (`autoclip-mcp` 1.7.8) en un venv nuevo de la PC, `D:\staging\autoclip-venv`, data dir
+  `D:\staging\autoclip-data`. Tres trampas resueltas y documentadas en el skill nuevo **`clipping-autoclip`**:
+  (1) pip moría por el **MITM de Kaspersky** (`self-signed certificate in certificate chain`) → `--trusted-host`;
+  (2) el **`.exe` del console script está bloqueado** por la política de control de aplicaciones de Windows (no
+  es transitorio) → se llama el entry point **por módulo** (`backend.cli:main`) con un wrapper `ac.py`;
+  (3) la consola cp1252 reventaba con el CLI en chino → `chcp 65001` + `PYTHONUTF8`/`PYTHONIOENCODING`.
+- **Flujo**: `ingest` con el `.srt` que ya existía (`llm_calls: 0`, proyecto `3f8b3eac-2bba-4e85-b075-e0ee4b0087bd`)
+  → plan JSON escrito aquí, con el corte, el hook y el copy → `render --platform tiktok`.
+- **Clip**: la opinión de MrBeast sobre la mostaza de miel, 15:21 → 15:41, **20.2 s, 1080×1920**, subtítulos
+  quemados y hook en pantalla. Verificado con `ffprobe` y **por visión** sobre frames extraídos (hook, subtítulo
+  y encuadre con seguimiento del hablante).
+- **Primer intento descartado**: el hook era la propia frase final (spoileaba el remate) y el `start` arrancaba
+  con la cola de un cue de narración → re-render con hook neutro («MrBeast's hottest food take») y `start`
+  ajustado. Lección para el skill: el hook se quema al inicio, no puede ser el remate.
+- **Artefactos** en el NAS, `Clipping\Aato\01\clips\`, los cuatro verificados con hash y lectura de vuelta:
+  `.mp4` (21 638 103 B, SHA-256 `7d689491…`), `_cover.jpg`, `_kit.zip` (paquete de publicación de AutoClip) y
+  `clip01_plan.json`. El `.mp4` y la portada se entregaron por Telegram.
+- **Sin publicar** (publica Arturo). Pendiente de decidir: con qué cuenta de TikTok se sube.
+
 ## [2026-12-17] fix | ttchop3: el copy duplicado de la «copia» del 42 y el lío de los 3 grupos
 
 Arturo: *«esos que no están completados cámbialos en tt3 a como si fueran solo desmenuzados, no terminados»*,

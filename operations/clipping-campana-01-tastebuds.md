@@ -67,4 +67,15 @@ pegado por Arturo.
   (`OV MASTER_YT Kitchens3.0.mp4`, 16:42, inglés) más `OV MASTER_YT Kitchens3.0.txt` (texto, 564 segmentos) y
   `.srt` (con tiempos, para cortar los clips). Transcripción en la PC con GPU (RTX 2060, whisper `small`,
   inglés forzado), 74 s de cómputo; verificada por lectura de vuelta en el NAS.
-- **Sin clips hechos todavía.**
+- 2026-12-17: **clip 01 hecho** con **AutoClip** en la PC (ver [[clipping-herramientas]] y el skill
+  `clipping-autoclip`), en modo **cero API key** (el agente elige los cortes leyendo el `.srt`; `llm_calls: 0`).
+  Momento elegido: **la opinión de MrBeast sobre la mostaza de miel** (15:21 → 15:41) — «Everyone knows honey
+  mustard's the best sauce. If you don't like honey mustard, you're just wrong» + la reacción «that's kind of a
+  hot take». **20.2 s, 1080×1920, con subtítulos quemados y hook en pantalla** («MrBeast's hottest food take»,
+  sin spoiler del remate).
+  Artefactos en el NAS, `Clipping\Aato\01\clips\` (verificados con hash):
+  `clip01_tiktok_honey-mustard.mp4` (21 638 103 B, SHA-256 `7d689491…`),
+  `…_cover.jpg` (160 654 B), `…_kit.zip` (21 799 317 B, el paquete de publicación de AutoClip) y
+  `clip01_plan.json` (los cortes tal como se pidieron, para poder re-renderizar).
+- **Todo el proceso corrió sin gastar créditos de IA**: ingest + render son locales.
+- **Sin publicar**: los clips los publica Arturo.
