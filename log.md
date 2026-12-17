@@ -4916,3 +4916,41 @@ más verificación del padre antes de darlo por bueno.
 - El despacho corrió con el **fallback** del perfil (`deepseek-v4.1-flash` vía OpenRouter) porque su primario
   (ChatGPT/Codex) estaba limitado; la config de `research` sigue diciendo `gpt-6.1-sol` → el roster de
   [[hermes-agentes]] debe matizarse (primario Codex, cae a DeepSeek) en el próximo repaso.
+
+## [2026-12-17] fix | ttchop3: el copy duplicado de la «copia» del 42 y el lío de los 3 grupos
+
+Arturo: *«esos que no están completados cámbialos en tt3 a como si fueran solo desmenuzados, no terminados»*,
+y al preguntarle por el problema original: *«unos videos tenían el mismo nombre o estaban en español en vez de
+japonés»*. **Sí lo dije yo** (auditoría del 33 B / 40 / 42-copy de esta misma sesión), pero con **dos errores míos**
+que corregí y que conviene no volver a repetir:
+
+- ❌ **«El `m8` del 40 (A y C) y del 42-copy solo tiene la versión en español». FALSO.** En este proyecto el **mismo
+  objeto de versión** lleva el japonés en `script` y el español en `es` (`language:'ja'`). Al auditar `m8` hay que
+  mirar **las claves de cada versión**, no contar versiones.
+- ❌ **«Compartir título el 40 (A y C) es el mismo hueco que el del 33 B». A medias:** el guion del 40 **no** depende
+  del producto y el C estaba documentado así (título del gag). Se separó igual, pero no era un olvido.
+
+**Auditoría real de los 64 documentos de los 3 canales** (`tools/ttchop3/audit_idioma_y_nombres.py`) buscando
+(a) títulos repetidos, (b) títulos/descripciones en español, (c) `m8` sin japonés, (d) mismo archivo de máster:
+- **Títulos repetidos (solo dos parejas, las dos en Hamaca Shop):** `2in1シェーバーの偽物に注意。本物の見分け方`
+  en **43** (`tiktok-7677875555370339605`) **y** en la **copia del 42** (`tiktok-7716592916902268178-copy`); y
+  `偽物に注意。ARグラスを買う前に見る2つ` en **41 A** y **41 B** (`tiktok-7714187206834900232` / `…-B`).
+- **(b) español:** solo los carruseles de **Totocha**, y ahí es **correcto** (ese canal es en español). El «en
+  español en vez de japonés» era mi error del `m8`. **(c)** ninguna publicación sin guion japonés. **(d)** ningún
+  máster compartido.
+
+**Arreglo aplicado (el que Arturo pidió):** la **copia del 42** queda **como si solo tuviera el desmenuzado** —
+`m15` vacío y en `pending` (`quitar_copy_duplicado.mjs`, con **respaldo** del copy anterior en
+`/root/work/33_pelapapas_C/backup_copy_<pid>.json`). Pasa de **Terminado** a **Grabado**; el video del `m13` y las
+8 grabaciones del `m5` **se conservan**. **El 43 conserva su título** (era el suyo).
+
+⚠️ **Límite del modelo que hay que saber (por esto la petición no tenía «quick fix» limpio):** las 3 etapas del canal
+salen de **los datos**, no de un campo: `src/lib/publication-grid.js` → **Terminado** = media (`m13`/`m14`, o `m12`
+si es carrusel) **+** copy (`m15`) · **Grabado** = tiene grabaciones (`m5`) · **Desmenuzado** = el resto. Por eso
+**una publicación con grabaciones no puede caer en Desmenuzados sin borrar las grabaciones** (destructivo), y no
+existe ningún valor de `m3.type` que la mande ahí: las opciones del select son `video`, `carousel`, `other`
+(`src/lib/fields.js`). Para «solo desmenuzado» de verdad hay que decidir entre borrar `m5`+`m13`+`m15` o tocar la regla
+de la app.
+
+**Pendiente de su decisión:** el **41 B** (variación real de reordenamiento, título duplicado con el A) → ¿copy
+propio o también «solo desmenuzado»?
