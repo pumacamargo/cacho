@@ -4954,3 +4954,17 @@ de la app.
 
 **Pendiente de su decisión:** el **41 B** (variación real de reordenamiento, título duplicado con el A) → ¿copy
 propio o también «solo desmenuzado»?
+
+### Cierre: el 41 B recibió su copy propio (recomendación del agente, aprobada con «lo que tú me recomiendes»)
+
+El 41 B **no** se degrada: es un video real y distinto (variación de reordenamiento del 41, mismo material con el
+payoff de las 147" entrando antes que los specs) y con **su propio máster** (`m13` 41.634.041 B · 1019 cuadros). Lo
+que le faltaba era el copy.
+
+- **m15:** `かけた瞬間、目の前に147インチ。それでも偽物に注意` + `#ARグラス #スマートグラス #XREAL #偽物注意 #TikTokショップ`
+  (**PROPUESTA**; antes tenía el título exacto del A `偽物に注意。ARグラスを買う前に見る2つ`). El título arranca por el
+  payoff porque **así está montado el B**; sin precio, sin porcentaje, sin urgencia. Script: `tools/ttchop3/upd_41B.mjs`.
+- **Verificado:** re-ejecutada la auditoría → **0 títulos repetidos** en los 3 canales (65 publicaciones). Lo único
+  «en español» siguen siendo los carruseles de **Totocha**, que es el canal en español (correcto).
+- **Recuento final del canal Hamaca Shop:** la copia del 42 queda en **Grabado**; el resto igual. Respaldo del copy
+  retirado en `/root/work/33_pelapapas_C/backup_copy_tiktok-7716592916902268178-copy.json`.
