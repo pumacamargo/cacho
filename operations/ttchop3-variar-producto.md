@@ -11,6 +11,13 @@ related: [ttchop3-pasos-sin-llm, ttchop3-llenar-publicacion, ttchop3-acceso-agen
 
 # Variar una publicación por producto (caso multiproducto)
 
+> ⚠️ **REGLA DE ARTURO (2026-12-17, literal): «No comiences con variaciones que no te pida».**
+> Las variaciones A/B/C **no se arrancan por iniciativa propia**, ni siquiera cuando el material ya está subido y
+> la variación sea «barata» (mismo guion, solo montaje): si detectas que falta una variante, **propónsela y espera
+> su OK**. Aplica a esta familia (multiproducto) y a cualquier otra variación (reordenamiento, idioma, producto).
+> Motivo: una variación son horas de trabajo y publicaciones extra que él no pidió; el reparto de qué se produce
+> lo decide él, no el agente.
+
 Un **caso multiproducto** (módulo 3 con `multiproduct: true`) trae en el **módulo 5** las grabaciones de
 **tres productos** en series **A/B/C** — no son variantes de la misma toma, son **tres productos distintos**
 — y por eso da **hasta tres videos**, uno por producto. La variación **no se hace de cero**: se **duplica**

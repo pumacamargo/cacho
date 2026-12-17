@@ -4994,6 +4994,21 @@ que le faltaba era el copy.
 - **Recuento final del canal Hamaca Shop:** la copia del 42 queda en **Grabado**; el resto igual. Respaldo del copy
   retirado en `/root/work/33_pelapapas_C/backup_copy_tiktok-7716592916902268178-copy.json`.
 
+### 2026-12-17 — Los 4 copy quedan aprobados y se documentan las 2 variaciones que faltan
+
+- **Aprobados los 4 títulos** (Arturo: *«lo que tú me recomiendes»*): **33 B**, **33 C**, **40 C** y **41 B**
+  (`tools/ttchop3/aprobar_4copys.mjs`, solo la `nota` del `m15`; títulos y hashtags intactos).
+- **Regla nueva de Arturo, literal: «No comiences con variaciones que no te pida».** Se apuntó como aviso destacado
+  en [[ttchop3-variar-producto]] y en [[ttchop3-variaciones-pendientes]]. El agente **propone** la variación y espera
+  el OK; no la arranca aunque el material ya esté subido y salga barata.
+- **Página nueva:** [[ttchop3-variaciones-pendientes]] — estado de los 4 casos multiproducto (33, 36, 40, 42) y las
+  **2 variaciones pendientes con material ya subido**: **40 B** (8 grabaciones de la serie B; el guion del 40 no
+  depende del producto → sin regrabar voz) y **42 C** (7 grabaciones de la serie C; ojo: el guion del 42 **sí** lleva
+  números del producto → hay que reescribir esas líneas y regenerar la voz). **No se produjo nada.**
+- Se aclaró a Arturo la confusión que originó el hilo: el **`name`** de la publicación (etiqueta interna en español)
+  nunca estuvo mal; lo que se corrigió fueron los **títulos del post** (`m15.title`, japonés) que 3 de ellas tenían
+  copiados de su variante hermana.
+
 ## [2026-12-18] create | Carrusel Totocha «Cómo atraer un hombre desde tu energía femenina» — RECREACIÓN de @atraccionfemenina
 
 Encargo de Arturo: *«Ayudame a hacer el carrusel de totocha»* (con su autorización para llevarlo completo). Canal
