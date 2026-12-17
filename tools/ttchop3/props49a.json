@@ -1,7 +1,7 @@
 {
   "videoSrc": "v49a_render_in.mp4",
   "duration": 32.633,
-  "pill": { "fontSize": 48, "padX": 26, "padY": 16, "radiusRatio": 0.42, "centerY": 505, "fg": "#141414", "bg": "#ffffff", "fontWeight": 400 },
+  "pill": { "fontSize": 48, "padX": 26, "padY": 16, "radiusRatio": 0.42, "centerY": 1400, "fg": "#141414", "bg": "#ffffff", "fontWeight": 400 },
   "captions": [
     { "text": "もう買ったの？",     "start": 0.49,  "end": 4.00 },
     { "text": "買っちゃった",       "start": 4.00,  "end": 6.54 },
@@ -17,6 +17,6 @@
     "image": "v49a_cover.jpg",
     "frames": 1,
     "scrim": { "color": "#000000", "opacity": 0.28 },
-    "text": { "lines": ["薄型ストラップで", "姿勢が変わる"], "fontSize": 80, "lineHeight": 1.15, "centerY": 378, "outlineWidth": 6, "color": "#ffffff", "outlineColor": "#101010" }
+    "text": { "lines": ["薄型ストラップで", "姿勢が変わる"], "fontSize": 80, "lineHeight": 1.15, "centerY": 1400, "outlineWidth": 6, "color": "#ffffff", "outlineColor": "#101010" }
   }
 }

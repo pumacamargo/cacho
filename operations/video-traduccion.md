@@ -120,6 +120,11 @@ el mismo `nb_read_frames` que el render. Además, `durationInFrames = round(prop
   cuadro, `y 301–459` cae sobre el pelo/cara en todos los fotogramas: **la posición del texto NO se mueve**
   (regla del estándar) → se elige el cuadro donde la banda cae sobre el **pelo** y **no tapa ningún rasgo**
   de la cara, y se deja constancia en el `m12`.
+- **Excepción (49 A, 2026-12-17):** si el sujeto va tan alto que la banda pisa la cara en **todos** los
+  cuadros, Arturo puede pedir **bajar el texto** (lo pidió así, «solo en este video»). Se movió la píldora de
+  rótulos (`centerY 505 → 1400`) y el bloque del `endCard` (`y 378 → 1400`) a la zona del pecho, por debajo de
+  la barbilla, y se anotó en `m11`/`m12`. Es la única vez que se mueve; no convertirlo en el nuevo default
+  sin su OK.
 - **Limpieza de metadata de herramienta antes de entregar** (ffmpeg + Remotion salen con `encoder=Lavf…`,
   `Made with Remotion` y la cadena de x264): **su propia pasada `-c copy`**, después de recomprimir. Ver
   `[[entrega-de-videos-telegram]]`.

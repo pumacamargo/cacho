@@ -77,16 +77,16 @@ const m11 = {tipo: 'caption-overlay', pill: props.pill, captions: props.captions
   endCard: {image: 'capa de la portada (m12)', frames: 1, text: props.endCard.text, scrim: props.endCard.scrim},
   path: urlVideo,
   generacion: 'npx remotion render index.ts caption-overlay --props=props49a.json --crf=14 en ttchop-post_templates (vps-projects); audio del máster de voz remuxeado (aac 192k)',
-  nota: 'Ocho rótulos, uno por línea del guion (frase-clave corta en japonés), ventanas encadenadas desde las fronteras de la voz (fronteras.json): 0.49→4.00→6.54→10.10→14.76→20.68→22.80→26.80→32.633. Píldora blanca estándar centerY 505. Sin tag ni flecha. Aviso 「個人の感想です」 visible todo el video.'};
-const m12 = {cuadro: 'fotograma de 24.0 s del video base (la banda del texto cae sobre el pelo/alto de la cabeza; su cara y las correas del producto quedan visibles)',
+  nota: 'Ocho rótulos, uno por línea del guion (frase-clave corta en japonés), ventanas encadenadas desde las fronteras de la voz (fronteras.json): 0.49→4.00→6.54→10.10→14.76→20.68→22.80→26.80→32.633. Píldora blanca movida a centerY 1400 (por pedido de Arturo el 2026-12-17: SOLO en este video el texto tapaba la cara porque él va alto en el cuadro; el estándar es 505). Sin tag ni flecha. Aviso 「個人の感想です」 visible todo el video.'};
+const m12 = {cuadro: 'fotograma de 24.0 s del video base; el texto va abajo (centerY 1400) sobre el pecho, sin tapar la cara',
   fuente: 'KeinannMaruPOPjp Regular 400', texto: props.endCard.text.lines,
-  posicion: 'bloque centrado x=540, centro y=378',
+  posicion: 'bloque centrado x=540, centro y=1400 (movido del estándar 378 por pedido de Arturo: el texto tapaba la cara)',
   fontSize: props.endCard.text.fontSize, lineHeight: props.endCard.text.lineHeight,
   color: props.endCard.text.color, outlineColor: props.endCard.text.outlineColor, outlineWidth: props.endCard.text.outlineWidth,
   scrim: props.endCard.scrim, portada: urlPortada, path: urlPortada,
-  nota: 'Estándar estandar-thumbnail-video.md. Como en el 49 B, la cabeza va alta en el cuadro en TODO el material, así que la banda estándar (y 301–459) pisa la cabeza en todos los fotogramas: se eligió el cuadro donde NO tapa ningún rasgo de la cara (el texto cae sobre el pelo/la frente por encima de las gafas) y el producto se ve. Medido con PIL sobre el PNG 1080×1920: bbox x 272–816 / y 302–460 → centro 544.0 · 381.0, alto 158 px (dentro de ±4 de 540/378). Sin precio, CTA, flecha ni porcentaje.'};
-const m13 = {path: urlVideo, postPath: urlVideo, width: 1080, height: 1920, duration: '32.633', bytes: 37603812,
-  inputs: '1 grabación propia (toma del caso 49 A, 20261214_221927.mp4 de 46.58 s recortada 13.93 s) + voz de 8 líneas con dos voces (H = PumaVoice01 · M = Momoko\'s Voice01) encajadas a las ventanas medidas del audio original + rótulos (caption-overlay: 8 captions encadenados + píldora centerY 505 + aviso) + portada en el último cuadro',
+  nota: 'Movido a y=1400 (por debajo de la cara) por pedido de Arturo el 2026-12-17: en este video él va alto en el cuadro y la banda estándar (y 301–459) le tapaba la cara. Se conserva la tipografía, el contorno y el scrim del estándar estandar-thumbnail-video.md. Sin precio, CTA, flecha ni porcentaje.'};
+const m13 = {path: urlVideo, postPath: urlVideo, width: 1080, height: 1920, duration: '32.633', bytes: 37602484,
+  inputs: '1 grabación propia (toma del caso 49 A, 20261214_221927.mp4 de 46.58 s recortada 13.93 s) + voz de 8 líneas con dos voces (H = PumaVoice01 · M = Momoko\'s Voice01) encajadas a las ventanas medidas del audio original + rótulos (caption-overlay: 8 captions encadenados + píldora centerY 1400 + aviso) + portada en el último cuadro',
   command: 'node voz49a.mjs lines49a.json → ffmpeg -ss 13.93 -vf scale=1080:1920 → npx remotion render caption-overlay --props=props49a.json --crf=14 → audio del máster a AAC 192k',
   note: 'Máster final del caso 49 A: la toma con la voz doblada y los rótulos quemados. Publica Arturo a mano.'};
 const m14 = {path: urlVideo, postPath: urlVideo, note: 'Para un video el post es el montaje: el MP4 del módulo 13, sin re-render. Se publica a mano desde el celular.'};

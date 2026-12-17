@@ -4702,3 +4702,17 @@ hacerlo completo»*. Es la **toma 1** del mismo skit del 49 B (mismo producto: �
   **GET+Range 206** (video/mp4, image/png, audio/wav). **Sin publicar** (publica Arturo).
 - Scripts: `cacho/tools/ttchop3/{lines49a.json, voz49a.mjs, props49a.json, registrar_caso49a.mjs,
   verif_media49a.mjs}` (trabajo en `vps-projects:/root/voz49a/`). Ver [[video-traduccion]].
+
+## [2026-12-17] fix | 49 A: el texto del overlay tapaba la cara → movido abajo (v2)
+
+Arturo: *«el texto overlay le tapa la cara, solo en este video, ¿lo puedes poner abajo?»*. En el 49 A él va
+**alto en el cuadro**, así que la píldora estándar (`centerY 505`) y el bloque de la portada (`y 378`) le
+caían **sobre la cara** en todos los fotogramas.
+
+- **Cambio (solo este caso):** píldora de rótulos `centerY 505 → 1400` y bloque del `endCard` `y 378 → 1400`
+  (sobre el pecho, por debajo de la barbilla ~663). Se conservan tipografía, contorno, scrim y ventanas.
+  Re-render `--crf=14` → mux (sin `-shortest`) → **37.6 MB** → limpieza de metadata.
+- **Entrega v2:** video `message_id` **3533** + portada PNG **3534**. **ttchop3** (`EclyBe9VSUIJDJNG9Icn`)
+  actualizado (mismos módulos `complete`), media re-subida y verificada **GET+Range 206**.
+- Props/registro actualizados (`props49a.json`, `registrar_caso49a.mjs`; `m11`/`m12` con la nota de la
+  desviación). Documentado como excepción en [[video-traduccion]].
