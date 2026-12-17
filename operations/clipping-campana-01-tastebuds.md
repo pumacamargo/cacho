@@ -71,11 +71,17 @@ pegado por Arturo.
   `clipping-autoclip`), en modo **cero API key** (el agente elige los cortes leyendo el `.srt`; `llm_calls: 0`).
   Momento elegido: **la opinión de MrBeast sobre la mostaza de miel** (15:21 → 15:41) — «Everyone knows honey
   mustard's the best sauce. If you don't like honey mustard, you're just wrong» + la reacción «that's kind of a
-  hot take». **20.2 s, 1080×1920, con subtítulos quemados y hook en pantalla** («MrBeast's hottest food take»,
-  sin spoiler del remate).
-  Artefactos en el NAS, `Clipping\Aato\01\clips\` (verificados con hash):
-  `clip01_tiktok_honey-mustard.mp4` (21 638 103 B, SHA-256 `7d689491…`),
-  `…_cover.jpg` (160 654 B), `…_kit.zip` (21 799 317 B, el paquete de publicación de AutoClip) y
-  `clip01_plan.json` (los cortes tal como se pidieron, para poder re-renderizar).
-- **Todo el proceso corrió sin gastar créditos de IA**: ingest + render son locales.
-- **Sin publicar**: los clips los publica Arturo.
+  hot take».
+- **Hook: el de AutoClip se descartó y el clip lleva uno propio.** Arturo vio el hook de la herramienta y lo
+  rechazó por calidad (con texto largo el estilo *classic* lo despliega en 3 líneas gigantes que tapan media
+  pantalla; con texto corto queda una caja muy simple). Se quitó de la herramienta (`"hook": ""` en el plan) y
+  se quemó uno con **Pillow + ffmpeg** (`hook_render.py`): **MRBEAST / HONEY MUSTARD / EXPLOSION**, amarillo y
+  blanco sobre contorno negro, entrada deslizante, visible ~3.5 s y después el clip queda limpio. Los estilos
+  `editorial`/`street` de AutoClip **no aplican** en esta instalación (caen a `classic`).
+- Versión final: **20.2 s, 1080×1920**, subtítulos quemados. Artefactos en el NAS, `Clipping\Aato\01\clips\`
+  (verificados con hash): `clip01_tiktok_honey-mustard.mp4` (17 947 980 B, SHA-256 `70b38a21…`),
+  `…_cover.jpg`, `…_kit.zip` (con el clip, la portada, `clip01_post.txt` y el plan), `clip01_post.txt` (caption
+  sugerido + recordatorio de las reglas de la campaña), `clip01_hook.png` y `clip01_hook_render.py`.
+  La primera versión (con el hook de AutoClip) quedó archivada como `…_v1-hook-autoclip.mp4`, no borrada.
+- **Todo el proceso corrió sin gastar créditos de IA**: ingest + render + el hook son locales.
+- **Sin publicar**: los clips los publica Arturo. Falta decidir con qué cuenta de TikTok se sube.

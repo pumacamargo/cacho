@@ -4942,6 +4942,29 @@ transcript y el programa solo renderiza.
   `clip01_plan.json`. El `.mp4` y la portada se entregaron por Telegram.
 - **Sin publicar** (publica Arturo). Pendiente de decidir: con qué cuenta de TikTok se sube.
 
+## [2026-12-17] entrega | Clip 01 (Tastebuds): hook propio con ffmpeg en lugar del de AutoClip
+
+Arturo vio el primer clip y rechazó el hook: **«se ve muy mala calidad»**. El estilo `classic` de AutoClip
+escala el texto al ancho, así que un hook largo sale en tres líneas gigantes que tapan media pantalla. Pidió
+«algo amarillista sin romper reglas, algo como *honey mustard explosion*».
+
+- **Solución**: se quita el hook de la herramienta (`"hook": ""` en el plan) y se quema uno propio con
+  **Pillow + ffmpeg**: `MRBEAST / HONEY MUSTARD / EXPLOSION`, amarillo y blanco con contorno negro, entrada
+  deslizante y fade, visible ~3.5 s; el resto del clip queda limpio con los subtítulos al mando.
+- El hook es hipérbole del momento, **no una afirmación falsa**: en el propio clip MrBeast dice que la mostaza
+  de miel es la mejor salsa y que quien no la quiera está equivocado (la regla de la campaña prohíbe
+  tergiversar el video).
+- **Dos pitfalls nuevos, al skill `clipping-autoclip`**: (1) un PNG con `fade` **sin** `-loop 1 -t N` queda
+  invisible — y **sin error**: los dos primeros renders salieron idénticos al clip sin hook y se detectaron
+  solo mirando frames extraídos con visión; (2) Arial Black a 112 px se sale del cuadro: el script ahora
+  auto-ajusta el tamaño al ancho disponible (margen de 60 px por lado).
+- **Publicado** en el NAS, `Clipping\Aato\01\clips\`, verificado con hash: `clip01_tiktok_honey-mustard.mp4`
+  (17 947 980 B, SHA-256 `70b38a21…`), `…_cover.jpg`, `…_kit.zip` (nuestro: clip + portada + `clip01_post.txt`
+  + plan + `clip01_hook.png` + `clip01_hook_render.py`), `clip01_post.txt` (caption sugerido y el recordatorio
+  de las reglas de la campaña) y `clip01_hook.png`. La versión anterior se **archivó** como
+  `…_v1-hook-autoclip.mp4`, no se borró.
+- Sin publicar; pendiente la cuenta de TikTok.
+
 ## [2026-12-17] fix | ttchop3: el copy duplicado de la «copia» del 42 y el lío de los 3 grupos
 
 Arturo: *«esos que no están completados cámbialos en tt3 a como si fueran solo desmenuzados, no terminados»*,
