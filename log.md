@@ -4893,3 +4893,26 @@ lo había dado por ausente: ver corrección abajo).
   el reintento idéntico importó bien.
 - **Corrección**: [[proyecto-clipping]] afirmaba que `input\` estaba vacío; el listado que lo sustentaba se
   hizo con profundidad insuficiente y no mostró el archivo. Corregido en la página, con la nota del porqué.
+
+## [2026-12-17] research | Repos para clipear: estudio del agente research, verificado y corregido (SupoClip)
+
+Arturo pidió mandarle al agente `research` la búsqueda de repos de clipping «como ClipsAI» y que dijera cuáles
+son los mejores o los más recomendados. Despacho con brief en archivo, en segundo plano (4 min, 72 tool calls),
+más verificación del padre antes de darlo por bueno.
+
+- **Reporte**: crudo en [[clipping-repos-2026-12-17]], resumen curado y verificado en [[clipping-herramientas]].
+- **Hallazgo principal**: ClipsAI está **abandonado** (última actividad 2024-01-17, su issue #17 lo pregunta y
+  las dependencias ancladas ya no instalan). Lo que vale: `zhouxiaoka/autoclip` (★24 435, MIT — **acepta un
+  `.srt` ya hecho**, 9:16 con seguimiento del hablante, CLI + MCP, offline con Ollama),
+  `mutonby/openshorts` (★10 649, MIT — la que tiene evidencia pública de uso; **Docker 8 GB+** → la PC, no
+  `vps-tools`) y `modelscope/FunClip` (★6 711, MIT — madura; **sin** reencuadre 9:16).
+- **Verificación del padre** (no acepté el self-report): API de GitHub para los 5 repos clave (los números
+  coinciden), README crudo de `autoclip` y `openshorts`, y el `LICENSE` de `supoclip`.
+- **Corrección al hijo**: había descartado SupoClip por licencia («como Arturo dirige empresas…»), pero el texto
+  de su licencia **contempla explícitamente su caso**: un *Individual Creator* que participa en una
+  **Authorized Clipping Campaign** —campaña pagada por resultados, como Vyro— puede monetizar **sin pedir
+  permiso**, incluso si cobra a través de una empresa que **solo él controla**. Queda como usable para este
+  proyecto (lo que no permite es compartir o distribuir el software con fines comerciales).
+- El despacho corrió con el **fallback** del perfil (`deepseek-v4.1-flash` vía OpenRouter) porque su primario
+  (ChatGPT/Codex) estaba limitado; la config de `research` sigue diciendo `gpt-6.1-sol` → el roster de
+  [[hermes-agentes]] debe matizarse (primario Codex, cae a DeepSeek) en el próximo repaso.
