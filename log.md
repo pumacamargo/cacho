@@ -4755,6 +4755,27 @@ del caso 33 (ya existían A y B); con ella el caso 33 queda **A + B + C**.
 - Scripts y artefactos: `cacho/tools/ttchop3/{variar_33C.mjs, upd_33C_textos.mjs, props33C.json, registro33C.json,
   montaje_33C.sh, post_33C_v2.sh}`; trabajo en `vps-projects:/root/work/33_pelapapas_C/`. Ver [[ttchop3-variar-producto]].
 
+### 2026-12-17 — Fix: el 33 B arrastraba el guion y el copy del A
+
+Comparando las 3 variantes del 33 se vio que el **B tenía el `m15` del A** y, al mirar más, **también el `m8`**: al
+duplicar no se completaron, y la entrada de la 2ª corrida (2026-12-11) ya lo dejaba dicho:
+*«**Pendiente:** copy (15) y título del producto B»*. El B llevaba desde entonces mostrando el guion y el copy del A.
+
+- **m8 → v3** (marcada `approvedVersion`): el guion que el video del B **ya monta** (y que estaba en
+  `33_pelapapas_B/lines_new.json`), idéntico al del A salvo L3 (0.05mm極薄メッシュ/小型 →
+  「銀イオン抗菌メッシュ … このボディシェーバー」) y L4 (trimmer de pelo largo → 「トリマー刃も付いて、VIOも全身もこれ1台。しかも急速充電」).
+- **m15:** título `剃り方で荒れる肌に。VIOも全身もこれ1台のボディシェーバー` +
+  `#ボディシェーバー #メンズシェーバー #電動シェーバー #ムダ毛処理 #TikTokショップ` (**propuesta**; sin precio ni
+  urgencia). Se cambió `#肌にやさしい` por los hashtags del producto B.
+- Verificado por relectura: `m8` v1,v2,v3 `approved: v3` · `m15` complete. Script: `tools/ttchop3/upd_33B_textos.mjs`.
+
+**Auditoría de las 11 publicaciones multiproducto de los 3 canales** (`tools/ttchop3/audit_copy_multiproducto.py`,
+`m3.data.multiproduct`, ojo: **la marca NO está en la raíz del documento**): 33 A/B/C, 36 A/B/C y 42 A/B/copy tienen
+**títulos distintos por variante**; el único que **comparte título** es el **40 (A y C)** — el C (多機能トリマー
+unisex) sigue con el título del A `返品する理由は商品じゃない。定価で買った日にセールになってた`, aunque sus
+hashtags sí se cambiaron a los del C. Además, **el `m8` del 40 (A y C) y el del 42-copy solo tienen la versión en
+español (v1), sin guion japonés**. Queda avisado a Arturo; no se toca sin su OK.
+
 ## 2026-12-17 · «Gaviota Liveaction» (caso 53) — la misma historia contada como película de acción foto-real
 
 - **Qué es:** la historia de «La gaviota» (caso 52) con **otro estilo**: foto-real de acción, actores japoneses,
