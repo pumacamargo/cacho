@@ -331,6 +331,42 @@ Caso **por línea** (como 33/40): la base es el producto A (`tiktok-771630447244
 - **Copy (15):** `全身のムダ毛もこれ1台。3in1ヘッドのボディシェーバー` +
   `#ボディシェーバー #電動シェーバー #ムダ毛処理 #メンズシェーバー #TikTokショップ` — **aprobado por Arturo (2026-12-13)**.
 
+## Quinta corrida (2026-12-17) — caso 33, producto A → C (多機能トリマー)
+
+Tercera variante del caso 33 (ya existían A y B), pedida por Arturo («haz la 33C completa»).
+
+- **Duplicado:** `tiktok-7713361824346852626-C`. ⚠️ **El script original habría compuesto «… A A» / «… A C»** porque la
+  base ya terminaba en su letra: se usó una copia con el fix (`variar_33C.mjs`, `name.replace(/\s+[ABC]$/, '')`).
+- **Producto (m6):** `Enchenal Lab 電動シェーバー 男女兼用 多機能トリマー … アタッチメント付き` (`1735290027543529248`,
+  ¥2,998, 4.7K vendidas; catálogo `p_1735290027543529248`).
+- **Guion (m8) → v3:** 2 de 6 líneas (L3 mesh 0.05 mm + 小型 → 低刺激のネット刃/顔まわりも全身も; L4 trimmer de pelo
+  largo → アタッチメント/お風呂).
+- **Voz (m9):** L3/L4 regeneradas y **clavadas a la duración EXACTA** de las del A (6.291 s y 4.898 s) con
+  `atempo=1.088 / 1.051` + `apad=whole_dur` + `-t`; L1/L2/L5/L6 recicladas del máster del A. Máster 31.451 s.
+- **Montaje (m13):** mismos cuadros por toma que el A (**64·81·117·135·85·69·96·33·253 = 933**) y 31.100 s. Clips de
+  la serie C con arranques elegidos por contenido. 1080×1920 · 30 fps · `yuvj420p` (igual que el A).
+- **Portada (m12) nueva:** fotograma de 09C a 3 s + 「低刺激のネット刃 / 多機能シェーバー」.
+- **Copy (m15):** `剃り方で荒れる肌に。低刺激ネット刃の多機能シェーバー` + `#電動シェーバー #多機能トリマー #男女兼用 #TikTokショップ` (propuesta).
+- **Entregado:** video Telegram `3590` (copia ligera 36.1 MB) + portada `3591`. Máster registrado 79.7 MB.
+
+### Pitfalls nuevos (5ª corrida)
+
+- **`recipe.json` de un caso puede estar DESACTUALIZADO: manda el video.** En el 33 el `recipe.json` decía arranques
+  1.1/0.3/0.2/0.3/0.5/2.0/4.6/0.3/1.0 y el `build.log` otros distintos (1.0/0.3/3.0/1.5/…), y **ninguno de los dos**
+  coincide con las duraciones reales del MP4 del m13. **Saca los cuadros por toma del m13 con detección de escena**
+  (`select='gt(scene,0.12)',metadata=print`) y confirma los arranques **comparando cuadros** contra el video (en el 33
+  los del `recipe.json` eran los buenos para el hook y los del `build.log` no).
+- **`-shortest` se come el último cuadro cuando el audio es más largo que el video.** Si la voz va `apad`-eada (o
+  simplemente dura más), `-shortest` puede dejar **932 cuadros en vez de 933** y la portada (endCard del último
+  cuadro) **desaparece**. Fija **`-t <duración del video>` en el mux Y en la limpieza** y comprueba con
+  `-count_frames` que el final tenga los mismos cuadros que el render. (Es el primo del pitfall de la cola negra.)
+- **`eleven_v3` no es determinista: la duración natural de una línea varía ~25 % entre corridas.** No reescribas el
+  texto para "cuadrar" el atempo: genera el texto definitivo, **mide su duración natural** y **clávala** con
+  `atempo + apad + -t`. (En el 33 C el atempo quedó 1.088 / 1.051 contra el 1.2 del resto, ~10 % de diferencia:
+  aceptable; el texto es lo que no se negocia.)
+- **`yuvj420p` es el estándar de este canal** (así sale del render de Remotion y así están los másteres del 33 A/B):
+  no lo "arregles" a `yuv420p`. El que rompía TikTok era el **4:4:4** (`yuv444p`).
+
 ### Regla: ¿la voz base es continua o por línea?
 
 Antes de variar hay que **mirar el módulo 9 de la base**: si la `note` dice «una sola toma continua» (caso 42),

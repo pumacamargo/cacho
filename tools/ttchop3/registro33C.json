@@ -1,0 +1,18 @@
+{
+  "canal": "Fbf0gEmVBtRtNbe6NP6M",
+  "video": "/root/work/33_pelapapas_C/out/33C_final_clean.mp4",
+  "overlay": "/root/work/33_pelapapas_C/out/33C_overlay_raw.mp4",
+  "voz": "/root/work/33_pelapapas_C/vozNueva.mp3",
+  "portada": "/root/work/33_pelapapas_C/out/33C_cover.png",
+  "preview": "/root/work/33_pelapapas_C/out/preview.mp4",
+  "poster": "/root/work/33_pelapapas_C/out/poster.jpg",
+  "props": "/root/work/33_pelapapas_C/props33C.json",
+  "inputs": [{"clipId": "01", "src": "01.mp4"}, {"clipId": "05", "src": "05C.mp4"}],
+  "notas": {
+    "9": "PumaVoice01 / eleven_v3, atempo 1.2 por línea. L3 y L4 REGENERADAS para el producto C (低刺激のネット刃 / アタッチメント + お風呂) y clavadas a la duración EXACTA de las del A (6.291 s y 4.898 s) con atempo 1.088 / 1.051 + apad + -t; L1/L2/L5/L6 recicladas del máster del A (mismo audio). Máster 31.451 s, con colchón de silencio para que -shortest no corte la portada.",
+    "11": "Seis captions, uno por línea del guion; el 3 y el 4 corregidos para el producto C (低刺激のネット刃 / 顔も全身もこれ1台). Píldora blanca centerY 505 (estándar). Rótulo 「ここからチェック」 + flecha + aviso de cupón + endCard de 1 cuadro con la portada nueva. Tiempos a las fronteras REALES de la voz nueva (12.060 / 18.351 / 23.249 / 25.752).",
+    "12": "Portada NUEVA para el producto C: fotograma de 09C a 3.0 s + texto 「低刺激のネット刃 / 多機能シェーバー」 (estándar KeinannMaruPOPjp 80 px, bloque centrado 540·378, scrim 0.28).",
+    "13": "Variación del producto C (multitrimmer): 9 cortes (01–04 + 05C–09C) con los MISMOS cuadros por toma que el montaje del A (64·81·117·135·85·69·96·33·253 = 933), arranques elegidos por contenido. FFmpeg (Lanczos + crop 9:16 + fps 30, corte por cuadros) → concat → Remotion caption-overlay --crf=14 → remux de la voz + limpieza de metadata.",
+    "14": "Para un video el post es el montaje: el MP4 del módulo 13, sin re-render. Se publica a mano desde el celular."
+  }
+}

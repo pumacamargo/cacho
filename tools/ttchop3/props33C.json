@@ -1,0 +1,21 @@
+{
+  "videoSrc": "33_pelapapas_C_base.mp4",
+  "duration": 31.1,
+  "captions": [
+    { "text": "剃り方で肌荒れ", "start": 0, "end": 7.488 },
+    { "text": "その刃が原因", "start": 7.488, "end": 12.06 },
+    { "text": "低刺激のネット刃", "start": 12.06, "end": 18.351 },
+    { "text": "顔も全身もこれ1台", "start": 18.351, "end": 23.249 },
+    { "text": "今だけ超お得", "start": 23.249, "end": 25.752 },
+    { "text": "下のリンクから", "start": 25.752, "end": 31.1 }
+  ],
+  "tag": { "lines": ["ここからチェック"], "start": 25.752, "end": 31.1, "x": 70, "y": 1180, "fontSize": 46 },
+  "arrow": { "start": 25.752, "end": 31.1 },
+  "disc": { "text": "※クーポンや価格、割引率は投稿時点での情報です", "start": 25.752, "end": 31.1, "x": 540, "y": 1815, "fontSize": 26 },
+  "endCard": {
+    "image": "33_pelapapasC_endcard.png",
+    "frames": 1,
+    "scrim": { "color": "#000000", "opacity": 0.28 },
+    "text": { "lines": ["低刺激のネット刃", "多機能シェーバー"], "fontSize": 80, "lineHeight": 1.15, "centerY": 378, "color": "#ffffff", "outlineColor": "#101010", "outlineWidth": 6 }
+  }
+}

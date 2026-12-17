@@ -4719,3 +4719,38 @@ caían **sobre la cara** en todos los fotogramas.
 - **Título y hashtags finales (aprobados por Arturo, «título y hash pelón» → los definitivos):**
   `着けるだけで姿勢が変わる 薄型オープンショルダーストラップ` ·
   `#TikTokShopこれ買い #姿勢サポート #猫背 #薄型ストラップ #肩こり` → registrados en **`m15`** de ttchop3.
+
+## [2026-12-17] create | Caso 33 versión C (multitrimmer 男女兼用): tercera variación del multiproducto
+
+Arturo: *«haz la 33C completa, revisa bien toda la documentación, tienes mi autorización»*. Es la tercera variante
+del caso 33 (ya existían A y B); con ella el caso 33 queda **A + B + C**.
+
+- **Duplicado:** `tiktok-7713361824346852626-C` → «33 · Mini rasuradora — adiós a las cuchillas que irritan C»
+  (m5 **14** = sin serie + B + C; m7 14). Con `variar_33C.mjs`, copia de `tot3_variar_producto.mjs` con el **fix del
+  sufijo de letra**: la base ya se llamaba «… A» y el script original habría compuesto «… A A» / «… A C».
+- **Producto (m6):** `Enchenal Lab 電動シェーバー 男女兼用 多機能トリマー … アタッチメント付き`
+  (`1735290027543529248`, ¥2,998, 4.7K vendidas; catálogo `p_1735290027543529248`), tomado del `tag` de la serie C.
+- **Guion (m8) → v3:** solo **2 de 6 líneas** tenían claims del producto A — L3 (0.05mm極薄メッシュ + 小型) →
+  「低刺激のネット刃 / 顔まわりも全身も」; L4 (trimmer de pelo largo) → 「アタッチメント / お風呂」. El resto, idéntico.
+- **Voz (m9):** PumaVoice01, atempo 1.2. L3/L4 **regeneradas** (`tts_lines.mjs`) y **clavadas a la duración EXACTA**
+  de las del A (6.291 s y 4.898 s) con `atempo=1.088 / 1.051` + `apad=whole_dur` + `-t`; L1/L2/L5/L6 **recicladas**
+  del máster del A. Fronteras exactas 12.060 / 18.351 / 23.249 / 25.752. Máster 31.451 s (colchón para la portada).
+- **Montaje (m13):** **933 cuadros** con los **mismos cuadros por toma** que el A
+  (**64·81·117·135·85·69·96·33·253**), sacados por **detección de escena del m13 del A** — su `recipe.json` está
+  desactualizado y el `build.log` de la 1ª corrida apunta a otros arranques. Clips de la serie C con arranques
+  elegidos por contenido (hojas de contacto; 06C a 0.9 s para esquivar un barrido). 31.100 s · 1080×1920 · 30 fps ·
+  `yuvj420p` (**igual que el A**: es el estándar de este canal, no un error).
+- **Pitfall nuevo (costó un re-mux):** con `-shortest` el mux dejaba **932 cuadros en vez de 933** — el audio
+  (31.451 s) es más largo que el video y se comía el **último cuadro, que es la portada**. Se fija **`-t 31.1` en
+  los dos pases** (mux y limpieza) y se verifica con `-count_frames`. Documentado en [[ttchop3-variar-producto]].
+- **Portada (m12) NUEVA:** fotograma de **09C a 3 s** + 「低刺激のネット刃 / 多機能シェーバー」 (estándar
+  KeinannMaruPOPjp 80 px, centro 540·378, scrim 0.28). Se eligió comparando 12 candidatos **con el texto
+  previsualizado en PIL** antes de renderizar.
+- **Copy (m15):** título `剃り方で荒れる肌に。低刺激ネット刃の多機能シェーバー` +
+  `#電動シェーバー #多機能トリマー #男女兼用 #TikTokショップ` (**PROPUESTA**, pendiente del OK de Arturo; el
+  producto es unisex, así que se quitaron los hashtags masculinos del A).
+- **Entrega** Telegram: video `message_id` **3590** (copia ligera 36.1 MB; el **máster registrado es 79.7 MB** —
+  `--crf=14`) + portada **3591**. **ttchop3:** módulos **1,2,3,4,5,6,7,8,9,11,12,13,14,15** complete, media
+  verificada **206** (m9/m11/m12/m13 + cover + preview), `published:false`. **Sin publicar** (publica Arturo).
+- Scripts y artefactos: `cacho/tools/ttchop3/{variar_33C.mjs, upd_33C_textos.mjs, props33C.json, registro33C.json,
+  montaje_33C.sh, post_33C_v2.sh}`; trabajo en `vps-projects:/root/work/33_pelapapas_C/`. Ver [[ttchop3-variar-producto]].
