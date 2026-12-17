@@ -4716,3 +4716,6 @@ caían **sobre la cara** en todos los fotogramas.
   actualizado (mismos módulos `complete`), media re-subida y verificada **GET+Range 206**.
 - Props/registro actualizados (`props49a.json`, `registrar_caso49a.mjs`; `m11`/`m12` con la nota de la
   desviación). Documentado como excepción en [[video-traduccion]].
+- **Título y hashtags finales (aprobados por Arturo, «título y hash pelón» → los definitivos):**
+  `着けるだけで姿勢が変わる 薄型オープンショルダーストラップ` ·
+  `#TikTokShopこれ買い #姿勢サポート #猫背 #薄型ストラップ #肩こり` → registrados en **`m15`** de ttchop3.
