@@ -1,0 +1,67 @@
+---
+title: Campaña de clipping 01 — Tastebuds (MrBeast) · Vyro
+created: 2026-12-17
+updated: 2026-12-17
+type: runbook
+tags: [proyecto, negocio, runbook, monetizacion]
+status: active
+confidence: high
+related: [proyecto-clipping, acceso-nas-polaris]
+---
+
+# Campaña 01 — Tastebuds (MrBeast) · Vyro
+
+Reglas de la campaña de clipping **01** de [[proyecto-clipping]] (cliente Aato, carpeta
+`\\Polaris\Projects\Clipping\Aato\01\`). Registradas el 2026-12-17 desde el brief de la plataforma Vyro,
+pegado por Arturo.
+
+- **Texto completo del brief** (dirección creativa incluida, en el idioma original): en el NAS, junto al
+  material → `Clipping\Aato\01\REGLAS-campana-01.md`. Aquí queda lo **operativo y verificable**; si el brief
+  cambia, se corrige el archivo del NAS y se actualiza esta página.
+- **Video a clipear**: *"I Asked MrBeast To Cook In His Kitchen"* (Tastebuds).
+- **Material fuente**: Frame.io — `OV MASTER_YT Kitchens3.0.mp4 - Tastebuds 1` → https://f.io/sQ7rwrqG
+
+## Requisitos duros (un post que falle cualquiera de estos se rechaza)
+
+- **Etiquetar `@tastebuds` en cada post**, en la plataforma donde se publique.
+- **Prohibido hacer collab con otras cuentas.** (Collab posting queda permitido solo con colaboradores del
+  mismo post; la regla del brief es no colaborar con otras cuentas ajenas a la campaña.)
+- **No son posts de historia.** Solo cuentan publicaciones normales.
+- **Likes y comentarios activados** en la publicación.
+- **Prohibido boostear el clip como anuncio pagado** — un clip promocionado se rechaza.
+- **Sin logos, hashtags ni marcas de agua ajenas a la campaña** en el video.
+- **Divulgación FTC obligatoria**: hashtag/etiqueta de paid partnership en YouTube e Instagram; en TikTok
+  hashtag o `#AD` **en el video** (el brief dice que esto además da hasta 3x views y apunta al watermark de
+  Vyro: https://app.vyro.com/watermark).
+- **Prohibido inflar views con bots** (revisan cada post): ban de la campaña y de Vyro.
+- **Nada de engagement farming** ni posts de baja calidad: el contenido tiene que entretener de verdad.
+
+## Formatos aceptados por plataforma
+
+- **TikTok**: videos.
+- **YouTube**: Shorts.
+- **Instagram**: Reels. **Carruseles y posts de imagen no se aceptan.**
+
+## Reglas de pago
+
+- **Se paga solo por posts aprobados**: el cliente revisa cada post contra los requisitos, a su criterio.
+- **Cada post necesita 5,000 views** para ser elegible a pago. **Tope de $1,000 por post.**
+- Si se publica el mismo post varias veces **en la misma cuenta**, no se acepta; los posts deben ser propios
+  (no se puede repostear el de otro).
+- **Cerca del final de la campaña**, si las ganancias de todos los clips superan el presupuesto restante, los
+  pagos se reparten por igual entre los clips elegibles — es decir, el payout por post no está garantizado por
+  el tope: depende del reparto.
+- Todo debe cumplir la Content Policy de Vyro: https://www.vyro.com/content-requirements
+
+## Dirección creativa (resumen del brief)
+
+- Empezar por un momento que de verdad dé risa y dar motivo para quedarse desde el **primer frame**.
+- Buscar **opiniones rarísimamente específicas, punchlines inesperados, reacciones** que mejoren el chiste.
+- Que se entienda **con el audio apagado**: hook fuerte en pantalla o un zoom bien puesto si hace pegar más el chiste.
+- Se permiten **memes, compilados** y el formato **tweet-reply** (hook arriba, clip en medio, respuesta estilo
+  tuit abajo, para invitar a comentar).
+
+## Estado
+
+- 2026-12-17: reglas registradas (NAS + esta página). **Sin clips hechos**; el material fuente todavía no está
+  en `input\`.

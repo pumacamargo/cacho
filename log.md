@@ -4848,3 +4848,27 @@ slider), **hoy el perfil sí se leyó** → esta vez es **recreación** de una c
   («ya lo hicimos», verificado). Costo **10 créditos**. **Sin publicar** (publica Arturo).
 - Caso: `/root/desmenuzados-carrusel/hamaca-azul-7608495441382083847/` (`desmenuzado.md`, `guion_ja_v1.md`,
   `build.py`, `ai/`, `tools/ham_7608_paso1.mjs` + `ham_7608_paso2.mjs`). Staging: `vps-projects:/root/car_ham_7608/`.
+
+
+## [2026-12-17] docs | Proyecto Clipping: campaña 01 (Tastebuds / MrBeast · Vyro) registrada en el NAS y en Cacho
+
+Arturo abrió un proyecto nuevo: **clipping pagado** — hacer clips de videos de campañas y cobrar por las views
+que generen. Pasó las reglas de la primera campaña para dejarlas registradas en los dos lados.
+
+- **NAS**: `\\Polaris\Projects\Clipping\Aato\01\` ya existía con `input\` **vacío** (falta el material fuente);
+  se subió `REGLAS-campana-01.md` (4 346 bytes, SHA-256 `0e6edaa8…`) por **SMB directo VPS→NAS** con el venv
+  persistente `/root/.hermes/tools/course-stt-venv/bin/python`, escritura `mode='xb'` + `rename` (sin
+  sobrescribir) y **lectura de vuelta con hash coincidente**. El wrapper `pumassh` también respondió en la
+  misma sesión (listado), pero la receta directa es la de [[acceso-nas-polaris]].
+- **Cacho**: páginas nuevas [[proyecto-clipping]] (entidad: qué es, layout `Clipping\<cliente>\<campaña>\`,
+  estado y pendientes) y [[clipping-campana-01-tastebuds]] (runbook con lo verificable: requisitos duros,
+  formatos por plataforma, reglas de pago y resumen de la dirección creativa). El **brief completo en su
+  idioma original** vive en el NAS; la página enlaza y no duplica.
+- **Trampas caras que quedaron escritas**: story **no cuenta**; boostear el clip como anunciado = **rechazo**;
+  **5 000 views por post** para ser elegible (tope **$1 000** y **reparto** del presupuesto al final, no pago
+  garantizado por post); `@tastebuds` obligatorio en cada post; **FTC** (en TikTok `#AD` **en el video**);
+  nada de logos/marcas ajenas; bots = ban.
+- **Deriva pre-existente detectada al indexar**: `index.md` listaba `[[guia-the-pipeline]]` **sin archivo** en
+  el repo (la línea entró en el commit `c18d7b5` como «publicada»; `git log --all --diff-filter=AD -- '*guia-the-pipeline*'` no devuelve nada). Se deja la línea y se reporta, en vez de inventar la página o borrar el
+  lead. `operations/recrear-video-creadores-edits.indice.md` es un índice generado y no se cataloga (igual que
+  `log-resumen.md`). `Total pages` recalculado: **119**.

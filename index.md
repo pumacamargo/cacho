@@ -2,7 +2,7 @@
 
 > Catálogo de contenido. Toda página listada bajo su tipo con un resumen de una línea.
 > Léeme primero para encontrar páginas relevantes para cualquier consulta.
-> Last updated: 2026-12-16 | Total pages: 117
+> Last updated: 2026-12-17 | Total pages: 119
 
 ## Persona
 - [[arturo]] — perfil: biografía, carrera (rigger), ubicación, gustos y preferencias
@@ -34,6 +34,7 @@
 - [[ttchop-automatizaciones]] — automatizaciones del bot (scheduler, pipeline scout→producer, defaults de render)
 - [[ttchop3-plan]] — **plan de desarrollo de ttchop3** (v1): herramienta de contenido para redes (primera etapa: TikTok Shop). Al inicio es la **base de datos de los videos** con sus variables más un dashboard simple. Incluye la propuesta de campos de la ficha (§3), la tecnología (React 19 + Vite + Firebase 12, igual que ttchop2), **5 fases** cada una con criterio de "listo cuando", las decisiones pendientes de Arturo y los riesgos (repo público, peso de los videos, métricas que cambian de forma).
 - [[ttchop-webapps]] — webapps ttchop/ttchop2: dashboard, productos, video, Analytics, distinción sales_file/sales_reference y límites de archivos fuente, acceso seguro y carruseles
+- [[proyecto-clipping]] — **clips pagados de campañas (Vyro)**: proyecto nuevo (2026-12-17); el material vive en el NAS bajo `Clipping\<cliente>\<campaña>\`, la campaña 01 es Tastebuds (MrBeast) y todavía no hay clips hechos
 
 ## Hardware
 - [[hardware-inventario]] — resumen de todo el hardware + red Tailscale
@@ -120,6 +121,7 @@
 - [[ttchop3-variar-producto]] — **variar una publicación por producto (caso multiproducto)**: un caso con `multiproduct: true` trae las series A/B/C (tres productos) y da hasta tres videos; **checklist completo** — duplicar y cambiar la serie (5/7) → producto (6) → guion (8, solo las líneas con claims del anterior) → voz (9, regenerar solo esas líneas y cuadrarlas con `atempo`) → rótulos (11, captions y tiempos) → **thumbnail nuevo** en el último cuadro (12) → montaje (13/14) → copy (15); los 3 scripts (`tot3_variar_producto`, `tot3_cambiar_producto`, `tot3_registrar_montaje`) con dry-run y los pitfalls (token vencido, el `dec` del mapa de campos, 412 del preview, PyAV en faster-whisper, `-shortest` que corta la portada)
 - [[ttchop3-variacion-reordenamiento]] — **variación de reordenamiento** (nombre acordado con Arturo): mismo material, **guion nuevo + orden nuevo**, **shot 1 intacto**; el procedimiento (validar el mapeo contra el video final, ajustar la voz por línea con `atempo`, armar el base reordenando segmentos, retimar rótulos, limpiar metadata) y dos ejemplos — **41B** (completo) y **38B** (montado y renderizado pero **sin registrar ni entregar**, con el **bloqueo del repo `ttchop3` vacío** desde el 2026-12-13)
 - [[posturl-tiktok-ttchop3]] — **postUrl del PROPIO post → publicación de ttchop3**: el problema (ttchop3 guarda el link de referencia, `metrics` vacío), `tiktok-driver post-url <fila>` (cuadrícula del celular → Share → Copy link → URL canónica), el escritor `ttchop3/scripts/posturl-set.mjs` (PATCH de solo `postUrl`, dry-run por defecto, guarda el valor anterior), pitfalls y el **estado: extracción verificada; escritura de los 3 pendiente de que Arturo confirme el emparejamiento**
+- [[clipping-campana-01-tastebuds]] — **campaña 01 de clipping (Tastebuds / MrBeast · Vyro)**: etiquetar `@tastebuds`, sin stories, sin boostear, FTC con `#AD`, likes y comentarios abiertos, solo videos/Shorts/Reels, 5,000 views por post para cobrar (tope $1,000) y reparto del presupuesto al final; el brief completo vive en el NAS (`Clipping\Aato\01\REGLAS-campana-01.md`)
 
 ## Repositorio
 - [[cacho]] — wiki versionada: aplicar documentación y código pedidos directamente en main; preservar autorización separada para producción/infra
