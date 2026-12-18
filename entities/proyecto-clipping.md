@@ -62,6 +62,30 @@ En el NAS, bajo la carpeta `Clipping`:
 - **Segunda publicación**: `rDjiKce5tVE6XJW7E3rN` — «Beast Games 3 Ep3 — He forgot the button» (el clip 02, con
   su media, portada y previsualización; el archivo de Storage es el **sin track de timecode**, el que YouTube
   acepta). Ver [[clipping-campana-02-beastgames3]].
+- **Tercera publicación**: `UV55abo6InfEzbcb9N8i` — «Beast Games 3 Ep3 — Million dollar prizes» (el clip 03, el
+  anuncio de premios; `coverUrl` y `previewUrl` fijados y las tres URLs verificadas con 206).
+
+## Cómo se hace un clip (el proceso definido, 2026-12-18)
+
+El runbook de punta a punta vive en el **skill `clipping-autoclip`** (`references/proceso-completo.md`), con el
+detalle por tema en sus otras referencias. Resumen del reparto que definió Arturo con los últimos videos:
+
+1. **Registrar la campaña** — en el NAS `Clipping\<cliente>\<nn>\` con `input\` y `clips\` y el brief en
+   `REGLAS-campana-<nn>.md`, más su página en Cacho; **confirmar que la campaña siga Live** antes de producir.
+2. **Material** — bajar el proxy **1080p** de Frame.io (el 540p no aguanta el recorte vertical); verificar hash
+   desde la PC.
+3. **Transcribir** con la GPU (salen el `.txt` para leer el episodio y el `.srt` con tiempos).
+4. **Elegir el momento** — se cortan 2–3 candidatos y **los decide Arturo** viéndolos; de preferencia con la
+   persona famosa en cuadro.
+5. **Encuadre: lo hace la herramienta** (AutoClip), sobre un **master sin las bandas negras** del cinemascope y
+   con `portrait_layout: "blur"` (plano completo con fondo desenfocado). Con `auto` la herramienta recorta y
+   sigue al hablante, y esos close-ups son los que Arturo rechazó.
+6. **Textos: los quemamos nosotros** en un pase de ffmpeg — hook de 2–3 palabras arriba, `#AD` arriba a la
+   derecha y subtítulos en la banda media ([[video-vertical-zonas-seguras]]).
+7. **Guardar y registrar** — el clip al NAS (`clips\`, con portada, hook, script del montaje y `post.txt` con el
+   copy listo para pegar) y la publicación en ttchop3.
+8. **Publicar** — lo hace Arturo a mano (checklist en el skill, `references/publicar-clip-campana.md`); el
+   módulo 16 (URL publicada, ID del post, fecha) se cierra cuando manda los links.
 
 ## Pendiente / por definir
 

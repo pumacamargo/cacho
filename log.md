@@ -5385,3 +5385,28 @@ brief en `/root/ttchop3-storage/BRIEF-developer.md`), **con la causa probable ya
   `identity.assets.logo` (escritura a Firestore de producción: solo con su OK).
 - Verificado de forma independiente desde aquí (descarga del bundle desplegado, misma cuenta): confirma el
   chunk sin código de subida. Brief y log del despacho: `/root/ttchop3-storage/`.
+
+## [2026-12-18] docs | El proceso de clipping, documentado de punta a punta para seguir haciendo clips
+
+Arturo: *«documenta el proceso muy bien para poder seguir haciendo más clips, con lo que definimos con los últimos
+videos»*. Lo que se hizo:
+
+- **Skill `clipping-autoclip` reordenado en un runbook y seis referencias por tema.** El SKILL.md quedó con las
+  reglas duras y los porqués; el detalle se movió a `references/` (que se carga solo cuando se pide):
+  - `proceso-completo.md` — **nuevo**, el runbook de 10 fases con la verificación de cada una (campaña → material
+    → transcripción → elegir → master sin bandas → encuadre → textos → verificar → NAS → ttchop3 → publicar),
+    incluyendo el bloque «Lo que ya está decidido (no lo vuelvas a preguntar)».
+  - `encuadre-material.md` — **nuevo**: área útil y bandas, master sin bandas, layout `blur`, plan B de recorte a
+    mano, Frame.io → NAS, proxies, `tmcd` y cómo se verifica el render.
+  - `textos-y-verificacion.md` — **nuevo**: ASS de subtítulos, las trampas del hook PNG (`-loop 1`, `bbox`) y el `#AD`.
+  - `pc-trampas.md` — **nuevo**: operar PumaDeskAsus por SSH (Kaspersky/`pip`, App Control, cp1252, unidades de red,
+    `pumassh`, `scp`).
+  - `registro-ttchop3.md` — **nuevo**: la receta del registro y las trampas de Firestore (la envoltura de más en el
+    cuerpo del documento; el módulo 16 con `url`/`postId`/`date`); se corrigió la forma del módulo 16, que estaba
+    documentada con cinco campos.
+  - Ya existían y se enlazan: `zonas-seguras-vertical.md` y `publicar-clip-campana.md`.
+- **Cacho**: [[proyecto-clipping]] estrena la sección **«Cómo se hace un clip (el proceso definido)»** con el
+  reparto que quedó de estos días (encuadre de la herramienta en `blur` sobre master sin bandas; textos nuestros;
+  el clip al NAS y registrado en ttchop3; publica Arturo) y la tercera publicación del canal `Aato Clips`.
+- Con esto, la próxima campaña (una por episodio, cada semana) se hace siguiendo el runbook sin volver a decidir
+  nada.
