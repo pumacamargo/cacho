@@ -5062,6 +5062,21 @@ de TikTok (con la divulgación configurada) y YouTube tenía título, descripci�
   antes de que el clip esté listo). Lo que se aprendió sigue siendo válido para la siguiente: transcripción →
   autoclip cero-key → hook propio en la zona segura → NAS → ttchop3, con el canal `Aato Clips` ya creado.
 
+## [2026-12-18] estado | Carpeta de la campaña 02 creada en el NAS
+
+Arturo: *«vamos a hacer otro, me ayudas creando la carpeta en el NAS, creo que es la 02»*.
+
+- Creada `\\Polaris\Projects\Clipping\Aato\02\` con `input\` y `clips\` — la misma estructura que la 01 —
+  **vacía**: falta el material en `input\` y, si es campaña nueva, sus reglas (`REGLAS-campana-02.md`).
+- Verificado por lectura de vuelta: `Clipping\Aato\` tiene `01` y `02`; `02` tiene sus dos subcarpetas.
+
+## [2026-12-18] estado | Los posts del clip 01 en TikTok/YouTube: no cuentan (campaña cerrada)
+
+Arturo ya los había subido antes de ver que la campaña cerró. Recomendación dada: **borrarlos o dejarlos
+privados** (no "no listado"), porque no son elegibles a pago, llevaban la etiqueta de contenido de marca
+señalando a Tastebuds (relación comercial que ya no existe) y el metraje es de un tercero sin el respaldo de la
+campaña. El registro interno no se pierde: el clip sigue en el NAS y la publicación en ttchop3.
+
 ## [2026-12-17] fix | ttchop3: el copy duplicado de la «copia» del 42 y el lío de los 3 grupos
 
 Arturo: *«esos que no están completados cámbialos en tt3 a como si fueran solo desmenuzados, no terminados»*,

@@ -31,6 +31,9 @@ En el NAS, bajo la carpeta `Clipping`:
   (16 432 bytes, SHA-256 `4f72eda8…`) y `.srt` con tiempos (36 063 bytes). Verificado por lectura de vuelta vía
   SMB directo. *(Corrección 2026-12-17: una versión anterior de esta página decía que `input\` estaba vacío —
   el listado que lo sustentaba se hizo con profundidad insuficiente y no mostró el archivo.)*
+- Campaña **02**: `\\Polaris\Projects\Clipping\Aato\02\` — creada el 2026-12-18 con `input\` y `clips\` (la misma
+  estructura que la 01), **vacía**: falta el material fuente en `input\` y, si es campaña nueva, sus reglas
+  (`REGLAS-campana-02.md`).
 - Cómo llegar al share desde el VPS: [[acceso-nas-polaris]] — la receta y las credenciales no se repiten aquí.
 
 ## Campañas registradas
