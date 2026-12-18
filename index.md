@@ -2,7 +2,7 @@
 
 > Catálogo de contenido. Toda página listada bajo su tipo con un resumen de una línea.
 > Léeme primero para encontrar páginas relevantes para cualquier consulta.
-> Last updated: 2026-12-17 | Total pages: 121
+> Last updated: 2026-12-18 | Total pages: 124
 
 ## Persona
 - [[arturo]] — perfil: biografía, carrera (rigger), ubicación, gustos y preferencias
@@ -124,11 +124,13 @@
 - [[posturl-tiktok-ttchop3]] — **postUrl del PROPIO post → publicación de ttchop3**: el problema (ttchop3 guarda el link de referencia, `metrics` vacío), `tiktok-driver post-url <fila>` (cuadrícula del celular → Share → Copy link → URL canónica), el escritor `ttchop3/scripts/posturl-set.mjs` (PATCH de solo `postUrl`, dry-run por defecto, guarda el valor anterior), pitfalls y el **estado: extracción verificada; escritura de los 3 pendiente de que Arturo confirme el emparejamiento**
 - [[clipping-campana-01-tastebuds]] — **campaña 01 de clipping (Tastebuds / MrBeast · Vyro)**: etiquetar `@tastebuds`, sin stories, sin boostear, FTC con `#AD`, likes y comentarios abiertos, solo videos/Shorts/Reels, 5,000 views por post para cobrar (tope $1,000) y reparto del presupuesto al final; el brief completo vive en el NAS (`Clipping\Aato\01\REGLAS-campana-01.md`)
 - [[clipping-herramientas]] — **qué repos usar para clipear (estudio del 2026-12-17, verificado)**: ClipsAI está **abandonado**; el ranking de 10 candidatos (autoclip / openshorts / FunClip / PeakCut…), qué hace cada uno (¿elige momentos? ¿9:16 con seguimiento? ¿subtítulos? ¿CLI/MCP?), el matiz de la licencia de SupoClip y lo que el padre comprobó contra la API de GitHub
+- [[video-vertical-zonas-seguras]] — **dónde poner título, subtítulos y overlays en video vertical 1080×1920**: la regla única (15 % arriba = 288 px / 35 % abajo / 11 % a los lados, rail derecho de 300 px bajo y 840; 42 % abajo con ancla de Shop), la tabla por plataforma (TikTok 240/660/120 · Reels 269/672/65 · Shorts 192/480/108 y la plantilla estricta 288/672/48/192), qué corrige de la regla vieja 18/15/10 y qué cifras circulan y NO se deben usar
 
 ## Repositorio
 - [[cacho]] — wiki versionada: aplicar documentación y código pedidos directamente en main; preservar autorización separada para producción/infra
 
 ## Datos crudos
+- [[zonas-seguras-vertical-2026-12-18]] — reporte crudo del agente research sobre zonas seguras en video vertical 1080×1920 (tablas por plataforma, reglas, fuentes y lo que no pudo verificar); el resumen curado va en [[video-vertical-zonas-seguras]]
 - [[clipping-repos-2026-12-17]] — **reporte crudo del agente research** sobre repos de clipping (estilo ClipsAI): ranking, notas de compatibilidad con el caso (SRT ya hecho, inglés/japonés, sin GPU), tabla de datos de la API de GitHub y todas las fuentes; el resumen curado va en [[clipping-herramientas]]
 - [[creator-search-insights-2026-11-26]] — datos crudos: Creator Search Insights, captura del 2026-11-26
 - [[creator-search-insights-2026-11-26-videos-suggested]] — datos crudos: videos sugeridos por Creator Search Insights (2026-11-26)

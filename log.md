@@ -4983,6 +4983,34 @@ animación (¿Remotion?).
 - **Pitfall al skill** `clipping-autoclip`: calcular el lienzo del PNG a mano corta la última línea — y no se ve
   en la previsualización del PNG, solo en el frame del video.
 
+## [2026-12-18] investigación | Zonas seguras en video vertical: lo viejo sirve solo para carrusel; regla nueva y aplicada al clip 01
+
+Arturo: *«ya lo habíamos hecho antes, debe estar en la documentación, pero si no está manda al researcher a
+buscar las zonas donde debemos poner nuestros títulos, subtítulos y overlays en contenido vertical»*.
+
+- **Sí estaba, pero inservible para video**: la regla del **18 % abajo / 15 % derecha / 10 % arriba** (bitácora
+  2026-12-03) se escribió para **carruseles estáticos 1080×1440** y solo para TikTok. En video 1080×1920 se
+  queda corta en las tres franjas (el 18 % inferior = 346 px contra los 660–672 px reales: faltaba una banda
+  entera de subtítulos).
+- **Despacho a `research`** (3 min 34 s, 58 tool calls) con brief en archivo; el reporte crudo quedó en
+  `/root/research-safe-zonas.md`; la copia cruda en el wiki es [[zonas-seguras-vertical-2026-12-18]].
+- **Página nueva**: [[video-vertical-zonas-seguras]] — la regla única (**15 % / 35 % / 11 %**, rail derecho de
+  300 px bajo y 840, 42 % abajo con ancla de Shop), la tabla por plataforma, las zonas por elemento, 8 reglas
+  prácticas, las fuentes y las cifras que **no** se deben usar (254/707/122/242 = plantilla retirada en abril
+  2025).
+- **Verificación del padre** (no me quedé con el self-report): la cita de **Meta** («14 % arriba, 35 % abajo,
+  6 % a los lados» y el 40 % con disclaimer) se comprobó en su Help Center; la de **YouTube Shorts** («top 10 %,
+  bottom 25 %, right 10 %») en fuentes que la citan literal de Google; y las cifras de **TikTok** (240/660/120,
+  rail de 300 px, ancla 252/812) en **cuatro mediciones independientes** de su plantilla oficial, todas
+  coincidentes. La plantilla estricta de YouTube (288/672/48/192) quedó como «leída de su PNG por terceros».
+- **Aplicado al clip 01**: el hook pasó de y=150 a **y=288** y los subtítulos se movieron a la banda media. Los
+  que quemaba AutoClip caían al pie, **fuera** de la zona segura (medido en un frame: y ≈ 1710–1790 con límite
+  1240), así que el clip se re-renderiza con **`--no-subtitles`** y los subtítulos se queman desde el `.srt` con
+  un **ASS** propio (`MarginV = 690`). Verificado por visión sobre frames: hook en 288–674, subtítulo apoyado en
+  1230.
+- Publicado en el NAS: `clip01_tiktok_honey-mustard.mp4` (17 709 659 B, SHA-256 `29956b45…`) + kit con el ASS y
+  los dos scripts. La versión con el hook a 150 px quedó archivada como `…_v3-hook-150px.mp4`.
+
 ## [2026-12-17] fix | ttchop3: el copy duplicado de la «copia» del 42 y el lío de los 3 grupos
 
 Arturo: *«esos que no están completados cámbialos en tt3 a como si fueran solo desmenuzados, no terminados»*,

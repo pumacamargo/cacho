@@ -83,11 +83,17 @@ pegado por Arturo.
   («algo está cortando el texto»), y el texto llegaba a los bordes — ahora se recorta al contenido real y queda
   con 94 px de margen a cada lado. Los estilos `editorial`/`street` de AutoClip **no aplican** en esta
   instalación (caen a `classic`).
-- Versión final: **20.2 s, 1080×1920**, subtítulos quemados. Artefactos en el NAS, `Clipping\Aato\01\clips\`
-  (verificados con hash): `clip01_tiktok_honey-mustard.mp4` (17 787 631 B, SHA-256 `7743e6d4…`),
-  `…_cover.jpg`, `…_kit.zip` (con el clip, la portada, `clip01_post.txt` y el plan), `clip01_post.txt` (caption
-  sugerido + recordatorio de las reglas de la campaña), `clip01_hook.png` y `clip01_hook_render.py`.
-  Versiones anteriores archivadas, no borradas: con el hook de AutoClip (`…_v1-hook-autoclip.mp4`) y con el
-  primer hook propio de 3.5 s (`…_v2-hook-3.5s.mp4`).
+- Versión final: **20.2 s, 1080×1920**, subtítulos quemados **en la banda media** y hook en la zona segura.
+  Artefactos en el NAS, `Clipping\Aato\01\clips\` (verificados con hash):
+  `clip01_tiktok_honey-mustard.mp4` (17 709 659 B, SHA-256 `29956b45…`), `…_cover.jpg`, `…_kit.zip` (clip,
+  portada, `clip01_post.txt`, el plan, el PNG del hook, los dos scripts y el ASS de subtítulos),
+  `clip01_post.txt` (caption sugerido + el checklist de la campaña y de zonas seguras), `clip01_hook.png`,
+  `clip01_compose_final.py` y `clip01_subs.ass`.
+- **Zonas seguras aplicadas (2026-12-18)**: el hook arranca en **y = 288** (15 % del alto) y los subtítulos van
+  en la **banda media** (y 1000–1240). Los subtítulos de AutoClip caían al pie, **fuera** de la banda segura
+  (medido: y ≈ 1710–1790, cuando el límite es 1240), así que el clip se renderiza con **`--no-subtitles`** y los
+  subtítulos se queman desde el `.srt` con un ASS propio. Regla y fuentes: [[video-vertical-zonas-seguras]].
+- Versiones anteriores archivadas, no borradas: con el hook de AutoClip (`…_v1-hook-autoclip.mp4`), con el
+  primer hook propio de 3.5 s (`…_v2-hook-3.5s.mp4`) y con el hook a 150 px (`…_v3-hook-150px.mp4`).
 - **Todo el proceso corrió sin gastar créditos de IA**: ingest + render + el hook son locales.
 - **Sin publicar**: los clips los publica Arturo. Falta decidir con qué cuenta de TikTok se sube.
