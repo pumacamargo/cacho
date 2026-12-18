@@ -1,7 +1,7 @@
 ---
 title: Clipping — clips pagados de campañas (Vyro)
 created: 2026-12-17
-updated: 2026-12-17
+updated: 2026-12-18
 type: entity
 tags: [proyecto, negocio, monetizacion, almacen]
 status: active
@@ -31,16 +31,24 @@ En el NAS, bajo la carpeta `Clipping`:
   (16 432 bytes, SHA-256 `4f72eda8…`) y `.srt` con tiempos (36 063 bytes). Verificado por lectura de vuelta vía
   SMB directo. *(Corrección 2026-12-17: una versión anterior de esta página decía que `input\` estaba vacío —
   el listado que lo sustentaba se hizo con profundidad insuficiente y no mostró el archivo.)*
-- Campaña **02**: `\\Polaris\Projects\Clipping\Aato\02\` — creada el 2026-12-18 con `input\` y `clips\` (la misma
-  estructura que la 01), **vacía**: falta el material fuente en `input\` y, si es campaña nueva, sus reglas
-  (`REGLAS-campana-02.md`).
+- Campaña **02**: `\\Polaris\Projects\Clipping\Aato\02\` — creada el 2026-12-18 con `input\` y `clips\`. Tiene
+  `REGLAS-campana-02.md` (las reglas de Beast Games 3 · Episode 3), el **material fuente en `input\`**
+  (`Episode 3.mp4` = proxy 1080p de Frame.io, 1 601 224 159 bytes, 52:40, con su `.srt`/`.txt` de 1 159 cues; el
+  proxy 540p quedó archivado como `Episode 3_540p.mp4`) y **el clip 02** en `clips\` (más las versiones
+  descartadas archivadas con su motivo). Ver [[clipping-campana-02-beastgames3]].
+  ⚠️ El master de Frame.io de esta campaña **es cinemascope dentro de un contenedor 16:9** (1920×1080 con 130 px
+  de banda negra): todo recorte vertical va después de quitar las bandas.
 - Cómo llegar al share desde el VPS: [[acceso-nas-polaris]] — la receta y las credenciales no se repiten aquí.
 
 ## Campañas registradas
 
 - **01 — Tastebuds (MrBeast) · Vyro** → [[clipping-campana-01-tastebuds]]. Video a clipear: *I Asked MrBeast
   To Cook In His Kitchen*; el material fuente está en Frame.io; paga por views con mínimo de 5,000 views por
-  post y tope de $1,000 por post.
+  post y tope de $1,000 por post. **Cerró el 2026-12-18** para nuevos posts.
+- **02 — Beast Games 3 · Episode 3 (MrBeast) · Vyro** → [[clipping-campana-02-beastgames3]]. **Live** al
+  registrarla; paga **$0.75 CPM por vista** (mínimo 5,000 views, tope $1,000 por post); hashtag obligatorio
+  `#beastgames3` + divulgación `#mrbeastpartner`; **prohibido etiquetar cuentas** y sin collab; mínimo 10 s
+  (solo Reels); lanzan **una campaña por episodio, cada semana**.
 
 ## Canal en ttchop3
 
@@ -51,6 +59,9 @@ En el NAS, bajo la carpeta `Clipping`:
   listado junto a Totocha, Hamaca Shop y Hamaca Azul.
 - **Primera publicación**: `8H5uDAHZRZgdeq1G2nCt` — «Tastebuds 01 — Honey mustard hot take» (el clip 01 de la
   campaña, con su media, portada y clip de previsualización). Ver [[clipping-campana-01-tastebuds]] §Registro.
+- **Segunda publicación**: `rDjiKce5tVE6XJW7E3rN` — «Beast Games 3 Ep3 — He forgot the button» (el clip 02, con
+  su media, portada y previsualización; el archivo de Storage es el **sin track de timecode**, el que YouTube
+  acepta). Ver [[clipping-campana-02-beastgames3]].
 
 ## Pendiente / por definir
 
