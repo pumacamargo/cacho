@@ -53,10 +53,20 @@ Reglas de la campaña de clipping **02** de [[proyecto-clipping]] (cliente Aato,
 ## Estado del trabajo
 
 - **2026-12-18**: carpeta `02\` creada en el NAS (`input\`, `clips\`) y reglas registradas (NAS + esta página).
-- **Material EN EL NAS**: `Clipping\Aato\02\input\Episode 3.mp4` — **887 148 397 bytes**,
-  SHA-256 `f98ed7942637592bb38cf6a898713fe9e87a7e9f375d779e4790f5d7ba9b80d2`, **960×540 · h264 + aac ·
-  52:40** de duración. Es el **proxy 540p** de Frame.io (el original era 1080p y 3.93 GB; para clipear sobra).
-  Verificado por **hash completo leído por la PC** contra la copia de trabajo: idéntico.
+- **Material EN EL NAS**: `Clipping\Aato\02\input\Episode 3.mp4` — **proxy 1080p** (1 601 224 159 bytes,
+  1920×1080, 52:40) y `Episode 3_540p.mp4` (el proxy 540p, archivado: **no sirve** para cortar vertical, el zoom
+  se come la nitidez). Transcripción en `Episode 3.srt` / `.txt` (1 159 cues).
+  ⚠️ **El master es cinemascope dentro de un contenedor 16:9**: 1920×1080 con **130 px de banda negra arriba y
+  129 abajo** → contenido real **1920×821**. Todo recorte vertical se hace después de quitar las bandas; si no,
+  el clip sale con franjas (ver skill `clipping-autoclip`).
+- **Clip 02 hecho**: `clips\clip02_a_he-forgot-the-button.mp4` (v7, 19.13 s, 1080×1920) — cold open de 2.4 s con
+  MrBeast preguntando *«did you not hit the button?»*, el resto del shot sobre WALI y el concursante de Francia,
+  hook *BEAST GAMES / HE FORGOT / THE BUTTON*, **`#AD` quemado** (hasta 3x views en TikTok según el brief) y
+  subtítulos en la banda media. En `clips\` quedan también la cover, el `post.txt` con el copy y
+  `clip02_a_montaje.py` (el script del montaje), más las versiones descartadas archivadas con su motivo.
+- Sin publicar: lo publica Arturo. Reglas de publicación de esta campaña: `#beastgames3` obligatorio +
+  `#mrbeastpartner`, **no etiquetar ninguna cuenta**, sin collab ni historia, mínimo 10 s (Reels), likes y
+  comentarios activados, nada de boostear.
 - Cómo se bajó (2026-12-18): el share de Frame.io abre sin cuenta y su menú *Download* ofrece Original y proxies
   MP4 con su tamaño. Se descargó en el VPS y se escribió **directo al NAS por SMB** (~4.5 MB/s: 887 MB en ~3.5
   min); el `rename` del temporal se hizo **desde la PC** porque la lectura del NAS en el VPS es lenta.

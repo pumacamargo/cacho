@@ -5123,6 +5123,26 @@ Arturo pidió bajar el **proxy 960×540 (887 MB)** y dejarlo en el NAS («puedes
 - Al terminar deja en `02\input\` el `.txt` y el `.srt` (mismo basename), que es lo que se lee para elegir los
   cortes del clip.
 
+## [2026-12-18] fix | Clip 02: el master es cinemascope; el vertical se hace a mano (v7)
+
+El clip 02 salió tres veces mal y la causa estaba en el material, no en el corte:
+
+- El **master de Frame.io del Episodio 3 es cinemascope dentro de un contenedor 16:9**: 1920×1080 con **130 px de
+  banda negra arriba y 129 abajo** → contenido real **1920×821** (medido con un frame a `rawvideo` gris).
+- Por eso el **render de AutoClip** salió con el video en **1080×1460 dentro del marco 9:16** (con bandas
+  propias) y el encuadre del seguimiento se iba al piso en varios momentos; **`--portrait-layout crop` no cambió
+  nada** (mismo archivo byte a byte) y el 1080p tampoco arregló las bandas — no era la resolución del proxy.
+- **v7 (la buena, 19.13 s)**: vertical hecho a mano con ffmpeg, sin depender del encuadre de la herramienta:
+  `crop=462:821:<x>:130` + `scale=1080:1920`, con **dos offsets distintos** — el cold open sobre MrBeast (x=1000)
+  y el resto sobre WALI y el concursante de Francia (x=500), elegidos mirando tiras de cuadros. Encima: hook,
+  `#AD` arriba a la derecha todo el clip y subtítulos en la banda media. **Verificado por píxeles: 0 filas negras
+  en cuatro momentos distintos.**
+- Lección al skill `clipping-autoclip` (sección nueva): medir el área útil del material ANTES de cortar; si hay
+  bandas, hacer el vertical con ffmpeg en vez de confiar en el render.
+- NAS: `clip02_a_he-forgot-the-button.mp4` = la v7 (15.57 MB) + cover nueva + `clip02_a_montaje.py` (el script del
+  montaje, para reproducirlo); archivadas `..._v1-hook-sin-mrbeast.mp4` y `..._v3-render-autoclip-con-barras.mp4`
+  con sus covers.
+
 ## [2026-12-18] trabajo | Clip 02 (campaña 02): el momento del timer, con cold open de MrBeast
 
 - Elegido entre tres candidatos que se mandaron crudos a Arturo (timer, «weak as a chicken», el sacrificio de
