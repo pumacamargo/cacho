@@ -53,12 +53,15 @@ Reglas de la campaña de clipping **02** de [[proyecto-clipping]] (cliente Aato,
 ## Estado del trabajo
 
 - **2026-12-18**: carpeta `02\` creada en el NAS (`input\`, `clips\`) y reglas registradas (NAS + esta página).
-- **Falta el material en `input\`.** El share de Frame.io es público (abre sin cuenta) y ofrece:
-  **Original 1920×1080 · 3.93 GB** y proxies MP4 H264: **1920×1080 · 1.6 GB**,
-  1280×720 · 1.2 GB, 960×540 · 887 MB, 640×360 · 564 MB.
-  Para clipear basta el **proxy 1080p (1.6 GB)** — el original es la misma resolución con más peso.
-  Se pidió a Arturo subirlo al NAS: bajarlo desde el VPS no es buena idea (8.5 GB libres y la escritura
-  VPS→NAS por SMB es lenta).
-- Sin clips hechos. El pipeline ya está probado (ver [[clipping-campana-01-tastebuds]] y el skill
-  `clipping-autoclip`): transcripción sobre el `.srt` → autoclip en cero-key → hook propio en la zona segura
-  ([[video-vertical-zonas-seguras]]) → `clips\` → canal `Aato Clips` en ttchop3.
+- **Material EN EL NAS**: `Clipping\Aato\02\input\Episode 3.mp4` — **887 148 397 bytes**,
+  SHA-256 `f98ed7942637592bb38cf6a898713fe9e87a7e9f375d779e4790f5d7ba9b80d2`, **960×540 · h264 + aac ·
+  52:40** de duración. Es el **proxy 540p** de Frame.io (el original era 1080p y 3.93 GB; para clipear sobra).
+  Verificado por **hash completo leído por la PC** contra la copia de trabajo: idéntico.
+- Cómo se bajó (2026-12-18): el share de Frame.io abre sin cuenta y su menú *Download* ofrece Original y proxies
+  MP4 con su tamaño. El `scp` del VPS a la PC **falla con «lost connection»** con un archivo de cientos de MB
+  (los chicos pasan), así que se usó otra ruta: descarga en el VPS y **escritura directa al NAS por SMB a
+  ~4.5 MB/s** (887 MB en ~3.5 min). El cierre del temporal (`rename`) se hizo **desde la PC** porque la lectura
+  del NAS en el VPS es lenta. Detalle y trampas: skill `clipping-autoclip`.
+- Sin clips hechos. El pipeline ya está probado (ver [[clipping-campana-01-tastebuds]]): transcripción sobre el
+  `.srt` → autoclip en cero-key → hook propio en la zona segura ([[video-vertical-zonas-seguras]]) → `clips\` →
+  canal `Aato Clips` en ttchop3.

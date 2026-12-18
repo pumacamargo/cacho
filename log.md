@@ -5085,7 +5085,30 @@ Arturo abrió el siguiente trabajo de clipping y pasó el brief de Vyro. **Campa
   descargas temporales en `/root/Downloads` (disco al 97 %); los temporales se borraron y el disco volvió a
   8.5 GB libres. Se comprobó que **el VPS no es buen destino** (espacio justo y la escritura VPS→NAS por SMB es
   lenta) → se pidió a Arturo subir el material al NAS, como en la 01.
+  *(Corregido el mismo día: la escritura VPS→NAS va a **4.5 MB/s** y el material terminó bajándose desde el VPS —
+  lo lento es la **lectura**; ver la entrada «Material de la campaña 02 … EN EL NAS».)*
 - Pendiente: material en `input\`, transcripción y primer clip. El pipeline ya está probado de punta a punta.
+
+## [2026-12-18] entrega | Material de la campaña 02 (Episodio 3) EN EL NAS, verificado por hash
+
+Arturo pidió bajar el **proxy 960×540 (887 MB)** y dejarlo en el NAS («puedes hacerlo desde la PC, VPS o Pi»).
+
+- **`Clipping\Aato\02\input\Episode 3.mp4`** — 887 148 397 bytes, SHA-256
+  `f98ed7942637592bb38cf6a898713fe9e87a7e9f375d779e4790f5d7ba9b80d2`, **960×540, h264 + aac, 52:40**.
+  Verificado con **hash completo calculado desde la PC sobre el archivo del NAS**: idéntico al de la copia de
+  trabajo. El `ffprobe` del video se hizo sobre la copia local (el binario nativo no resuelve `P:`).
+- **La ruta que funcionó**: descarga en el VPS (el share de Frame.io abre sin cuenta; menú *Download* con
+  Original 3.93 GB y proxies) → **escritura directa al NAS por SMB a ~4.5 MB/s** (887 MB en ~3.5 min). El
+  **`scp` VPS→PC falla con «lost connection»** con archivos de cientos de MB (los chicos pasan sin problema).
+  El proceso de subida se quedó colgado en la **verificación por hash leyendo el NAS** desde el VPS (lento), así
+  que se cerró a mano **desde la PC**: `Rename-Item` del temporal al nombre final + `Get-FileHash` por la LAN.
+- **Pitfalls al skill `clipping-autoclip`**: la velocidad real de escritura VPS→NAS (~4.5 MB/s) — que contradice
+  la nota anterior de «es lento» y abre la vía de bajarlo ahí —, el fallo del `scp` grande, que **la lectura del
+  NAS desde el VPS sí es lenta** (por eso la verificación va en la PC o el Pi), y que el botón *Download* de
+  Frame.io es un `button` con menú de `div`s al que hay que darle clic **por coordenadas del elemento más
+  pequeño** que contiene el texto.
+- Queda en el VPS una copia de trabajo (`/root/episode3_540p.mp4`, 887 MB) — **candidata a borrar** para liberar
+  disco; se le mostró a Arturo y se espera su OK.
 
 ## [2026-12-18] estado | Los posts del clip 01 en TikTok/YouTube: no cuentan (campaña cerrada)
 
