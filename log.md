@@ -5549,3 +5549,16 @@ del archivo, entonces asegúrate de usar solo 1 hook al inicio»* y *«y mostrar
 - **Lección:** los **sufijos del nombre del archivo** (`hook`, `modelando`, `explicando`, `mostrando`) dicen qué es cada
   clip: **un solo `hook` al inicio** y el resto de clips no-hook. Scripts: `tools/ttchop3/{build_base_55.sh,
   props55.json, registrar_55.mjs, rename_55.mjs}`.
+
+## [2026-12-18] entrega | Bitácora del caso 55 + subida a tt3
+
+Arturo: *«bitácora y tt3»* (mismo patrón que el 54 y que «La gaviota»).
+
+- **Bitácora escrita:** `BITACORA - 55 Correa de hombros.md` (**7 670 B** · sha256 `f3d9354f…`) — el pedido (y las dos
+  notas: **un solo hook al inicio**, **su mejor parte**), el material con los **sufijos del nombre** y qué es cada clip,
+  el guion (ES + JP), la voz (PumaVoice01 1.25× → 13.30 s), el montaje (4 tomas y **los cortes por tiempos de palabra**),
+  la portada (medición 540.0 · 380.5), las decisiones de Arturo, las lecciones y la tabla de entregables.
+- **NAS** (`edits/55/` y `edits/55/editables/`): montaje rw temporal `/mnt/polaris_rw`, copia, `sync`, **sha256 idéntico**
+  origen↔destino, `umount` + `rmdir`.
+- **tt3 (Storage):** `users/o5FEYE85OOfn6KRYBdGO6TIKPmy1/55/BITACORA - 55 Correa de hombros.md` — **leída de vuelta**
+  (7 670 B, `contentType text/markdown`, actualizada `2026-12-18T09:43:12Z`).
