@@ -5099,16 +5099,29 @@ Arturo pidió bajar el **proxy 960×540 (887 MB)** y dejarlo en el NAS («puedes
   trabajo. El `ffprobe` del video se hizo sobre la copia local (el binario nativo no resuelve `P:`).
 - **La ruta que funcionó**: descarga en el VPS (el share de Frame.io abre sin cuenta; menú *Download* con
   Original 3.93 GB y proxies) → **escritura directa al NAS por SMB a ~4.5 MB/s** (887 MB en ~3.5 min). El
-  **`scp` VPS→PC falla con «lost connection»** con archivos de cientos de MB (los chicos pasan sin problema).
-  El proceso de subida se quedó colgado en la **verificación por hash leyendo el NAS** desde el VPS (lento), así
-  que se cerró a mano **desde la PC**: `Rename-Item` del temporal al nombre final + `Get-FileHash` por la LAN.
-- **Pitfalls al skill `clipping-autoclip`**: la velocidad real de escritura VPS→NAS (~4.5 MB/s) — que contradice
-  la nota anterior de «es lento» y abre la vía de bajarlo ahí —, el fallo del `scp` grande, que **la lectura del
-  NAS desde el VPS sí es lenta** (por eso la verificación va en la PC o el Pi), y que el botón *Download* de
-  Frame.io es un `button` con menú de `div`s al que hay que darle clic **por coordenadas del elemento más
-  pequeño** que contiene el texto.
+  cierre del temporal se hizo **desde la PC** (`Rename-Item` + `Get-FileHash` por la LAN), porque la lectura del
+  NAS desde el VPS es la que va lenta.
+  **Corrección de una conclusión falsa:** documenté que «el `scp` VPS→PC falla con un archivo de cientos de MB»
+  y **no era el tamaño** — faltaba la llave `-i /root/.ssh/id_ed25519_pumadeskasus` en el comando, y el error
+  (`Permission denied (publickey)` + `lost connection`) se lee como si el archivo fuera el problema. Ya está
+  corregido en el skill y en la página de la campaña.
+- **Pitfalls reales al skill `clipping-autoclip`**: la velocidad de escritura VPS→NAS (~4.5 MB/s), que la
+  **lectura** del NAS desde el VPS sí es lenta (la verificación va en la PC o el Pi), que `scp` necesita su `-i`
+  siempre, y que el botón *Download* de Frame.io es un `button` con menú de `div`s al que hay que darle clic **por
+  coordenadas del elemento más pequeño** que contiene el texto.
 - Queda en el VPS una copia de trabajo (`/root/episode3_540p.mp4`, 887 MB) — **candidata a borrar** para liberar
   disco; se le mostró a Arturo y se espera su OK.
+
+## [2026-12-18] trabajo | Episodio 3 (campaña 02): transcripción en marcha en la PC
+
+- Arturo autorizó borrar la copia del VPS (`/root/episode3_540p.mp4` + su hash suelto) → **borrados**, disco de
+  vuelta en 8.5 GB libres.
+- **Transcripción lanzada** con el runner de la campaña 01 (`D:\staging\hermes-transcription-clipping`, inventory
+  actualizado al Episodio 3: 887 148 397 bytes, `mtime_ns 1797556214659596400`, `language: en`). El preflight
+  verificó el material contra el NAS y el stage se completó; la transcripción de **52:40** de audio corre en la
+  GPU (~4–5 min a ~13×).
+- Al terminar deja en `02\input\` el `.txt` y el `.srt` (mismo basename), que es lo que se lee para elegir los
+  cortes del clip.
 
 ## [2026-12-18] estado | Los posts del clip 01 en TikTok/YouTube: no cuentan (campaña cerrada)
 

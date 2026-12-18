@@ -58,10 +58,11 @@ Reglas de la campaña de clipping **02** de [[proyecto-clipping]] (cliente Aato,
   52:40** de duración. Es el **proxy 540p** de Frame.io (el original era 1080p y 3.93 GB; para clipear sobra).
   Verificado por **hash completo leído por la PC** contra la copia de trabajo: idéntico.
 - Cómo se bajó (2026-12-18): el share de Frame.io abre sin cuenta y su menú *Download* ofrece Original y proxies
-  MP4 con su tamaño. El `scp` del VPS a la PC **falla con «lost connection»** con un archivo de cientos de MB
-  (los chicos pasan), así que se usó otra ruta: descarga en el VPS y **escritura directa al NAS por SMB a
-  ~4.5 MB/s** (887 MB en ~3.5 min). El cierre del temporal (`rename`) se hizo **desde la PC** porque la lectura
-  del NAS en el VPS es lenta. Detalle y trampas: skill `clipping-autoclip`.
+  MP4 con su tamaño. Se descargó en el VPS y se escribió **directo al NAS por SMB** (~4.5 MB/s: 887 MB en ~3.5
+  min); el `rename` del temporal se hizo **desde la PC** porque la lectura del NAS en el VPS es lenta.
+  *(Corrección: al principio se creyó que el `scp` VPS→PC fallaba por el tamaño del archivo — el error real era
+  que faltaba la llave `-i /root/.ssh/id_ed25519_pumadeskasus` en el comando. Detalle y trampas: skill
+  `clipping-autoclip`.)*
 - Sin clips hechos. El pipeline ya está probado (ver [[clipping-campana-01-tastebuds]]): transcripción sobre el
   `.srt` → autoclip en cero-key → hook propio en la zona segura ([[video-vertical-zonas-seguras]]) → `clips\` →
   canal `Aato Clips` en ttchop3.
