@@ -5168,6 +5168,17 @@ trueques) y pidió dos cosas: **que el encuadre lo haga la herramienta** (no yo)
   206).
 - Lección al skill: para este material el layout bueno es `blur` y el encuadre se le da a la herramienta con el
   master ya recortado.
+- **Posts (los publica Arturo a mano)**: TikTok con el caption
+  `MrBeast is giving away a Lamborghini and $400,000 in prizes 🎁 #beastgames3 #mrbeastpartner` (Branded content,
+  ad authorization y «only show as ads» apagados, comentarios activados, sin historia, portada en el primer
+  cuadro, sin subtítulos automáticos de la app) y **YouTube Shorts** con el título
+  `MrBeast gives away a Lamborghini and $400,000 in prizes #beastgames3 #mrbeastpartner`, descripción con los dos
+  hashtags + `#AD`, visibilidad pública, «no está hecho para niños», **«este video contiene promoción pagada»
+  activado**, tags vacíos, sin subtítulos automáticos (ya van quemados) y sin tocar el editor.
+  **Diferencia con la campaña 01**: aquí **no se etiqueta a ninguna cuenta** (el brief lo prohíbe) y el hashtag
+  obligatorio es `#beastgames3`.
+- **Pendiente para cerrar el módulo 16 de la publicación en ttchop3** (URL publicada, ID del post y fecha): los
+  links de TikTok y YouTube, que los tiene Arturo. El resto de la publicación ya está registrado.
 
 ## [2026-12-18] fix | YouTube rechazaba el clip 02 por el track de timecode (tmcd)
 
