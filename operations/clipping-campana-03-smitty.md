@@ -132,8 +132,9 @@ SHA-256 `d8e668b280a1a6debb2abb6d4b876e373ac613a640eac0aaa6b7da967a67227d`, 5 02
     Enviados crudos por Telegram **10428–10430** con su descripción; **Arturo elige el momento**.
   - El video del cliente («made $148,000») queda **apartado**: su gancho natural es una cifra de ingresos, justo
     lo que la campaña prohíbe prometer.
-- **Pendiente**: que Arturo elija candidato → montar el clip (hook 2–3 variantes en `y=288` tapando el rótulo
-  viejo, `#AD` arriba a la derecha, subtítulos en la banda media, `@_smittythegoat_` hacia el final, cero
-  dinero/logos) → verificar → NAS (`clips\`) → ttchop3 (`Aato Clips`, módulos 2·3·13·14·15). Presupuesto:
-  **YouTube $350 · Instagram $231 · TikTok $55 · X cerrado**.
+- **2026-12-18 — CANCELADO por decisión de Arturo**: tras ver los 3 candidatos dijo **«no me está gustando su
+  contenido»** → **se deja la línea de producción de clips de la campaña 03**. Nada se publicó y nada se registró
+  en ttchop3 (solo existe el trabajo en `/root/clipping-campana-03/` y el material en el NAS `03\input\`).
+  Aprendizaje: **validar el gusto por el creador ANTES de invertir en material** (bajar/transcribir/cortar); los
+  3 candidatos salieron del mismo monólogo de pérdidas y eso ya era señal de que el catálogo no da.
 
