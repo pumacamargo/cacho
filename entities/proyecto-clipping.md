@@ -39,6 +39,14 @@ En el NAS, bajo la carpeta `Clipping`:
   To Cook In His Kitchen*; el material fuente está en Frame.io; paga por views con mínimo de 5,000 views por
   post y tope de $1,000 por post.
 
+## Canal en ttchop3
+
+- **`Aato Clips`** — creado el 2026-12-18 en ttchop3 con la sesión del CLI de Firebase (vps-projects), con la
+  misma forma que la app: id **`3ueswFrM2ul00Z7L0631`**, `platform: tiktok`, `imageTextMode: complete`,
+  `referenceClosenessPercent: 95`, `identity.assets: {}` y el `concept` vacío (lo llena Arturo cuando quiera).
+  El POST pasó las reglas de Firestore (exigen `name`, `platform` e `identity`) y el canal aparece en el
+  listado junto a Totocha, Hamaca Shop y Hamaca Azul.
+
 ## Pendiente / por definir
 
 - Si las reglas de la campaña 01 son la **plantilla** de las siguientes (Arturo lo define).

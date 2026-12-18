@@ -5011,6 +5011,22 @@ buscar las zonas donde debemos poner nuestros títulos, subtítulos y overlays e
 - Publicado en el NAS: `clip01_tiktok_honey-mustard.mp4` (17 709 659 B, SHA-256 `29956b45…`) + kit con el ASS y
   los dos scripts. La versión con el hook a 150 px quedó archivada como `…_v3-hook-150px.mp4`.
 
+## [2026-12-18] create | Canal `Aato Clips` en ttchop3 (id `3ueswFrM2ul00Z7L0631`)
+
+Arturo: *«vamos a hacer un canal en tt3 que se llama Aato Clips»*. Creado con la **sesión del CLI de Firebase**
+en vps-projects (REST de Firestore, token refrescado con `token_refresh.mjs`), **copiando la forma de un canal
+que ya hizo la app** (Totocha): `name: "Aato Clips"`, `platform: tiktok`, `imageTextMode: complete`,
+`referenceClosenessPercent: 95`, `imageModel: nano-banana-2`, `videoModel: "Wan, Seedance, Veo3"`,
+`accountUrl: ""`, `concept: ""`, `identity: { assets: {} }` y `updatedAt`.
+
+- El **200 del POST es la prueba de forma**: las reglas de Firestore de `channels` exigen `name` (string, 1–200),
+  `platform` en tiktok/instagram/youtube y `identity` como mapa.
+- Verificado leyendo de vuelta el listado del usuario: aparecen **`3ueswFrM2ul00Z7L0631 Aato Clips`**,
+  Totocha, Hamaca Shop y Hamaca Azul.
+- Queda **sin publicaciones** (el clip 01 todavía no está registrado ahí: eso va cuando se decida la cuenta y se
+  publique). El `concept` del canal está vacío a propósito — es suyo, no se inventa.
+- Script reutilizable: `/root/crear_canal.mjs` en vps-projects (y copia en el scratch de este trabajo).
+
 ## [2026-12-17] fix | ttchop3: el copy duplicado de la «copia» del 42 y el lío de los 3 grupos
 
 Arturo: *«esos que no están completados cámbialos en tt3 a como si fueran solo desmenuzados, no terminados»*,
