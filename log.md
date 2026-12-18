@@ -5142,6 +5142,10 @@ El clip 02 salió tres veces mal y la causa estaba en el material, no en el cort
 - NAS: `clip02_a_he-forgot-the-button.mp4` = la v7 (15.57 MB) + cover nueva + `clip02_a_montaje.py` (el script del
   montaje, para reproducirlo); archivadas `..._v1-hook-sin-mrbeast.mp4` y `..._v3-render-autoclip-con-barras.mp4`
   con sus covers.
+- **Registrado en ttchop3**: publicación **`rDjiKce5tVE6XJW7E3rN`** — «Beast Games 3 Ep3 — He forgot the button»
+  en el canal `Aato Clips`, con los módulos **2, 3, 13, 14 y 15 completos** (el resto `pending` a propósito, no
+  hay desmenuzado ni grabaciones propias) y la media en Storage: el clip (15.57 MB), el póster (40 KB) y el clip
+  ligero de 3 s (142 KB) para la tarjeta. Las tres URLs responden 206 con su `content-type`.
 
 ## [2026-12-18] trabajo | Clip 02 (campaña 02): el momento del timer, con cold open de MrBeast
 

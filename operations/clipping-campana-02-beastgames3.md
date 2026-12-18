@@ -59,11 +59,13 @@ Reglas de la campaña de clipping **02** de [[proyecto-clipping]] (cliente Aato,
   ⚠️ **El master es cinemascope dentro de un contenedor 16:9**: 1920×1080 con **130 px de banda negra arriba y
   129 abajo** → contenido real **1920×821**. Todo recorte vertical se hace después de quitar las bandas; si no,
   el clip sale con franjas (ver skill `clipping-autoclip`).
-- **Clip 02 hecho**: `clips\clip02_a_he-forgot-the-button.mp4` (v7, 19.13 s, 1080×1920) — cold open de 2.4 s con
-  MrBeast preguntando *«did you not hit the button?»*, el resto del shot sobre WALI y el concursante de Francia,
-  hook *BEAST GAMES / HE FORGOT / THE BUTTON*, **`#AD` quemado** (hasta 3x views en TikTok según el brief) y
-  subtítulos en la banda media. En `clips\` quedan también la cover, el `post.txt` con el copy y
+- **Clip 02 hecho y registrado**: `clips\clip02_a_he-forgot-the-button.mp4` (v7, 19.13 s, 1080×1920) — cold open
+  de 2.4 s con MrBeast preguntando *«did you not hit the button?»*, el resto del shot sobre WALI y el concursante
+  de Francia, hook *BEAST GAMES / HE FORGOT / THE BUTTON*, **`#AD` quemado** (hasta 3x views en TikTok según el
+  brief) y subtítulos en la banda media. En `clips\` quedan también la cover, el `post.txt` con el copy y
   `clip02_a_montaje.py` (el script del montaje), más las versiones descartadas archivadas con su motivo.
+  **En ttchop3**: publicación `rDjiKce5tVE6XJW7E3rN` en el canal `Aato Clips` (módulos 2, 3, 13, 14 y 15;
+  media y previsualización subidas a Storage).
 - Sin publicar: lo publica Arturo. Reglas de publicación de esta campaña: `#beastgames3` obligatorio +
   `#mrbeastpartner`, **no etiquetar ninguna cuenta**, sin collab ni historia, mínimo 10 s (Reels), likes y
   comentarios activados, nada de boostear.
