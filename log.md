@@ -5506,3 +5506,18 @@ Arturo: *«el primer shot entra muy temprano, no se alcanza a ver cuando avienta
   `complete`**, `published:false`.
 - **Lección:** al elegir la ventana de una toma, verifica que **el gesto entre completo** (inicio y fin), no un solo
   cuadro; y **mídelo con una tira etiquetada con su tiempo**.
+
+## [2026-12-18] entrega | Bitácora del caso 54 + subida a tt3
+
+Arturo: *«bitácora y tt3»* (mismo patrón que «La gaviota»: el documento del caso va a la carpeta del NAS **y** al
+Storage de ttchop3).
+
+- **Bitácora escrita:** `BITACORA - 54 Rasuradora Enchenal.md` (7 036 B · sha256 `4eb2cbd7…`) — el pedido, el material,
+  el cotejo del guion (ES) y el texto JP, la voz (PumaVoice01 1.25× → 22.39 s), el montaje (5 tomas, ventanas y corte
+  base), la portada (medición 540.0 · 380.0), las **decisiones de Arturo** (adaptar el guion, enunciado 5 igual al
+  original, producto, reubicar la toma 1), las **lecciones** y la tabla de entregables.
+- **NAS** (`edits/54/` y `edits/54/editables/`): montaje rw temporal `/mnt/polaris_rw` (credenciales
+  `/root/.smb-polaris.cred`), copia, `sync`, **sha256 idéntico** en origen y destino, `umount` + `rmdir`. El montaje
+  `/mnt/polaris` es **ro**: escribir requiere el segundo montaje rw.
+- **tt3 (Storage):** `users/o5FEYE85OOfn6KRYBdGO6TIKPmy1/54/BITACORA - 54 Rasuradora Enchenal.md` —
+  **leída de vuelta** (7 036 B, `contentType text/markdown`, actualizada `2026-12-18T08:33:49Z`).
