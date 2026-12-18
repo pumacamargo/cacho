@@ -5070,6 +5070,23 @@ Arturo: *«vamos a hacer otro, me ayudas creando la carpeta en el NAS, creo que 
   **vacía**: falta el material en `input\` y, si es campaña nueva, sus reglas (`REGLAS-campana-02.md`).
 - Verificado por lectura de vuelta: `Clipping\Aato\` tiene `01` y `02`; `02` tiene sus dos subcarpetas.
 
+## [2026-12-18] create | Campaña 02 (Beast Games 3 · Episode 3) registrada: carpeta en el NAS + reglas
+
+Arturo abrió el siguiente trabajo de clipping y pasó el brief de Vyro. **Campaña Live** (`$0.75 CPM por vista`).
+
+- **Carpeta**: `\\Polaris\Projects\Clipping\Aato\02\` con `input\` y `clips\` (creada antes de ver el brief).
+- **Reglas registradas en los dos lados**: `02\REGLAS-campana-02.md` en el NAS (4 068 bytes, SHA-256 `8c7ba33e…`,
+  verificado por lectura de vuelta) y la página [[clipping-campana-02-beastgames3]], con la tabla de
+  **diferencias con la 01** (pago por CPM, `#beastgames3` obligatorio, no collab, mínimo 10 s, IG acepta feed).
+- **Material**: el share de Frame.io **abre sin cuenta** y publica sus opciones con tamaño — Original 1080p
+  **3.93 GB** y proxies MP4 H264 (1080p **1.6 GB**, 720p 1.2 GB, 540p 887 MB, 360p 564 MB). Para clipear basta
+  el **proxy 1080p**.
+- **Intento de bajarlo yo: descartado a medias.** El navegador del VPS alcanzó a escribir **~2.8 GB** de
+  descargas temporales en `/root/Downloads` (disco al 97 %); los temporales se borraron y el disco volvió a
+  8.5 GB libres. Se comprobó que **el VPS no es buen destino** (espacio justo y la escritura VPS→NAS por SMB es
+  lenta) → se pidió a Arturo subir el material al NAS, como en la 01.
+- Pendiente: material en `input\`, transcripción y primer clip. El pipeline ya está probado de punta a punta.
+
 ## [2026-12-18] estado | Los posts del clip 01 en TikTok/YouTube: no cuentan (campaña cerrada)
 
 Arturo ya los había subido antes de ver que la campaña cerró. Recomendación dada: **borrarlos o dejarlos
