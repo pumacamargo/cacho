@@ -5461,3 +5461,32 @@ Arturo: *«subí nuevos videos ayer al NAS para tt3, ¿me ayudas a subirlos a tt
   en total. Pipeline del caso: `extraer_varios.sh <caso>` → `.venvs/whisper/bin/python asr_caso.py /root/caso<caso>`
   → `desc.json` (visión sobre el fotograma central) → `crear_pub_hamaca.mjs "<n>" --write` → `registrar_caso.mjs <n> <pid> --write`.
 - Quedan **listos para producir**: les falta guion (m8), voz (m9, PumaVoice01) y montaje (11–15). **Publica Arturo.**
+
+## [2026-12-18] create | Video del caso 54 (rasuradora Enchenal) — recreación del guion del corrector de postura
+
+Arturo: *«ayúdame a hacer el video 54, pero usando como referencia el script de: Referencia @elcapitanc1 · Corrector de
+postura…»*. Confirmado con él: el **guion de esa referencia se ADAPTA** al producto del 54 (rasuradora **往復式1枚刃**,
+`productId 1733606417301014304`), conservando el molde.
+
+- **Guion (m8)**: cotejo `original → adaptación` en **español**, enunciado por enunciado, aprobado por Arturo. Se conservan
+  el gancho («la voy a regresar»), la cadena «no porque… tampoco porque…», el giro del precio y el CTA; solo cambian los
+  beneficios del producto (al ras, sin irritación, pequeña/ligera, viaje, batería). **El enunciado 5 quedó igual al
+  original, con la urgencia del carrito** (petición expresa; el defecto de la casa la quita).
+- **Voz (m9)**: PumaVoice01, una toma continua, `atempo 1.25` → **22.39 s** (1.00× 27.95 s). Verificada por ASR.
+- **Producto (m6)**: ficha del catálogo (`¥2,248 · 6.2K vendidos · 310 reseñas`; cifras del scrape 12-09, no usadas en el guion).
+- **Montaje (m13)**: 3 grabaciones del 54 cortadas en **5 tomas** encadenadas a las ventanas de la voz (silencias
+  `-35dB/0.18`; fronteras **1.5333 / 7.3667 / 12.7667 / 17.9000 s**) → **1080×1920 · 30 fps · 714 cuadros · 23.800 s ·
+  71.3 MB**. Rótulos `caption-overlay` (`--crf=14`) + portada en el último cuadro + voz remuxeada AAC 192k + limpieza de
+  metadata en su propia pasada. Tomas: 1↔clip2 (levanta a cámara) · 2 y 3↔clip3 (close-up del producto) · 4↔clip1 (a la
+  cara) · 5↔clip3 (señala).
+- **Píldora a `centerY 1400`, NO 505**: con este material en close-up la píldora a 505 **tapaba el producto** (tomas 2–3)
+  y **la cara** (cierre); a 1400 cae sobre la camiseta. Anotado en el skill.
+- **Portada (m12)**: cuadro de **18.5 s** (producto en la mano; la banda del texto cae sobre pared+pelo, sin taparlo).
+  Texto 「返品します😭 / でも手放せない剃り心地」; bbox medido **540.0 · 380.0**, alto 158 px ✓ estándar. `coverUrl` + PNG.
+- **Publicación renombrada** (name **y** `modules.3.data.name`): «54 · Rasuradora Enchenal 往復式1枚刃 — «La voy a
+  regresar» (adaptación @elcapitanc1)».
+- **Verificado en vivo**: módulos **2,3,4,6,8,9,11,12,13,14,15 `complete`**, `published:false`; video / portada / coverUrl
+  / voz → **206**. **Sin publicar** (publica Arturo). Copia de chat recomprimida a 14.4 MB (<50).
+- **Scripts**: `tools/ttchop3/{build_base_54.sh, props54.json, registrar_54.mjs}` (+ `rename_54.mjs`). **Pitfall
+  confirmado**: en `updateMask` el `3` de `modules.3.data.name` **va entre backticks** (`%603%60`); sin ellas,
+  **400 Invalid property path**.

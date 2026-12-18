@@ -1,0 +1,19 @@
+{
+  "videoSrc": "v54_base.mp4",
+  "duration": 23.8,
+  "pill": { "fontSize": 48, "padX": 26, "padY": 16, "radiusRatio": 0.42, "centerY": 505, "fg": "#141414", "bg": "#ffffff", "fontWeight": 400 },
+  "captions": [
+    { "text": "返品します😭",           "start": 0.0000,  "end": 1.5333 },
+    { "text": "一度でツルツル、肌に優しい", "start": 1.5333,  "end": 7.3667 },
+    { "text": "軽くて小さくて旅行にも",   "start": 7.3667,  "end": 12.7667 },
+    { "text": "唯一の不満は値段",         "start": 12.7667, "end": 17.9000 },
+    { "text": "下のカートから",           "start": 17.9000, "end": 23.8000 }
+  ],
+  "disc": { "text": "※個人の感想です", "start": 1.5333, "end": 23.8, "x": 540, "y": 1830, "fontSize": 26 },
+  "endCard": {
+    "image": "v54_cover.jpg",
+    "frames": 1,
+    "scrim": { "color": "#000000", "opacity": 0.28 },
+    "text": { "lines": ["返品します😭", "でも手放せない剃り心地"], "fontSize": 80, "lineHeight": 1.15, "centerY": 378, "outlineWidth": 6, "color": "#ffffff", "outlineColor": "#101010" }
+  }
+}
