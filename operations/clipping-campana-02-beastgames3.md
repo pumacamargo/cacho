@@ -87,6 +87,8 @@ Reglas de la campaña de clipping **02** de [[proyecto-clipping]] (cliente Aato,
   *(Corrección: al principio se creyó que el `scp` VPS→PC fallaba por el tamaño del archivo — el error real era
   que faltaba la llave `-i /root/.ssh/id_ed25519_pumadeskasus` en el comando. Detalle y trampas: skill
   `clipping-autoclip`.)*
-- Sin clips hechos. El pipeline ya está probado (ver [[clipping-campana-01-tastebuds]]): transcripción sobre el
-  `.srt` → autoclip en cero-key → hook propio en la zona segura ([[video-vertical-zonas-seguras]]) → `clips\` →
-  canal `Aato Clips` en ttchop3.
+- **Clips hechos: 02 y 03** (los dos en `clips\`, registrados en ttchop3 y **sin publicar**). El pipeline quedó
+  probado de punta a punta; para el siguiente clip se sigue el runbook `clipping-autoclip`
+  (`references/proceso-completo.md`): transcripción sobre el `.srt` → elegir el momento (los candidatos los decide
+  Arturo) → master sin bandas → encuadre `blur` de AutoClip → hook/`#AD`/subtítulos con ffmpeg → `clips\` → canal
+  `Aato Clips` en ttchop3.
