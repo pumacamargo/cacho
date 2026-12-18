@@ -5147,6 +5147,21 @@ El clip 02 salió tres veces mal y la causa estaba en el material, no en el cort
   hay desmenuzado ni grabaciones propias) y la media en Storage: el clip (15.57 MB), el póster (40 KB) y el clip
   ligero de 3 s (142 KB) para la tarjeta. Las tres URLs responden 206 con su `content-type`.
 
+## [2026-12-18] fix | YouTube rechazaba el clip 02 por el track de timecode (tmcd)
+
+Arturo: *«YouTube me está dando error con el video, dice unable to preview video»*.
+
+- **Causa**: el clip montado desde el material de Frame.io traía un **tercer stream `tmcd`** (timecode,
+  `codec_type=data`) y con `profile=High level=5.0`. El clip de la campaña 01 **no** lo tenía (solo video + audio,
+  level 4.0) y subió a YouTube sin problema: comparar contra un archivo que ya funcionó fue lo que lo delató.
+- **Arreglo** (sin reencodear, `-c copy`): exportar con **`-write_tmcd 0`** (el `-map 0:v -map 0:a` **no** quita el
+  track: el muxer lo vuelve a escribir) y `-bsf:v h264_metadata=level=4.1`. El clip queda con dos streams, level
+  4.1, mismo contenido y tamaño (15 573 923 B) y **0 filas negras** en la verificación.
+- **NAS**: `clips\clip02_a_he-forgot-the-button.mp4` pasa a ser el limpio; el anterior se archivó como
+  `..._v7b-con-track-de-timecode.mp4`.
+- Lección al skill `clipping-autoclip` (sección de entrega): sacar el `tmcd` antes de entregar y comparar contra un
+  clip que ya haya subido bien.
+
 ## [2026-12-18] trabajo | Clip 02 (campaña 02): el momento del timer, con cold open de MrBeast
 
 - Elegido entre tres candidatos que se mandaron crudos a Arturo (timer, «weak as a chicken», el sacrificio de
