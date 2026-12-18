@@ -116,6 +116,24 @@ SHA-256 `d8e668b280a1a6debb2abb6d4b876e373ac613a640eac0aaa6b7da967a67227d`, 5 02
 4. **#1 dura 15.7 s** → por debajo del mínimo de 20 s de la campaña; habría que ampliarlo o no usarlo.
 5. Los subtítulos quemados que ya traen **cumplen** «big, centered» → se conservan; lo nuestro que se añade es
    **hook** (2–3 palabras, arriba), **`#AD`** (TikTok) y **`@_smittythegoat_`** hacia el final.
-- **Pendiente decidir** (Arturo): con qué lección se arranca y si se baja material en 1080 del canal del creador.
-  Recordar presupuesto: **YouTube $350 · Instagram $231 · TikTok $55 · X cerrado**.
+- **2026-12-18 — ida al canal del creador (YouTube) y candidatos**: recomendación aceptada por Arturo: **no
+  repostear los assets del cliente** (son cortos ya publicados, con dinero/logos y 360p) sino **cortar del canal**.
+  - **El VPS está marcado por YouTube** (bot-wall en yt-dlp y `LOGIN_REQUIRED` en el Chrome real; el Chromium del
+    Pi no tiene sesión de Google). Se bajó **desde la PC** (IP residencial) con el **zipapp reciente de yt-dlp**
+    (`D:\staging\yt-dlp.py`, corrido con `D:\staging\autoclip-venv\Scripts\python.exe`): la copia de apt fallaba
+    con *The page needs to be reloaded* (SSAP).
+  - **Bajados 2 videos**: `perdidas.mp4` (177 s, *«bad part of entrepreneurship: losses…»*) y `cliente.mp4`
+    (62 s, *«Client spent $33,000 and made $148,000…»*). **Tope de resolución: 480×854** (el canal no ofrece
+    1080×1920 en estos). Subtítulos automáticos de YouTube dieron **429** → transcripción propia con
+    `faster-whisper` (VPS, modelo `small`), con `.srt` con tiempos.
+  - **3 candidatos cortados** del video de las pérdidas (Kenny a cámara, sin dinero ni logos; el material trae su
+    **propio rótulo quemado arriba** y **no** trae subtítulos → los añadimos nosotros): **A** el coche que no
+    llegó (24.9 s) · **B** el email del abogado / los $250 000 (30.1 s) · **C** los $100 000 al drenaje (48.9 s).
+    Enviados crudos por Telegram **10428–10430** con su descripción; **Arturo elige el momento**.
+  - El video del cliente («made $148,000») queda **apartado**: su gancho natural es una cifra de ingresos, justo
+    lo que la campaña prohíbe prometer.
+- **Pendiente**: que Arturo elija candidato → montar el clip (hook 2–3 variantes en `y=288` tapando el rótulo
+  viejo, `#AD` arriba a la derecha, subtítulos en la banda media, `@_smittythegoat_` hacia el final, cero
+  dinero/logos) → verificar → NAS (`clips\`) → ttchop3 (`Aato Clips`, módulos 2·3·13·14·15). Presupuesto:
+  **YouTube $350 · Instagram $231 · TikTok $55 · X cerrado**.
 
