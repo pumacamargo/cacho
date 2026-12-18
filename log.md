@@ -5490,3 +5490,19 @@ postura…»*. Confirmado con él: el **guion de esa referencia se ADAPTA** al p
 - **Scripts**: `tools/ttchop3/{build_base_54.sh, props54.json, registrar_54.mjs}` (+ `rename_54.mjs`). **Pitfall
   confirmado**: en `updateMask` el `3` de `modules.3.data.name` **va entre backticks** (`%603%60`); sin ellas,
   **400 Invalid property path**.
+
+## [2026-12-18] fix | Video 54: la toma 1 entraba muy pronto (no se veía el gesto de levantar la rasuradora)
+
+Arturo: *«el primer shot entra muy temprano, no se alcanza a ver cuando avienta el aparato. recórrelo más»*.
+
+- **Causa:** la toma 1 usaba el clip 2 desde **2.0 s** (ventana 2.0–3.53 s) y el gesto de **levantar/mostrar la
+  rasuradora a cámara está en 4.0–4.6 s** de ese clip: el corte caía justo antes.
+- **Arreglo:** in-point de la toma 1 **2.0 → 3.5 s** (**misma duración**, 46 cuadros; los cortes los manda la voz, no se
+  estira el plano). Verificado con tiras a **10 fps con el timestamp de cada celda** — a 2–5 fps el gesto se desplaza y
+  el ajuste sale mal.
+- **Recadena completa** (los rótulos van quemados): base → render `caption-overlay` (crf 14) → voz AAC 192k → limpieza de
+  metadata → **re-registro** de m11/m12/m13/m14 (URLs nuevas). 1080×1920 · 714 cuadros · 23.800 s · **71.4 MB**,
+  `DECODE_OK`. La portada salió **idéntica** (el último cuadro es el `endCard`). Módulos **2,3,4,6,8,9,11,12,13,14,15
+  `complete`**, `published:false`.
+- **Lección:** al elegir la ventana de una toma, verifica que **el gesto entre completo** (inicio y fin), no un solo
+  cuadro; y **mídelo con una tira etiquetada con su tiempo**.

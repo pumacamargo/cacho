@@ -8,7 +8,7 @@ C1=clips/20261217_225919.mp4   # 9.5 s  — producto cerca de la cara (1.0-5.0) 
 C2=clips/20261217_225937.mp4   # 8.8 s  — levanta el producto a camara (2.0-4.0)
 C3=clips/20261217_225956.mp4   # 32.5 s — primer plano del producto girando (0-16) + senala (~26)
 ffmpeg -v error -y \
-  -ss 2.0  -i "$C2" \
+  -ss 3.5  -i "$C2" \
   -ss 0.0  -i "$C3" \
   -ss 8.0  -i "$C3" \
   -ss 0.5  -i "$C1" \
