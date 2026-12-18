@@ -71,6 +71,13 @@ Reglas de la campaña de clipping **02** de [[proyecto-clipping]] (cliente Aato,
     no basta, el contenedor lo reescribe) y `-bsf:v h264_metadata=level=4.1` porque el material deja el nivel en 5.0.
     Comprobación: `ffprobe` debe listar solo video y audio. El clip de la campaña 01 no lo tenía y por eso subió a
     YouTube sin problema. Detalle en el skill `clipping-autoclip`.
+- **Clip 03 hecho y registrado**: `clips\clip03_a_million-dollar-prizes.mp4` (**35.5 s**, 1080×1920) — MrBeast
+  anunciando los premios (un Lamborghini, **$400,000** y más de un millón en premios) con las reacciones de los
+  equipos. **El encuadre lo hizo la herramienta** (AutoClip, layout **`blur`**: el plano completo dentro del marco
+  vertical con fondo desenfocado — Arturo no quería los close-ups que daba el modo `auto`), dándole un **master sin
+  las bandas cinemascope** y su `.srt` del tramo. Textos nuestros: hook `BEAST GAMES / MILLION DOLLAR / PRIZES`,
+  `#AD` quemado y subtítulos en la banda media.
+  **En ttchop3**: publicación `UV55abo6InfEzbcb9N8i` — «Beast Games 3 Ep3 — Million dollar prizes».
 - Sin publicar: lo publica Arturo. Reglas de publicación de esta campaña: `#beastgames3` obligatorio +
   `#mrbeastpartner`, **no etiquetar ninguna cuenta**, sin collab ni historia, mínimo 10 s (Reels), likes y
   comentarios activados, nada de boostear.

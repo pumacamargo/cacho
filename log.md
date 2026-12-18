@@ -5147,6 +5147,28 @@ El clip 02 salió tres veces mal y la causa estaba en el material, no en el cort
   hay desmenuzado ni grabaciones propias) y la media en Storage: el clip (15.57 MB), el póster (40 KB) y el clip
   ligero de 3 s (142 KB) para la tarjeta. Las tres URLs responden 206 con su `content-type`.
 
+## [2026-12-18] entrega | Clip 03 (campaña 02): MrBeast anuncia los premios — encuadre de la herramienta en modo `blur`
+
+Arturo eligió el momento de los premios (Lamborghinis, $400,000, más de un millón en premios y el sistema de
+trueques) y pidió dos cosas: **que el encuadre lo haga la herramienta** (no yo) y **que no sea tan close-up**.
+
+- **La clave para que su encuadre funcione**: darle un **master sin las bandas cinemascope** (1920×821 desde
+  y=130) más el `.srt` del tramo rebasado a 0. Sobre imagen limpia su seguimiento encuadra bien y no mete barras
+  (con el master completo se confundía: de ahí las franjas y los cuadros al piso de los intentos anteriores).
+- **Layout**: `portrait_layout: "blur"` **en el plan** (con `auto` recorta y salen los close-ups que no le
+  gustaron). Con `blur` se ve el plano completo dentro del marco vertical y el fondo desenfocado rellena.
+  Verificado: 0 filas negras, sin `tmcd`, level 4.1.
+- Clip final: `clip03_a_million-dollar-prizes.mp4` — **35.5 s**, hook `BEAST GAMES / MILLION DOLLAR / PRIZES`,
+  `#AD` quemado y subtítulos en la banda media. Inicio a 2794.5 s (medio segundo después de la primera versión,
+  como pidió Arturo).
+- **NAS**: `02\clips\` con el clip, la portada (primer cuadro con el hook), `clip03_a_hook.png`,
+  `clip03_a_montaje.py` y `clip03_a_post.txt` (lleva el copy, el corte y el método del master sin bandas).
+- **ttchop3**: publicación **`UV55abo6InfEzbcb9N8i`** — «Beast Games 3 Ep3 — Million dollar prizes» en el canal
+  `Aato Clips` (módulos 2, 3, 13, 14 y 15; media, póster y previsualización en Storage, las tres URLs responden
+  206).
+- Lección al skill: para este material el layout bueno es `blur` y el encuadre se le da a la herramienta con el
+  master ya recortado.
+
 ## [2026-12-18] fix | YouTube rechazaba el clip 02 por el track de timecode (tmcd)
 
 Arturo: *«YouTube me está dando error con el video, dice unable to preview video»*.
