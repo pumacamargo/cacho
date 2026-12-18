@@ -5521,3 +5521,31 @@ Storage de ttchop3).
   `/mnt/polaris` es **ro**: escribir requiere el segundo montaje rw.
 - **tt3 (Storage):** `users/o5FEYE85OOfn6KRYBdGO6TIKPmy1/54/BITACORA - 54 Rasuradora Enchenal.md` —
   **leída de vuelta** (7 036 B, `contentType text/markdown`, actualizada `2026-12-18T08:33:49Z`).
+
+## [2026-12-18] create | Video del caso 55 (correa de hombros) — guion nuevo «no compren la imitación»
+
+Arturo: *«ahora para el 55 quiero hacer un guion parecido a 54 pero en vez de que diga “lo voy a regresar”, que diga: les
+dije, esto les pasa cuando no compran el original…»*; después: *«también agregué pistas de que es el video en el nombre
+del archivo, entonces asegúrate de usar solo 1 hook al inicio»* y *«y mostrar la mejor parte del hook»*.
+
+- **Guion (m8)**: nuevo, en la **forma del 54** (gancho → porqué → cómo verificar → CTA): «Les dije, esto les pasa cuando
+  no compran el original» → «porque hay varias imitaciones» → «revisen bien que sea el que tiene **24.3K ventas y 672
+  reseñas**» → «para que no se equivoquen, les dejo el link en el carrito naranja». Cotejo ES aprobado; **las cifras
+  salen de la ficha** del catálogo. Sin precio.
+- **Producto (m6)**: `1738069904921036492` — インビジブルオープンショルダーストラップ (¥1,354 · 24.3K · 672 · 3.5), la
+  misma del 49 A/B; confirmada por Arturo.
+- **Voz (m9)**: PumaVoice01, una toma continua, `atempo 1.25` → **13.30 s** (1.00× 16.59 s). ASR OK.
+- **Montaje (m13)**: 7 grabaciones → **4 tomas** encadenadas a los tiempos **palabra por palabra** de la voz (fronteras
+  **2.5667 / 4.3000 / 9.7000 / fin 14.7000 s**: no había pausas largas entre el enunciado 1 y el 2). **UN SOLO HOOK al
+  inicio** (clip 4 @ **1.4 s**: levanta la correa sobre la cabeza y la muestra al frente — su mejor parte); las otras
+  tomas de clips `modelando`/`mostrando` (clip 3 @5.0 · clip 1 @17.0 —espalda con la correa puesta— · clip 7 @20.2).
+  **1080×1920 · 30 fps · 441 cuadros · 14.700 s · 33.5 MB · `DECODE_OK`.**
+- **Píldora a `centerY 1400`** (a 505 taparía la correa puesta). **Portada (m12)**: cuadro de 12.0 s, texto
+  「偽物に注意 / 本物は売上24.3K」, medido **540.0 · 380.5**, alto 159 px ✓.
+- **Renombrada** (name **y** `modules.3.data.name`): «55 · Correa de hombros (オープンショルダーストラップ) — «No compren
+  la imitación»».
+- **Verificado en vivo**: módulos **2,3,4,6,8,9,11,12,13,14,15 `complete`**, `published:false`; video / portada /
+  coverUrl / voz → **206**. **Sin publicar** (publica Arturo).
+- **Lección:** los **sufijos del nombre del archivo** (`hook`, `modelando`, `explicando`, `mostrando`) dicen qué es cada
+  clip: **un solo `hook` al inicio** y el resto de clips no-hook. Scripts: `tools/ttchop3/{build_base_55.sh,
+  props55.json, registrar_55.mjs, rename_55.mjs}`.

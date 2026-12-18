@@ -1,0 +1,18 @@
+{
+  "videoSrc": "v55_base.mp4",
+  "duration": 14.7,
+  "pill": { "fontSize": 48, "padX": 26, "padY": 16, "radiusRatio": 0.42, "centerY": 1400, "fg": "#141414", "bg": "#ffffff", "fontWeight": 400 },
+  "captions": [
+    { "text": "言ったでしょ、本物を買って",   "start": 0.0000,  "end": 2.5667 },
+    { "text": "偽物に注意",                   "start": 2.5667,  "end": 4.3000 },
+    { "text": "売上24.3K・レビュー672件",      "start": 4.3000,  "end": 9.7000 },
+    { "text": "下のオレンジのカートから",      "start": 9.7000,  "end": 14.7000 }
+  ],
+  "disc": { "text": "※個人の感想です", "start": 2.5667, "end": 14.7, "x": 540, "y": 1830, "fontSize": 26 },
+  "endCard": {
+    "image": "v55_cover.jpg",
+    "frames": 1,
+    "scrim": { "color": "#000000", "opacity": 0.28 },
+    "text": { "lines": ["偽物に注意", "本物は売上24.3K"], "fontSize": 80, "lineHeight": 1.15, "centerY": 378, "outlineWidth": 6, "color": "#ffffff", "outlineColor": "#101010" }
+  }
+}
