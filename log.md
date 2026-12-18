@@ -5437,3 +5437,27 @@ videos»*. Lo que se hizo:
   el clip al NAS y registrado en ttchop3; publica Arturo) y la tercera publicación del canal `Aato Clips`.
 - Con esto, la próxima campaña (una por episodio, cada semana) se hace siguiendo el runbook sin volver a decidir
   nada.
+
+## [2026-12-18] create | ttchop3: casos 54/55/56 (grabación propia) registrados como contenedores
+
+Arturo: *«subí nuevos videos ayer al NAS para tt3, ¿me ayudas a subirlos a tt3?»*. Confirmado por él que van como
+**3 publicaciones nuevas** y que **55 y 56 son duplicados** (mismo material, para videos distintos).
+
+- **Insumo NAS `edits/`:** `54` (3 clips sin sufijo, demo de **rasuradora eléctrica negra**, muda) · `55` (7 clips
+  `hook/modelando/explicando/mostrando`, **correa/arnés negro** puesto sobre la camiseta, mudos) · `56` = **duplicado
+  exacto** de 55 (mismos nombres, tamaños e `index` idéntico).
+- **No existía publicación destino** (revisados los 4 canales): se crean **3 contenedores nuevos en Hamaca Shop**
+  (nombre = número de carpeta, como 47/48), `published:false`: 54 `rl6w7G5fclf8EO87sQtr` · 55 `zKQDbs5B68wbD45n6014`
+  · 56 `tbw389dsyiFXrLgTZw82`.
+- **Registro 2·3·4 `complete`** (grabaciones en el **m2**, una **toma por clip** en el m4, ASR por clip); **5 y 7
+  `pending`**. Media 1280×720 `rotation=-90` → **720×1280** reales. **Sin habla detectable** en ninguno (faster-whisper
+  small, 0 segmentos → `language: es` por fallback, 0 líneas).
+- **Verificado en vivo:** 54 (6 objetos, 3 tomas) · 55 (14 objetos, 7 tomas) · 56 (14 objetos, 7 tomas), **HEAD 200**
+  en todos, `path` de m2 **dentro del prefijo** de su publicación, `published:false`.
+- **Fix de script (`tools/ttchop3/registrar_caso.mjs`):** tomaba el idioma de `conHabla[0].language` (campo que no
+  existe en los clips) → `undefined` → **«valor no soportado»** en el PATCH cuando **hay habla**; correcto es
+  `asrN[conHabla[0].n].language` (el idioma vive en `asr.json`, no en `index.jsonl`). Mismo bug documentado el 14-12.
+- **Ritmo del NAS:** `/mnt/polaris` a **~260 kB/s**; ~430 MB entre extracción (audio+frame por clip) y subida ≈ 1 h
+  en total. Pipeline del caso: `extraer_varios.sh <caso>` → `.venvs/whisper/bin/python asr_caso.py /root/caso<caso>`
+  → `desc.json` (visión sobre el fotograma central) → `crear_pub_hamaca.mjs "<n>" --write` → `registrar_caso.mjs <n> <pid> --write`.
+- Quedan **listos para producir**: les falta guion (m8), voz (m9, PumaVoice01) y montaje (11–15). **Publica Arturo.**

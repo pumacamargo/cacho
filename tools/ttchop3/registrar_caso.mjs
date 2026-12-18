@@ -62,7 +62,7 @@ for (const c of clips) {
 }
 
 const conHabla = clips.filter(c => esHabla(asrN[c.n]));
-const idiomaAudio = conHabla.length ? conHabla[0].language : 'es';
+const idiomaAudio = conHabla.length ? asrN[conHabla[0].n].language : 'es';
 const m2 = {files, path: files[0].url, url: files[0].url,
   duration: Math.round(clips.reduce((a, c) => a + c.dur, 0) * 1000) / 1000,
   resolution: `${W}x${H}`, size: files.reduce((a, f) => a + f.bytes, 0),
