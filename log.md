@@ -5314,3 +5314,41 @@ leer** → se aplicó el **default documentado: contenido propio**.
 - Caso: `/root/desmenuzados-carrusel/hamaca-azul-pace/` (`README`, `build.py`, `ai/` + `manifest.json`,
   `tools/gen_backgrounds.py`, `tools/ham_pace_paso1/2.mjs`). Staging: `vps-projects:/root/car_hamaca_pace/`.
 - **Regla del captcha aplicada** y anotada en [[tiktok-captcha-regla]].
+
+## [2026-12-18] fix | ttchop3: la app no subía NADA a Storage (build sin `VITE_FIREBASE_STORAGE_ENABLED`) — por eso la foto de Aato Clips no aparecía
+
+Arturo: *«subí una foto a mi canal de Aato Clips en tt3 y todavía no me aparece la foto en tt3; le dices al
+developer que lo revise»*. Despachado al perfil `developer` (`hermes -p developer chat --query-file … --oneshot -Q`,
+brief en `/root/ttchop3-storage/BRIEF-developer.md`), **con la causa probable ya acotada** desde aquí.
+
+- **Síntoma:** en el canal **Aato Clips** (`3ueswFrM2ul00Z7L0631`) la identidad tenía `identity.assets.logo` con
+  `status:'storage-unavailable'`, `downloadUrl:''` y sus dos rutas (`…jpg` y `…-thumb.webp`) **404** en Storage:
+  el archivo **nunca se subió**. En el prefijo del canal solo había los 6 objetos de la pipeline de clips
+  (clip01/02 + poster + preview); ningún `identity/*`, ningún huérfano, ninguna carpeta `nuevo/`.
+- **Causa raíz (confirmada con reproducción byte a byte):** el build **desplegado** pliega
+  `import.meta.env.VITE_FIREBASE_STORAGE_ENABLED === 'true'` a `false` y el bundler **elimina el código de
+  subida**. Verificado: el bundle desplegado (https://ttchop3.web.app → `assets/Workspace-CgnVcOiI.js`,
+  133 543 B) es **byte-idéntico** al `dist` local (sha256 `f79b003a…`) y contiene `storage-unavailable` **pero
+  cero** `resumable`/`state_changed`/`maxOperationRetryTime`/`getBlob`. Reconstruir con la variable **ausente**
+  reproduce exactamente ese chunk → el deploy salió de un build sin la variable. Gate en
+  `src/lib/identity-storage.js:6`; el mismo gate apaga el módulo 4 (HTML) y el módulo 5 (grabaciones).
+- **Qué cambió (lo que había que explicar):** Totocha / Hamaca Shop / Hamaca Azul **sí** tienen sus `identity/*`
+  en Storage (subidos desde la app el **2026-12-05**): el gate **estuvo abierto**. El checkout de producción se
+  **re-clonó el 2026-12-13 22:19** y el `.env` (ignorado por git) se **rehizo a mano el 16-12 12:52** (justo
+  antes del build de las 13:07) **perdiendo la variable**; `.env.example` no la traía, así que no había red.
+- **Fix (committeado y pusheado, commit `fccf836`, sin desplegar):** `.env.production` **versionado** con
+  `VITE_FIREBASE_STORAGE_ENABLED=true` (vite lo carga encima de `.env` → `npm run build` lo aplica aunque el
+  `.env` se recree sin él), `!.env.production` en `.gitignore`, la variable documentada en `.env.example`, y la
+  sección del repo `docs/identity-upload.md` reescrita. `npm test` 206 pass / 0 fail; build sin variable de
+  shell ya incluye el wrapper de subida. `storage.rules` y el CORS del bucket **no** requieren cambios.
+- **Barrido del proyecto (1 usuario, 4 canales, módulos 4/5):** **un solo asset roto** — el logo de Aato Clips.
+  Los demás canales están `ready` con HTTP 200.
+- **Deploy hecho (autorizado por Arturo, 2026-12-18):** `npm run build && firebase deploy --project ttchop3
+  --only hosting --non-interactive` → release completa. Verificado bajando el bundle vivo: el entry
+  `index-B_hrJb1p.js` carga `Workspace-DsKJ2qtW.js` (140 129 B) y ese chunk **ya trae** el wrapper de subida
+  (`state_changed`, `maxOperationRetryTime`, `thumbnail/unknown`); el viejo (`CgnVcOiI`, sin subida) ya no se
+  sirve. **Falta el paso de Arturo:** en tt3 → Aato Clips → identidad → **volver a elegir la foto y Guardar**;
+  con el gate abierto se sube y reemplaza la referencia rota. Si el archivo ya no está, limpiar
+  `identity.assets.logo` (escritura a Firestore de producción: solo con su OK).
+- Verificado de forma independiente desde aquí (descarga del bundle desplegado, misma cuenta): confirma el
+  chunk sin código de subida. Brief y log del despacho: `/root/ttchop3-storage/`.
