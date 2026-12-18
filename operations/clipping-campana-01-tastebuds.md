@@ -75,13 +75,19 @@ pegado por Arturo.
 - **Hook: el de AutoClip se descartó y el clip lleva uno propio.** Arturo vio el hook de la herramienta y lo
   rechazó por calidad (con texto largo el estilo *classic* lo despliega en 3 líneas gigantes que tapan media
   pantalla; con texto corto queda una caja muy simple). Se quitó de la herramienta (`"hook": ""` en el plan) y
-  se quemó uno con **Pillow + ffmpeg** (`hook_render.py`): **MRBEAST / HONEY MUSTARD / EXPLOSION**, amarillo y
-  blanco sobre contorno negro, entrada deslizante, visible ~3.5 s y después el clip queda limpio. Los estilos
-  `editorial`/`street` de AutoClip **no aplican** en esta instalación (caen a `classic`).
+  se quemó uno propio: **MRBEAST / HONEY MUSTARD / EXPLOSION** (amarillo y blanco, contorno negro), con
+  **Pillow + ffmpeg** — no Remotion: el PNG del texto se superpone con `overlay`, la animación es una expresión
+  de tiempo en `y` (deslizamiento de 40 px) y un `fade` de salida. Visible **~6.9 s** (antes 3.5 s: Arturo pidió
+  más tiempo) y luego el clip queda limpio con sus subtítulos.
+  Dos defectos corregidos en el camino: el canvas se calculaba a mano y **cortaba la última línea por abajo**
+  («algo está cortando el texto»), y el texto llegaba a los bordes — ahora se recorta al contenido real y queda
+  con 94 px de margen a cada lado. Los estilos `editorial`/`street` de AutoClip **no aplican** en esta
+  instalación (caen a `classic`).
 - Versión final: **20.2 s, 1080×1920**, subtítulos quemados. Artefactos en el NAS, `Clipping\Aato\01\clips\`
-  (verificados con hash): `clip01_tiktok_honey-mustard.mp4` (17 947 980 B, SHA-256 `70b38a21…`),
+  (verificados con hash): `clip01_tiktok_honey-mustard.mp4` (17 787 631 B, SHA-256 `7743e6d4…`),
   `…_cover.jpg`, `…_kit.zip` (con el clip, la portada, `clip01_post.txt` y el plan), `clip01_post.txt` (caption
   sugerido + recordatorio de las reglas de la campaña), `clip01_hook.png` y `clip01_hook_render.py`.
-  La primera versión (con el hook de AutoClip) quedó archivada como `…_v1-hook-autoclip.mp4`, no borrada.
+  Versiones anteriores archivadas, no borradas: con el hook de AutoClip (`…_v1-hook-autoclip.mp4`) y con el
+  primer hook propio de 3.5 s (`…_v2-hook-3.5s.mp4`).
 - **Todo el proceso corrió sin gastar créditos de IA**: ingest + render + el hook son locales.
 - **Sin publicar**: los clips los publica Arturo. Falta decidir con qué cuenta de TikTok se sube.

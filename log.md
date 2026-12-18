@@ -4965,6 +4965,24 @@ escala el texto al ancho, así que un hook largo sale en tres líneas gigantes q
   `…_v1-hook-autoclip.mp4`, no se borró.
 - Sin publicar; pendiente la cuenta de TikTok.
 
+## [2026-12-17] fix | Clip 01: el hook quedaba cortado y duraba poco (ahora 6.9 s)
+
+Arturo: *«algo está cortando el texto y déjalo un poco más de tiempo»* + la pregunta de cómo estaba hecha la
+animación (¿Remotion?).
+
+- **Animación: no es Remotion.** Es un PNG con el texto (**Pillow**) superpuesto con `overlay` de ffmpeg; el
+  deslizamiento es una expresión de tiempo en `y` y la salida un `fade` de la capa. Todo local, sin plantillas.
+- **El corte era real y por abajo**: el alto del PNG se calculaba a mano (suma de `bbox` + interlineado) y la
+  última línea («EXPLOSION») quedaba recortada por el borde inferior del lienzo. Ahora el canvas **se recorta al
+  contenido real** (`getbbox` del alfa) y el texto queda con 94 px de margen a cada lado (medido, no estimado).
+- **Duración**: de 3.5 s a **~6.9 s** (`OUT_T = 6.4` + `fade` de 0.5 s), y el primer frame ya trae el hook
+  completo (antes entraba cortado desde arriba y el frame inicial salía sin texto).
+- Publicado en el NAS con hash: `clip01_tiktok_honey-mustard.mp4` (17 787 631 B, SHA-256 `7743e6d4…`), con la
+  portada, el kit regenerado (incluye el clip nuevo, el PNG y el script) y el `post.txt` actualizado. La versión
+  anterior (hook de 3.5 s) quedó archivada como `…_v2-hook-3.5s.mp4`.
+- **Pitfall al skill** `clipping-autoclip`: calcular el lienzo del PNG a mano corta la última línea — y no se ve
+  en la previsualización del PNG, solo en el frame del video.
+
 ## [2026-12-17] fix | ttchop3: el copy duplicado de la «copia» del 42 y el lío de los 3 grupos
 
 Arturo: *«esos que no están completados cámbialos en tt3 a como si fueran solo desmenuzados, no terminados»*,
