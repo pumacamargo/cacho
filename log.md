@@ -5123,6 +5123,24 @@ Arturo pidió bajar el **proxy 960×540 (887 MB)** y dejarlo en el NAS («puedes
 - Al terminar deja en `02\input\` el `.txt` y el `.srt` (mismo basename), que es lo que se lee para elegir los
   cortes del clip.
 
+## [2026-12-18] trabajo | Clip 02 (campaña 02): el momento del timer, con cold open de MrBeast
+
+- Elegido entre tres candidatos que se mandaron crudos a Arturo (timer, «weak as a chicken», el sacrificio de
+  la carrera). El del **timer** (8:55–9:24 del original) es el que va.
+- **v1** (29 s, arrancaba en 8:55): hook sobre un concursante anónimo → Arturo pidió que **el famoso se vea como
+  hook**. Errores que valen: el reencuadre 9:16 de AutoClip **sigue al hablante** y encuadró a otro, no a MrBeast.
+- **v3** (19.07 s): **cold open de 2.4 s** con la toma original recortada a 9:16 sobre MrBeast
+  (`crop=304:540:428:0` sobre 960×540) donde pregunta *«did you not hit the button?»* —con su subtítulo, sin el
+  nombre dudoso que dejó whisper—, unida con `concat` al resto del shot (9:07.4→9:24) y subtítulos desplazados
+  +2.4 s. Hook `BEAST GAMES / HE FORGOT / THE BUTTON` los primeros ~4 s.
+- **Regla nueva al skill `clipping-autoclip`**: al elegir el corte, el famoso en cuadro y de preferencia en el
+  hook (mover el `start` o hacer cold open propio).
+- NAS: `Clipping\Aato\02\clips\clip02_a_he-forgot-the-button.mp4` + cover, hook.png, plan y post.txt; la **v1 se
+  archivó** como `..._v1-hook-sin-mrbeast.mp4` (con su cover) en vez de borrarse.
+- Detalle a corregir si Arturo lo pide: en la toma del cold open MrBeast sale **de espaldas** (la cámara está
+  detrás de él); se le identifica por la chamarra BEAST GAMES. Más adelante en el clip sí aparece de frente.
+- Pendiente: registro en ttchop3 (canal `Aato Clips`) cuando Arturo apruebe el corte.
+
 ## [2026-12-18] estado | Los posts del clip 01 en TikTok/YouTube: no cuentan (campaña cerrada)
 
 Arturo ya los había subido antes de ver que la campaña cerró. Recomendación dada: **borrarlos o dejarlos
