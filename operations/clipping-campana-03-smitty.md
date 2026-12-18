@@ -87,12 +87,35 @@ SHA-256 `d8e668b280a1a6debb2abb6d4b876e373ac613a640eac0aaa6b7da967a67227d`, 5 02
 ## Estado del trabajo
 
 - **2026-12-18**: creadas `03\input\` y `03\clips\` en el NAS y **reglas guardadas** (verbatim, hash arriba).
-  Página creada aquí. **Sin material bajado y sin clips hechos todavía.**
-- **Siguiente (runbook `clipping-autoclip` → `references/proceso-completo.md`)**: bajar el material en 1080p/1080
-  (o el original) al NAS y verificarlo por hash desde la PC → transcribir en la GPU → elegir 2–3 candidatos y que
-  **Arturo decida** → master sin bandas → encuadre `blur` de AutoClip → hook + `#AD` + subtítulos con ffmpeg →
-  verificación → `clips\` → registro en ttchop3 (canal `Aato Clips`) → publica Arturo.
-- ⚠️ **Ojo con el material**: son vlogs/podcasts/IG (no una película). Hay que ver **cómo viene el encuadre**
-  (vertical nativo, horizontal, con bandas) **antes** de decidir el master; el área útil se mide por caso.
-- ⚠️ **Los hooks no pueden prometer dinero** (ni «mejorar el score»): reformular a error común, pregunta o
-  lección. Los textos en pantalla son nuestros (hook, `#AD`, subtítulos) más el `@_smittythegoat_` hacia el final.
+  Página creada aquí.
+- **2026-12-18 — material bajado y verificado**: el share de Frame.io trae **7 assets / 30.77 MB**, ya en
+  formato corto. Bajados al VPS con el navegador y **copiados al NAS** por `scp` a la PC + `Copy-Item` a
+  `P:\` (los 7 hashes reproducidos en destino = origen).
+
+| # | Archivo (`input\`) | Dur. | Resolución | Qué es |
+|---|---|---:|---|---|
+| 1 | `dont-start-a-business-before-doing-this-…-ytshorts…mp4` | 15.7 s | 480×854 | Kenny en podcast + b-roll de mesa |
+| 2 | `how-to-turn-debt-into-wealth-…-ytshorts…mp4` | 25.6 s | 480×854 | **mismo contenido que #3**, versión chica |
+| 3 | `How to turn Debt into Wealth_ … @smittythegoat.mp4` | 25.6 s | **1080×1920 · 60 fps** | la única a resolución buena |
+| 4 | `videoplayback (10).mp4` | 57.2 s | 360×640 | lección con b-roll de concesionario (pinta stock) |
+| 5 | `videoplayback (11).mp4` | 44.3 s | 360×640 | pagarse a sí mismo / b-roll con **logo ADP** y moneda |
+| 6 | `videoplayback (12).mp4` | 57.6 s | 360×640 | entrevista en calle, **logo CAVA** en cuadro |
+| 7 | `videoplayback (9).mp4` | 33.7 s | 360×640 | **fajos de cash + bank statements + «$200,000»** |
+
+### Hallazgos que cambian el plan (con evidencia visual)
+
+1. **Los «source assets» son cortos YA EDITADOS por el cliente**, no material crudo: traen **subtítulos karaoke
+   ya quemados** (palabra resaltada) y b-roll intercalado. No hay un video largo de dónde «clipear»: el trabajo es
+   **re-cortar + re-hookear** los tramos donde Kenny habla.
+2. **Varios assets violan los DO-NOT del propio brief**: #7 (y b-roll de #2/#3 y #5) muestra **fajos de billetes,
+   estados de cuenta y cifras de ingresos**; #5 trae **logo de ADP** y #6 **logo de CAVA** (marcas de terceros);
+   #4 parece **footage de stock** (el brief pide que no). → **No se pueden repostear tal cual**: hay que cortar
+   solo los tramos de Kenny a cámara y evitar esos b-roll.
+3. **4 de 7 están a 360×640** (y 2 a 480×854): poco para vertical 1080×1920. Para esos, conviene **bajar el
+   mismo tramo del canal del creador en 1080** (`yt-dlp` está en vps-tools; el canal responde a `--flat-playlist`).
+4. **#1 dura 15.7 s** → por debajo del mínimo de 20 s de la campaña; habría que ampliarlo o no usarlo.
+5. Los subtítulos quemados que ya traen **cumplen** «big, centered» → se conservan; lo nuestro que se añade es
+   **hook** (2–3 palabras, arriba), **`#AD`** (TikTok) y **`@_smittythegoat_`** hacia el final.
+- **Pendiente decidir** (Arturo): con qué lección se arranca y si se baja material en 1080 del canal del creador.
+  Recordar presupuesto: **YouTube $350 · Instagram $231 · TikTok $55 · X cerrado**.
+
