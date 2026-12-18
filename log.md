@@ -5386,6 +5386,33 @@ brief en `/root/ttchop3-storage/BRIEF-developer.md`), **con la causa probable ya
 - Verificado de forma independiente desde aquí (descarga del bundle desplegado, misma cuenta): confirma el
   chunk sin código de subida. Brief y log del despacho: `/root/ttchop3-storage/`.
 
+## [2026-12-18] create | Campaña de clipping 03 (Smitty The Goat · Vyro): carpeta en el NAS y reglas registradas
+
+Arturo: *«te voy a pasar una campaña nueva y me generas clips… genera una carpeta nueva en el NAS para esta nueva
+campaña»* y luego pegó el brief de Vyro: *«guarda estas reglas en el folder también»*.
+
+- **NAS**: creadas `\\Polaris\Projects\Clipping\Aato\03\input\` y `…\clips\` (mismo cliente Aato que 01 y 02).
+  Las reglas quedaron **verbatim** en `03\REGLAS-campana-03.md` (5 021 B, SHA-256
+  `d8e668b280a1a6debb2abb6d4b876e373ac613a640eac0aaa6b7da967a67227d`, **hash idéntico** al archivo escrito desde
+  aquí: se subió en base64 → bytes locales → `Copy-Item` a `P:\`, porque las APIs .NET **no ven el `P:` mapeado**
+  (los cmdlets sí); el texto UTF-8 quedó intacto).
+- **Campaña 03 — Smitty The Goat Viral Clips (SMITTY WEALTH ENTERPRISES LLC)**: **LIVE**, lanzada ~3 días antes,
+  **cierra en ~11 días**. Inglés. **$2.10 CPM** por plataforma (YouTube $350 de $350 disponible · Instagram $231
+  de $350 · TikTok $55 de $175 · **X cerrado a posts nuevos**), 5 000 views mínimo y tope $1 000 por post.
+  Clips **verticales de 20 a 60 s** con **una lección por clip**, hook en los primeros 3 s, subtítulos grandes y
+  centrados, `@_smittythegoat_` en pantalla hacia el final y el caption termina con «Follow & link in his bio».
+  FTC **`#VyroPartner`** (+ `#AD` en el video para TikTok, hasta 3x views). **Etiquetar `@smittythegoat`** y
+  **collab permitido**; **story posts NO**. Material = vlogs/podcasts/IG del creador (`https://f.io/cqx1s9nI`).
+- **Regla dura del cliente**: **nada de promesas de ingresos** («hacerse rico», «ser fondeado», «subir el score»)
+  y **nada de saldos bancarios, fajos de cash ni capturas de ganancias** — es lo que hace que TikTok/Meta marquen
+  el clip. Los hooks van a error común / pregunta / lección.
+- **Diferencias que hay que respetar frente a la 02** (lo que más se equivoca al copiar el flujo): CPM, hashtag,
+  **sí** etiquetar cuenta, **sí** collab, largo 20–60 s y el riesgo de contenido financiero.
+- **Documentación**: página nueva [[clipping-campana-03-smitty]] + línea en `index.md`. **Sin material bajado y
+  sin clips hechos**; el siguiente paso es bajar el material, medir su área útil (son vlogs/IG, no una película
+  con bandas conocidas) y proponer 2–3 candidatos para que **Arturo elija el momento**.
+
+
 ## [2026-12-18] docs | El proceso de clipping, documentado de punta a punta para seguir haciendo clips
 
 Arturo: *«documenta el proceso muy bien para poder seguir haciendo más clips, con lo que definimos con los últimos
