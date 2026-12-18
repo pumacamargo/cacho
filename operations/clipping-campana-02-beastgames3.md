@@ -64,8 +64,13 @@ Reglas de la campaña de clipping **02** de [[proyecto-clipping]] (cliente Aato,
   de Francia, hook *BEAST GAMES / HE FORGOT / THE BUTTON*, **`#AD` quemado** (hasta 3x views en TikTok según el
   brief) y subtítulos en la banda media. En `clips\` quedan también la cover, el `post.txt` con el copy y
   `clip02_a_montaje.py` (el script del montaje), más las versiones descartadas archivadas con su motivo.
-  **En ttchop3**: publicación `rDjiKce5tVE6XJW7E3rN` en el canal `Aato Clips` (módulos 2, 3, 13, 14 y 15;
-  media y previsualización subidas a Storage).
+  - **En ttchop3**: publicación `rDjiKce5tVE6XJW7E3rN` en el canal `Aato Clips` (módulos 2, 3, 13, 14 y 15;
+    media y previsualización subidas a Storage).
+  - ⚠️ **El clip montado desde este material trae un track de timecode (`tmcd`) que YouTube rechaza**
+    («unable to preview video»). Se entrega **sin** ese track: al exportar, `-write_tmcd 0` (mapear solo video y audio
+    no basta, el contenedor lo reescribe) y `-bsf:v h264_metadata=level=4.1` porque el material deja el nivel en 5.0.
+    Comprobación: `ffprobe` debe listar solo video y audio. El clip de la campaña 01 no lo tenía y por eso subió a
+    YouTube sin problema. Detalle en el skill `clipping-autoclip`.
 - Sin publicar: lo publica Arturo. Reglas de publicación de esta campaña: `#beastgames3` obligatorio +
   `#mrbeastpartner`, **no etiquetar ninguna cuenta**, sin collab ni historia, mínimo 10 s (Reels), likes y
   comentarios activados, nada de boostear.
