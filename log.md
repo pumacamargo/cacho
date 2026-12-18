@@ -5027,6 +5027,27 @@ que ya hizo la app** (Totocha): `name: "Aato Clips"`, `platform: tiktok`, `image
   publique). El `concept` del canal está vacío a propósito — es suyo, no se inventa.
 - Script reutilizable: `/root/crear_canal.mjs` en vps-projects (y copia en el scratch de este trabajo).
 
+## [2026-12-18] entrega | Clip 01 subido a ttchop3, canal `Aato Clips` (publicación `8H5uDAHZRZgdeq1G2nCt`)
+
+Arturo: *«sí súbele este clip a tt3»*. Registrado con la rutina de [[ttchop3-llenar-publicacion]]:
+
+- **Publicación** `8H5uDAHZRZgdeq1G2nCt` — «Tastebuds 01 — Honey mustard hot take» en el canal `Aato Clips`
+  (`3ueswFrM2ul00Z7L0631`). **Se creó con el código de la app** (`newPublication` + `moduleAction` importados
+  del repo en vps-projects), que es lo que hace que la forma del documento cuadre.
+- **Módulos completos: 2, 3, 13, 14, 15** (media, ficha, montaje, post, copy). Los demás quedan `pending` a
+  propósito: es un clip de campaña, no un caso ttchop — no hay desmenuzado, grabaciones, guion ni VO propios.
+- **Media en Storage** (módulo 2 y compartida con 13/14, sin resubir): el clip (17.71 MB, 1080×1920, 20.2 s,
+  606 cuadros), el póster de 54 KB (`coverUrl`) y el clip ligero de 3 s / 97 KB (`previewUrl`), para que la
+  tarjeta no salga en blanco ni pesada. Las tres URLs respondieron **206** con su `content-type`.
+- La media se subió **después** de crear el id (la receta lo exige: subir antes de tener el id deja los objetos
+  fuera de la publicación y no se ven en la app).
+- **Trampa nueva (400 de Firestore):** el cuerpo de un documento es `{fields: {<campo>: <Value>}}`; pasar
+  `{fields: <mapValue>}` da **«Unknown name "fields" at 'document.fields[0].value' … Cannot find field»**, que
+  suena a campo inexistente y es la envoltura de más. El helper `docFields(obj)` del script lo evita; conviene
+  copiarlo a los demás scripts (el `enc` solo no basta).
+- Pendiente: el clip **sigue sin publicarse en TikTok** (lo publica Arturo a mano) y la campaña pide decidir la
+  cuenta.
+
 ## [2026-12-17] fix | ttchop3: el copy duplicado de la «copia» del 42 y el lío de los 3 grupos
 
 Arturo: *«esos que no están completados cámbialos en tt3 a como si fueran solo desmenuzados, no terminados»*,

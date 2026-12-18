@@ -95,6 +95,13 @@ PATCH https://firestore.googleapis.com/v1/projects/ttchop3/databases/(default)/d
 Los valores van **tipados**: `{stringValue}`, `{integerValue}`, `{booleanValue}`, `{nullValue}`,
 `{arrayValue:{values:[…]}}`, `{mapValue:{fields:{…}}}`.
 
+⚠️ **La envoltura de MÁS también truena (2026-12-18).** El cuerpo de un documento es
+`{fields: {<campo>: <Value>}}`: si le pasas el resultado del codificador de un objeto entero —o sea
+`{fields: {mapValue: {fields: …}}}`— Firestore responde **400 «Invalid JSON payload … Unknown name \"fields\" at
+'document.fields[0].value': Cannot find field»**, que suena a campo inexistente y es la capa de más. En los
+scripts, un helper `docFields(obj) = Object.entries(obj).map(([k, v]) => [k, enc(v)])` y el cuerpo queda
+`JSON.stringify({fields: docFields(doc)})`. El `enc` solo sirve para *valores*, no para el documento.
+
 ## Cómo saber que SÍ quedó
 
 1. **Leer el documento de vuelta** y comparar los **nombres de los campos** contra una publicación

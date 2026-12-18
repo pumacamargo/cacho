@@ -97,3 +97,15 @@ pegado por Arturo.
   primer hook propio de 3.5 s (`…_v2-hook-3.5s.mp4`) y con el hook a 150 px (`…_v3-hook-150px.mp4`).
 - **Todo el proceso corrió sin gastar créditos de IA**: ingest + render + el hook son locales.
 - **Sin publicar**: los clips los publica Arturo. Falta decidir con qué cuenta de TikTok se sube.
+
+## Registro en ttchop3
+
+- **Publicación `8H5uDAHZRZgdeq1G2nCt`** — «Tastebuds 01 — Honey mustard hot take», subida el 2026-12-18 al canal
+  `Aato Clips`. Se creó con el código de la app (`newPublication` + `moduleAction`) leyendo el repo en
+  vps-projects, así que la forma del documento cuadra. Módulos **completos: 2, 3, 13, 14, 15** (media, ficha,
+  montaje, post y copy); el resto queda `pending` a propósito porque no aplican a un clip de campaña (no hay
+  desmenuzado, grabaciones, guion ni voz propios). Lleva `coverUrl` (póster de 54 KB) y `previewUrl` (clip de
+  3 s / 97 KB) para que la tarjeta no salga en blanco ni pesada.
+- La media vive en Storage: `…/publications/8H5uDAHZRZgdeq1G2nCt/media/clip01_tiktok_honey-mustard.mp4`
+  (17.71 MB), `…/media/poster/poster.jpg` y `…/media/preview/preview.mp4`; las tres URLs responden 206 con su
+  `content-type` verificado.

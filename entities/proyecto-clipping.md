@@ -46,6 +46,8 @@ En el NAS, bajo la carpeta `Clipping`:
   `referenceClosenessPercent: 95`, `identity.assets: {}` y el `concept` vacío (lo llena Arturo cuando quiera).
   El POST pasó las reglas de Firestore (exigen `name`, `platform` e `identity`) y el canal aparece en el
   listado junto a Totocha, Hamaca Shop y Hamaca Azul.
+- **Primera publicación**: `8H5uDAHZRZgdeq1G2nCt` — «Tastebuds 01 — Honey mustard hot take» (el clip 01 de la
+  campaña, con su media, portada y clip de previsualización). Ver [[clipping-campana-01-tastebuds]] §Registro.
 
 ## Pendiente / por definir
 
