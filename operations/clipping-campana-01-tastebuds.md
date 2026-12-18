@@ -97,6 +97,13 @@ pegado por Arturo.
   primer hook propio de 3.5 s (`…_v2-hook-3.5s.mp4`) y con el hook a 150 px (`…_v3-hook-150px.mp4`).
 - **Todo el proceso corrió sin gastar créditos de IA**: ingest + render + el hook son locales.
 - **Sin publicar**: los clips los publica Arturo. Falta decidir con qué cuenta de TikTok se sube.
+- **2026-12-18: la campaña CERRÓ para nuevos posts** (Arturo lo vio en Vyro). Consecuencias:
+  - El clip 01 (y todo el trabajo hecho para esta campaña) **queda como trabajo terminado y registrado, pero ya
+    no es elegible a pago**: la campaña no acepta posts nuevos.
+  - **No publicar el metraje fuera de la campaña.** La autorización para usar el material de Tastebuds venía de
+    la propia campaña; sin ella no hay derechos sobre el video ajeno → riesgo de reclamo o strike. El clip se
+    conserva como material y como demostración del flujo, **no** como pieza publicable.
+  - No se borra nada: el registro en ttchop3, los artefactos del NAS y esta página quedan como están.
 
 ## Registro en ttchop3
 

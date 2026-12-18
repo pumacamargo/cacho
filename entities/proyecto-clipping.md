@@ -51,6 +51,10 @@ En el NAS, bajo la carpeta `Clipping`:
 
 ## Pendiente / por definir
 
+- **La campaña 01 (Tastebuds) CERRÓ el 2026-12-18 para nuevos posts** → el clip 01 ya no es elegible a pago y
+  **su metraje no se publica** (la autorización venía de la campaña). El canal `Aato Clips` y el flujo completo
+  (transcripción → clip → hook → zonas seguras → NAS → ttchop3) quedan **probados y listos** para la siguiente
+  campaña que sí acepte envíos.
 - Si las reglas de la campaña 01 son la **plantilla** de las siguientes (Arturo lo define).
 - Con qué cuentas y plataformas se publica cada campaña.
 - Bajo qué categoría de proyectos entra Clipping: **no** está todavía en [[categorias-proyectos]]; lo más

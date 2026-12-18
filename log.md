@@ -5048,6 +5048,20 @@ Arturo: *«sí súbele este clip a tt3»*. Registrado con la rutina de [[ttchop3
 - Pendiente: el clip **sigue sin publicarse en TikTok** (lo publica Arturo a mano) y la campaña pide decidir la
   cuenta.
 
+## [2026-12-18] estado | La campaña Tastebuds CERRÓ para nuevos posts: el clip 01 no se publica
+
+Arturo lo vio en Vyro: **la campaña ya está cerrada para new posts**. Ya estábamos en la pantalla de publicación
+de TikTok (con la divulgación configurada) y YouTube tenía título, descripción y parámetros listos.
+
+- El clip 01 y todo el trabajo de la campaña 01 quedan **terminados y registrados** (NAS + ttchop3), pero **ya no
+  son elegibles a pago**.
+- **No se publica el metraje fuera de la campaña**: la autorización para usar el video de Tastebuds venía de la
+  propia campaña; sin ella no hay derechos → riesgo de reclamo. El clip se conserva como material y como prueba
+  del flujo, no como pieza publicable.
+- Lección al skill `clipping-autoclip`: **comprobar que la campaña siga abierta ANTES de producir** (puede cerrar
+  antes de que el clip esté listo). Lo que se aprendió sigue siendo válido para la siguiente: transcripción →
+  autoclip cero-key → hook propio en la zona segura → NAS → ttchop3, con el canal `Aato Clips` ya creado.
+
 ## [2026-12-17] fix | ttchop3: el copy duplicado de la «copia» del 42 y el lío de los 3 grupos
 
 Arturo: *«esos que no están completados cámbialos en tt3 a como si fueran solo desmenuzados, no terminados»*,
