@@ -5562,3 +5562,32 @@ Arturo: *«bitácora y tt3»* (mismo patrón que el 54 y que «La gaviota»).
   origen↔destino, `umount` + `rmdir`.
 - **tt3 (Storage):** `users/o5FEYE85OOfn6KRYBdGO6TIKPmy1/55/BITACORA - 55 Correa de hombros.md` — **leída de vuelta**
   (7 670 B, `contentType text/markdown`, actualizada `2026-12-18T09:43:12Z`).
+
+## [2026-12-19] entrega | Carrusel Totocha — recreación de `7715217474290994452`
+
+Pedido: *«has el carrusel de totocha»*. Entregado completo en una pasada (sin OKs intermedios), con la autorización dada.
+
+- **Candidata:** la **primera libre por popularidad** cruzando las tres fuentes (blacklist del canal, referencias del
+  módulo 3 de cada publicación con `tot3_candidatas.mjs` y casos en disco). Del ranking del perfil (**37 posts**,
+  orden de me gusta desc) caen las **12 primeras**; la primera libre es `7715217474290994452` (**85 ❤ · 1 126 vistas ·
+  48 guardados**). Se reportó el hueco ya conocido: `7712956738693057813` está **hecho en disco y sin registrar**.
+- **El molde SÍ trae cierre** (su promo «SIGUE MI CUENTA / @atraccionfemenina»): **no se copia**; se agrega CTA propio
+  (seguir + like) en lámina aparte → set de **4 láminas** (3 recreadas + CTA).
+- **Ficha medida** (no supuesta): portada **1210×1300**; láminas 2 y 3 **1086×1448 (3:4)**; fondos **#110F10 /
+  #25170E / #1F160F**; serif display **crema** centrada; divisor fino con **estrella rosa de 4 puntas** y galones
+  `>>>` en la portada; bloque a ≈**0.40** (portada) y ≈**0.50** (cuerpo); **una foto por lámina** (el molde no repite
+  fondo) → el nuestro también estrena escena por lámina, en la misma sesión cálida y oscura.
+- **Guion** (`desmenuzado.md` + `guion_es_v1.md`, pares ORIGINAL → PROPUESTO lámina por lámina): se reescribe con
+  palabras propias conservando el arco y se **seculariza** (se evita invocar al «Universo», regla del canal).
+- **Generación:** `nano-banana-2` modo `complete`, 3:4 2K, **12 créditos por lámina (48 en total)**. Las 4 láminas
+  revisadas con visión: texto exacto línea por línea, sin insignias/handles/texto inventado, sin logos de terceros;
+  cara y manos despejadas del bloque.
+- **Entrega:** 4 JPG q90 numerados «N / 4» (insignia abajo al centro) → Telegram **10470–10473**.
+- **ttchop3:** publicación `carousel-7715217474290994452` (módulos **1, 2, 3, 4, 8, 12, 13, 14, 15**; el 2 con las
+  3 láminas del molde y el 3 con el `reference` y cercanía 95), `published: false`, portada = lámina 1. Blacklist de
+  `@atraccionfemenina` marcada «ya lo hicimos»: **10 → 11**, con `url`/`platform`/`tags` intactos. Verificado en vivo.
+- **Caso en disco:** `/root/desmenuzados-carrusel/totocha-7715217474290994452/` (desmenuzado, guion, textos, `slides/`,
+  `media/{molde,imagenes,numerados}`, `entrega/`, `tools/`).
+- **Trampa nueva (documentada en el skill):** el script de generación lee el token del CLI **sin refrescarlo**, así
+  que con el token caducado las 4 corridas fallan con **HTTP 404 de Firestore** (no 401). Se arregla con
+  `node /root/token_refresh.mjs` antes de correr. No cuesta créditos: falla antes de llamar a kie.
