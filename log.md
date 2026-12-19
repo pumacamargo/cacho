@@ -5617,3 +5617,39 @@ quedaron completas (A/B/C), y `tiktok-…-copy` del 42 seguía con **m15 pendien
   impar** (libx264 falla: usar `-2`).
 - **Scripts** (copiados a `tools/ttchop3/`): `variar_40B.mjs`, `build_base_40B.sh`, `props_40B.json`,
   `registro_40B.json`, `mux_40B.sh`, `m8m15_40B.mjs`, `strips40B.py`.
+
+## [2026-12-19] create | Hamaca Azul: carrusel «人生の知恵 · そっと背中を押す四字熟語» — RECREACIÓN de @mottoapp
+
+Pedido: *«Has el carrusel de Hamaca azul»* (con su autorización para llevarlo completo). Entregado en una pasada.
+
+- **Gate leído en vivo:** Hamaca Azul `myBVTyPzu5Z5Rg0OKyOg` → `imageTextMode: background-only`,
+  `imageModel: seedream-v4`, `referenceClosenessPercent: 95`. El `concept` manda: **un solo fondo B/N candid
+  repetido**, CTA propio (suscribirse + like), portada de adulto mayor japonés, **no se firma**, fondo distinto
+  al de cualquier caso anterior.
+- **El perfil de referencia no se leía** (captcha «Verification timed out» en la pestaña del Pi) → se arrancó el
+  flujo de **contenido propio** por el default documentado. **Arturo avisó que ya lo resolvió** y se cambió al
+  flujo **recreado**, sin gastar créditos en el camino descartado.
+- **Candidata = la primera libre por popularidad** cruzando las tres fuentes: del ranking **Popular** del perfil
+  (**47 posts**) caen las **15 primeras** (blacklist 16 del canal, referencias del módulo 3 y casos en disco); la
+  primera libre es `7622590445322915090` (**74 403 ❤ · 1 533 899 vistas · 25 043 guardados**).
+- **Molde medido:** 6 láminas de contenido **960×1280 (3:4)** + la **promo de la app Motto** (1180×1574, **no se
+  copia**) → nuestro set **7** (portada + 5 giros + CTA). Texto **horizontal en tres niveles** (furigana + giro
+  de 4 kanji + una línea de significado), bloque a ≈0.41–0.50 **en el molde**, fondo a color distinto por lámina
+  en el molde (el canal manda uno solo B/N).
+- **Fondo:** 2 conceptos `seedream-v4` `portrait_4_3` (5 créditos cada uno = **10**). Elegido
+  `B_misty_lane` (mujer mayor de espaldas con bastón en un callejón con niebla al amanecer: su zona **alta** es
+  negra y lisa); descartado `A_temple_sweeping` (barriendo hojas en un templo) porque su zona media es clara.
+  Con ese fondo el bloque bajó a **CY 0.34** — verificado con visión en una lámina de prueba **antes** de tirar el set.
+- **Giros nuevos** (ninguno repetido del molde ni de C08): 大器晩成 · 日々是新 · 笑門来福 · 心機一転 · 平穏無事.
+  Etiqueta 「やさしい四字熟語」 al pie y «N / 7» abajo al centro; **sin firma**.
+- **Entrega:** 7 JPG q90 numerados en orden → Telegram **10502–10508**. Publica Arturo.
+- **ttchop3:** publicación `carousel-7622590445322915090` con los módulos **1, 2, 3, 4, 8, 12, 13, 14, 15**
+  (el 2 con las 6 láminas del molde; el 3 con el `reference` y cercanía 95; el 12 `seedream-v4` +
+  `background-only`; el 14 con las 7 compuestas). Blacklist de `@mottoapp`: **16 → 17** («ya lo hicimos»), con
+  `url`/`platform`/`tags` intactos. Verificado en vivo.
+- **Caso:** `/root/desmenuzados-carrusel/hamaca-azul-7622590445322915090/` (`README`, `desmenuzado.md`,
+  `guion_ja_v1.md` con traducción al español, `build.py`, `tools/`, `slides/`, `ai/`, `final/`, `entrega/`);
+  generación en `vps-projects:/root/ham_7622590445/` y registro en `vps-projects:/root/hamcase_7622/`.
+- **Pitfall reconfirmado:** el script de generación lee el token del CLI **sin refrescarlo** → con el token
+  caducado la corrida muere con **404 de Firestore** (no 401). Con `node /root/token_refresh.mjs` antes (y entre
+  pasos en el registro) pasa.
