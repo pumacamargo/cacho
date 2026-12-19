@@ -1,0 +1,56 @@
+{
+  "videoSrc": "40B_base.mp4",
+  "duration": 25.7,
+  "pill": {
+    "fontSize": 48,
+    "padX": 26,
+    "padY": 16,
+    "radiusRatio": 0.42,
+    "centerY": 505,
+    "fg": "#141414",
+    "bg": "#ffffff",
+    "fontWeight": 400
+  },
+  "captions": [
+    {"text": "これ、返品します", "start": 0.0, "end": 4.952},
+    {"text": "メッシュの刃", "start": 4.952, "end": 8.857},
+    {"text": "カミソリ不要", "start": 8.857, "end": 11.316},
+    {"text": "何度でも使える", "start": 11.316, "end": 13.822},
+    {"text": "実はいい商品", "start": 13.822, "end": 18.278},
+    {"text": "買った日にセール", "start": 18.278, "end": 22.92},
+    {"text": "カートをチェック", "start": 22.92, "end": 25.633}
+  ],
+  "tag": {
+    "lines": ["カートは", "画面下"],
+    "start": 22.92,
+    "end": 25.633,
+    "x": 60,
+    "y": 1120,
+    "fontSize": 38,
+    "fontWeight": 400
+  },
+  "arrow": {"start": 22.92, "end": 25.633, "dx": 0, "dy": 0, "gap": 18},
+  "disc": {
+    "text": "※クーポンや価格、割引率は投稿時点での情報です",
+    "start": 22.92,
+    "end": 25.633,
+    "x": 540,
+    "y": 1830,
+    "fontSize": 26
+  },
+  "endCard": {
+    "image": "40B_endcard.png",
+    "frames": 1,
+    "scrim": {"color": "#000000", "opacity": 0.22},
+    "text": {
+      "lines": ["定価で買ったのに", "今日セールになってた"],
+      "fontSize": 80,
+      "lineHeight": 1.15,
+      "centerY": 378,
+      "outlineWidth": 6,
+      "color": "#ffffff",
+      "outlineColor": "#101010",
+      "fontWeight": 400
+    }
+  }
+}

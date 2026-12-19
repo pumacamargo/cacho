@@ -5591,3 +5591,29 @@ Pedido: *«has el carrusel de totocha»*. Entregado completo en una pasada (sin 
 - **Trampa nueva (documentada en el skill):** el script de generación lee el token del CLI **sin refrescarlo**, así
   que con el token caducado las 4 corridas fallan con **HTTP 404 de Firestore** (no 401). Se arregla con
   `node /root/token_refresh.mjs` antes de correr. No cuesta créditos: falla antes de llamar a kie.
+
+## [2026-12-19] create | Variante 40B (rasuradora de cuerpo 3in1/VIO) — segunda variante del caso 40
+
+Arturo preguntó *«¿Qué videos quedaron pendientes de variación?»* → auditoría de solo lectura
+(`tot3_multi_audit.mjs` + `tot3_multi_detalle.mjs`): **faltaban 40B** (la serie B = body shaver) y **42C**; 33 y 36
+quedaron completas (A/B/C), y `tiktok-…-copy` del 42 seguía con **m15 pendiente**. Arturo: *«has la 40B»*.
+
+- **Duplicado:** `tiktok-7715482989517458695-B` con **`variar_40B.mjs`** (copia de `tot3_variar_producto.mjs` con el
+  **fix del nombre**: la base ya terminaba en « A» → si no, salía «… A A» / «… A B»). Queda con **m5 = 16 [B, C]**.
+- **Producto (m6):** body shaver **`1736656134341756704`** (¥2,818 · 3.2K vendidas · 150 reseñas · 銀イオン抗菌刃 3in1).
+- **Guion (m8) → v2** con la nota claim-por-claim (mismos 5 enunciados: la malla, カミソリ不要 y 充電式 valen igual para
+  el B) → **voz (m9), rótulos (m11) y texto de portada SIN cambios**, heredados del A. **Copy (m15)** propio:
+  `VIOも全身もこれ1台。返品する理由は商品じゃなくて、定価で買った日にセールになってただけ` (**propuesta**).
+- **Montaje:** 8 tomas con los **8 clips de la serie B**, mismas duraciones que el A
+  (`39·61·91·168·90·180·75·67` = **771 cuadros · 25.7 s**). Hook = `221945`@0.0 (producto en mano con el display);
+  la última toma arranca a `221839`@**0.7** para que **el último cuadro = la portada** traiga el producto (el primer
+  intento con `221904`@2.5 dio portada **sin producto y con la cara en la banda del texto**). Máster **74.8 MB**
+  (`yuvj420p`); copia ligera CRF 22 = **24.2 MB**.
+- **Verificado en vivo:** módulos **2,3,4,5,6,8,9,11,12,13,14,15 `complete`**, media (m9/m11/m12/m13/cover/preview) → **206**,
+  `published:false`. **Sin publicar** (publica Arturo).
+- **Documentado** en `operations/ttchop3-variar-producto.md` → «Sexta corrida» + pitfalls nuevos: **`pkill -f
+  "remotion render"` se mata a sí mismo** por ssh (usar `"remotion rende[s?r]"`-style corchete), el render con
+  `nohup … &` por ssh **muere al cerrar la sesión** (usar `setsid … < /dev/null & disown`) y **`scale=480:-1` da alto
+  impar** (libx264 falla: usar `-2`).
+- **Scripts** (copiados a `tools/ttchop3/`): `variar_40B.mjs`, `build_base_40B.sh`, `props_40B.json`,
+  `registro_40B.json`, `mux_40B.sh`, `m8m15_40B.mjs`, `strips40B.py`.

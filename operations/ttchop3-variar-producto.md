@@ -381,6 +381,63 @@ Tercera variante del caso 33 (ya existían A y B), pedida por Arturo («haz la 3
 - **`yuvj420p` es el estándar de este canal** (así sale del render de Remotion y así están los másteres del 33 A/B):
   no lo "arregles" a `yuv420p`. El que rompía TikTok era el **4:4:4** (`yuv444p`).
 
+## Sexta corrida (2026-12-18) — caso 40, producto A → B (ボディシェーバー メンズ 3in1/VIO)
+
+Segunda variante del caso 40 (ya existían A y C), pedida por Arturo (*«has la 40B»*).
+
+- **Duplicado:** `tiktok-7715482989517458695-B` con `variar_40B.mjs` (copia de `tot3_variar_producto.mjs` **con el
+  fix del nombre**: la base ya terminaba en « A» → `nameBase = name.replace(/\s+[ABC]$/, '')`). La copia queda con
+  **m5 = 16 [B, C]** y m7 = 0 (igual que el 40C: solo se quita la serie origen).
+- **Producto (m6):** `Enchenal Lab ボディシェーバー メンズ 電動 ボディトリマー 男性用 … 銀イオン抗菌刃 3in1 …`
+  (`productId 1736656134341756704`, catálogo `p_1736656134341756704`, ¥2,818, **3.2K vendidas, 150 reseñas**,
+  scrape 2026-12-09). `tot3_cambiar_producto.mjs tiktok-…-B B --write`.
+- **Guion (m8) → v2:** mismos 5 enunciados. Los tres claims del vídeo («lo que toca la piel es la malla y no la
+  cuchilla», «カミソリ不要», «充電式») **valen para el B** → **sin cambios de guion, voz (9), rótulos (11) ni texto de
+  portada**. ⚠️ Aun así se **fija la v2** con la nota claim-por-claim: si no, en la app parece «guion pendiente».
+- **Montaje (m13/14):** mismas 8 tomas y mismas duraciones que el A (`39·61·91·168·90·180·75·67` = **771 cuadros ·
+  25.7 s**); solo se reconstruyó con los **8 clips de la serie B**, inicio elegido **por contenido** con tiras de **12
+  fotogramas por clip** (etiqueta pintada SOBRE la celda):
+
+| toma | clip B | inicio | cuadros | por qué |
+|---|---|---|---|---|
+| s01 | `221945` | 0.0 | 39 | hook: producto en mano con el display a cámara |
+| s02 | `221808` | 0.0 | 61 | producto levantado |
+| s03 | `221826` | 0.0 | 91 | producto en mano |
+| s04 | `221918` | 0.0 | 168 | malla en close-up (caption 「メッシュの刃」) |
+| s05 | `221850` | 0.0 | 90 | producto en mano |
+| s06 | `221931` | 0.0 | 180 | el más largo con producto (0-1.5 y 3.6-5.2 s) |
+| s07 | `221904` | 2.6 | 75 | producto en mano |
+| s08 | `221839` | **0.7** | 67 | arranca a 0.7 s para que el ÚLTIMO cuadro (portada) traiga el producto |
+
+- ⚠️ **Los clips de la serie B son cortos (4.9-8.7 s)**: las tomas largas (168 y 180 cuadros) **no caben en
+  cualquier clip** — comprobar `inicio + duración ≤ duración del clip` ANTES de asignar. Con 8 clips y 8 tomas sale
+  una por clip, pero eso obliga a aceptar que en las tomas de 5.6/6 s el producto se vea solo en parte.
+- ⚠️ **El cuadro final hay que MIRARLO, no deducirlo.** El primer intento (s08 = `221904`@2.5) dio una portada **sin
+  producto y con la cara justo en la banda del texto**: se detectó extrayendo el PNG del último cuadro. Elegir el
+  arranque de la última toma para que el cuadro final traiga el producto y la banda de arriba quede libre (aquí
+  `221839`@0.7, producto en mano + pared arriba).
+- **Cadena:** FFmpeg (recorte central Lanczos + concat por cuadro) → `remotion caption-overlay --crf=14` → remux y
+  limpieza con **`-t 25.7`** (no `-shortest`, para no perder el cuadro de portada). Máster **1080×1920 · 771 cuadros ·
+  25.700 s · 74.8 MB · `yuvj420p`**; copia ligera CRF 22 = **24.2 MB** (la que va por Telegram).
+- **Portada (m12)** nueva: último cuadro del montaje B + `定価で買ったのに / 今日セールになってた`, y=378 (el texto de la
+  portada **no** cambia de variante a variante en este caso: no menciona el producto).
+- **Copy (m15):** `VIOも全身もこれ1台。返品する理由は商品じゃなくて、定価で買った日にセールになってただけ` +
+  `#ボディシェーバー #メンズシェーバー #ムダ毛処理 #VIO #TikTokショップ` (**propuesta**; título PROPIO, no el del A/C;
+  sin precio, sin %, sin urgencia).
+- Registrado (módulos **2,3,4,5,6,8,9,11,12,13,14,15** complete; media 206) y **sin publicar** (publica Arturo).
+- Los clips B salen del **Storage** con `receta_40.py` + `/root/grabaciones-40_dobleCabezal.jsonl` (23 grabaciones:
+  7 A, 8 B, 8 C con su `storagePath`/URL); se bajan a `/root/caso40B/clips/` verificando el `bytes` del jsonl.
+
+### Pitfalls de proceso (6ª corrida)
+
+- **`pkill -f "remotion render"` se mata a SÍ MISMO** cuando el patrón aparece en la propia línea de comando del ssh
+  (el `bash -c '… npx remotion render …'` lo contiene y pkill -f casa el shell entero): usar el truco del corchete
+  (`pkill -f "remotion rende[r]"`) o matar en un ssh aparte.
+- **Un render lanzado por ssh con `nohup … &` muere al cerrarse la sesión** (se quedó en el cuadro 286 de 771). Lanzar
+  con **`setsid nohup … > log 2>&1 < /dev/null & disown`** y comprobar desde otra sesión que sigue avanzando.
+- **`scale=480:-1` da alto impar** (480×853) y libx264 **falla** («height not divisible by 2»): usar **`scale=480:-2`**
+  para el preview.
+
 ### Regla: ¿la voz base es continua o por línea?
 
 Antes de variar hay que **mirar el módulo 9 de la base**: si la `note` dice «una sola toma continua» (caso 42),

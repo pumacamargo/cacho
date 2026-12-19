@@ -1,0 +1,27 @@
+{
+  "canal": "Fbf0gEmVBtRtNbe6NP6M",
+  "video": "/root/caso40B/out/40B_master.mp4",
+  "overlay": "/root/caso40B/out/40B_caps.mp4",
+  "voz": "/root/caso40B/voz_40A.mp3",
+  "portada": "/root/caso40B/portada40B.png",
+  "preview": "/root/caso40B/out/preview.mp4",
+  "poster": "/root/caso40B/out/poster.jpg",
+  "props": "/root/caso40B/props_40B.json",
+  "inputs": [
+    {"clipId": "s01", "src": "20261208_221945.mp4"},
+    {"clipId": "s02", "src": "20261208_221808.mp4"},
+    {"clipId": "s03", "src": "20261208_221826.mp4"},
+    {"clipId": "s04", "src": "20261208_221918.mp4"},
+    {"clipId": "s05", "src": "20261208_221850.mp4"},
+    {"clipId": "s06", "src": "20261208_221931.mp4"},
+    {"clipId": "s07", "src": "20261208_221904.mp4"},
+    {"clipId": "s08", "src": "20261208_221839.mp4"}
+  ],
+  "notas": {
+    "9": "Voz SIN cambios: la copia -B hereda la narración del producto A (PumaVoice01 / eleven_v3, atempo 1.25 por línea, pausas 0.25 s, 25.600 s; padded a 25.7). El guion no tenía claims exclusivos de A (lo que toca la piel es la malla/red y no la cuchilla; no hace falta comprar cuchillas; recargable) — los tres valen también para el body shaver B (銀イオン抗菌メッシュ, 3in1, recargable), así que no se regeneró ninguna línea.",
+    "11": "Rótulos iguales al original A (mismos textos y ventanas): captions encadenados 0 · 4.952 · 8.857 · 11.316 · 13.822 · 18.278 · 22.920, píldora blanca centerY 505 (48 px), tag 「カートは/画面下」 x60 y1120 (38) + flecha roja + descargo x540 y1830 (26) desde 22.920. El overlay es el render nuevo (40B_caps.mp4).",
+    "12": "Portada NUEVA para el producto B: último cuadro del montaje B (n=770, el presentador con la rasuradora negra en la mano) + 定価で買ったのに / 今日セールになってた, y=378 fijo, KeinannMaruPOPjp Regular 400, 80 px, contorno #101010 (6), scrim 0.22.",
+    "13": "Variación B del caso 40 (multiproducto). Mismo guion y misma voz que el A, por lo que se mantienen las 8 tomas y sus duraciones (39·61·91·168·90·180·75·67 = 771 cuadros · 25.7 s · 30 fps · 1080x1920); solo se reconstruyó el montaje con los 8 clips de la serie B, eligiendo el inicio de cada toma POR CONTENIDO (que el producto se vea en cuadro): s01 221945@0.0 (hook, producto en mano con el display) · s02 221808@0.0 · s03 221826@0.0 · s04 221918@0.0 (malla en close-up) · s05 221850@0.0 · s06 221931@0.0 · s07 221904@2.6 · s08 221839@0.7 (arranca a 0.7 s para que el ÚLTIMO cuadro = la portada muestre el producto en mano). Recorte central 16:9→9:16 (Lanczos); audio = solo la narración (AAC 192k); mux y limpieza con -t 25.7 (no -shortest) para no perder el cuadro de portada.",
+    "14": "Para un video el post es el montaje: el MP4 del módulo 13, sin re-render. Se publica a mano desde el celular."
+  }
+}
