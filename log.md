@@ -5706,3 +5706,21 @@ Totocha `7715217474290994452` y Hamaca Azul `7622590445322915090`.
 - **NAS:** no aplica a carruseles — el paso de NAS de los casos de video (`edits/NN/`) es del montaje; los
   carruseles viven en la carpeta del caso. Si Arturo quiere un destino en Polaris para carruseles, hay que
   decidirlo.
+
+## [2026-12-19] entrega | Bitácora de la 42C (multitrimmer) + subida a NAS y tt3
+
+Arturo: *«Bitacora y tt3»*, tras cerrar la variante 42C.
+
+- **Bitácora escrita:** `BITACORA - 42C Multitrimmer.md` (**12 222 B** · sha256 `9f4b1594c9ce…`) — pedido (y por qué
+  la variación es **B → C**), insumo (los 7 clips de la serie C + el compartido del hook), **guion con las 5 líneas
+  cambiadas y por qué**, voz continua (39.811 → atempo 1.0996 = 36.206 s), montaje (tabla de tomas y la comprobación
+  `inicio + cuadros ≤ duración del clip`), rótulos (**tiempos medidos de la voz de la C**), portada, copy, decisiones
+  (**la ficha del C no trae calificación** → panel con la estrella sin número, y qué hacer si Arturo la da), lecciones
+  y tabla de entregables.
+- **NAS** (`edits/42_rasuradora_2en1/` **y** `editables/`): montaje rw temporal, `cp`, `sync`, **sha256 idéntico**
+  origen↔destino, `umount` + `rmdir`.
+- **tt3 (Storage):** `users/o5FEYE85OOfn6KRYBdGO6TIKPmy1/42/BITACORA - 42C Multitrimmer.md` — **leída de vuelta**
+  (12 222 B, `contentType text/markdown`, actualizada `2026-12-19T06:35:54Z`). Carpeta `42/` nueva (no existía: la 54
+  y la 55 sí).
+- **Nota de herramienta:** el perfil `ttchop_robot` dejó un subidor genérico en `/root/upload_storage.mjs` que verifica
+  tamaño + contentType + **sha256** contra el local — preferible a un script ad-hoc por bitácora.
