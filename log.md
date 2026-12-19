@@ -5684,3 +5684,25 @@ Pedido: *«Has el carrusel de Hamaca azul»* (con su autorización para llevarlo
 - **Pitfall reconfirmado:** el script de generación lee el token del CLI **sin refrescarlo** → con el token
   caducado la corrida muere con **404 de Firestore** (no 401). Con `node /root/token_refresh.mjs` antes (y entre
   pasos en el registro) pasa.
+
+## [2026-12-19] entrega | Bitácoras de los dos carruseles del día + subida a tt3
+
+Arturo: *«Bitácora y tt3»* (mismo patrón que los casos 54 y 55). Se hizo para **los dos carruseles de hoy**:
+Totocha `7715217474290994452` y Hamaca Azul `7622590445322915090`.
+
+- **Bitácoras escritas** (el pedido, el gate del canal, el material y la candidata, el guion con el original al
+  lado, la ficha medida, el fondo y los créditos, la composición, las decisiones de Arturo, las lecciones y la
+  tabla de entregables):
+  - `BITACORA - Hamaca Azul 7622590445322915090.md` — **6 780 B** · sha256 `24c27c55…`
+  - `BITACORA - Totocha 7715217474290994452.md` — **6 268 B** · sha256 `cca68fa5…`
+  En la carpeta de cada caso (`/root/desmenuzados-carrusel/<caso>/`).
+- **tt3 (Storage):** los carruseles **no tenían convención** en el bucket (solo existían `54/`, `55/`,
+  `gaviota/` y `channels/`). Se siguió el patrón de **carpeta por caso**:
+  - `users/o5FEYE85OOfn6KRYBdGO6TIKPmy1/hamaca-azul-7622590445322915090/BITACORA - Hamaca Azul 7622590445322915090.md`
+  - `users/o5FEYE85OOfn6KRYBdGO6TIKPmy1/totocha-7715217474290994452/BITACORA - Totocha 7715217474290994452.md`
+  **Leídas de vuelta** con un subidor nuevo (`/root/upload_storage.mjs`, genérico: sube y verifica
+  tamaño + contentType + **sha256** comparado): 6 780 B y 6 268 B, `text/markdown`, **sha256 idéntico**.
+  (Las dos viven también en `vps-projects:/root/bitacoras/`.)
+- **NAS:** no aplica a carruseles — el paso de NAS de los casos de video (`edits/NN/`) es del montaje; los
+  carruseles viven en la carpeta del caso. Si Arturo quiere un destino en Polaris para carruseles, hay que
+  decidirlo.
