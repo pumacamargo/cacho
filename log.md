@@ -5618,6 +5618,37 @@ quedaron completas (A/B/C), y `tiktok-…-copy` del 42 seguía con **m15 pendien
 - **Scripts** (copiados a `tools/ttchop3/`): `variar_40B.mjs`, `build_base_40B.sh`, `props_40B.json`,
   `registro_40B.json`, `mux_40B.sh`, `m8m15_40B.mjs`, `strips40B.py`.
 
+## [2026-12-19] create | Variante 42C (多機能トリマー) — última variante del caso 42
+
+Arturo: *«ahora Caso 42 — falta la variante C»*, después de cerrar la 40B.
+
+- **Duplicado:** `tiktok-7716592916902268178-C` con **`variar_42C.mjs`** — ojo: **la base del caso 42 es la publicación
+  del producto B** (`… ORIGINAL B`), así que la variación es `B → C`. Queda con **m5 = 15 [(sin serie), A, C]**.
+- **Producto (m6):** `Enchenal Lab 電動シェーバー 男女兼用 多機能トリマー …` (`1735290027543529248`, ¥2,998 ·
+  **4.7K vendidas · 146 reseñas**).
+- **Guion (m8) → v3** con `approvedVersion: v3`: cambian **5 líneas (4, 7, 9, 11, 12)**. **Voz (m9) regenerada
+  ENTERA** (el 42 es de **toma continua**): natural **39.811 s → atempo 1.0996 = 36.206 s**.
+- **Rótulos (m11) NUEVOS**, no heredados: 
+  - **Tiempos de píldora medidos de la voz de la C** (`silencedetect` −40 dB/d 0.04): `1.13 · 2.32 · 5.74 · 8.72 ·
+    11.77 · 12.53 · 16.63 · 17.22 · 20.48 · 23.42 · 25.66 · 28.43 · 31.15 · 34.96` — los del A daban **hasta 1.2 s de
+    desfase**.
+  - **Tarjetas del gancho**: recortes 1:1 de las imágenes de la ficha (**descartando** las que traen banner de precio
+    «42% OFF 3998円→2998円» y las de servicio/envío).
+  - **Panel de reseñas**: la **ficha del C no trae calificación** (el `rating` del catálogo va vacío y ningún m6
+    hermano la tiene) → va con la **estrella sin número** + 「146件のレビュー」. **No se inventó la nota**; si Arturo la
+    da, se mete y se re-renderiza.
+- **Montaje:** 8 tomas · **1085 cuadros · 36.167 s · 1080×1920** (mismas duraciones que A/B) con los **7 clips de la
+  serie C** + el clip compartido `root_222522` en el hook (no muestra producto y va tapado por tarjetas + banda).
+  Máster **106 MB** (`yuvj420p`, `DECODE_OK`); copia ligera CRF 22 = **31.3 MB**.
+- **Verificado en vivo:** módulos **2,3,4,5,6,8,9,11,12,13,14,15 `complete`**, media 206, `published:false` (publica Arturo).
+- **Cabo suelto del 42:** la base **B** sigue con **m11 `pending`** y `tiktok-…-copy` con **m15 `pending`**.
+- **Documentado** en `operations/ttchop3-variar-producto.md` → «Séptima corrida» + pitfalls: el venv de ASR es
+  `whisper` (no `fw`) y `faster_whisper.decode_audio` está roto con el `av` del venv (pasar WAV 16k leído con
+  `wave`+numpy); los **heredocs anidados en `ssh '…'` rompen el entrecomillado** (escribir y `scp`); **`silencedetect`
+  con `-v error` no imprime** (usar `-hide_banner`).
+- **Scripts** (en `tools/ttchop3/`): `variar_42C.mjs`, `build_base_42C.sh`, `props_42C.json`, `registro_42C.json`,
+  `mux_42C.sh`, `m8m15_42C.mjs`, `voz_y_tarjetas_C.py`, `asr_C.py`, `cards_C.py`, `tts_cont_C.mjs`, `guion_C.txt`.
+
 ## [2026-12-19] create | Hamaca Azul: carrusel «人生の知恵 · そっと背中を押す四字熟語» — RECREACIÓN de @mottoapp
 
 Pedido: *«Has el carrusel de Hamaca azul»* (con su autorización para llevarlo completo). Entregado en una pasada.

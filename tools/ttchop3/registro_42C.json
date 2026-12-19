@@ -1,0 +1,27 @@
+{
+  "canal": "Fbf0gEmVBtRtNbe6NP6M",
+  "video": "/root/work/42_rasuradora_C/out/42C_master.mp4",
+  "overlay": "/root/work/42_rasuradora_C/out/42C_overlay.mp4",
+  "voz": "/root/work/42_rasuradora_C/voz_C.mp3",
+  "portada": "/root/work/42_rasuradora_C/portada42C.png",
+  "preview": "/root/work/42_rasuradora_C/out/preview.mp4",
+  "poster": "/root/work/42_rasuradora_C/out/poster.jpg",
+  "props": "/root/projects/ttchop/ttchop-post_templates/props_42C.json",
+  "inputs": [
+    {"clipId": "s01", "src": "root_222522.mp4"},
+    {"clipId": "s02", "src": "20261208_223021.mp4"},
+    {"clipId": "s03", "src": "20261208_222947.mp4"},
+    {"clipId": "s04", "src": "20261208_223035.mp4"},
+    {"clipId": "s05", "src": "20261208_223008.mp4"},
+    {"clipId": "s06", "src": "20261208_222958.mp4"},
+    {"clipId": "s07", "src": "20261208_223048.mp4"},
+    {"clipId": "s08", "src": "20261208_223058.mp4"}
+  ],
+  "notas": {
+    "9": "Voz REGENERADA ENTERA para el producto C (el caso 42 es de toma continua): PumaVoice01 / eleven_v3 (ve7BOdejheJbgrBriBx4), 1.0x 39.811 s -> atempo 1.0996 = 36.206 s (cae en el montaje del caso, 1085 cuadros / 36.167 s, y conserva las ventanas de rótulos). Cambian 5 líneas respecto al guion del clon (4, 7, 9, 11, 12) con los datos del producto C; el resto (1,2,3,5,6,8,10,13,14,15) es del clon.",
+    "11": "Rótulos del caso 42 con los textos de las líneas cambiadas: caption L7 4.7千本販売, L11 極小ヘッド/極薄メッシュ -> ネット刃, L12 -> 顔も全身もOK; panel de reseñas con 146件のレビュー (la ficha del C NO trae calificación, así que el panel va sin nota); tarjetas del gancho = fotos del producto C (recortes 1:1 de la ficha, sin banner de precio). Tiempos de píldora MEDIDOS de la voz de la C (silencios + ASR), no los del A/B: 0 · 1.13 · 2.32 · 5.74 · 8.72 · 11.77 · 12.53 · 16.63 · 17.22 · 20.48 · 23.42 · 25.66 · 28.43 · 31.15 · 34.96 (los del A daban hasta 1.2 s de desfase). Banda 「偽物に注意」 + tarjetas hasta 4.6 s (el corte s01->s02).",
+    "12": "Portada NUEVA: último cuadro del montaje (presentador con el trimmer C en la mano, cabezal de red a la vista) + ネット刃の / 多機能シェーバー, 80 px, contorno #101010 (6), scrim 0.28, centerY 378.",
+    "13": "Variación C del caso 42 (multiproducto). Mismas 8 tomas y mismas duraciones que el A/B (el audio manda): 138+243+75+205+58+58+114+194 = 1085 cuadros / 36.167 s / 30 fps / 1080x1920. Solo se reconstruyó el montaje con los clips de la serie C, inicio elegido POR CONTENIDO con tiras de 12 fotogramas por clip (el hook usa el clip compartido sin producto, que va tapado por las tarjetas). s01 root_222522@0.5 · s02 223021@0.0 · s03 222947@0.0 · s04 223035@0.0 · s05 223008@0.0 · s06 222958@0.0 · s07 223048@0.0 · s08 223058@0.0. Cadena: FFmpeg (Lanczos 16:9->9:16 + concat por cuadro) -> remotion caption-overlay con props_42C.json -> remux con el audio de la base.",
+    "14": "Para un video el post es el montaje: el MP4 del módulo 13, sin re-render. Se publica a mano desde el celular."
+  }
+}

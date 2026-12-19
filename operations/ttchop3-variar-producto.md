@@ -438,6 +438,51 @@ Segunda variante del caso 40 (ya existían A y C), pedida por Arturo (*«has la 
 - **`scale=480:-1` da alto impar** (480×853) y libx264 **falla** («height not divisible by 2»): usar **`scale=480:-2`**
   para el preview.
 
+## Séptima corrida (2026-12-19) — caso 42, producto B → C (多機能トリマー)
+
+Tercera y última variante del caso 42 (ya existían **B** —la base— y **A**), pedida por Arturo (*«ahora Caso 42 — falta
+la variante C»*).
+
+- **La base del caso 42 es la publicación del producto B** (`tiktok-7716592916902268178`, nombre «… ORIGINAL B»): la
+  variación es **B → C** con `variar_42C.mjs` (mismo fix del nombre). La copia queda `tiktok-…-C` con **m5 = 15
+  [(sin serie), A, C]**, igual que el m5 del A.
+- **Producto (m6):** `Enchenal Lab 電動シェーバー 男女兼用 多機能トリマー …` (`productId 1735290027543529248`,
+  catálogo `p_1735290027543529248`, ¥2,998 · **4.7K vendidas · 146 reseñas**).
+- **Este caso SÍ cambia guion y voz** (a diferencia del 40B): cambian **5 líneas (4, 7, 9, 11, 12)** y la **voz se
+  regenera ENTERA** (el 42 es de **toma continua**): natural **39.811 s → atempo 1.0996 = 36.206 s**, que cae en el
+  montaje del caso (1085 cuadros · 36.167 s) y conserva las ventanas de rótulos.
+- ⚠️ **La ficha del C no trae calificación.** El campo `rating` del catálogo viene vacío y **ningún m6 hermano** del
+  producto C la tiene: la línea 9 queda 「評価とレビューが多いこと。レビューは146件。」 y **el panel de reseñas se
+  registra con la estrella sin número** + 「146件のレビュー」. **No se inventa la nota**: si Arturo la da, se mete en el
+  campo `rating` del panel y se re-renderiza.
+- ⚠️ **Los tiempos de las píldoras NO se heredan del A/B.** Medidos con `silencedetect` (`noise=-40dB:d=0.04`) sobre
+  **la voz de la C**: `1.13 · 2.32 · 5.74 · 8.72 · 11.77 · 12.53 · 16.63 · 17.22 · 20.48 · 23.42 · 25.66 · 28.43 ·
+  31.15 · 34.96` → **hasta 1.2 s de diferencia** con los del A (que venían de la voz del A). La banda 「偽物に注意」 y
+  las tarjetas cierran en **4.6 s** (el corte s01→s02), no al final de la línea 3.
+- **Las tarjetas del gancho** (`productImages`) son **recortes 1:1 de las imágenes de la ficha**: ⚠️ las `images[]` del
+  catálogo **incluyen banners de precio** («42% OFF 3998円→2998円») **y láminas de servicio** (envío/soporte): hay que
+  **mirarlas en rejilla y descartar** esas; el encuadre del producto se recorta a mano con PIL (aquí: la mano con el
+  producto en la maleta, el producto en el coche, el cabezal de red).
+- **Montaje:** mismas 8 tomas y mismas duraciones que el A/B (el audio manda): `138+243+75+205+58+58+114+194` =
+  **1085 cuadros · 36.167 s · 30 fps · 1080×1920**. Se reconstruye con los **7 clips de la serie C** + el clip
+  compartido `root_222522` para el hook (no muestra producto y va tapado por las tarjetas + la banda). Máster
+  **106 MB · `yuvj420p` · `DECODE_OK`**; copia ligera CRF 22 = **31.3 MB**.
+- **m8 → v3** (con `approvedVersion: v3`, si no la copia hereda la aprobada de la madre) y **m15 propio**.
+- Registrado (módulos **2,3,4,5,6,8,9,11,12,13,14,15** complete; media 206) y **sin publicar**.
+- **Cabo suelto del caso 42:** la base **B** sigue con el **m11 `pending`** (nunca se le registraron los rótulos), y
+  `tiktok-…-copy` (el duplicado viejo) sigue con **m15 `pending`**.
+
+### Pitfalls nuevos (7ª corrida)
+
+- **El venv de ASR es `/root/.venvs/whisper/bin/python`** (no `fw`, como dice el docstring de `asr_caso.py`), y
+  `faster_whisper.decode_audio` **está roto** con el `av` del venv (`TypeError: open() got an unexpected keyword
+  argument 'metadata_errors'`). Solución: convertir a **WAV 16k mono** y pasarle el array **leído con `wave` +
+  numpy** a `transcribe()` (así lo hace `asr_caso.py`).
+- **Nada de heredocs anidados en `ssh '…'`**: un `python3 - <<'PY' … PY` dentro del argumento de `ssh` rompe el
+  entrecomillado (`unexpected EOF while looking for matching '`). Escribir el script en local y **`scp`**-lo.
+- **`silencedetect` con `-v error` no imprime nada** (su salida es nivel *info*): usar `-hide_banner` sin `-v error`.
+- Ya visto en la 6ª: `scale=480:-2` (alto par) y **medir el cuadro final** de la portada.
+
 ### Regla: ¿la voz base es continua o por línea?
 
 Antes de variar hay que **mirar el módulo 9 de la base**: si la `note` dice «una sola toma continua» (caso 42),

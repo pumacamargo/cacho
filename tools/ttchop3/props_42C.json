@@ -1,0 +1,89 @@
+{
+ "videoSrc": "42C_base.mp4",
+ "duration": 36.167,
+ "pill": {
+  "fontSize": 46,
+  "padX": 26,
+  "padY": 16,
+  "radiusRatio": 0.42,
+  "centerY": 1560,
+  "fg": "#141414",
+  "bg": "#ffffff",
+  "fontWeight": 400
+ },
+ "captions": [
+  {"text": "偽物", "start": 0, "end": 1.13},
+  {"text": "これも偽物", "start": 1.13, "end": 2.32},
+  {"text": "一番の偽物", "start": 2.32, "end": 5.74},
+  {"text": "買う前に3つ", "start": 5.74, "end": 8.72},
+  {"text": "痛い目に遭う前に", "start": 8.72, "end": 11.77},
+  {"text": "偽物", "start": 11.77, "end": 12.53},
+  {"text": "4.7千本販売", "start": 12.53, "end": 16.63},
+  {"text": "次に", "start": 16.63, "end": 17.22},
+  {"text": "評価とレビュー", "start": 17.22, "end": 20.48},
+  {"text": "公式ストア", "start": 20.48, "end": 23.42},
+  {"text": "ネット刃", "start": 23.42, "end": 25.66},
+  {"text": "顔も全身もOK", "start": 25.66, "end": 28.43},
+  {"text": "オレンジのカート", "start": 28.43, "end": 31.15},
+  {"text": "今がお得", "start": 31.15, "end": 34.96},
+  {"text": "値上がり前に", "start": 34.96, "end": 36.1}
+ ],
+ "tag": {
+  "lines": ["リンクは", "画面下"],
+  "start": 28.43,
+  "end": 36.1,
+  "x": 60,
+  "y": 1120,
+  "fontSize": 38,
+  "fontWeight": 400
+ },
+ "arrow": {
+  "start": 28.43,
+  "end": 36.1,
+  "dx": 0,
+  "dy": 0,
+  "gap": 18
+ },
+ "disc": {
+  "text": "※価格や割引は投稿時点の情報です",
+  "start": 28.43,
+  "end": 36.1,
+  "x": 540,
+  "y": 1830,
+  "fontSize": 26
+ },
+ "endCard": {
+  "image": "42C_endcard.png",
+  "frames": 1,
+  "scrim": {"color": "#000000", "opacity": 0.28},
+  "text": {
+   "lines": ["ネット刃の", "多機能シェーバー"],
+   "fontSize": 80,
+   "lineHeight": 1.15,
+   "centerY": 378,
+   "outlineWidth": 6,
+   "color": "#ffffff",
+   "outlineColor": "#101010"
+  }
+ },
+ "warningBand": {
+  "text": "偽物に注意",
+  "start": 0.3,
+  "end": 4.6,
+  "centerY": 950,
+  "fontSize": 64,
+  "padX": 44,
+  "padY": 22,
+  "bg": "#E20014",
+  "fg": "#ffffff"
+ },
+ "productImages": [
+  {"image": "42c_img_1.png", "start": 0.15, "end": 4.6, "x": 40, "y": 90, "w": 300, "h": 300},
+  {"image": "42c_img_2.png", "start": 1.7, "end": 4.6, "x": 740, "y": 90, "w": 300, "h": 300},
+  {"image": "42c_img_3.png", "start": 2.9, "end": 4.6, "x": 390, "y": 1180, "w": 300, "h": 300}
+ ],
+ "panels": [
+  {"kind": "review", "start": 17.22, "end": 20.48, "rating": "", "reviews": "146件のレビュー", "x": 100, "y": 140, "w": 880},
+  {"kind": "seller", "start": 20.48, "end": 23.42, "name": "Enchenal Lab", "badge": "公式", "x": 100, "y": 140, "w": 880}
+ ]
+}
