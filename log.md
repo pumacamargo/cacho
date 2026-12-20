@@ -5945,3 +5945,10 @@ repo) y el panel pasó de "The calendar has not loaded yet" a mostrar **"20:30 �
 Lecciones: el calendario público expone su iCal público y **su dirección privada da 404** → para diagnosticar basta
 la pública, sin tocar la llave del usuario; y si el calendario se vuelve privado, la tele deja de verlo y habría que
 pasarle la dirección secreta (esa la teclea Arturo).
+
+**Cerrado (mismo día)**: Arturo pasó la **dirección secreta** de su calendario con `Poner-calendario.bat` y el panel
+muestra ya los **títulos completos**: "All day — Ochito es menso" y "20:30 — Ochito!! (hasta 21:30)" — el mismo
+evento que con la dirección pública salía como *"Busy"*. Regla que queda clara: **con la dirección pública Google
+oculta los títulos** (sobre todo en eventos con invitados, que publica como *"Busy"*), así que **para ver nombres y
+detalles hay que usar la dirección secreta**; la pública solo sirve para comprobar que el calendario tiene eventos
+(que es justo para lo que valió en el diagnóstico).
