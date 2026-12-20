@@ -72,12 +72,36 @@ La app dice qué falta en cada módulo (función `missingInputs`); **no hay que 
 
 ## Canales que existen (y lo que NO se puede deducir)
 
-En la cuenta de Arturo hay **tres canales**: **Hamaca Shop**, **Hamaca Azul** y **Totocha** —
-los tres en TikTok.
+En la cuenta de Arturo hay **cuatro canales** (comprobado 2026-12-20, `GET /users/<uid>/channels`):
+**Hamaca Shop** (`Fbf0gEmVBtRtNbe6NP6M`), **Hamaca Azul** (`myBVTyPzu5Z5Rg0OKyOg`), **Totocha**
+(`7TLUfw9lTfP7PYVUj4ID`) y **Aato Clips** (`3ueswFrM2ul00Z7L0631`) — los cuatro en TikTok.
+(La lista de *publicaciones* de un canal es `GET /users/<uid>/channels/<cid>/publications`.)
 
 **A qué canal va un contenido lo decide Arturo.** No se puede deducir del nombre del creador de
 la referencia (ninguno de los canales lleva el nombre de un creador), así que **si no te consta,
 pregúntale** en vez de elegir.
+
+## Vistas y métricas de una publicación (dónde viven)
+
+**NO hay un campo `views` en la raíz del documento.** Las métricas son una **serie temporal** en el
+campo **`metrics[]`** de la publicación: cada elemento es una captura de TikTok Studio
+(`source: "tiktok-studio"`) con `views`, `likes`, `comments`, `shares`, `favorites`, `durationS`,
+`publishedAt` y `capturedAt`. Las capturas se añaden en el tiempo y **el número sube**: para "las
+vistas de un video" se toma **la captura con el `capturedAt` más reciente** (o el máximo), no la
+primera.
+
+Consulta lista para el ranking (los campos hay que decodificarlos del formato de Firestore; el
+`mask.fieldPaths=metrics` evita traerse los módulos):
+
+```
+GET /v1/projects/ttchop3/databases/(default)/documents/users/<uid>/channels/<cid>/publications
+    ?pageSize=200&mask.fieldPaths=name&mask.fieldPaths=published&mask.fieldPaths=metrics
+```
+
+⚠️ Una publicación **sin `metrics`** (o con `metrics: []`) es un **borrador, un carrusel o algo no
+publicado** — no entra en un ranking de vistas. El script `tools/ttchop3/vistas_hamaca.mjs` (cacho)
+hace el ranking completo del canal (vistas de la captura más reciente, ordenado, y aparte las que
+no tienen métricas).
 
 ## Si algo falla
 
