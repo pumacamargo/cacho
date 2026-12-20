@@ -5999,6 +5999,18 @@ Arturo preguntó si existe una **webapp que muestre a los agentes trabajando en 
 - Cautela dejada escrita: buena parte del género es **decorativo** (visualiza sin controlar; el catálogo marca cuáles
   son read-only), y estas apps son self-hosted con Docker: en este VPS (3,9 GB con swap apretado) cabe **una a la vez**.
 - **Pendiente**: Arturo decide si prueba alguna; nada instalado.
+
+### Lo que corre en el VPS `vps-tools` (inventario 2026-12-20)
+
+2 stacks de Docker (**5 contenedores**, todos arriba desde hace 7 semanas): `affine` (app 3010 + postgres + redis) y
+`n8n-server` (n8n 5678 + **Caddy**, que es el proxy público con HTTPS en 80/443). Aparte, **dos servicios de Hermes**
+por systemd: `hermes-gateway` (725 MB RSS) y `hermes-dashboard` (`172.17.0.1:9119`, 274 MB) — **entre los dos ~1 GB
+de RAM de los 3,9 GB**. Dominios publicados por Caddy: `flows.` (n8n), `notes.` (affine), `rd.`, `hermes.` (dashboard
+9119, con login). También corre `nginx` con un site **heredado** en 8081 que apunta al mismo dashboard (Caddy ya va
+directo al 9119: nginx está de más), Tailscale, SSH y cron. Viven además 3 daemons de navegador (`browser_harness`,
+de las sesiones de perfiles), un `Xvfb` para el perfil developer y 5 túneles SSH locales (9222-9226). **Aviso**:
+affine (3010) y n8n (5678) escuchan en `0.0.0.0`; conviene confirmar que el firewall o Cloudflare los cubren antes de
+dar por hecho que solo 80/443/22 son públicos.
 - **Corrección de criterio el mismo día**: el research puso **My Virtual Office** como primera opción (por tener más
   funciones de administración) y **Claw3D** de segunda. Arturo dijo que le gustaba Claw3D y preguntó qué tenía de malo
   — no tenía nada: al **leer su README**, Hermes aparece **entre sus runtimes soportados** (con adaptador propio), es
