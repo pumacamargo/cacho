@@ -5974,3 +5974,28 @@ conectadas** tras verificar por miniatura las tres que estaban en duda; y **(6)*
   vive la información de métricas** (con los dos scripts del repo) y en `operations/chromecast-gtv-debloat.md` que
   **el código de emparejamiento adb lo teclea Arturo, nunca el agente**, más el aviso de comprobar el **serial**
   antes de instalar (el `adb` del Pi tenía colgado su celular).
+
+## [2026-12-20] research | Oficinas 3D para agentes: sí existe, y varias ya hablan Hermes
+
+Arturo preguntó si existe una **webapp que muestre a los agentes trabajando en 3D con vista superior y chat**
+(lo típico de los TikToks de *vibe coding*), de preferencia conectable con Hermes. Se despachó al perfil
+**research** (gpt-6.1-sol) en segundo plano con un brief autocontenido; volvió en ~4,5 min con un catálogo de
+~50 repos y su skill `agent-office-webapps` en su propio perfil.
+
+**Lo que importa**: cuatro ya hablan el protocolo de Hermes y no hay que construir el pegamento —
+**My Virtual Office** (`eliautobot/my-virtual-office`, 502★, AGPL **+ freemium**, la más completa: contra
+`hermes serve` 9119 y edita perfiles/skills/cron desde la oficina), **Claw3D** (`iamlukethedev/Claw3D`, 2 534★,
+**MIT**, adaptador WebSocket contra la API de Hermes en 8642), **Hermes Virtual Office**
+(`JuniorXcoder/hermes-virtual-office`, 196★, **MIT**, conduce el CLI oficial y trae reuniones A2A) y **DeskRPG**
+(`dandacompany/deskrpg`, 250★, licencia **no OSI**, registra los perfiles como NPCs en el gateway existente).
+
+- **Verificación del padre** (regla: el auto-reporte de un hijo se comprueba): pasé los cuatro repos más los
+  candidatos genéricos por la API de GitHub y **coinciden** estrellas, licencias y fechas; el único que devolvió
+  **404** es `T4ruxx/piu-piu`, que el propio research ya había marcado como no verificado. El research también
+  advirtió bien el **límite de la API de GitHub** (60 req/h sin token) por el que dejó tres repos sin métricas.
+- Documentado en Cacho: `operations/oficinas-3d-agentes.md` (decisión y recomendación), más el catálogo completo
+  (`operations/catalogo-oficinas-3d-agentes.md`) y las vías de conexión (`operations/integracion-hermes-oficinas.md`),
+  copiados del perfil del hijo —porque **lo que el hijo aprende se queda en su perfil** y Arturo no lo vería.
+- Cautela dejada escrita: buena parte del género es **decorativo** (visualiza sin controlar; el catálogo marca cuáles
+  son read-only), y estas apps son self-hosted con Docker: en este VPS (3,9 GB con swap apretado) cabe **una a la vez**.
+- **Pendiente**: Arturo decide si prueba alguna; nada instalado.
