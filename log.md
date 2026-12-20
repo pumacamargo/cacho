@@ -5952,3 +5952,25 @@ evento que con la dirección pública salía como *"Busy"*. Regla que queda clar
 oculta los títulos** (sobre todo en eventos con invitados, que publica como *"Busy"*), así que **para ver nombres y
 detalles hay que usar la dirección secreta**; la pública solo sirve para comprobar que el calendario tiene eventos
 (que es justo para lo que valió en el diagnóstico).
+
+## [2026-12-20] close | Lo del día, en una vista
+
+Seis entradas de trabajo hoy, en este orden: **(1)** variación **B** del video #1 del canal (corrector de postura,
+referencia @elcapitanc1) y **(2)** variación **C** del caso 41 (XREAL xbx a01+); **(3)** la **extensión de ttchop3**
+(nuevo repo de la fase 1: captura cruda de TikTok Studio) y **(4)** las **métricas de Studio entrando a ttchop3**
+—23 publicaciones con `postUrl`, `postId` y `metrics`—, más el **botón flotante** para subirlas sin exportar JSON;
+**(5)** el **fix de ese botón** (colisión de scope en el content script, versión 1.1.5) y las **26 fichas del canal
+conectadas** tras verificar por miniatura las tres que estaban en duda; y **(6)** la **tele** con launcher propio
+(calendario con títulos + fila de apps al prenderla).
+
+- El hilo común del día fue **conectar datos con ttchop3**: los videos con su ficha, las métricas con su histórico,
+  y el calendario con su llave. En los tres casos el emparejamiento tiene que ser **verificado**: por `postId`
+  cuando existe, por **miniatura** cuando el caption engaña (el caso del strap), y por el **iCal** cuando el título
+  no se ve (dirección pública vs secreta).
+- **Pendiente acordado con Arturo**: el **checklist** en la tele (última pieza de su idea), y dejar dicho que el
+  índice de este log (`log-resumen.md`) quedó **desfasado** (dice 2884 líneas y el archivo ya va por ~5950): hay que
+  regenerarlo antes de fiarse de sus números.
+- Reglas nuevas que salieron hoy y quedaron escritas donde toca: en `operations/posturl-tiktok-ttchop3.md` **dónde
+  vive la información de métricas** (con los dos scripts del repo) y en `operations/chromecast-gtv-debloat.md` que
+  **el código de emparejamiento adb lo teclea Arturo, nunca el agente**, más el aviso de comprobar el **serial**
+  antes de instalar (el `adb` del Pi tenía colgado su celular).
