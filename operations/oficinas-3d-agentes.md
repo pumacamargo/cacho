@@ -39,6 +39,13 @@ Arturo lo pidió así de claro: **nada de claves ni límites de pago**, y que la
   el **CLI oficial** de Hermes (`chat -q`, `--resume`, `profile create`, `config get`, `sessions export`), así que
   todo lo que Hermes sabe hacer desde la terminal queda a mano desde su interfaz, y además trae **reuniones A2A**
   (agentes reales hablando entre ellos, vía `platforms.a2a`). Gratis, sin cuenta y sin límite de agentes.
+  - **Verificado en su README (2026-12-20)**: se declara «powered by Hermes Agent» y dice literalmente que lee y
+    conduce la instalación **por el CLI oficial** «**without a bespoke API layer**» — es decir, **sin adaptador
+    propio**, que es justo el punto donde Claw3D se queda corto. Trae oficina 3D low-poly de **tres pisos** con un
+    escritorio por división, **kanban 100 % sincronizado con las tareas de Hermes**, aprobaciones, evidencia y
+    verificación independiente; y una regla anti-despilfarro que conviene valorar: **los avatares ociosos nunca
+    llaman a un modelo** (no quema tokens por decoración). El autor lo usa para las operaciones diarias de sus
+    propios negocios. Su README enlaza un demo en video: `https://youtu.be/ezEthYDU_bw` (no abierto/verificado).
 - **`iamlukethedev/Claw3D`** (2 534★, **MIT**) también es gratis y es la más vistosa y usada, pero su conexión con
   Hermes es un **adaptador WebSocket propio del autor contra la API HTTP (8642)**: cubre chat, flota y
   `spawn_agent`/`delegate_task`, no toda la superficie de Hermes, y **no va por ACP** (su propio doc lo llama el
