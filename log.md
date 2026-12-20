@@ -6026,3 +6026,25 @@ Cloudflare cubren el resto antes de dar por hecho que solo 80/443/22 son públic
   Office alternativa (AGPL + freemium con clave). Lección de método: **una recomendación basada en «tiene más
   funciones» se cae en cuanto el usuario dice qué le gusta**; verificar el README del favorito del usuario antes de
   defender el orden propio, y corregirlo por escrito en la página, no solo en el chat.
+
+## [2026-12-20] apply | La oficina 3D de los agentes, desplegada y funcionando
+
+Con el OK de Arturo se montó **Hermes Virtual Office** (`JuniorXcoder/hermes-virtual-office`, MIT) en el VPS: clon en
+`/root/hermes-virtual-office`, servicio `hermes-office.service`, y **los 6 perfiles de Arturo aparecen como agentes en
+sus escritorios** (`developer`, `developer_ds`, `jr_developer`, `research`, `ttchop_robot`, `ttchop_robot2`). Consume
+~100 MB de RAM. Se instaló con **Node** (24 s de `npm ci` y build limpio) y se configuró el `HERMES_BIN` al CLI de
+Hermes, más el modelo de OpenRouter **copiando la clave del `.env` de Hermes sin imprimirla** — solo lo usan las
+reuniones. Detalle completo, trampas y pendientes en **[[oficina-3d-despliegue]]**.
+
+- **Tres trampas que costaron tiempo**: el `npm ci` del entorno **bloquea el postinstall de esbuild** (hay que
+  `npm install-scripts approve esbuild` + `npm rebuild` o el build de Next falla); `node`/`npm` viven en el árbol de
+  tools de Hermes y **fuera del PATH el servicio muere con status 127**; y `npm start` fuerza `--hostname 127.0.0.1`
+  desde el `package.json`, así que hay que lanzar Next directo (`node node_modules/next/dist/bin/next start`).
+- **Se dejó escuchando SOLO en la IP de Tailscale** (`100.116.242.53:3000`): accesible en la tailnet, no en internet.
+  La razón es el hallazgo de seguridad del día: **el VPS no tiene firewall** (ufw inactivo, iptables en ACCEPT), así
+  que lo que escuche en `0.0.0.0` es público — por eso affine y n8n lo estuvieron hasta apagarse hoy. Queda reportado
+  a Arturo.
+- **Pendiente acordado**: `oficina.lemonsushi.com` (falta el registro DNS en Cloudflare; **no hay comodín**) con
+  **login delante** — obligatorio, porque la oficina maneja el CLI de Hermes y con él todo lo demás — y decidir si se
+  activa el firewall del VPS. El A2A sigue sin configurar: las reuniones en modo `simulasi` ya funcionan con el
+  modelo configurado, las de modo `a2a` necesitan `platforms.a2a` encendido.
