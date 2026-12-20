@@ -5895,3 +5895,35 @@ descarta entero, sin avisar**: el botón nunca se creaba (la captura de la fase 
 - **Método para la próxima**: cuando se empareja por duración y fecha, **comparar la miniatura del video con la
   portada del montaje** antes de concluir «no se publicó». El caption puede faltar o estar cambiado y no prueba
   nada; la duración y la fecha acotan, la imagen decide.
+
+## [2026-12-20] apply | La tele (Chromecast) con launcher propio: calendario + fila de apps al prenderla
+
+Arturo pidió que al **prender la tele** aparezca un calendario minimalista (semanal/mensual) con el checklist y
+una fila con los iconos de las apps. Aclarado antes de tocar nada: eso **no es un fondo de pantalla, es el
+launcher** (la pantalla de inicio); en Android TV no se pueden colgar widgets sobre el fondo, el que dibuja esa
+pantalla es necesariamente una app de inicio — lo que el usuario no quiere es tener que **abrir** una app.
+
+- **Elegido**: `fardroid/AndroidTV_Simple_Launcher` (APK v1.3.1, 6,5 MB, publicado; sin compilar). Verificado con
+  `aapt2` antes de instalar: declara `android.intent.category.HOME` y el servicio `HomeWatchService` con
+  `BIND_ACCESSIBILITY_SERVICE` (los dos requisitos). Alternativas apuntadas por si acaso:
+  `Gingerbreadfork/lounge` (calendario semana/2 semanas/mes), `starlyner-boop/AndroidTV-Lite-launcher`,
+  `wbniv/homeboard-tv` (widgets; basado en CleanYourTV), `Themaina/mtv-home`. Para el checklist no hay ninguno
+  que lo traiga: se resolverá con un módulo propio o dejándolo en el fondo (HomeBoard), pendiente.
+- **Aplicado en la tele** (Chromecast 4K `sabrina`, Android 14, IP 192.168.0.6): instalado `tld.my.simpletv`
+  v1.3.1, **puesto como pantalla de inicio** (isDefault=true; antes era `com.gathin.tvhome` del debloat) y
+  **activada su accesibilidad** (necesario en Google TV para que el botón Inicio abra el launcher nuevo).
+  Verificado con **captura de pantalla**: reloj + fecha, clima de la semana, el calendario con la semana
+  navegable y la fila de apps (Aptoide, Disney+, Downloader, Home, Hulu, Moonlight, Musora, Netflix, NewPipe,
+  Play Store). El calendario dice "Nothing on this day" porque es nuevo y aún no tiene eventos.
+- **Cómo se llegó ahí (lo que costó)**: la tele había perdido el emparejamiento adb. El código de emparejamiento
+  **no lo usa el agente** (regla en [[chromecast-gtv-debloat]]): se le dejaron scripts en su PC
+  (`Emparejar-tele.bat` / `Poner-calendario.bat`, con registro en `emparejar_log.txt` y `calendario_log.txt`) que
+  **piden los datos por teclado**, y **adb quedó instalado en la PC** (platform-tools en su carpeta de usuario).
+  Dos lecciones de método: (1) el **puerto de emparejar solo existe mientras ese diálogo está abierto** → hay que
+  usarlo al instante, no escanear primero; (2) en PowerShell `$home` es de solo lectura → el
+  `set-home-activity` salió sin argumento y falló en silencio; usar nombres propios.
+- **El calendario**: creado por Arturo (ca68ddf5…@group.calendar.google.com); el launcher lo lee por la
+  **dirección secreta en formato iCal** (solo lectura, sin API ni OAuth), que **pegó él** en el script porque es
+  la llave de su calendario. Pendiente suyo: apuntar un evento de prueba y verlo aparecer en la tele, y
+  compartir el calendario con la familia con permiso de edición.
+- **Para volver atrás**: `adb -s 192.168.0.6:<puerto> shell cmd package set-home-activity com.gathin.tvhome/.MainActivity`.
