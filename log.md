@@ -6048,3 +6048,36 @@ reuniones. Detalle completo, trampas y pendientes en **[[oficina-3d-despliegue]]
   **login delante** — obligatorio, porque la oficina maneja el CLI de Hermes y con él todo lo demás — y decidir si se
   activa el firewall del VPS. El A2A sigue sin configurar: las reuniones en modo `simulasi` ya funcionan con el
   modelo configurado, las de modo `a2a` necesitan `platforms.a2a` encendido.
+
+## [2026-12-21] create | Carrusel Totocha «5 cosas que te vuelven magnética (y no tienen que ver con tu cara)» — CONTENIDO PROPIO
+
+Arturo: *«Hasme el carrusel de totocha, tienes mi autorización»*. Se siguió el flujo de la cuenta
+(desmenuzar → recrear una candidata libre de `@atraccionfemenina`), pero al leer el perfil desde el
+Chromium del Pi TikTok devolvió el **captcha de slider** («Drag the slider to fit the puzzle»: cabecera
+sí, cuadrícula vacía) → **default documentado: contenido propio** (tema y textos nuevos con la identidad
+del canal). Gate leído **en vivo**: `imageTextMode: complete`, `imageModel: nano-banana-2`, `concept` =
+CTA SIEMPRE (seguir + like), español MX, nada religioso.
+
+- **7 láminas 1792×2400 (3:4)**, `nano-banana-2` modo **complete** (la IA hace la lámina entera con el
+  texto), identidad del canal fresca como `image_input`, **sin IMAGE 1** (no hay molde que recrear),
+  insignia «N / 7» (`numerar.py`, abajo al centro, fy 0.89), CTA propio (seguir + like).
+- **Tema nuevo:** «5 cosas que te vuelven magnética (y no tienen que ver con tu cara)» — calma, límites,
+  independencia, dulzura y voz. Sin nada religioso.
+- **Incidencia (lección):** la **lámina 2** costó **3 regeneraciones** (36 créditos). La IA insistía en
+  **omitir el «1.»** del encabezado; al forzarlo cambiaba la **tipografía** (sans dorada) o, al pedirle el
+  número con delimitadores « », los **dibujaba**. Se resolvió con un `EXTRA` que fija estilo del set **y**
+  «the first line must start with the digit one, then a period, then a space», **sin** comillas. Se añadió
+  soporte de `EXTRA` por env-var a `gen_slide_ttchop3_v3.py` (antes solo el rol `cierre` lo usaba).
+  Coste total **120 créditos**.
+- **Entrega Telegram:** 7 JPG q90 con `--photo`, `message_id` **3972–3978** (`ok: true`). PNG crudo en
+  `complete/`; numerado en `complete_num/`; JPG en `complete_num_jpg/`.
+- **ttchop3:** publicación **`SyTv9oK7MAMnGHeErAHc`** = «5 cosas que te vuelven magnética (y no tienen que
+  ver con tu cara) 🤍», `published: false`, cover = lámina 1 numerada, **14 URLs verificadas (200,
+  `image/*`)**. Módulos `complete`: **3, 8, 12, 13, 14, 15**; el **4** queda pendiente (*Missing input:
+  reference*) y 1/2 también (no hay post de referencia). **Sin publicar** (publica Arturo). Blacklist: no aplica.
+- **Caso en disco:** `/root/desmenuzados-carrusel/totocha-magnetica/` (README, ai/, complete/, complete_num/,
+  complete_num_jpg/, entrega/, tools/). Generación y registro en `vps-projects` (`/root/car_totocha_magnetica/`,
+  `/root/tot_mag_*.mjs`, `/root/tot_mag_media/`).
+- **Pestaña del captcha:** queda abierta en el Chromium del Pi (`@atraccionfemenina`) por si Arturo quiere
+  pasar el deslizador; mientras tanto la cuenta sigue produciendo **contenido propio**.
+- Página de la cuenta actualizada: [[nicho-totocha]].
