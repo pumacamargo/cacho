@@ -5792,3 +5792,29 @@ pendiente las dudas y siguiendo con las seguras.
   **`firestore.rules` no requiere cambios** (verificado; no se desplegó nada). Test de i18n: 6 pass / 0 fail.
 - **Extensión publicada en el NAS**: `Projects\tiktok\ttchop3\extension`, **15 archivos** verificados con SHA-256
   (incluido el `studio-upload.js` nuevo), para que Arturo solo tenga que recargarla y probar el botón.
+
+## [2026-12-20] fix | El botón flotante de Studio no aparecía: colisión de scope en el content script (bug de este agente)
+
+Arturo: *«todavía no veo el botón en el browser como con los productos»* → se despachó al agente **Developer**
+(con el pedido textual y todo lo medido). **Causa raíz, con ejecución real (no lectura)**: los ficheros de un
+**mismo `content_scripts` comparten un solo scope global**, y `studio-content.js` y `studio-button.js`
+declaraban los mismos nombres (`const STUDIO_SAMPLES_KEY`, `async function readSamples`) → `SyntaxError:
+Identifier 'STUDIO_SAMPLES_KEY' has already been declared` al compilar **el segundo fichero**, y **Chrome lo
+descarta entero, sin avisar**: el botón nunca se creaba (la captura de la fase 1 sí funcionaba porque
+`studio-content.js` va primero). El código y el CSS del botón estaban bien.
+
+- **Fix** (`acca890`, pusheado): todo el cuerpo de `studio-button.js` dentro de una **IIFE** `(() => { … })()` +
+  versión a **1.1.5**. Verificado por el Developer en un banco de pruebas con Chrome for Testing + CDP: sin el
+  arreglo `btn=false` con el `SyntaxError`; con el arreglo `btn=true`, `#ttchop3-studio-btn` en el DOM y el
+  estilo medido (fixed, 24 px, `#6d3bd7`, z-index 2147483646, 254×41).
+- **Verificado por aquí** (lectura de vuelta, no del reporte): repo con `acca890` y árbol limpio; NAS y
+  `D:\staging\ttchop3-extension` con **versión 1.1.5** y la IIFE presente, **17 archivos** cada uno.
+- **Regla nueva (extensiones de Chrome)**: en una entry de `content_scripts` con **varios** ficheros, cada uno va
+  dentro de su propia IIFE (y sin nombres top-level que choquen con los de la página o de otra entry que case en
+  la misma página). Un choque no da error visible: muere el fichero y la función que traía simplemente no existe.
+- **Mi prueba del Pi era un artefacto**: al ampliar el `matches` a `www.tiktok.com/*`, la entry de productos
+  (`content.js`) también casaba y colisionaba con el botón — misma causa, otro par de ficheros. Lección de método:
+  cuando se prueba un content script ampliando `matches`, hay que aislar la extensión (una sola entry viva) o el
+  banco de pruebas miente.
+- Le toca a Arturo: **recargar** la extensión en `chrome://extensions` (ahora **1.1.5** — la que carga desde
+  `P:\Tiktok\ttchop3\extension`) y **refrescar** la página de TikTok Studio; el botón debe salir solo.
