@@ -5783,5 +5783,12 @@ pendiente las dudas y siguiendo con las seguras.
   fichas quedaron sin `postUrl` a propósito.
 - **Mejor video hasta ahora**: `7719783860640222485` (**358,847 views**, la referencia @elcapitanc1 del corrector
   de postura); le siguen los dos de AR/XREAL (38,060 y 22,920) y el 2in1 «本物はどれ？» (22,920).
-- **En marcha (fase 2)**: la extensión tendrá el **botón para subir las métricas a Firebase** emparejando por
-  `postId`, para no tener que pasar el JSON a mano. Los archivos y la forma exacta: reporte del subagente.
+- **Fase 2 hecha (commit `73bdb95`, pusheado)**: la extensión ya tiene el **botón «Subir a TTChop3»**.
+  `studio-upload.js` (nuevo) es la lógica pura —dedupe de capturas por `item_id` (la más reciente), el elemento de
+  `metrics` y `mergeMetrics` (no duplica por `capturedAt`+`source`)— y `background.js` hace el PATCH a la
+  publicación cuyo `postId == item_id` con `updateMask` de `postUrl`/`postId`/`published`/`publishedAt`/`metrics`
+  (no pisa el resto del documento y no inventa URL si falta la cuenta). El popup ahora **deja elegir canal**
+  (radios, ninguno preseleccionado) y muestra «N subidos / M publicaciones actualizadas / K sin ficha».
+  **`firestore.rules` no requiere cambios** (verificado; no se desplegó nada). Test de i18n: 6 pass / 0 fail.
+- **Extensión publicada en el NAS**: `Projects\tiktok\ttchop3\extension`, **15 archivos** verificados con SHA-256
+  (incluido el `studio-upload.js` nuevo), para que Arturo solo tenga que recargarla y probar el botón.

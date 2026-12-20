@@ -104,6 +104,16 @@ esa corrida hizo **scroll** en la pestaña cuando el captcha **ya estaba present
 lanzada antes de saberlo) — suma señales en contra. **Regla añadida:** el chequeo de captcha va **antes de
 cualquier scroll o clic**, y si el lector devuelve 0 posts no se insiste más de 1–2 veces.
 
+**2026-12-18 — @hamaca.shop (la cuenta propia, para cruzar los posts con ttchop3):** a pedido de Arturo
+(«hazlo en el Pi») se abrió el perfil por CDP con un lector nuevo (`/root/tiktok-tools/leer_mi_perfil.py`) que
+**chequea antes de cualquier scroll o clic**. La guarda devolvió `captcha: true` con **0 miniaturas** (título
+«TikTok - Make Your Day»): el script **cerró su pestaña, no hizo scroll, no hizo clic y no refrescó** ✓ y se le
+avisó ✓. No se borraron cookies ni se tocó el perfil ni la ventana ✓. Lección de diseño: el lector debe
+**capturar la pantalla antes de cerrar su pestaña** (esa captura es la que acompañaba el aviso) — este se cerró
+primero y el aviso fue sin captura.
+⚠️ Antes, la misma sesión había lanzado `tiktok-driver list` por el **celular** y devolvió **0 videos**: el
+teléfono estaba **bloqueado** (`mDreamingLockscreen=true`, el PIN no se maneja desde el VPS), no era captcha.
+
 ## Pendientes al 2026-12-07 (Arturo: «déjalo pendiente, lo resuelvo más tarde»)
 
 1. ~~**Captcha sin resolver en Totocha**~~ ✓ **RESUELTO** (Arturo, 2026-12-07: *«si el captcha ya está
