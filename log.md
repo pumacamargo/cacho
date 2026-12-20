@@ -5824,3 +5824,14 @@ descarta entero, sin avisar**: el botón nunca se creaba (la captura de la fase 
   El histórico ya demuestra su valor: el mejor video pasó de **358.847 a 361.556 views** (+2.709) y de 425 a 431
   likes en unas horas. El único que se quedó con una sola captura es `grvowSO1vdio8IrxHngY` (カミソリ泥棒), que
   simplemente no se capturó en esa pasada por Studio (el botón sube lo que hay capturado, no inventa).
+- **Cerrado (mismo día): las 3 fichas que quedaron pendientes SÍ tenían post**, y lo delató la **imagen**, no el
+  texto. El 49 B es el video publicado el **16/12 02:43** (1.596 views): su miniatura es el mismo rodaje —
+  mismo hombre, sudadera roja, las correas del strap y el frasco— aunque **su post lleva otro caption**
+  («自分を後回しにしていませんか…», de frases), y eso fue lo que me hizo concluir mal que no se había publicado.
+  El **33 B** es el del **11/12 04:40** y el **40 B** el del **19/12 03:26** (sin descripción), los dos verificados
+  comparando la **miniatura del video con la portada del montaje** (mismo hombre, misma sudadera, mismo producto).
+  Escritas las tres (`postUrl`, `postId`, `published`, `publishedAt` y `metrics`) → **el canal queda con las 26
+  publicaciones conectadas**.
+- **Método para la próxima**: cuando se empareja por duración y fecha, **comparar la miniatura del video con la
+  portada del montaje** antes de concluir «no se publicó». El caption puede faltar o estar cambiado y no prueba
+  nada; la duración y la fecha acotan, la imagen decide.
