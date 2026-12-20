@@ -25,6 +25,12 @@ repos, está en [[catalogo-oficinas-3d-agentes]] y las vías de conexión en [[i
 - **Cuándo preferir My Virtual Office**: si lo que quieres es **administrarlo todo desde la oficina** (perfiles,
   modelos, toolsets, skills, cron, MCP, sesiones — espejo del propio Hermes), es la más completa y la más activa
   (actualizada el 2026-12-19) y soporta varios providers a la vez. A cambio: **AGPL-3.0 + freemium con clave**.
+- **No confundir con `Hermes3D`** (`iamlukethedev/Hermes3D`, 856★, MIT): **no es** Hermes Virtual Office. Es del
+  **mismo autor que Claw3D** (LukeTheDev) y resulta ser **la versión anterior del mismo producto**: su README es el de
+  Claw3D **palabra por palabra** (mismo «AN OFFICE FOR YOUR AI TEAM», mismo gym, mismo janitor), con dos diferencias:
+  solo lista **Hermes** como runtime (por el adaptador incluido) y ofrece un modo **2D pixel**. Pero su última
+  actualización es del **2026-08-29** (creado el 17 de agosto) y no ha vuelto a moverse: es el proyecto que
+  **evolucionó a Claw3D** (noviembre, 2 534★). Para lo visual, **Claw3D, no Hermes3D**.
 - **La más barata de entender**: **Hermes Virtual Office** (MIT) — no inventa protocolo, conduce el **CLI** y sus
   reuniones son entre agentes de verdad.
 - **Verificado por mí** (no solo por el agente): estrellas, licencia y fecha de esos cuatro, contra GitHub. El único
