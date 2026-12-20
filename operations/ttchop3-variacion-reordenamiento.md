@@ -106,3 +106,44 @@ Duplicado: `tiktok-7677875555370339605-B` (`dup_43B.mjs`).
   portada 9816, comparación del gancho 9817). Archivos en `vps-projects:/root/work/43_rasuradora/`
   (`ttsB/`, `out/43B_final_clean.mp4`, `out/43B_final_web.mp4`, `portadaB_v2.png`); scripts `build_full_43b.py`,
   `gen_insertos_43b.py`, `compose_portada_43b.py`, `fit_voice_43b.py`, `dup_43B.mjs`, `reg43B.mjs`.
+
+## Ejemplo canónico 4 — recreación del corrector de postura (`tiktok-7684309639982337301`) — COMPLETO
+
+- **Origen:** una publicación **ya publicada** (la **#1 del canal** por vistas: 361 556 al 2026-12-20),
+  «Referencia @elcapitanc1 · Corrector de postura: la joroba, el precio y el envío gratis (gancho de «la voy a
+  regresar»)» — una **recreación** (familia `recrear-video-creadores-edits.md`), no un caso numerado:
+  22.53 s · 676 cuadros · **5 tomas** · voz **continua** PumaVoice01 1.25× (21.11 s).
+- **Duplicado:** `…-B`, mismo nombre + « B» (la familia de recreaciones usa el nombre automático
+  «Referencia @<creador> · …», así que la variación se distingue por el sufijo).
+- **Gancho = toma 1** (lo dice el nombre de la publicación: «gancho de «la voy a regresar»») y **cierre
+  (toma 5, la del CTA) también intacto**.
+- **Orden nuevo:** T1 · **T4** · **T2** · **T3** · T5 — cada línea se queda en la toma que le queda bien
+  (frontal/puño → el precio · perfil/espaldas con la correa → la postura · frontal señalando → la ropa); lo que
+  rota es el orden de las **tres de en medio**. Duración **idéntica**: 676 fr · 22.533 s.
+- **Guion:** el chiste contado **al revés** — primero la razón real (el precio) y después las «falsas razones»
+  (postura, ropa). Solo la 1 y la 5 se conservan; las 2–4 son nuevas. Sin cifras ni urgencia.
+- **Voz:** gancho y cierre **reciclados** del mp3 de la v2 (segmentos `0→2.054` y `19.275→21.061`); las 3 nuevas
+  generadas con PumaVoice01 y ajustadas con `atempo` a la duración EXACTA de su toma (1.1433 / 1.1734 / 1.1682)
+  con un **respiro de 0.30 s** antes de cada corte. Total 22.5333 s.
+- **Rótulos** re-timados a las fronteras de **cuadro** (62/217/409/579/676 → 0 · 2.0667 · 7.2333 · 13.6333 ·
+  19.3 · 22.5333 s).
+- **Portada nueva:** cuadro del gancho a 1.1 s (el corrector en las manos) + 「着けるだけで / 姿勢が変わる」.
+- **Sin insertos que cambiar**: ese molde no trae tarjetas ni fichas (solo píldoras quemadas).
+- Máster 57 MB (`--crf=14`) + **copia de chat recomprimida a 15 Mb/s = 43 MB** (el máster pasa de 50 MB).
+- Scripts: `tools/ttchop3/{build_base_7684B.sh, props_7684B.json, gen_voz_7684B.mjs, registrar_7684B.mjs,
+  reparar_7684B.mjs}`.
+
+### Pitfalls nuevos (4.º ejemplo)
+
+- ⚠️ **Al crear la copia A MANO por REST, no decodifiques `modules` con el decodificador de `fields`.** `modules`
+  es un **VALOR de campo** (`{mapValue:{fields:{…}}}`): hay que entrar por **`.mapValue.fields`**. Si le pasas el
+  objeto tal cual a un `campos()` / `Object.entries(...).map(dec)`, **se pierde el mapa entero** (queda una clave
+  basura `mapValue` y los módulos 2–7 desaparecen) y el `PATCH` los borra **sin error**. Al crear la copia hay que
+  escribir también la **raíz completa** (`schemaVersion`, `costs`, `notes`, `metrics` —**vacío: una copia NO hereda
+  las vistas del original**—, `previewUrl`, `postId`, `postUrl`, `publishedAt`) y los **17 módulos** tal como los
+  deja el duplicador de la app. Reparación: `reparar_7684B.mjs`.
+- ⚠️ **`-sseof -0.05` para sacar el último cuadro (la portada) puede no escribir NADA** aunque `ffmpeg` salga con
+  0. Usar el índice: `-vf "select=eq(n\,N-1)" -frames:v 1` (N = cuadros del render).
+- La **limpieza de metadata va en su PROPIA pasada `-c copy`** (`-map_metadata -1 -map_metadata:s -1 -bsf:v
+  filter_units=remove_types=6 -fflags +bitexact -flags +bitexact`) **después** de recomprimir la copia de chat; si
+  se mete en el mismo `ffmpeg` que recomprime, la salida **conserva `encoder=Lavf…`**.

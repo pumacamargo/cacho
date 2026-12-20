@@ -5725,6 +5725,37 @@ Arturo: *«Bitacora y tt3»*, tras cerrar la variante 42C.
 - **Nota de herramienta:** el perfil `ttchop_robot` dejó un subidor genérico en `/root/upload_storage.mjs` que verifica
   tamaño + contentType + **sha256** contra el local — preferible a un script ad-hoc por bitácora.
 
+## [2026-12-20] video | Variación B (reordenamiento) del **#1 del canal** — corrector de postura (@elcapitanc1)
+
+Arturo: *«me ayudas hacer una variacion de reodenamiento del primero?»* (el #1 del ranking de vistas que le acababa
+de entregar) → revisó la propuesta de orden + guion → *«dale»*.
+
+- **Origen:** la publicación **ya publicada** «Referencia @elcapitanc1 · Corrector de postura: la joroba, el precio y
+  el envío gratis (gancho de «la voy a regresar»)» — **361 556 vistas** (el 79 % del canal), 22.53 s · 676 fr ·
+  **5 tomas** · voz continua PumaVoice01 1.25×. Es una **recreación** (no un caso numerado).
+- **Publicación nueva:** `tiktok-7684309639982337301-B` (mismo nombre + « B»), **`published:false`**; módulos
+  **2,3,4,5,6,7,8,9,11,12,13,14,15** `complete`; `metrics: []` (una copia **no** hereda las vistas del original).
+- **Orden nuevo:** T1 · **T4** · **T2** · **T3** · T5 — **gancho (T1) y cierre (T5) intactos**; rotan las tres de en
+  medio (cada línea se queda en la toma que le queda bien: puño/frontal → el precio · perfil con la correa → la postura
+  · frontal señalando → la ropa). Duración **idéntica** (676 fr · 22.533 s).
+- **Guion (m8 → v3, `approvedVersion: v3`):** el chiste contado **al revés** (primero la razón real —el precio—, luego
+  las «falsas razones» —postura y ropa—); líneas 1 y 5 iguales, 2–4 nuevas. Sin cifras de precio, sin «envío gratis»,
+  sin urgencia.
+- **Voz (m9):** gancho y cierre **reciclados** del mp3 de la v2 (segmentos 0→2.054 y 19.275→21.061); las 3 nuevas con
+  PumaVoice01 ajustadas con `atempo` a la toma exacta (1.1433 / 1.1734 / 1.1682) + respiro de 0.30 s antes del corte.
+- **Rótulos (m11)** re-timados a las fronteras de **cuadro** (62/217/409/579/676); **portada nueva (m12)** = cuadro del
+  gancho a 1.1 s + 「着けるだけで / 姿勢が変わる」.
+- **Máster (m13/14):** 1080×1920 · 30 fps · 676 fr · 22.533 s · **57 MB** (`--crf=14`, metadata limpia) + **copia de
+  chat 15 Mb/s = 43 MB**. Verificado en vivo: media 206 en m9, m11, m12, m13 y `coverUrl`.
+- **Bug y reparación:** al crear la copia **a mano por REST** decodifiqué `modules` como si fuera el mapa de `fields`
+  → se **perdieron los módulos 2–7** (quedó una clave basura `mapValue`) y faltaba la raíz (`schemaVersion`, `costs`,
+  `notes`, `metrics`, `previewUrl`, `postId`, `postUrl`, `publishedAt`). Reparado con `reparar_7684B.mjs`: módulos
+  **1..17** + raíz completa y `metrics: []`.
+- **Documentado:** `operations/ttchop3-variacion-reordenamiento.md` → «Ejemplo canónico 4» + pitfalls nuevos (el
+  decodificador de `modules`, `-sseof` que no escribe el último cuadro, la limpieza de metadata en pasada propia).
+- **Scripts** (`tools/ttchop3/`): `build_base_7684B.sh`, `props_7684B.json`, `gen_voz_7684B.mjs`,
+  `registrar_7684B.mjs`, `reparar_7684B.mjs`.
+
 ## [2026-12-20] feat | Extensión de ttchop3: captura cruda de TikTok Studio (fase 1), montada y publicada en el NAS
 
 Arturo: *«la extensión de ttchop2 ya sacaba información desde TikTok, ¿eso lo montaste también en la extensión de

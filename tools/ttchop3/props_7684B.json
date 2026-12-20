@@ -1,0 +1,19 @@
+{
+  "videoSrc": "7684B_base.mp4",
+  "duration": 22.533333,
+  "pill": { "fontSize": 48, "padX": 26, "padY": 16, "radiusRatio": 0.42, "centerY": 505, "fg": "#141414", "bg": "#ffffff", "fontWeight": 400 },
+  "captions": [
+    { "text": "返品します😭",       "start": 0.0,     "end": 2.0667 },
+    { "text": "値段だけが悔しい",   "start": 2.0667,  "end": 7.2333 },
+    { "text": "姿勢がラク",         "start": 7.2333,  "end": 13.6333 },
+    { "text": "背も高く見える",     "start": 13.6333, "end": 19.3 },
+    { "text": "下のカートから",     "start": 19.3,    "end": 22.5333 }
+  ],
+  "disc": { "text": "※個人の感想です", "start": 2.0667, "end": 22.5333, "x": 540, "y": 1830, "fontSize": 26 },
+  "endCard": {
+    "image": "7684B_cover.jpg",
+    "frames": 1,
+    "scrim": { "color": "#000000", "opacity": 0.28 },
+    "text": { "lines": ["着けるだけで", "姿勢が変わる"], "fontSize": 80, "lineHeight": 1.15, "centerY": 378, "outlineWidth": 6, "color": "#ffffff", "outlineColor": "#101010" }
+  }
+}
