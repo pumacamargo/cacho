@@ -5818,3 +5818,9 @@ descarta entero, sin avisar**: el botón nunca se creaba (la captura de la fase 
   banco de pruebas miente.
 - Le toca a Arturo: **recargar** la extensión en `chrome://extensions` (ahora **1.1.5** — la que carga desde
   `P:\Tiktok\ttchop3\extension`) y **refrescar** la página de TikTok Studio; el botón debe salir solo.
+- **Cerrado y verificado en ttchop3** (2026-12-20): Arturo recargó, el botón apareció y **le dio dos veces** →
+  las publicaciones del canal quedaron con **tres capturas** cada una (la mía del JSON a las `04:37Z` + dos
+  nuevas a las `05:26:25Z` y `05:27:43Z`), **sin pisar** la anterior: **44 capturas nuevas** en 22 publicaciones.
+  El histórico ya demuestra su valor: el mejor video pasó de **358.847 a 361.556 views** (+2.709) y de 425 a 431
+  likes en unas horas. El único que se quedó con una sola captura es `grvowSO1vdio8IrxHngY` (カミソリ泥棒), que
+  simplemente no se capturó en esa pasada por Studio (el botón sube lo que hay capturado, no inventa).
