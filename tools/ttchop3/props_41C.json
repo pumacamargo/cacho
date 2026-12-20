@@ -1,0 +1,45 @@
+{
+ "videoSrc": "41_xbx/base_C.mp4",
+ "duration": 31.933333,
+ "pill": {
+  "fontWeight": 400,
+  "fontSize": 52,
+  "padX": 24,
+  "padY": 14,
+  "radiusRatio": 0.34,
+  "centerY": 979,
+  "fg": "#ffffff",
+  "bg": "#141414cc"
+ },
+ "captions": [
+  {"text": "偽物かも",        "start": 0,        "end": 6.133333},
+  {"text": "これが本物",      "start": 6.133333, "end": 8.533333},
+  {"text": "147インチ",       "start": 8.533333, "end": 13.033333},
+  {"text": "本物の分かれ目",  "start": 13.033333,"end": 19.0},
+  {"text": "62gと軽い",       "start": 19.0,     "end": 23.233333},
+  {"text": "販売元チェック",  "start": 23.233333,"end": 28.666667},
+  {"text": "カートへ",        "start": 28.666667,"end": 29.733333},
+  {"text": "おさらば",        "start": 29.733333,"end": 31.933333}
+ ],
+ "productImages": [
+  {"image": "41_xbx/card_a.png", "start": 0.45, "end": 6.133333, "x": 54,  "y": 230,  "w": 302, "h": 461},
+  {"image": "41_xbx/card_b.png", "start": 1.5,  "end": 6.133333, "x": 756, "y": 230,  "w": 281, "h": 461},
+  {"image": "41_xbx/card_c.png", "start": 3.0,  "end": 6.133333, "x": 346, "y": 1094, "w": 388, "h": 596},
+  {"image": "41_xbx/panel_specs.png",  "start": 13.1, "end": 18.9, "x": 184, "y": 1094, "w": 723, "h": 192},
+  {"image": "41_xbx/panel_specs.png",  "start": 19.1, "end": 23.1, "x": 184, "y": 1094, "w": 723, "h": 192},
+  {"image": "41_xbx/panel_seller.png", "start": 23.4, "end": 28.5, "x": 184, "y": 1094, "w": 723, "h": 192}
+ ],
+ "endCard": {
+  "image": "41_xbx/endcard_frame.png",
+  "frames": 1,
+  "scrim": {"color": "#000000", "opacity": 0.22},
+  "text": {
+   "lines": ["かけたら147インチ", "ARグラス XREAL a01+"],
+   "fontSize": 80,
+   "centerY": 378,
+   "color": "#ffffff",
+   "outlineColor": "#101010",
+   "outlineWidth": 6
+  }
+ }
+}

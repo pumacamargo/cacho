@@ -5756,6 +5756,35 @@ de entregar) → revisó la propuesta de orden + guion → *«dale»*.
 - **Scripts** (`tools/ttchop3/`): `build_base_7684B.sh`, `props_7684B.json`, `gen_voz_7684B.mjs`,
   `registrar_7684B.mjs`, `reparar_7684B.mjs`.
 
+## [2026-12-20] video | Variación **C** del caso 41 (XREAL xbx a01+) — el **#2** del canal
+
+Arturo: *«Ahora ayudame a hacer una variacion de reordenamiento de: 2. 38,115 — «41 · XREAL xbx a01+ — AR glasses»»*.
+Se le avisó que **el 41 ya tenía su B publicada** (672 vistas) y se le dejó la propuesta de orden + guion de la C; contestó *«Dale»*.
+
+- **Publicación nueva:** `tiktok-7714187206834900232-C` («41 · XREAL xbx a01+ — AR glasses C»), **`published:false`**;
+  módulos **2,3,4,5,6,7,8,9,11,12,13,14,15** `complete`; media **206** en m9/m11/m12/m13/cover/preview; `metrics: []`.
+  Copiada con `duplicatePublication` (la vía de la app: ya limpia `metrics`/`postId`/`published` y deja los 17 módulos). **Sin el bug del 7684B.**
+- **Orden `1·2·6·4·3·5·7·8`**: hook · presenta · **demo** · marcas · specs · vendedor · carrito · cierre — la demo sube al
+  **3.º** (en el A estaba 6.º, en el B 4.º) y specs/marcas invierten su orden respecto al A. **Gancho (bloque 1) intacto**
+  (mismas tarjetas 0.45/1.5/3.0 y su audio reciclado del montaje del A).
+- **Duraciones IDÉNTICAS al A:** 958 fr · 31.933 s · 30 fps · 1080×1920. Los bloques se cortaron del montaje del A **por
+  cuadro** (`trim=start_frame=N:end_frame=M` sobre `public/41_xbx/base.mp4`) — nada se acorta.
+- **Voz (m9):** línea 1 reciclada del A; las 7 nuevas con PumaVoice01 y **una `atempo` por bloque** (1.0222 / 1.0627 /
+  1.0 / 1.0 / 1.0286 / 1.1305 / 1.0) + respiro antes del corte; total **31.9333 s = el montaje**.
+- **Guion (m8 → v2 + v2_es, aprobada `v2`):** nuevo salvo la línea 1. **Se acortaron 5 líneas** respecto a la propuesta
+  (frases finales que no cabían en su toma) para no acelerar la voz; se avisó a Arturo.
+- **Rótulos (m11):** 8 píldoras retimadas al orden nuevo + paneles de specs (13.1–18.9 y 19.1–23.1) y vendedor (23.4–28.5)
+  siguiendo a su bloque; las tarjetas del gancho sin tocar.
+- **Portada (m12):** último cuadro (957) del render + endCard propio 「かけたら147インチ / ARグラス XREAL a01+」.
+- **Máster (m13/14):** **13.6 MB** (el propio render). El primer intento de copia de chat forzó 15 Mb/s y salió **62 MB**
+  (más grande que el máster) → se entregó **el máster tal cual** (remux `-c copy` + `+faststart` + limpieza de metadata).
+- **Copy (m15):** 「これが本物。目の前に147インチの映画館」 | `#ARグラス #スマートグラス #XREAL #映画館 #TikTokショップ` (propuesta).
+- **Scripts** (`tools/ttchop3/41C_*`): `build_C.sh`, `lines_C.json`, `fit_C.py`, `props_41C.json`, `dup_41C.mjs`,
+  `m8m15_41C.mjs`, `registro_41C.json`, `post_C.sh`, `notas_41C.mjs`.
+- **Entregado:** video (msg **3946**) + portada (**3947**). **Nada publicado en TikTok** (publica Arturo).
+- **Pitfalls nuevos** (al runbook): `trim`+`concat` sin `fps=30` → 25 fps (798 fr ✗); no recomprimir la copia de chat si el
+  máster ya cabe; `ffprobe -count_frames -of csv=p=0` devuelve `958,` (limpiar antes de la aritmética).
+
 ## [2026-12-20] feat | Extensión de ttchop3: captura cruda de TikTok Studio (fase 1), montada y publicada en el NAS
 
 Arturo: *«la extensión de ttchop2 ya sacaba información desde TikTok, ¿eso lo montaste también en la extensión de

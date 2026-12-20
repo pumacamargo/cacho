@@ -41,6 +41,16 @@ En corto:
 
 8 tomas, shot 1 intacto, tomas 2–8 reordenadas, voz **reciclada** + 1 línea regenerada. Detalle en `log.md`.
 
+**Variante C del mismo caso 41 (2026-12-20) — COMPLETA.** Tercera vuelta del mismo material, esta vez **cortando los bloques del montaje del A por cuadro** (`trim=start_frame=N:end_frame=M` sobre `public/41_xbx/base.mp4`, siguiendo los offsets del 41B) y con **duración total IDÉNTICA** al A (958 fr · 31.933 s; el 41B, en cambio, alargó su bloque 2 a 1019 fr porque su línea nueva era más larga).
+
+- **Orden:** `1 · 2 · 6 · 4 · 3 · 5 · 7 · 8` — hook · presenta · **demo** · marcas · specs · vendedor · carrito · cierre. La **demo pasa al 3.º** (en el A estaba 6.º, en el B 4.º) y specs/marcas invierten su orden respecto al A. El B solo había movido 2 bloques; esta variante sí reordena.
+- **Gancho intacto = bloque 1 entero** (las 3 tarjetas de listados + su audio, reciclado **del propio montaje del A** con `ffmpeg -i base.mp4 -t 6.133333`): mismos tiempos de tarjeta (0.45 / 1.5 / 3.0) y misma píldora.
+- **Voz:** línea 1 reciclada del A; las **7 nuevas** con PumaVoice01 y **una `atempo` por bloque** (1.0222 / 1.0627 / 1.0 / 1.0 / 1.0286 / 1.1305 / 1.0) + respiro antes del corte. `apad -t <duración del bloque>` deja cada línea clavada en su bloque → el audio total da **exactamente** la duración del montaje. Si una línea no cabe, **se acorta el texto**, no se acelera la voz.
+- **Rótulos y paneles:** las píldoras y los paneles **siguen a su bloque** (specs 13.1–18.9 y 19.1–23.1, vendedor 23.4–28.5); las tarjetas del gancho no se tocan.
+- **Portada nueva:** último cuadro del render + endCard propio (「かけたら147インチ / ARグラス XREAL a01+」).
+- **Registro:** copia con `duplicatePublication` (rápida y segura: ya limpia `metrics`, `postId`, `published`…) + `tot3_registrar_montaje.mjs` (media y m9/m11/m12/m13/cover/preview) + el script m8/m15 (guion v2/v2_es y copy propios). Scripts en `tools/ttchop3/41C_*`.
+- **Entrega:** el máster salió de 13.6 MB (`--crf` del render), así que **se entregó el máster tal cual** (remux `-c copy` + `+faststart` + limpieza de metadata en la misma pasada), sin recomprimir.
+
 ## Ejemplo canónico 2 — caso 38B (Rasuradora 2en1 rosa) — INCOMPLETO
 
 Origen: `tiktok-7716596478952738066` «38 · Rasuradora 2en1 (rosa) — la vieja con bacterias».
@@ -73,6 +83,9 @@ para escribir); su modelo es `cacho/tools/ttchop3/tot3_registrar_montaje.mjs`.
 - **De preferencia, las IMÁGENES (los insertos del gancho) SÍ cambian** entre la original y su variación: el gancho queda igual **salvo las fotos**, que se sustituyen (nuevos assets IA, u otros aprobados) conservando tamaño, posición y ventana. Así la variación se distingue de la original.
 - **El registrador debe construir la ruta de Storage con el prefijo COMPLETO** `users/<uid>/channels/<cid>/publications/<pid>/modules/<n>/…`. Sin ese prefijo los objetos caen en la **raíz del bucket** (`modules/<n>/…`): los URLs siguen sirviendo (206), pero la publicación queda con rutas fuera de convención → **revisa la ruta, no solo el status HTTP**. Pasó al primer intento del 38B; se re-subió con el prefijo y se borraron los 6 objetos huérfanos.
 - **La receta del NAS puede estar desactualizada** → validar el mapeo contra el video final (41B).
+- ⚠️ **Cortar con `trim`+`concat` SIN `fps=30` deja el render a 25 fps** (el 41C salió con **798 cuadros en vez de 958**): pon `…,concat=n=8:v=1:a=0,fps=30[v]` **y** `-r 30` en la salida, y verifica el conteo con `ffprobe -count_frames` antes de seguir.
+- ⚠️ **No recomprimas la copia de chat si el máster ya cabe** (<50 MB): forzar 15 Mb/s sobre un máster de 13.6 MB produjo una copia de **62 MB** (más grande que el máster). Si el máster ya entra en Telegram, entrega **el máster** (remux `-c copy` + `-movflags +faststart` + la limpieza de metadata en la misma pasada).
+- ⚠️ `ffprobe -count_frames … -of csv=p=0` devuelve `958,` (con coma) → `| head -1 | tr -dc '0-9'` antes de usarlo en aritmética de shell (si no, truena con `syntax error: operand expected`).
 - **Confirmar que el repo `ttchop3` existe antes de variar**: si está vacío/ausente en vps-projects, el **duplicado se improvisa** (structuredClone + campos) y el **registro de módulos se corre desde vps-tools** con la copia local `/root/work/ttchop3` (ver §«Registro cuando el repo ttchop3 no está…»); no es un bloqueo real.
 - Al reordenar, **los rótulos no se recalculan solos**: hay que reescribir los `start/end` siguiendo el orden nuevo.
 - Al reordenar, la **duración de cada toma sigue a su línea de voz**; si la línea nueva es más larga que la

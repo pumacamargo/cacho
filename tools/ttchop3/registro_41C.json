@@ -1,0 +1,30 @@
+{
+  "canal": "Fbf0gEmVBtRtNbe6NP6M",
+  "video": "/root/41_gyro_C/out/41C_final_clean.mp4",
+  "overlay": "/root/41_gyro_C/out/41C_overlay.mp4",
+  "voz": "/root/41_gyro_C/voz_C.mp3",
+  "portada": "/root/41_gyro_C/portada41C.png",
+  "preview": "/root/41_gyro_C/out/preview.mp4",
+  "poster": "/root/41_gyro_C/out/poster.jpg",
+  "props": "/root/props_41C.json",
+  "inputs": [
+    {"clipId": "b1",  "src": "01.mp4"},
+    {"clipId": "b2",  "src": "08.mp4"},
+    {"clipId": "b3a", "src": "09.mp4"},
+    {"clipId": "b3b", "src": "11.mp4"},
+    {"clipId": "b4a", "src": "03.mp4"},
+    {"clipId": "b4b", "src": "04.mp4"},
+    {"clipId": "b5a", "src": "02.mp4"},
+    {"clipId": "b5b", "src": "10.mp4"},
+    {"clipId": "b6",  "src": "07.mp4"},
+    {"clipId": "b7",  "src": "01.mp4"},
+    {"clipId": "b8",  "src": "06.mp4"}
+  ],
+  "notas": {
+    "9": "Variación C: 8 líneas. La línea 1 (gancho) se RECICLA del audio del A (0-6.1333 s, idéntica); las 7 restantes se regeneran con PumaVoice01/eleven_v3 y cada una se ajusta con atempo a la duración EXACTA de su bloque (1.0222 / 1.0627 / 1.0 / 1.0 / 1.0286 / 1.1305 / 1.0) con un respiro antes del corte. Total 31.9333 s = el montaje.",
+    "11": "Rótulos retimados al orden C. Captions: 0 / 6.1333 / 8.5333 / 13.0333 / 19 / 23.2333 / 28.6667 / 29.7333 / 31.9333. Paneles: specs 13.1-18.9 y 19.1-23.1, vendedor 23.4-28.5. Tarjetas del gancho (bloque 1) intactas en 0.45 / 1.5 / 3.0 hasta 6.1333.",
+    "12": "Portada = último cuadro (957) del render, con el endCard かけたら147インチ / ARグラス XREAL a01+.",
+    "13": "Variación C del caso 41 (XREAL xbx a01+): mismo material y MISMAS duraciones que el A (958 cuadros · 31.933 s · 30 fps · 1080x1920). Orden 1·2·6·4·3·5·7·8 (hook · presenta · DEMO · marcas · specs · vendedor · carrito · cierre): la demo pasa al 3.º (en el A estaba 6.º, en el B 4.º) y specs/marcas invierten su orden respecto al A. Gancho (bloque 1) intacto: mismas ventanas del montaje del A, solo cambia el orden.",
+    "14": "Para un video el post es el montaje: el MP4 del módulo 13, sin re-render. Se publica a mano desde el celular."
+  }
+}
