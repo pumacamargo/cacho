@@ -5757,3 +5757,31 @@ guarda, después intentas conectarla con tt3»*.
   (ver [[tiktok-captcha-regla]], caso del 2026-12-18, y el lector `leer_mi_perfil.py` que ya guarda la captura
   antes de cerrar su pestaña). Sí quedó leída la cuadrícula de `@hamaca.shop`: **16 posts** (15 videos + 1 foto)
   con su id, URL canónica y likes, en `/root/tiktok-tools/mi_perfil_shop.json`.
+
+## [2026-12-20] feat | Las métricas de TikTok Studio entran a ttchop3: 23 publicaciones con su postUrl, postId y `metrics`
+
+Arturo mandó el **JSON que descargó la extensión** (`studio-samples-2026-12-20.json`, 50 capturas de
+`hamaca.shop`) y pidió **emparejar los videos a los links por fecha de publicación y duración**, dejando en
+pendiente las dudas y siguiendo con las seguras.
+
+- **Lo que trae la captura**: 110 videos únicos (105 videos + 5 de foto) con `item_id`, fecha de publicación con
+  hora, **duración**, `play_count` (views), `like_count`, `comment_count`, `share_count`, `favorite_count`, `desc`.
+  Cuadra con la tabla de Studio (カミソリ泥棒: 1,169 views / 5 likes).
+- **El cruce**: **26 fichas con montaje → 26 posts, 0 duplicados**, por **duración** (±0.03 s) y **fecha** (el post
+  sale el mismo día o después de crear la ficha); donde había empate manda el orden de las fechas — eso desempató
+  los tres «返品する理由…» (fichas del 5, 11 y 19 con posts del 9, 11 y 19) y los montajes repetidos de 31.1 s. Las
+  otras 13 fichas del canal son carruseles o referencias, que no llevan montaje.
+- **Escrito en ttchop3 (23 de las 26, verificadas leyendo de vuelta)**: `postUrl`, `postId`, `published: true`,
+  `publishedAt` y **`metrics`**. Herramienta nueva en el repo: `ttchop3/scripts/metricas-tiktok-set.mjs` (commit
+  `e5c9971`), dry-run por defecto, `updateMask` (no pisa el resto del documento) y verificación de cada escritura.
+- **Forma de `metrics` (decisión, la que faltaba desde el diseño)**: un **array con una captura por subida** para
+  tener histórico —
+  `[{capturedAt, source: 'tiktok-studio', publishedAt, durationS, views, likes, comments, shares, favorites}]`.
+  Así el dashboard puede comparar y ver **qué video funcionó mejor**.
+- **Pendientes (los dejó Arturo para después)**: el «49 B» del strap (40.9 s: el único post de esa duración no
+  habla del strap), el «33 B» (VIO, 31.1 s) y el «40 B» (返品する理由, creado el 19, sin descripción). Sus tres
+  fichas quedaron sin `postUrl` a propósito.
+- **Mejor video hasta ahora**: `7719783860640222485` (**358,847 views**, la referencia @elcapitanc1 del corrector
+  de postura); le siguen los dos de AR/XREAL (38,060 y 22,920) y el 2in1 «本物はどれ？» (22,920).
+- **En marcha (fase 2)**: la extensión tendrá el **botón para subir las métricas a Firebase** emparejando por
+  `postId`, para no tener que pasar el JSON a mano. Los archivos y la forma exacta: reporte del subagente.

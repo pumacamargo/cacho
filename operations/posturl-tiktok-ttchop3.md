@@ -92,3 +92,22 @@ node scripts/posturl-set.mjs --channel <cid|nombre> --publication <pid|nombre> \
   contenido del video — ahí está la ambigüedad que Arturo confirma. Existe además
   `tiktok-7716592916902268178-copy` («...la ORIGINAL (copia)») con el mismo `postUrl` viejo; **no se
   toca** salvo que él lo pida.
+
+## Vía nueva (2026-12-20): la extensión de ttchop3 + TikTok Studio
+
+Este runbook sigue sirviendo para sacar la URL a mano desde el celular, pero desde el 2026-12-20 hay un camino
+mucho más corto y sin adb: la **extensión de ttchop3** captura la respuesta de TikTok Studio
+(`/creator/manage/item_list`), que trae por video **el item_id (el link), la fecha de publicación con hora, la
+duración y los contadores** (views, likes, comentarios, compartidos, favoritos).
+
+- **Emparejamiento** post ↔ publicación: por **duración** (±0.03 s) y **fecha** (el post sale el mismo día o
+  después de crear la ficha); en los empates manda el orden de las fechas. Con eso cuadraron las 26 fichas con
+  montaje del canal Hamaca Shop (0 duplicados).
+- **Escritura**: `ttchop3/scripts/metricas-tiktok-set.mjs` — escribe `postUrl`, `postId`, `published: true`,
+  `publishedAt` y **`metrics`** (array `[{capturedAt, source, publishedAt, durationS, views, likes, comments,
+  shares, favorites}]`, una captura por subida, para tener histórico) con `updateMask`, dry-run por defecto y
+  verificación leyendo de vuelta.
+- **Estado**: 23 publicaciones ya escritas y verificadas (2026-12-20); 3 quedaron pendientes de que Arturo
+  confirme el emparejamiento (los casos «49 B», «33 B» y «40 B»).
+- **Pendiente de código (fase 2)**: el **botón en la extensión** para subir esas métricas a Firebase sin pasar el
+  JSON a mano.
