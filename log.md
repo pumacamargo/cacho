@@ -5724,3 +5724,36 @@ Arturo: *«Bitacora y tt3»*, tras cerrar la variante 42C.
   y la 55 sí).
 - **Nota de herramienta:** el perfil `ttchop_robot` dejó un subidor genérico en `/root/upload_storage.mjs` que verifica
   tamaño + contentType + **sha256** contra el local — preferible a un script ad-hoc por bitácora.
+
+## [2026-12-20] feat | Extensión de ttchop3: captura cruda de TikTok Studio (fase 1), montada y publicada en el NAS
+
+Arturo: *«la extensión de ttchop2 ya sacaba información desde TikTok, ¿eso lo montaste también en la extensión de
+tt3?»* → **no estaba**: la de tt3 solo guarda productos y su manifest **excluye `tiktokstudio`** a propósito. La
+mitad de estadísticas vive en `webapp2/extension/studio-interceptor.js` + `studio-content.js`, y en el plan de
+tt3 figura como **Fase 5** (pendiente). Su plan: *«puede ser primero guardar la información y ya que veas cómo la
+guarda, después intentas conectarla con tt3»*.
+
+- **Fase 1 hecha (solo capturar y guardar el crudo)**, commit `8292918` en `ttchop3` (pusheado):
+  `studio-interceptor.js` (world MAIN, `document_start`) engancha **`/creator/manage/item_list`** en `fetch` y en
+  `XMLHttpRequest` — lee una **copia** de la respuesta (`response.clone()`) y reenvía el payload crudo + la URL del
+  endpoint por `window.postMessage`; además detecta el handle de la cuenta. `studio-content.js` guarda cada
+  captura en `chrome.storage.local` (`studioSamples`): `{capturadoEn, cuenta, url, endpoint, crudo}`, **tope 50**,
+  dedupe por `endpoint|itemId` (o hash), truncado a ~200 KB, cola de escritura para evitar carreras. El popup
+  ganó el contador, **Descargar JSON** y **Borrar capturas** (sin tocar el login ni el selector de canal). El
+  manifest conserva el `content.js` de productos con su `exclude_matches` y añade los dos scripts de Studio.
+- **Por qué se guarda el crudo**: ese endpoint trae por video `item_id`, `play_count`, `like_count`,
+  `comment_count`, `share_count`, `favorite_count`, `post_time`, `duration`, `desc` y `cover_url` — **no** ventas,
+  GMV ni ingresos (ttchop2 tampoco los mapeaba). Guardar el crudo permite ver si vienen en otra forma u otro
+  endpoint antes de fijar la forma de `metrics` de tt3.
+- **Publicada en el NAS**: `\\Polaris\Projects\tiktok\ttchop3\extension\` — los **14 archivos** del repo (copia
+  idéntica: los 2 nuevos + manifest/popup/_locales actualizados), cada uno escrito con temp + rename y
+  **verificado leyendo de vuelta y comparando SHA-256**; nada sobra ni falta respecto al repo. Es la carpeta
+  desde la que Arturo carga la extensión en su Chrome.
+- **Pendiente de él**: recargar la extensión en `chrome://extensions`, abrir TikTok Studio y moverse por la lista
+  de videos, y mandar el **JSON descargado**. Con eso: (a) confirmar la forma real de los campos, (b) decidir la
+  forma de `metrics`, y (c) pasar a la **fase 2** (conectar `postUrl`, `postId`, `published`, `publishedAt` y
+  `metrics` con la publicación de ttchop3), que va planeada con Developer.
+- **Contexto**: esto es la vía que evita el scraping del perfil desde el Pi — que ese día disparó **captcha**
+  (ver [[tiktok-captcha-regla]], caso del 2026-12-18, y el lector `leer_mi_perfil.py` que ya guarda la captura
+  antes de cerrar su pestaña). Sí quedó leída la cuadrícula de `@hamaca.shop`: **16 posts** (15 videos + 1 foto)
+  con su id, URL canónica y likes, en `/root/tiktok-tools/mi_perfil_shop.json`.
