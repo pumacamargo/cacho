@@ -5999,3 +5999,10 @@ Arturo preguntó si existe una **webapp que muestre a los agentes trabajando en 
 - Cautela dejada escrita: buena parte del género es **decorativo** (visualiza sin controlar; el catálogo marca cuáles
   son read-only), y estas apps son self-hosted con Docker: en este VPS (3,9 GB con swap apretado) cabe **una a la vez**.
 - **Pendiente**: Arturo decide si prueba alguna; nada instalado.
+- **Corrección de criterio el mismo día**: el research puso **My Virtual Office** como primera opción (por tener más
+  funciones de administración) y **Claw3D** de segunda. Arturo dijo que le gustaba Claw3D y preguntó qué tenía de malo
+  — no tenía nada: al **leer su README**, Hermes aparece **entre sus runtimes soportados** (con adaptador propio), es
+  **MIT**, tiene 2 534★ y se instala con Node sin OpenClaw. El orden se corrigió: **Claw3D opción 1**, My Virtual
+  Office alternativa (AGPL + freemium con clave). Lección de método: **una recomendación basada en «tiene más
+  funciones» se cae en cuanto el usuario dice qué le gusta**; verificar el README del favorito del usuario antes de
+  defender el orden propio, y corregirlo por escrito en la página, no solo en el chat.
