@@ -6081,3 +6081,16 @@ CTA SIEMPRE (seguir + like), español MX, nada religioso.
 - **Pestaña del captcha:** queda abierta en el Chromium del Pi (`@atraccionfemenina`) por si Arturo quiere
   pasar el deslizador; mientras tanto la cuenta sigue produciendo **contenido propio**.
 - Página de la cuenta actualizada: [[nicho-totocha]].
+
+### [2026-12-21] entrega | Bitácora del carrusel de Totocha + subida a tt3
+
+Arturo: *«Bitacora tt3»*, tras cerrar el carrusel «5 cosas que te vuelven magnética».
+
+- **Bitácora escrita:** `BITACORA - Totocha magnetica.md` — **6 397 B** · sha256 `4bcfbbb2b9de…` (en
+  `/root/desmenuzados-carrusel/totocha-magnetica/`; copia en `vps-projects:/root/bitacoras/`).
+- **tt3 (Storage):** `users/o5FEYE85OOfn6KRYBdGO6TIKPmy1/totocha-magnetica/BITACORA - Totocha magnetica.md`
+  — subida con `up_bitacora_tt3.mjs`, **leída de vuelta** (6 397 B, `text/markdown`, updated
+  `2026-12-20T23:29:17Z`) y **sha256 idéntico** al local (comprobado bajando el objeto).
+- **NAS:** no aplica a carruseles (el paso de NAS `edits/NN/` es del montaje de video); sin destino en Polaris
+  para carruseles salvo que Arturo lo decida.
+- **Adjuntada al chat** como documento: Telegram `message_id` **3982** (`ok: true`).
