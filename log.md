@@ -5927,3 +5927,21 @@ pantalla es necesariamente una app de inicio — lo que el usuario no quiere es 
   la llave de su calendario. Pendiente suyo: apuntar un evento de prueba y verlo aparecer en la tele, y
   compartir el calendario con la familia con permiso de edición.
 - **Para volver atrás**: `adb -s 192.168.0.6:<puerto> shell cmd package set-home-activity com.gathin.tvhome/.MainActivity`.
+
+### El evento no aparecía: la dirección del calendario (mismo día, resuelto)
+
+Arturo creó un evento y la tele decía "Nothing on this day"; la vista de **mes** tampoco mostraba ningún punto, o
+sea que el launcher no veía **ningún** evento. Diagnóstico por partes: la primera captura salió **negra** (la tele
+estaba en reposo: el launcher arranca pero la pantalla sigue apagada — hay que despertarla con
+`input keyevent 224`); con la pantalla encendida seguía sin haber eventos.
+
+Lo que lo resolvió: **leer el calendario desde el VPS** con la dirección **pública**
+(`https://calendar.google.com/calendar/ical/<cid-urlencoded>/public/basic.ics`, construida con el cid que Arturo
+ya había pasado — ese no es secreto) y comprobar ahí que el evento **sí existía**
+(`DTSTART:20261220T113000Z`, `SUMMARY:Busy` → hoy a las 20:30 JST). Conclusión: el evento estaba bien y **la
+dirección que tenía puesta el launcher no era la de ese calendario**. Se le pasó la **pública** con
+`adb shell am start -n tld.my.simpletv/.MainActivity --esa calendars "<url>"` (el método que documenta el propio
+repo) y el panel pasó de "The calendar has not loaded yet" a mostrar **"20:30 — Busy (hasta 21:30)"**.
+Lecciones: el calendario público expone su iCal público y **su dirección privada da 404** → para diagnosticar basta
+la pública, sin tocar la llave del usuario; y si el calendario se vuelve privado, la tele deja de verlo y habría que
+pasarle la dirección secreta (esa la teclea Arturo).
