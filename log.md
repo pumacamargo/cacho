@@ -6002,15 +6002,23 @@ Arturo preguntó si existe una **webapp que muestre a los agentes trabajando en 
 
 ### Lo que corre en el VPS `vps-tools` (inventario 2026-12-20)
 
-2 stacks de Docker (**5 contenedores**, todos arriba desde hace 7 semanas): `affine` (app 3010 + postgres + redis) y
+2 stacks de Docker (**5 contenedores**): `affine` (app 3010 + postgres + redis) y
 `n8n-server` (n8n 5678 + **Caddy**, que es el proxy público con HTTPS en 80/443). Aparte, **dos servicios de Hermes**
 por systemd: `hermes-gateway` (725 MB RSS) y `hermes-dashboard` (`172.17.0.1:9119`, 274 MB) — **entre los dos ~1 GB
 de RAM de los 3,9 GB**. Dominios publicados por Caddy: `flows.` (n8n), `notes.` (affine), `rd.`, `hermes.` (dashboard
 9119, con login). También corre `nginx` con un site **heredado** en 8081 que apunta al mismo dashboard (Caddy ya va
 directo al 9119: nginx está de más), Tailscale, SSH y cron. Viven además 3 daemons de navegador (`browser_harness`,
-de las sesiones de perfiles), un `Xvfb` para el perfil developer y 5 túneles SSH locales (9222-9226). **Aviso**:
-affine (3010) y n8n (5678) escuchan en `0.0.0.0`; conviene confirmar que el firewall o Cloudflare los cubren antes de
-dar por hecho que solo 80/443/22 son públicos.
+de las sesiones de perfiles), un `Xvfb` para el perfil developer y 5 túneles SSH locales (9222-9226).
+
+**Apagados el mismo 2026-12-20** (Arturo ya no usa affine ni n8n): `docker compose stop` en `/root/affine` (los 3
+contenedores) y `docker compose stop n8n` en `/root/n8n-server` — **solo el servicio n8n**: **Caddy se queda vivo a
+propósito**, porque es el proxy que sirve `hermes.lemonsushi.com` (comprobado después: sigue respondiendo 302 al
+login). Política `unless-stopped`, así que **no vuelven solos al reiniciar**. RAM liberada: **1 771 → 1 275 MB**.
+`affine_app` salió con `Exited (137)` (SIGKILL por tardar en cerrar); su postgres sí cerró limpio (`Exited (0)`).
+Para volver a levantarlos: `docker compose start` en cada carpeta.
+
+**Aviso**: affine (3010) y n8n (5678) escuchaban en `0.0.0.0` (ya parados); conviene confirmar que el firewall o
+Cloudflare cubren el resto antes de dar por hecho que solo 80/443/22 son públicos desde internet.
 - **Corrección de criterio el mismo día**: el research puso **My Virtual Office** como primera opción (por tener más
   funciones de administración) y **Claw3D** de segunda. Arturo dijo que le gustaba Claw3D y preguntó qué tenía de malo
   — no tenía nada: al **leer su README**, Hermes aparece **entre sus runtimes soportados** (con adaptador propio), es
