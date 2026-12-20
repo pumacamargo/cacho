@@ -12,15 +12,19 @@ repos, está en [[catalogo-oficinas-3d-agentes]] y las vías de conexión en [[i
 
 | App | Repo | ★ | Licencia | Cómo se conecta a Hermes |
 |---|---|---|---|---|
-| **My Virtual Office** | `eliautobot/my-virtual-office` | 502 | AGPL-3.0 | **`hermes serve`** (backend del Desktop, puerto 9119): lista un agente por **perfil** y desde la oficina se editan perfiles, modelos, toolsets, skills, cron, MCP y sesiones |
 | **Claw3D** | `iamlukethedev/Claw3D` | 2 534 | **MIT** | **Adaptador WebSocket propio** (`npm run hermes-adapter`) contra la API HTTP de Hermes (8642); expone `spawn_agent`, `delegate_task`, `list_team`… |
+| **My Virtual Office** | `eliautobot/my-virtual-office` | 502 | AGPL-3.0 | **`hermes serve`** (backend del Desktop, puerto 9119): lista un agente por **perfil** y desde la oficina se editan perfiles, modelos, toolsets, skills, cron, MCP y sesiones |
 | **Hermes Virtual Office** | `JuniorXcoder/hermes-virtual-office` | 196 | **MIT** | **CLI oficial** de Hermes (`chat -q`, `--resume`, `profile create`, `sessions export`) + **reuniones A2A** entre agentes reales |
 | **DeskRPG** | `dandacompany/deskrpg` | 250 | Sustainable Use (**no OSI**) | Se engancha a tu **gateway de Hermes** y registra los **perfiles como NPCs** (con su `SOUL.md`, kanban, cron, reuniones, multijugador) |
 
-- **Si tuviera que elegir una**: **My Virtual Office** — es la que hace **más cosas** (editar perfiles y skills desde
-  la oficina, varios providers a la vez) y la más activa (actualizada el 2026-12-19). **Pero** es **AGPL-3.0 y
-  freemium**: demo gratis hasta 3 agentes, licencia con clave para ilimitado. Si la licencia molesta, **Claw3D**
-  (MIT, 2.5k★) hace lo esencial y es la más vistosa.
+- **Si tuviera que elegir una**: **Claw3D** — **MIT** (sin las ataduras de AGPL/freemium), la más usada
+  (2 534★), instalación simple con Node (`npm install && npm run dev`, sin necesidad de OpenClaw) y trae más de lo
+  pedido: chat por agente, **aprobaciones**, standups, revisión de PRs, monitor de logs y edición de la config de los
+  agentes contra el backend de Hermes. Su conexión no va por ACP sino por **adaptador propio del autor** (una pieza
+  más, de un solo desarrollador) — es lo único que le pondría como pega, y **aún no probado**.
+- **Cuándo preferir My Virtual Office**: si lo que quieres es **administrarlo todo desde la oficina** (perfiles,
+  modelos, toolsets, skills, cron, MCP, sesiones — espejo del propio Hermes), es la más completa y la más activa
+  (actualizada el 2026-12-19) y soporta varios providers a la vez. A cambio: **AGPL-3.0 + freemium con clave**.
 - **La más barata de entender**: **Hermes Virtual Office** (MIT) — no inventa protocolo, conduce el **CLI** y sus
   reuniones son entre agentes de verdad.
 - **Verificado por mí** (no solo por el agente): estrellas, licencia y fecha de esos cuatro, contra GitHub. El único
