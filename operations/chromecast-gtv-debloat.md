@@ -40,6 +40,8 @@ adb connect 192.168.0.14:<puerto-de-conexion>     # el de la pantalla principal,
 
 - Si el emparejamiento falla con *protocol fault*, casi siempre es **código caducado** o **puerto equivocado**: el puerto del diálogo de emparejar no es el de la pantalla principal.
 - Los puertos son aleatorios y **cambian** al reiniciar o al reactivar la depuración. Hay que volver a leerlos. Para no depender de recordarlos: `adb mdns services` lista los puertos vigentes.
+- **REGLA (el código de emparejamiento lo teclea Arturo, nunca el agente).** El 2026-10-26 el agente pidió el código por chat y lo ejecutó él mismo (`adb pair 192.168.0.14:39307 616117`, y otro intento con `449391`): **fue un error**. El código es un secreto de autorización y no debe pasar por el chat (queda escrito en el historial) ni usarlo el agente, ni aunque el usuario lo mande. El camino correcto: se le deja en su PC el script `C:\Users\puma_\Emparejar-tele.bat` (`emparejar_tele.ps1`, que escanea los puertos abiertos, pide el código con `Read-Host` —fuera del chat—, empareja y conecta) y él hace ese paso; el agente sigue con todo lo demás.
+- Y ojo con otro error del mismo día: **comprobar el serial antes de instalar**. El `adb devices` del Pi puede traer colgado el **celular** de Arturo (Samsung `SC-53F`, serial `RFGL42NBSHB`); instalar sin mirar pone el APK en el teléfono. Usar siempre `adb -s <serial-de-la-tele>`, y la tele se reconoce por su MAC Wi-Fi `DC:E5:5B:49:8F:1E` (IP actual `192.168.0.6`).
 - El equipo de trabajo elegido fue el **Raspberry Pi** (`192.168.0.15`), que ya está en la red y tiene `adb`: así no se instala nada en la PC.
 
 ## Entorno de trabajo (en el Pi)
