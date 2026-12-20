@@ -115,7 +115,6 @@ Con **solo** la lista que conserva casting, el traspaso **falla y se revierte so
 - **El salvapantallas ambiente** (fotos + tarjeta de Spotify) viene de `dreamx` y `backdrop`, que la lista completa desactiva. **Arturo pidió recuperarlo**: se reactivaron ambos (`pm enable`) y quedó verificado que la TV apunta al ambiente de Google (`screensaver_enabled=1`, `screensaver_components=com.google.android.apps.tv.dreamx/.service.Backdrop`, `sleep_timeout=1800000`). No se puede forzar a mano — Android reserva `BIND_DREAM_SERVICE` al sistema — así que aparece cuando la TV queda inactiva (30 min) o al apagarse la pantalla. **Consecuencia**: `check.py` ahora reporta esos dos paquetes como *drift* contra la lista completa; es intencional.
 
 ### Reponer el casting tras un reinicio (parche de memoria)
-
 La depuración inalámbrica **se apaga sola** en cada reinicio y **el puerto cambia**, así que primero hay que reconectar:
 
 1. En la TV: Opciones de desarrollador → **Depuración inalámbrica** → activar (no hay que emparejar de nuevo).
@@ -150,3 +149,30 @@ adb -s $TV_HOST shell "dumpsys window | grep mCurrentFocus"
 - Una **actualización de firmware** revierte el debloat; se vuelve a aplicar con `check.py --fix`. Ojo: tras una actualización puede volver el lanzador de fábrica como Home.
 - Riesgo real: desactivar algo de lo que la TV dependa. Por eso se aplica con el registro ya escrito y el script de regreso a mano. Si la TV no arrancara lo suficiente, el último recurso es un restablecimiento de fábrica desde el menú de recuperación.
 - Al terminar, apagar la depuración inalámbrica y revocar las autorizaciones.
+
+## La pantalla de inicio actual (2026-12-20): SimpleTVLauncher + calendario
+
+El launcher compilado (`com.gathin.tvhome`) fue el **primer** intento; lo que quedó puesto y funcionando el
+2026-12-20 es otro, con lo que Arturo pidió al prender la tele: **reloj, clima, calendario con sus eventos y una
+fila con las apps**.
+
+- **Qué es**: `tld.my.simpletv` (**SimpleTVLauncher 1.3.1**, APK de 6,5 MB, repo `fardroid/AndroidTV_Simple_Launcher`).
+  Se eligió entre varios por traer justo eso y declarar `HOME` + servicio de accesibilidad. Se instala y se pone de
+  Home con `tools/tv/instalar_launcher.ps1` (comprueba el **serial** antes de tocar nada).
+- **Mando**: ← → cambia de día en el calendario, ↑ abre la vista del mes.
+- **Calendario**: se le pasa con
+  `adb shell am start -n tld.my.simpletv/.MainActivity --esa calendars "<direccion iCal>"` (el método que documenta
+  el propio repo). **La dirección la teclea Arturo** con `tools/tv/Poner-calendario.bat`; nunca pasa por el chat.
+- **Lección que costó una tarde** — *pública* vs *secreta*: con la **pública** Google **oculta los títulos** y los
+  eventos con invitados salen como **"Busy"**; con la **secreta** salen los nombres completos. La pública sí sirve
+  para **diagnosticar** (comprobar desde el VPS que el calendario tiene eventos, sin tocar la llave del usuario:
+  `https://calendar.google.com/calendar/ical/<cid-urlencoded>/public/basic.ics`; la privada de un calendario ajeno
+  da 404).
+- **Clima**: sale de **Open-Meteo** con la **ubicación del dispositivo** — no se configura a mano. Verificado el
+  2026-12-20 comparando con la red de la casa: la tele marcaba 7° / sensación 5° / viento 2 km/h y Open-Meteo daba
+  6,2° / 4,6° / 2,5 km/h para **Osaka** (Tokio daba 1° y Kobe 10,5 km/h de viento: descartadas).
+- **Si la pantalla sale negra** en una captura, no es un fallo: la tele está **en reposo**. Se despierta con
+  `adb shell input keyevent 224` antes de capturar.
+- **Volver atrás**: `cmd package set-home-activity com.gathin.tvhome/.MainActivity` (o el Home de fábrica).
+- **Pendiente de su idea original**: el **checklist** de pendientes.
+- Los scripts de todo esto quedan en **`tools/tv/`** (emparejar, poner calendario, ver/capturar, estado, limpiar).

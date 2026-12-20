@@ -43,7 +43,7 @@
 - [[hardware-raspberry-pi5]] — Raspberry Pi 5 (pi5puma01)
 - [[hardware-desktop-puma]] — desktop Windows (PumaDeskAsus)
 - [[hardware-celular-android]] — celular Android (draft)
-- [[chromecast-gtv-debloat]] — runbook: limpiar la Chromecast con Google TV 4K (CleanYourTV); acceso por depuración inalámbrica, respaldo previo y regreso con una línea
+- [[chromecast-gtv-debloat]] — runbook: limpiar la Chromecast con Google TV 4K (CleanYourTV); acceso por depuración inalámbrica, respaldo previo y regreso con una línea; **y la pantalla de inicio actual (SimpleTVLauncher con calendario, clima y fila de apps)**
 - [[moonlight-sunshine-tv]] — runbook: poner el escritorio de la PC en la Chromecast con Moonlight (TV) + Sunshine (PC); por qué se descartaron Chrome Remote Desktop y RDP, instalación, emparejado y verificación NVENC
 
 ## Sistemas
