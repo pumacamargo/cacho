@@ -31,6 +31,28 @@ repos, está en [[catalogo-oficinas-3d-agentes]] y las vías de conexión en [[i
   repo del catálogo que **no existe** es `T4ruxx/piu-piu` (404), y el propio research ya lo había marcado como no
   verificado.
 
+## Si el criterio es «completamente gratuito y exprimir Hermes» (2026-12-20)
+
+Arturo lo pidió así de claro: **nada de claves ni límites de pago**, y que la app deje usar **Hermes al máximo**.
+
+- **`JuniorXcoder/hermes-virtual-office`** (196★, **MIT**) es la que mejor encaja: **no inventa protocolo**, conduce
+  el **CLI oficial** de Hermes (`chat -q`, `--resume`, `profile create`, `config get`, `sessions export`), así que
+  todo lo que Hermes sabe hacer desde la terminal queda a mano desde su interfaz, y además trae **reuniones A2A**
+  (agentes reales hablando entre ellos, vía `platforms.a2a`). Gratis, sin cuenta y sin límite de agentes.
+- **`iamlukethedev/Claw3D`** (2 534★, **MIT**) también es gratis y es la más vistosa y usada, pero su conexión con
+  Hermes es un **adaptador WebSocket propio del autor contra la API HTTP (8642)**: cubre chat, flota y
+  `spawn_agent`/`delegate_task`, no toda la superficie de Hermes, y **no va por ACP** (su propio doc lo llama el
+  camino futuro). Sigue siendo la mejor si lo que manda es cómo se ve.
+- **`eliautobot/my-virtual-office`** es la que **más superficie de Hermes toca** de todas —habla con **`hermes serve`
+  (9119)**, el backend del Desktop, y edita perfiles, modelos, toolsets, skills, cron, MCP y sesiones— **pero es
+  AGPL y freemium**: demo gratis **hasta 3 agentes**, ilimitado con clave de pago. **Queda fuera** de «completamente
+  gratuito».
+- **`dandacompany/deskrpg`** es gratis en la práctica y registra los perfiles como NPCs con kanban y cron, pero su
+  licencia es **«Sustainable Use» (no OSI)**: hay que leerla antes de fiarse, no es una licencia libre estándar.
+
+**Regla que queda**: para *gratis + máximo Hermes* → **Hermes Virtual Office**; para *gratis + lo más bonito* →
+**Claw3D**; lo más completo de todo es My Virtual Office, y su pega es el precio, no la calidad.
+
 ## Si se prefiere un visualizador genérico (más vistoso, sin Hermes)
 
 `AgentSystemLabs/agent-office` (1 007★, MIT — oficina 3D con terminales en las laptops, soporta Claude Code, Codex,
