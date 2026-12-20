@@ -111,3 +111,18 @@ duración y los contadores** (views, likes, comentarios, compartidos, favoritos)
   confirme el emparejamiento (los casos «49 B», «33 B» y «40 B»).
 - **Pendiente de código (fase 2)**: el **botón en la extensión** para subir esas métricas a Firebase sin pasar el
   JSON a mano.
+
+## Dónde vive la información (para que cualquier agente la encuentre sin preguntar)
+
+- **El dato está en ttchop3**, en las publicaciones: `postUrl`, `postId`, `published`, `publishedAt` y **`metrics`**
+  (array con una captura por subida: `{capturedAt, source, publishedAt, durationS, views, likes, comments, shares,
+  favorites}`). Con eso, cualquier agente que lea Firestore saca el ranking y el **delta** de cada video.
+- **Cómo se lee sin agente**: `ttchop3/scripts/metricas-tiktok-ranking.mjs <cid>` (repo, commit `0e06f87`) imprime,
+  por canal, el ranking por vistas usando la captura **más reciente** de cada publicación, con el **delta** desde la
+  primera lectura y el total del canal. Canal Hamaca Shop: `Fbf0gEmVBtRtNbe6NP6M`.
+- **Cómo se escribe**: `ttchop3/scripts/metricas-tiktok-set.mjs <archivo.json> [--write]` (dry-run por defecto,
+  `updateMask`, verificación leyendo de vuelta) y, a diario, el **botón flotante** de la extensión en TikTok Studio.
+- **La forma de `metrics` es la decisión de modelo** que faltaba desde el diseño de ttchop3; quedó fijada el
+  2026-12-20 y es la que hay que respetar al añadir capturas (el histórico no se pisa: se añade).
+- Estado al 2026-12-20: canal Hamaca Shop con **26 publicaciones conectadas** (todas las que tienen montaje) y
+  **455.705 views** acumuladas en el canal; el mejor video es el de la referencia @elcapitanc1 (361.556 views).
