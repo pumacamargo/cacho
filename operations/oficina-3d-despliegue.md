@@ -123,7 +123,10 @@ deuda eterna (cada `git pull` lo rompe). Se retiró todo y se pasó a buscar una
   `traduccion-ingles.patch` + su README, por si alguna vez se quiere reinstalar la versión traducida.
 - **Verificado**: la unidad «could not be found», el puerto 3000 libre, y **los otros dominios intactos**
   (`hermes.lemonsushi.com` sigue respondiendo 302).
-- **Queda en manos de Arturo**: el registro DNS `office` en Cloudflare (hasta borrarlo, el dominio da 525).
+- **Queda en manos de Arturo**: el registro DNS `office` en Cloudflare. **A 2026-12-21 02:50 sigues viendo
+  `office.lemonsushi.com → A 172.67.132.193`, TTL 300, preguntando a 1.1.1.1 y 8.8.8.8** (y no hay comodín: dos
+  subdominios inventados no resuelven). Arturo dijo haberlo borrado; o no se guardó, o se borró otro registro, o es
+  caché del TTL. Hasta que no resuelva, ese nombre da 525.
 
 ## Comparado: `GENERAL009/Agent-Office` (Agent Office 3D) — 2026-12-21
 
