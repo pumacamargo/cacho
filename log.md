@@ -6268,6 +6268,23 @@ Arturo: *«no le pidas nada a ese developer por lo pronto, de hecho bórralo por
   `gpt-6.1-sol` sino en `gpt-6-luna`, y se añadieron `tiktok_jr` y `technician` a la tabla del SOUL.
 - Regla para el futuro: si aparece "delegate to developer" en memoria vieja de algún perfil, es obsoleto.
 
+### [2026-12-21] change | Todos los agentes menos el Manager pasan a `anthropic/claude-haiku-5.5`
+
+Arturo: *«ayúdame a cambiar el modelo de todos los agentes menos el tuyo»* → al preguntarle el destino,
+eligió **Haiku 5.5**.
+
+- **Aplicado a los 7 perfiles** (research, jr_developer, technician, developer_ds, tiktok_jr, ttchop_robot,
+  ttchop_robot2): `model.default = anthropic/claude-haiku-5.5`, `model.provider = openrouter`, y **limpié
+  el `base_url` colgado** de los que venían de ChatGPT (`chatgpt.com/backend-api/codex`). El **Manager
+  (perfil default) no se tocó** (sigue en `deepseek-v4.1-flash`).
+- **Verificado con llamada real por perfil**: los 7 responden `OK` (y en los logs se ve
+  `model=anthropic/claude-haiku-5.5 provider=openrouter`, servido por *Claude Platform on AWS*).
+- **Consecuencias dichas a Arturo:** ahora **OpenRouter es el único carril de la flota** (saldo ~$9,
+  compartido → si se agota caen todos a la vez) y la **suscripción de ChatGPT/Codex quedó sin usar**.
+  Haiku 5.5 cuesta $0.10/$0.50 por millón de tokens, así que el saldo rinde mucho más que con deepseek.
+- **Nada se interrumpió:** el job de comentarios de `tiktok_jr` siguió corriendo (conserva el modelo con el
+  que arrancó su sesión, `deepseek`) y ya estaba en fase de envío; los 8 crons activos siguen en pie.
+
 ### [2026-12-21] fix | ttchop3: la «copia» del 42 vuelve a Terminada y se renombra como su variante B
 
 Arturo: *«la publicación … (copia) en tt3 aparece como recorded pero debería de ser ya Finished»*, y al
