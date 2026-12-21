@@ -6302,6 +6302,27 @@ Arturo: *«ahora ayúdame a crear un agente nuevo que se dedique exclusivamente 
   **Sin gastar créditos.**
 - **Página:** [[agente-video-tt3]]. Roster e índice actualizados.
 
+### [2026-12-21] create | Agente de video con IA `tt3_ai_video` (pipeline de gates, «La gaviota»)
+
+Arturo: *«me haces ahora otro agente que sea muy parecido a tt3_video pero que se especialice en la generación
+de videos ai como los de la gaviota que hicimos»* → *«nombralo tt3_ai_video»*.
+
+- **Perfil `tt3_ai_video`** (creado como `ai_video`, renombrado) clonado de `tt3_video`; modelo
+  **`anthropic/claude-haiku-5.5`** (`openrouter`), el de la flota; **a demanda, sin cron**.
+- **El skill `ai-animation-video-production` se COPIÓ al perfil** (vivía solo en el perfil default y el perfil
+  nuevo no lo veía): 19 archivos entre `references/`, `scripts/` y `templates/`.
+- **SOUL propio**: el pipeline de 10 gates como procedimiento, dónde vive el material (método en el NAS del
+  curso; cada video en `P:\Tiktok\hamaca\edits\<NN>_<nombre>\`), y las reglas duras — **GPT Image en kie (no
+  Midjourney)**, **el arte del producto jamás se genera**, **manos/producto los graba Arturo**, **el audio se
+  genera con el clip** y su música se tira conservando `sfx`, **08B repara no re-tira (con precio a la vista)**,
+  cotizar antes de gastar, **`yuv420p` como último chequeo**, **SHA-256 en el NAS** antes de seguir, japonés por
+  defecto y **nunca publicar**.
+- **Smoke test real** (14 s, 5 mensajes): leyó el skill y `video-ia-gates-lecciones` y contestó correcto los 10
+  gates, dónde vive el método y el caso, qué no se genera, el manejo del audio, los costos medidos (13,6 cr/s,
+  38 cr la prueba de 3 imágenes, 8 cr/asset, 12 cr la música) y los chequeos finales. **Sin gastar créditos.**
+- **Prueba en vivo tras el rename:** `OK` en `anthropic/claude-haiku-5.5`.
+- **Página:** [[agente-video-ia]]. Roster e índice actualizados.
+
 ### [2026-12-21] fix | ttchop3: la «copia» del 42 vuelve a Terminada y se renombra como su variante B
 
 Arturo: *«la publicación … (copia) en tt3 aparece como recorded pero debería de ser ya Finished»*, y al

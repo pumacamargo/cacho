@@ -30,6 +30,7 @@ descartables): hablarlos por CLI (`hermes -p <nombre> chat` / alias) o bot-a-bot
 | **tiktok_jr** | `tiktok_jr` | **Carruseles diarios**: hace el de Totocha y el de Hamaca Azul cada día (primero Totocha), los registra en ttchop3 y los entrega a Arturo por Telegram a las 8am Osaka | anthropic/claude-haiku-5.5 (`openrouter`) | usa el bot @Puma_gym_bot (token de ttchop_robot, solo para enviar) |
 | **technician** | `technician` | **Técnico**: vigila que TODOS los crons (todos los perfiles) corran bien, detecta errores y los arregla; reporta por Telegram | anthropic/claude-haiku-5.5 (`openrouter`) | usa el bot @Puma_gym_bot (token de ttchop_robot, solo para enviar) |
 | **tt3_video** | `tt3_video` | **Video para ttchop3**: hace los videos por cualquiera de las vías documentadas (recrear creador, video-traducción, producto/pipeline, manuales), los verifica y los registra en la app. **A demanda, sin cron** | anthropic/claude-haiku-5.5 (`openrouter`) | — |
+| **tt3_ai_video** | `tt3_ai_video` | **Video GENERADO con IA**: el pipeline de 10 gates de DYYHOANG (como «La gaviota») — blueprint, shotlist, style lock, masters/placas/hojas, prompts de animación, audio, montaje, portada y CTA. **A demanda, sin cron** | anthropic/claude-haiku-5.5 (`openrouter`) | — |
 
 ## Notas comunes
 
