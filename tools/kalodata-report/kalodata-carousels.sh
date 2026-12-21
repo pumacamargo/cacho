@@ -13,11 +13,29 @@ DATE="$(TZ=Asia/Tokyo date +%F)"
 OUTDIR="${1:-/root/kalodata-report/carruseles/$DATE}"
 mkdir -p "$OUTDIR"
 
-# 1) Túnel CDP al Chromium del Pi (la IP del VPS recibe 403 de Cloudflare; hay que salir por casa).
-if ! curl -s --max-time 4 http://localhost:9222/json/version > /dev/null 2>&1; then
-    ssh -o BatchMode=yes -f -N -L 9222:localhost:9222 root@100.117.79.114 \
-        || { echo "ERROR: no pude abrir el túnel CDP al Pi (¿sigue viva la sesión de Chromium?)"; exit 1; }
-    sleep 1
+# 1) Túnel CDP al Chromium del Pi. Reintenta sólo conectividad, nunca el scrape/captcha.
+PI="root@100.117.79.114"
+CDP_URL="http://localhost:9222/json/version"
+if ! curl -fsS --max-time 4 "$CDP_URL" > /dev/null 2>&1; then
+    for intento in 1 2 3 4 5; do
+        if ssh -o BatchMode=yes -o ConnectTimeout=10 "$PI" true >/dev/null 2>&1 && \
+           ssh -o BatchMode=yes -o ConnectTimeout=10 -f -N -L 9222:localhost:9222 "$PI" >/dev/null 2>&1; then
+            for _ in 1 2 3 4 5; do
+                curl -fsS --max-time 4 "$CDP_URL" > /dev/null 2>&1 && break
+                sleep 1
+            done
+            curl -fsS --max-time 4 "$CDP_URL" > /dev/null 2>&1 && break
+        fi
+        if [ "$intento" -lt 5 ]; then
+            espera=$((20 + (intento - 1) * 10))
+            echo "Pi/CDP no disponible (intento $intento/5); reintentando en ${espera}s" >&2
+            sleep "$espera"
+        fi
+    done
+    if ! curl -fsS --max-time 4 "$CDP_URL" > /dev/null 2>&1; then
+        echo "ERROR: Pi inalcanzable tras 5 intentos (SSH/CDP localhost:9222)" >&2
+        exit 1
+    fi
 fi
 
 # 2) Scrape (escribe JPEG + JSON y devuelve un resumen de una línea).

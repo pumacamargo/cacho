@@ -102,21 +102,41 @@ def esperar_cdp_libre() -> bool:
 
 
 def abrir_tunel() -> bool:
-    """Túnel CDP al Chromium del Pi (la IP del VPS recibe 403 de Cloudflare)."""
+    """Abre y verifica el túnel CDP; reintenta sólo conectividad al Pi."""
     import urllib.request
-    try:
-        urllib.request.urlopen("http://localhost:9222/json/version", timeout=4).read()
+
+    def cdp_disponible() -> bool:
+        try:
+            with urllib.request.urlopen("http://localhost:9222/json/version", timeout=5) as r:
+                return r.status == 200 and bool(r.read())
+        except Exception:          # noqa: BLE001
+            return False
+
+    if cdp_disponible():
         return True
-    except Exception:              # noqa: BLE001
-        pass
-    subprocess.run(["ssh", "-o", "BatchMode=yes", "-f", "-N", "-L", "9222:localhost:9222", PI],
-                   capture_output=True, text=True, timeout=60)
-    time.sleep(2)
-    try:
-        urllib.request.urlopen("http://localhost:9222/json/version", timeout=5).read()
-        return True
-    except Exception:              # noqa: BLE001
-        return False
+    for intento in range(1, 6):
+        try:
+            alcance = subprocess.run(
+                ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", PI, "true"],
+                capture_output=True, text=True, timeout=15)
+            if alcance.returncode == 0:
+                tunel = subprocess.run(
+                    ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10",
+                     "-f", "-N", "-L", "9222:localhost:9222", PI],
+                    capture_output=True, text=True, timeout=20)
+                if tunel.returncode == 0:
+                    for _ in range(5):
+                        if cdp_disponible():
+                            return True
+                        time.sleep(1)
+        except (subprocess.TimeoutExpired, OSError):
+            pass
+        if intento < 5:
+            espera = 20 + (intento - 1) * 10
+            log("Pi/CDP no disponible (intento %d/5); reintentando en %ds" % (intento, espera))
+            time.sleep(espera)
+    log("KALODATA PRODUCTS FAILED: Pi inalcanzable tras 5 intentos (SSH/CDP localhost:9222)")
+    return False
 
 
 def run(cmd, timeout=900):
