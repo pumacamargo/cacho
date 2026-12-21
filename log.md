@@ -6335,3 +6335,16 @@ Arturo: «ayúdame a hacer el 56 … que sea de traducción solo quiero intentar
 - **Máster:** `/root/c56/edit/v56_master_clean.mp4` (vps-projects). Copia para chat en scratch de tt3_video.
 - **Título y hashtags (entregados):** 「これ、変身します？ちがう、返品！」 · `#TikTokShopこれ買い #薄型ストラップ #オープンショルダーストラップ #返品 #猫背`.
 - **Pendiente:** copia al NAS (`edits/56/`) y registro en ttchop3 (token de Firebase caducado: 401). Publica Arturo.
+
+## [2026-12-21] create | Variación B del 47 (squishies ぷにぷに) — mismo guion y misma voz, orden de tomas nuevo
+
+Arturo: «dale a la de 47 de squishies» (tras recomendarla entre las que no tienen variación).
+
+- **Publicación nueva:** `I3ltze63FZNXi6qWfhqw-B` («47 · Squishies ぷにぷに — grabación propia (12 tomas) B»), `published:false`, `metrics` vacías. Creada con `duplicatePublication` (como el 41 C).
+- **Voz:** la misma de la 47 (`v47_1.25.mp3`, 26.41 s). **Sin créditos nuevos.**
+- **Guion:** el mismo (m8). Cambia el orden de tomas: L1=01 · L2=10 · L3=03 · L4=04 · L5=05 · L6=06 · L7=08 · L8=09 · L9=07 · L10=02 · L11=11 (la portada sale de la toma 11, con el producto en la mano).
+- **Título B:** «1個で7個！ミニスクイーズがおまけで付いてきた» (distinto del 47 para no repetir copy).
+- **Scripts:** `tools/ttchop3/build_base_47B.sh`, `props_47B.json`, `registrar_47B.mjs` (vps-projects `/root/caso47/`).
+- **Verificado:** 1080×1920 · 30 fps · 794 cuadros · 26.467 s · 84.3 MB · decode OK · volumedetect media −18.1 dB / pico −1.0 dB · hoja de contacto con rótulos legibles y producto en varias tomas · último cuadro con portada.
+- **tt3:** módulos `complete` 2,3,4,6,8,9,11,12,13,14,15 (5 y 7 pending, igual que el 47). HEAD 200 en video y portada.
+- **Pendiente:** publica Arturo. Copia al NAS sin hacer.
