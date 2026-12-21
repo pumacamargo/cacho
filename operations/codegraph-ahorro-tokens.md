@@ -33,6 +33,25 @@ frente a 18k en VS Code), porque devuelve un payload denso que se queda en la ve
 muchos resultados pequeños que se van evictando. *«Fewer tokens processed and a larger persistent footprint are both
 real at once»*. En sesiones largas con ventana pequeña hay que presupuestarlo.
 
+## Instalado y conectado (2026-12-21)
+
+Arturo dio el OK. Hecho en `vps-tools`:
+
+- **CLI**: `sh install.sh` (antes revisado: `set -eu`, descarga un release a `~/.codegraph`, symlink en `~/.local/bin`,
+  **sin sudo ni tocar `/usr`**) → **v1.6.7**, **301 MB** (trae su runtime; kernel en Rust).
+- **Conexión con Hermes**: `codegraph install --target hermes -y`. Antes, `codegraph install --print-config hermes`
+  permitió ver el bloque **sin escribir nada**. El MCP apunta a `~/.hermes/config.yaml`:
+  `mcp_servers.codegraph: {command: codegraph, args: [serve, --mcp], timeout: 120, connect_timeout: 60, enabled: true}`
+  — el mecanismo **oficial** de Hermes, sin parchear nada. Tiene un target propio (`installer/targets/hermes.js`).
+- **Verificado**: `hermes mcp list` → `codegraph | codegraph serve --mcp | all | ✓ enabled`.
+- **Telemetría desactivada** (`codegraph telemetry off`): el instalador la activa por defecto (estadísticas anónimas,
+  dicen sin código ni rutas); el buffer pendiente se borró.
+- **Pendiente 1**: el MCP se carga **al arrancar el gateway** («Restart your agent») — no se reinició para no cortar la
+  sesión; las herramientas aparecerán en el siguiente arranque.
+- **Pendiente 2**: `codegraph init` **por proyecto**. En este VPS no hay repos de código (corre agentes); el sitio donde
+  indexar es **`vps-projects`**, con los repos de ttchop.
+- **Deshacer**: `codegraph uninstall` (revierte las configs de todos los agentes y borra el CLI).
+
 ## Veredicto
 
 - **Sirve** para lo que lo quiere: trabajo de código sobre repos grandes (los suyos: `ttchop-server`, `webapp`) —
