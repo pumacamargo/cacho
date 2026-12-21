@@ -6391,3 +6391,13 @@ esta corrida **no generó nada nuevo**:
   tarea ya está `doneToday: true`; leer primero.
 - **Marca del día** en `entrega-diaria.log`: añadida.
 - Nada publicado en TikTok; publica Arturo.
+
+## [2026-12-21] fix | Variación B del 47 — palabra mal dicha de niño en el shot 1 (v2)
+
+Arturo: «cambia solo el diálogo del shot 1, con longitud muy parecida para que no queden silencios, y agrégale la palabra mal de niño».
+
+- **Efecto:** la persona dice **ミニスクイーツ** («sweets») donde el subtítulo dice **ミニスクイーズ** («squeeze»). Sin corrección. Mismas sílabas: solo cambia una consonante.
+- **Voz:** solo se regeneró la línea 1 (PumaVoice01, eleven_v3; 1 llamada). La línea sale a **atempo ≈1.48** (el TTS salió en 4.44 s a 1.00× y la ventana son 3.00 s): más rápida que el 1.25× del resto. Empalmada con el resto de la voz original desde 3.00 s → **26.41 s totales, sin silencios nuevos**. Si Arturo quiere la línea a 1.25× habría que regenerarla otra vez (más créditos).
+- **Verificado:** ASR de la voz final: «1個買っただけなのにミニスクイーツが7個も付いてきた». Rótulo 1 correcto en el hook (0.8 s). Máster 1080×1920 · 794 cuadros · 26.467 s · decode OK · volumedetect media −18.4 / pico −1.2 dB.
+- **tt3 (`I3ltze63FZNXi6qWfhqw-B`):** m8 **v2** (guion con スクイーツ), m9 voz nueva, m11 rótulos, m13/m14 máster nuevo. `published:false`. Script `tools/ttchop3/voz47B_l1.mjs`, `registrar_47B_v2.mjs`.
+- **Pendiente:** publica Arturo. Copia al NAS sin hacer.
