@@ -1,7 +1,7 @@
 ---
 title: Crons sin LLM — pasos fijos fuera del agente
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-21
 type: runbook
 tags: [cron, automatizacion, tokens, kalodata, telegram, runbook]
 status: active
@@ -138,3 +138,34 @@ o sea, la página de **investigación de productos** (`/product`) refrescada sol
 - **Los thumbnails se llaman por el ID del producto** (`thumbs/<fecha>/<pid>.jpg` + `?v=<hash>`): con el
   nombre por lugar en la tabla la imagen de un producto se pisaba con la de otro y el CDN (7 días) seguía
   sirviendo la vieja → el thumb no cuadraba con el título ni con el enlace. Detalle en [[kalodata]].
+
+## 5. Reintento de un job caído por cuota (402) o transitorio — job `d8631e13df63`
+
+El agente **no** reintenta un 402 a propósito: en `bots/failure_reasons.py` la cuota queda
+fuera de `AUTO_RETRYABLE` («only burns quota»), y el fallback tampoco dispara con cuota.
+Medido el 2026-12-21: el job de comentarios de `tiktok_jr` (`099091d255e9`) murió a las 04:50 con
+`HTTP 402: Insufficient credits` **sin reintento** — y era transitorio (minutos después el mismo
+perfil respondía `OK`). Hermes lo archivó en `cron_incidents` como `Type: unknown`.
+
+- **Cron**: `cronjob_manage`/CLI `no_agent`, job **`d8631e13df63`** («tiktok_jr: reintento
+  402/transitorio (sin LLM)»), **`0 9,12 * * *` Asia/Tokyo** — o sea **09:00 y 12:00 JST**,
+  después del carrusel (07:00) y de los comentarios (10:00). Perfil **`tiktok_jr`**, `--deliver local`
+  (el aviso lo manda el script él mismo; así no llegan dos mensajes).
+- **Script**: `/root/.hermes/profiles/tiktok_jr/scripts/tiktok_402_retry.py` (canónico y pruebas en
+  `tools/tiktok-402-retry/`, con README). ⚠️ El runner de cron resuelve `--script` contra el
+  `HERMES_HOME` **del perfil** (`cron/scheduler_script.py`), así que hay que copiarlo al `scripts/`
+  del perfil **además** del global.
+- **Criterio**: el de Hermes — reintentable = `AUTO_RETRYABLE` ∪ `{provider_quota_limit}`, leído del
+  módulo real por `importlib`. **NO** reintenta lo que un reintento no arregla: captcha/verificación de
+  TikTok (regla dura: [[tiktok-captcha-regla]]), auth, config, contexto, modelo inexistente, cancelado.
+- **Un reintento por job y por día**, marcado bajo `flock` **antes** de lanzar (sin bucles). Si el día
+  salió bien —o el fallo es final— **silencio**: stdout vacío, el cron no entrega nada
+  (`delivery=nothing sent`).
+- ⚠️ **`hermes cron run` es SÍNCRONO** y el runner de scripts mata el árbol a los **3600 s**: lanzarlo
+  esperando bloquearía al vigilante todo el job. Se lanza **desprendido** y se confirma en el ledger que
+  apareció una ejecución nueva (eso, no un `rc=0`, es lo que se reporta). Detalle y pruebas en el README
+  del tool.
+- **Probado**: `python3 test_tiktok_402_retry.py` → 10 casos OK (402/429/500/timeout relanzan;
+  captcha/auth/modelo/cancelado no y quedan en silencio; un solo reintento por día; día sin fallos
+  sin mensaje). `prueba_clasificador_real.py` clasifica los errores reales del ledger.
+
