@@ -6500,3 +6500,12 @@ Corrida diaria de las 07:00 JST (pre-autorizada; sin preguntas). Orden: Totocha 
 - Lección (EXTRA): el dígito de la instrucción `EXTRA` debe ser el número del **punto del copy**, no el de la lámina; si no, el modelo escribe el número equivocado. Ver `references/carousel-image-workflow.md` del skill.
 - Lección (registro): `ham_tegi_paso1.mjs` traía el `cid` de Totocha; el paso 1 de Hamaca se corrige a `myBVTyPzu5Z5Rg0OKyOg` antes de correrlo.
 - Pendiente: publica Arturo.
+
+## [2026-12-21] nas | Seis carpetas nuevas en el NAS para grabaciones (57–62)
+
+Arturo: *«Créame 6 carpetas nuevas en el NAS para subir los videos que grabe»*. Último caso existente: 56 → se usaron los números 57–62 con sufijo provisional `_grabacion_pendiente` (procedimiento de Cacho: siguiente número libre, renombrar cuando Arturo diga el producto).
+
+- Ruta: `Tiktok/hamaca/edits/57_grabacion_pendiente` … `62_grabacion_pendiente`.
+- Estructura por carpeta: `input/recordings/`, `editables/`, `breakdown/`, `tools/`.
+- Verificado: montaje rw temporal `/mnt/polaris_rw`, creación, lectura de vuelta de las 24 subcarpetas, y `ls` desde el montaje ro. Desmontado.
+- Nota en `operations/acceso-nas-polaris.md`.
