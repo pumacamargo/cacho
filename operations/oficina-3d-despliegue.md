@@ -89,6 +89,28 @@ Arturo dudó de que «lo dejen en indonesio para todos» y pidió buscarlo. **Co
 **Plan acordado con Arturo (pendiente de su OK)**: traducir interfaz + prompts en la copia local **como parche** en
 `docs/patches/` (para no perderlo al actualizar) y abrir un issue al autor pidiendo i18n nativo.
 
+## Traducida al inglés (2026-12-21)
+
+Arturo pidió (primero español, luego) **inglés**. Se tradujo **la interfaz y los prompts** — no solo las etiquetas.
+
+- **Interfaz**: ~480 cambios en **64 archivos** (`src/components` y los mensajes de las rutas de API): botones, títulos
+  de panel, estados vacíos, confirmaciones (`+ Tasks`, `Meeting room`, `Board`, `System`, `Chat`, `agents · running ·
+  released`…).
+- **Prompts**: el **SOUL** que recibe cada perfil de la oficina (`src/lib/hermes/soul.ts`) pedía «ringkas, Bahasa
+  Indonesia» y ahora pide **inglés**; `MINUTES_SYSTEM` (`meeting.ts`) y el moderador A2A (`meeting-a2a.ts`) piden las
+  actas en inglés con `## DECISIONS` / `## FOLLOW-UPS` / `## RISKS`.
+- **Parser** (`action-items.ts`): acepta `## FOLLOW-UPS` **y sigue** entendiendo el viejo `## TINDAK LANJUT`, para que
+  las actas anteriores no se rompan.
+- **Método (lección)**: el reemplazo **por número de línea** metió traducciones en `className="…"` (rompe el CSS) y el
+  reemplazo de **texto desnudo** tocó identificadores (`desksForDivision` → `desksForDivisionon`). Lo que funciona:
+  reemplazar **solo** el texto entre `>` y `<`, los atributos de interfaz (`aria-label`, `placeholder`, `title`) y, para
+  los textos con variables, **por texto exacto con `sed`**. Verificar siempre con `npx tsc --noEmit` y `npm run build`.
+- **Guardado como parche**: `docs/patches/traduccion-ingles.patch` (+ `traduccion-ingles.README.md`), aplicable con
+  `git apply` tras un `git pull`. **El parche salvó el trabajo** cuando una pasada agresiva rompió el código: revertir
+  `src/` y reaplicarlo devolvió el estado bueno.
+- **Verificado**: typecheck limpio, build correcto, servicio activo, `/api/hermes/agents` devolviendo los 6 perfiles.
+  Quedan algunos textos secundarios (mensajes internos de error y los nombres de las salas de la oficina).
+
 ## Comparado: `GENERAL009/Agent-Office` (Agent Office 3D) — 2026-12-21
 
 Arturo lo propuso como alternativa. **61★, MIT, TypeScript, actualizado 2026-12-06** (vivo). Es un **plugin de Claude
