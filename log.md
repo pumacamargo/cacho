@@ -6429,3 +6429,15 @@ Arturo: *«los videos AI no le quiero hacer variaciones, documéntalo»*. Al bus
 
 - **Regla:** no se proponen ni se hacen variaciones de un video generado con IA (kie.ai, «La gaviota»). Las variaciones son solo de grabación propia o recreación.
 - **Dónde quedó:** skill `ttchop-content-ops` (Pitfalls) y esta entrada.
+
+## [2026-12-21] create | Variación B del 50 (alfombra, traducción de dos voces) — palabra mal dicha de niño en el hook
+
+Arturo: «la 50 dale, no te olvides de la palabra de niño y documenta cómo lo hiciste para hacerlo así siempre».
+
+- **Publicación nueva:** `ZRPtWdrBsFbC0ILoAv7e-B` («50 · Alfombra ultragruesa extra suave — lavable y antideslizante B»), `published:false`, `metrics` vacías.
+- **Efecto:** la voz M (Momoko's Voice01) dice **ラグマップ** («map») donde el rótulo dice **ラグマット** («mat»). Sin corrección.
+- **Voz:** solo se regeneró L1a (1 llamada). atempo **1.059** a su hueco de 2.22 s (natural). El resto de líneas se reutiliza y el máster se rearma con `adelay`+`amix`. Duración 32.234 s.
+- **Verificado:** ASR por palabra: «もう買っちゃったの?このラグマップ». Hoja de contacto: rótulos legibles, sin cuadros negros. Máster 1080×1920, 967 cuadros, decode OK, volumedetect media −20.0 / pico −3.5 dB.
+- **tt3:** módulos `complete` 2,3,4,6,8,9,11,12,13,14,15 (m8 v2, m9 voz nueva, m11 rótulos, m13/m14 máster). Título B: 「もう買っちゃったの？洗えて滑らないラグマット」.
+- **Scripts:** `tools/ttchop3/voz50B_l1.mjs` (voz), `registrar_50B.mjs` (registro). Procedimiento general en el skill `ttchop-content-ops` → `references/hook-palabra-mal-nino.md` (sección «Cómo se hace una variación con la palabra de niño»).
+- **Pendiente:** publica Arturo. Copia al NAS sin hacer.
