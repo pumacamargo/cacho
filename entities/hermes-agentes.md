@@ -1,5 +1,5 @@
 ---
-title: Hermes — Agentes persistentes (Manager, research, developer, developer_ds, jr_developer, tiktok_jr, technician, ttchop_robot, ttchop_robot2)
+title: Hermes — Agentes persistentes (Manager, research, developer_ds, jr_developer, tiktok_jr, technician, ttchop_robot, ttchop_robot2)
 created: 2026-10-14
 updated: 2026-12-21
 type: entity
@@ -22,9 +22,8 @@ descartables): hablarlos por CLI (`hermes -p <nombre> chat` / alias) o bot-a-bot
 | Agente | Alias | Misión (única) | Modelo | Telegram |
 |---|---|---|---|---|
 | **Manager** | `Manager` (perfil **default**) | **Coordinar**: organiza el trabajo, delega a los especialistas y **revisa** que lo hagan bien. Es el agente con más contacto con Arturo; no escribe el código ni hace el research él mismo (salvo que sea corto). SOUL propio en `~/.hermes/SOUL.md` | deepseek-v4.1-flash (`openrouter`) | conectado (perfil default) |
-| **Research** | `research` | Investigar y resumir con fuentes verificables | gpt-6.1-sol (`openai-codex`) | — |
-| **Developer** | `developer` | Desarrollar proyectos con código (escribir, arreglar, probar, entregar) | gpt-6.1-sol (`openai-codex`) | — |
-| **developer_ds** | `developer_ds` | Igual que Developer, pero por OpenRouter cuando el token de ChatGPT está limitado | deepseek-v4.1-flash (`openrouter`) | — |
+| **Research** | `research` | Investigar y resumir con fuentes verificables | gpt-6-luna (`openai-codex`) | — |
+| **developer_ds** | `developer_ds` | Desarrollo con código por OpenRouter (el carril que sigue vivo cuando el cupo de ChatGPT se agota) | deepseek-v4.1-flash (`openrouter`) | — |
 | **jr_developer** | `jr_developer` | Ejecutar tareas pequeñas y bien delimitadas de desarrollo | gpt-6-luna (`openai-codex`) | — |
 | **ttchop_robot** | `ttchop_robot` | Asistir el proyecto ttchop (pipeline, bot, webapps, servidores) | deepseek-v4.1-flash (`openrouter`) | conectado como @Puma_gym_bot |
 | **ttchop_robot2** | `ttchop_robot2` | **Segundo** asistente del proyecto ttchop, independiente (existe porque uno solo se ocupaba siempre) | deepseek-v4.1-flash (`openrouter`) | conectado como @ttchop_analizerBot |
@@ -37,13 +36,14 @@ descartables): hablarlos por CLI (`hermes -p <nombre> chat` / alias) o bot-a-bot
   escritorio y el que **orquesta** — reparte el trabajo entre los especialistas y lo verifica. Su SOUL
   vive en `~/.hermes/SOUL.md` (respaldo en `~/.hermes/backups/SOUL.md.bak-*`). Los demás son
   **especialistas** a los que Manager despacha con `hermes -p <perfil> chat -c "TAREA: …" -q "$(cat brief.md)"`.
-- **Modelos**: `research`, `developer` y `jr_developer` van por la **suscripción de ChatGPT** de Arturo
-  (proveedor `openai-codex`, OAuth nativa en cada `credential_pool`) y **comparten la misma familia de
-  token** de esa cuenta: cuando esa suscripción se agota, fallan los tres a la vez. Por eso los tres
-  llevan cadena de respaldo a `deepseek-v4.1-flash` (`openrouter`), que los mantiene andando.
-  `developer_ds`, `ttchop_robot` y `ttchop_robot2` van **directo por OpenRouter** con
-  `deepseek-v4.1-flash`: son los carriles que siguen vivos cuando el cupo de ChatGPT se agota — y por
-  eso un segundo robot de ttchop **sí da capacidad extra** (no compite por el mismo cupo).
+- **Modelos**: hoy la **suscripción de ChatGPT** (`openai-codex`, OAuth nativa en cada `credential_pool`)
+  **solo acepta `gpt-6-luna`** — el catálogo vivo rechaza `gpt-6.1-sol` con `HTTP 400` (comprobado el
+  2026-12-21, y por eso `research`/`developer` se movieron a `gpt-6-luna`). Van por esa cuenta:
+  `research`, `jr_developer` y `technician`; **comparten la misma familia de token**, así que cuando la
+  suscripción se agota fallan los tres a la vez y llevan cadena de respaldo a `deepseek-v4.1-flash`
+  (`openrouter`). El resto (`developer_ds`, `ttchop_robot`, `ttchop_robot2`) va directo por OpenRouter.
+- **`developer` se BORRÓ el 2026-12-21** (a pedido de Arturo): su trabajo quedó en `developer_ds`. Si
+  aparece "delegate to developer" en memoria vieja de algún perfil, es obsoleto.
 - **Probado el 2026-12-11**: se pasaron los 2 robots a `gpt-6-luna` (ChatGPT) y **se revirtió el mismo
   día** a pedido de Arturo. Al pasarlos, los cinco profiles quedaban compartiendo cupo (el segundo
   robot dejaba de dar capacidad extra). El estado bueno —y el que está en la tabla— es **los 2 robots

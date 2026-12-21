@@ -6253,6 +6253,21 @@ Arturo: *«tienes un cron de vigilar al carrusel, quítalo y debería entrar en 
 - Motivo: un cron dedicado por cada cosa es ruido; el técnico ya mira todos los entregables.
 - Docs actualizados: [[agente-tecnico]] y [[agente-carrusel-tiktok-jr]].
 
+### [2026-12-21] delete | Se BORRA el perfil `developer`; su trabajo pasa a `developer_ds`
+
+Arturo: *«no le pidas nada a ese developer por lo pronto, de hecho bórralo por lo pronto»*.
+
+- **Detenido** el despacho en vuelo (el reintento-en-402) y **borrado el perfil `developer` completo**
+  (`hermes profile delete developer -y`): 2 GB, 11 sesiones, 65 skills, memoria y alias. El **gateway
+  sigue en pie** — el multiplexor maneja el borrado por *rescan* (no apaga el proceso), así que el job de
+  comentarios que estaba corriendo **no se interrumpió** (verificado: siguió `running`).
+- Su trabajo a medias quedó en **`/root/cacho/tools/tiktok-402-retry/tiktok_402_retry.py`** (96 líneas,
+  sin desplegar ni cron); se le pasó a **`developer_ds`** para terminarlo y probarlo.
+- **Roster corregido** en los tres sitios: memoria del Manager, [[hermes-agentes]] (fila y notas) y el
+  **SOUL del Manager** (`~/.hermes/SOUL.md`). De paso se corrigió que `research` ya no está en
+  `gpt-6.1-sol` sino en `gpt-6-luna`, y se añadieron `tiktok_jr` y `technician` a la tabla del SOUL.
+- Regla para el futuro: si aparece "delegate to developer" en memoria vieja de algún perfil, es obsoleto.
+
 ### [2026-12-21] fix | ttchop3: la «copia» del 42 vuelve a Terminada y se renombra como su variante B
 
 Arturo: *«la publicación … (copia) en tt3 aparece como recorded pero debería de ser ya Finished»*, y al
