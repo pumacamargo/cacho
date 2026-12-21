@@ -6126,3 +6126,24 @@ contenido propio**. Gate leído **en vivo**: `imageTextMode: background-only`, `
 - **Caso en disco:** `/root/desmenuzados-carrusel/hamaca-azul-jibun-suki/` (README, ai/ + manifest, build.py,
   final/, final_jpg/, tools/). Generación y registro en `vps-projects` (`/root/ham_jibun/`,
   `/root/ham_jibun_media/`, `/root/ham_jibun_paso{1,2}.mjs`).
+
+## [2026-12-21] sistema | El perfil default pasa a ser el agente **Manager**
+
+Arturo: *«Estoy reorganizando todo hermes, tú vas a hacer el agente Manager… vas a tener el más contacto
+conmigo, vas a tener que delegar a los agentes y revisar que todo lo estén haciendo bien»*.
+
+- **Estado previo:** el perfil default **ya estaba renombrado** a `Manager` (`~/.hermes/profile.yaml` →
+  `display_name: Manager`, marcado como Bot), pero su `SOUL.md` seguía siendo el genérico de Hermes: **no
+  definía la misión de coordinador**.
+- **Hecho:** se escribió un `SOUL.md` propio para el Manager en `~/.hermes/SOUL.md` (**9 442 B**) que fija
+  la misión (organizar · delegar · **revisar**) y las reglas de casa: el roster y a quién se le manda qué,
+  el procedimiento de despacho (`hermes -p <perfil> chat -c "TAREA: …" -q "$(cat brief.md)"`, de fondo con
+  aviso), el brief autocontenido, *un perfil un trabajo a la vez*, **verificar el auto-reporte** de un hijo
+  (no creerse «commit y push confirmados»), y las prohibiciones (producción, despliegues y créditos solo
+  con el «sí» de Arturo). Respaldo del SOUL anterior en
+  `~/.hermes/backups/SOUL.md.bak-20261221T035801`.
+- **Wiki:** [[hermes-agentes]] actualizada (fila y nota del Manager, fecha) y entrada de `index.md` ampliada.
+  Los detalles largos de orquestación viven en los skills `hermes-agent` y `hermes-bot-agents` (el SOUL los
+  enlaza, no los duplica — el SOUL se carga en cada turno).
+- **Pendiente:** el resto de la reorganización que Arturo tenga en mente (¿nuevos roles, renombres,
+  Telegram, modelos?); se irá registrando aquí conforme avance.

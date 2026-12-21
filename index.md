@@ -49,7 +49,7 @@
 ## Sistemas
 - [[ttchop3]] — **base de datos de videos y dashboard**: la tercera webapp de ttchop. React 19 + Vite + Firebase 12, en https://ttchop3.web.app. Jerarquía usuario → canal → publicaciones con 16 módulos; la app **registra** el trabajo (no genera) y las reglas aíslan por dueño
 - [[hermes-agent]] — agente Hermes en vps-tools; voz local Vosk aislada y TTS es-MX
-- [[hermes-agentes]] — agentes persistentes de Hermes (research, developer, jr_developer, ttchop_robot)
+- [[hermes-agentes]] — agentes persistentes de Hermes (**Manager** = el perfil default que orquesta y delega; research, developer, developer_ds, jr_developer, ttchop_robot, ttchop_robot2)
 
 ## Operaciones
 - [[mapa-documentacion]] — **MAPA: dónde LEER y dónde ESCRIBIR** (para cualquier agente). Empieza aquí: el orden de lectura (skill → index → página → log → repo → doc de Hermes), la tabla de qué va dónde (procedimiento → skill · conocimiento → cacho · código → repo · producto → se enlaza), el estándar de documentación que exige Arturo, y la **regla de oro: búscalo antes de preguntarle** (casi siempre ya está escrito)

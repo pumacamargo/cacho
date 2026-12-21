@@ -1,7 +1,7 @@
 ---
-title: Hermes — Agentes persistentes (research, developer, developer_ds, jr_developer, ttchop_robot, ttchop_robot2)
+title: Hermes — Agentes persistentes (Manager, research, developer, developer_ds, jr_developer, ttchop_robot, ttchop_robot2)
 created: 2026-10-14
-updated: 2026-12-07
+updated: 2026-12-21
 type: entity
 tags: [sistema, papel-agente, rol-agente, personal]
 status: active
@@ -21,6 +21,7 @@ descartables): hablarlos por CLI (`hermes -p <nombre> chat` / alias) o bot-a-bot
 
 | Agente | Alias | Misión (única) | Modelo | Telegram |
 |---|---|---|---|---|
+| **Manager** | `Manager` (perfil **default**) | **Coordinar**: organiza el trabajo, delega a los especialistas y **revisa** que lo hagan bien. Es el agente con más contacto con Arturo; no escribe el código ni hace el research él mismo (salvo que sea corto). SOUL propio en `~/.hermes/SOUL.md` | deepseek-v4.1-flash (`openrouter`) | conectado (perfil default) |
 | **Research** | `research` | Investigar y resumir con fuentes verificables | gpt-6.1-sol (`openai-codex`) | — |
 | **Developer** | `developer` | Desarrollar proyectos con código (escribir, arreglar, probar, entregar) | gpt-6.1-sol (`openai-codex`) | — |
 | **developer_ds** | `developer_ds` | Igual que Developer, pero por OpenRouter cuando el token de ChatGPT está limitado | deepseek-v4.1-flash (`openrouter`) | — |
@@ -30,6 +31,10 @@ descartables): hablarlos por CLI (`hermes -p <nombre> chat` / alias) o bot-a-bot
 
 ## Notas comunes
 
+- **Manager** es el **perfil default** (`~/.hermes/`): es el agente al que Arturo le habla en el chat de
+  escritorio y el que **orquesta** — reparte el trabajo entre los especialistas y lo verifica. Su SOUL
+  vive en `~/.hermes/SOUL.md` (respaldo en `~/.hermes/backups/SOUL.md.bak-*`). Los demás son
+  **especialistas** a los que Manager despacha con `hermes -p <perfil> chat -c "TAREA: …" -q "$(cat brief.md)"`.
 - **Modelos**: `research`, `developer` y `jr_developer` van por la **suscripción de ChatGPT** de Arturo
   (proveedor `openai-codex`, OAuth nativa en cada `credential_pool`) y **comparten la misma familia de
   token** de esa cuenta: cuando esa suscripción se agota, fallan los tres a la vez. Por eso los tres
