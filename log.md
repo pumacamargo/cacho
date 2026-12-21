@@ -6422,3 +6422,10 @@ Escrito en: `SOUL.md` del perfil `tiktok_jr` (§ «Autorización permanente de A
 `references/carousel-image-workflow.md`) y este runbook (§ Costos). Los comandos se arman como los documentados
 (scripts en `vps-projects`, p. ej. `nohup bash run_set.sh &`): un comando gigante en línea con `printf`/`>` dispara
 la aprobación de seguridad y se queda bloqueado esperando.
+
+## [2026-12-21] regla | Los videos generados con IA no se varían
+
+Arturo: *«los videos AI no le quiero hacer variaciones, documéntalo»*. Al buscar la siguiente variación se descartó la 53 «Gaviota Liveaction» (video IA, con 2,945 vistas) y se propuso la 51 (squishy, grabación propia).
+
+- **Regla:** no se proponen ni se hacen variaciones de un video generado con IA (kie.ai, «La gaviota»). Las variaciones son solo de grabación propia o recreación.
+- **Dónde quedó:** skill `ttchop-content-ops` (Pitfalls) y esta entrada.
