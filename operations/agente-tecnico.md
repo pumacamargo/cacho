@@ -56,6 +56,16 @@ exactamente el hueco que este agente cierra: **un fallo de cron no puede volver 
 - [[agente-carrusel-tiktok-jr]] — los crons de carrusel y comentarios que este agente vigila.
 - [[costo-tokens-ia]] — el otro vigilante (gasto de IA).
 
+## Cómo se prueba un fix de reintento SSH (receta verificada 2026-12-21)
+
+`developer_ds` la usó para validar el fix de Kalodata sin tocar el Pi real:
+
+1. **Copia el `.sh` a un temporal** y reemplaza el host del Pi por una dirección inalcanzable (TEST-NET: `192.0.2.1`). Así se ejercita el **camino de reintento** sin depender de que el Pi se caiga.
+2. **Córrelo midiendo el tiempo**: debe reintentar **5×** con backoff (20→60 s, ≈140 s en total) y salir con **rc=1** y el mensaje claro (*"Pi inalcanzable tras N intentos"*) — no con rc=0 ni en silencio.
+3. **Comprueba que no tocaste el fix durante la prueba**: `git diff --stat <commit_del_fix> HEAD -- tools/` debe salir **vacío**.
+
+Y al revisar un fix así, el defecto grave a descartar es que el reintento se aplique **al scrape** (o a un captcha): solo debe reintentar **conectividad**.
+
 ## Trampas
 
 - **El carrusel diario y los comentarios NO tienen vigilante propio**: su comprobación está **dentro** del barrido del `technician` (marca en `entrega-diaria.log` + que el run de comentarios haya terminado y entregado). No volver a crear un cron aparte para eso.
