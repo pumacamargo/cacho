@@ -6285,6 +6285,23 @@ eligió **Haiku 5.5**.
 - **Nada se interrumpió:** el job de comentarios de `tiktok_jr` siguió corriendo (conserva el modelo con el
   que arrancó su sesión, `deepseek`) y ya estaba en fase de envío; los 8 crons activos siguen en pie.
 
+### [2026-12-21] create | Agente de video `tt3_video` (videos para ttchop3)
+
+Arturo: *«ahora ayúdame a crear un agente nuevo que se dedique exclusivamente a hacer videos para tt3»*.
+
+- Al preguntarle (wizard), eligió: **todas las vías** de video, nombre **`tt3_video`**, y **a demanda (sin
+  cron)**.
+- **Perfil `tt3_video`** clonado de `ttchop_robot` (para heredar el skill `ttchop-content-ops` y el juego de
+  skills de ttchop); modelo **`anthropic/claude-haiku-5.5`** (`openrouter`), el de la flota.
+- **SOUL propio** con: el punto de entrada ([[ttchop-video-paths]] y sus 5 vías), las **piezas compartidas**
+  (montaje `collage_builder`, captions Remotion, voz PumaVoice01, portada `endCard`), el **cierre** (verificar
+  en vivo → limpiar metadata → **registrar en ttchop3** → documentar) y las reglas de video (japonés por
+  defecto, decide-don't-ask, **nunca publica**, sin precios inventados, créditos con «sí»).
+- **Smoke test real** (9 s, 3 llamadas): leyó el runbook y su skill y contestó correcto — las 5 vías, las
+  piezas con sus paths, los **módulos de video** de tt3 (3, 8, 9, 11, 12, 13, 15) y qué nunca hace.
+  **Sin gastar créditos.**
+- **Página:** [[agente-video-tt3]]. Roster e índice actualizados.
+
 ### [2026-12-21] fix | ttchop3: la «copia» del 42 vuelve a Terminada y se renombra como su variante B
 
 Arturo: *«la publicación … (copia) en tt3 aparece como recorded pero debería de ser ya Finished»*, y al

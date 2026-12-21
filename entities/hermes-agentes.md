@@ -1,5 +1,5 @@
 ---
-title: Hermes — Agentes persistentes (Manager, research, developer_ds, jr_developer, tiktok_jr, technician, ttchop_robot, ttchop_robot2)
+title: Hermes — Agentes persistentes (Manager, research, developer_ds, jr_developer, tiktok_jr, technician, tt3_video, ttchop_robot, ttchop_robot2)
 created: 2026-10-14
 updated: 2026-12-21
 type: entity
@@ -29,6 +29,7 @@ descartables): hablarlos por CLI (`hermes -p <nombre> chat` / alias) o bot-a-bot
 | **ttchop_robot2** | `ttchop_robot2` | **Segundo** asistente del proyecto ttchop, independiente (existe porque uno solo se ocupaba siempre) | anthropic/claude-haiku-5.5 (`openrouter`) | conectado como @ttchop_analizerBot |
 | **tiktok_jr** | `tiktok_jr` | **Carruseles diarios**: hace el de Totocha y el de Hamaca Azul cada día (primero Totocha), los registra en ttchop3 y los entrega a Arturo por Telegram a las 8am Osaka | anthropic/claude-haiku-5.5 (`openrouter`) | usa el bot @Puma_gym_bot (token de ttchop_robot, solo para enviar) |
 | **technician** | `technician` | **Técnico**: vigila que TODOS los crons (todos los perfiles) corran bien, detecta errores y los arregla; reporta por Telegram | anthropic/claude-haiku-5.5 (`openrouter`) | usa el bot @Puma_gym_bot (token de ttchop_robot, solo para enviar) |
+| **tt3_video** | `tt3_video` | **Video para ttchop3**: hace los videos por cualquiera de las vías documentadas (recrear creador, video-traducción, producto/pipeline, manuales), los verifica y los registra en la app. **A demanda, sin cron** | anthropic/claude-haiku-5.5 (`openrouter`) | — |
 
 ## Notas comunes
 
