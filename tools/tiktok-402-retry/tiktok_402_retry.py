@@ -219,7 +219,10 @@ def _launch(job_id: str, previous_execution: str, today: str, wait_s: int | None
     verificado en vivo que el hijo desprendido sobrevive (queda con PPID 1 y su propia sesión).
     """
     wait_s = wait_s if wait_s is not None else int(os.environ.get("TIKTOK_RETRY_WAIT_S", "45"))
-    log_dir = PROFILE_DIR / "cron" / "output" / job_id
+    # Colgar el log del propio ledger (no de PROFILE_DIR) mantiene la ruta real
+    # (<perfil>/cron/output/<job_id>/) y hace hermética la prueba, que sustituye LEDGER
+    # por un directorio temporal: sin esto los tests escriben en el perfil de producción.
+    log_dir = LEDGER.parent / "output" / job_id
     log_dir.mkdir(parents=True, exist_ok=True)
     log = log_dir / f"retry-{today}.log"
     env = dict(os.environ)

@@ -224,6 +224,9 @@ def test_402_retries_once() -> None:
               str(launches(tmp)))
         check("confirma ejecución nueva en el ledger", len(retry_rows(tmp, "099091d255e9")) == 1,
               str(retry_rows(tmp, "099091d255e9")))
+        check("el log del reintento queda DENTRO del temporal (hermético)",
+              bool(list((tmp / "output" / "099091d255e9").glob("retry-*.log"))),
+              str(list(tmp.rglob("retry-*.log"))))
         check("1 aviso Telegram", len(tgs(tmp)) == 1, str(len(tgs(tmp))))
         check("aviso dice reintento", "reintento único" in (tgs(tmp) or [""])[0])
         check("aviso trae motivo", "provider_quota_limit" in (tgs(tmp) or [""])[0])

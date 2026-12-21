@@ -127,3 +127,11 @@ ssh vps-projects 'umount /mnt/polaris_rw && rmdir /mnt/polaris_rw'
   imprimir su contenido**). No hay `/root/.config/pumassh/polaris.json` en el VPS.
 - **Desmontar al terminar** y no dejarlo en el arranque: es un punto temporal, como el del Pi.
 - Verifica siempre con **SHA-256 de origen y destino** antes de dar la copia por hecha.
+
+## Carpetas nuevas para grabaciones (2026-12-21)
+
+Arturo pidió 6 carpetas para subir sus grabaciones. Se crearon en `Tiktok/hamaca/edits/` con el siguiente número libre y sufijo provisional (el nombre del producto se pone cuando lo diga; renombrar antes de generar medios no cuesta nada):
+
+- `57_grabacion_pendiente` · `58_grabacion_pendiente` · `59_grabacion_pendiente` · `60_grabacion_pendiente` · `61_grabacion_pendiente` · `62_grabacion_pendiente`
+
+Estructura en cada una: `input/recordings/` (grabaciones crudas), `editables/`, `breakdown/`, `tools/`. Verificado por lectura de vuelta desde el montaje rw temporal; desmontado después.
