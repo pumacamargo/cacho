@@ -6192,3 +6192,23 @@ Arturo: *«ya que termine con cada carrusel que también marque en tt3 como tare
 - **Corrida supervisada:** Arturo dijo que **no** se corriera hoy; queda para mañana 07:00 JST. La corrida que
   se había disparado por error se **canceló** (`7c18d23a` → `cancelled on request`) y el saldo kie.ai quedó
   intacto (141.97).
+
+### [2026-12-21] regla | `tiktok_jr` responde los comentarios de @hamaca.azul todos los días a las 10am
+
+Arturo: *«también a este mismo agente de tiktok jr que conteste los mensajes de hamaca azul todos los días a
+las 10 am»*.
+
+- **Segundo cron** creado: `099091d255e9` — `0 10 * * *` **Asia/Tokyo**, en el perfil `tiktok_jr`,
+  `deliver: local`. Próxima corrida 2026-12-22T10:00 JST.
+- **Procedimiento** (ya documentado, no inventado): cadena VPS → Pi `100.117.79.114` → adb `RFGL42NBSHB`;
+  scripts en `/root/cacho/tools/celular-tiktok/` (`list_comments.py`, `reply_sweep.py`, `reply_one.sh`);
+  `list_comments.py --pending` → respuesta breve en japonés → `reply_sweep.py --dry-run` → envío →
+  **verificar en el hilo del post** (la lista no marca las respuestas). Detalle:
+  [[creator-search-insights-acceso]] §«Responder comentarios».
+- **Cambio de política:** antes la regla era «esperar el OK de Arturo»; con el encargo diario la corrida
+  responde **sola** y le manda el registro (JP + ES) después. Guardas: omite spam/insultos/dudas que
+  necesiten decisión; teléfono bloqueado / adb ausente / captcha → avisa y **se detiene**.
+- **Cierre:** marca la tarea `review-comments` del canal (doneToday). **Teléfono verificado conectado** al Pi
+  (`RFGL42NBSHB device`) pero **bloqueado** (`NotificationShade`) — el run necesita desbloqueo.
+- Escrito en el **prompt del cron** (verificado en `jobs.json`), en la **memoria del agente** y en
+  [[agente-carrusel-tiktok-jr]].

@@ -46,6 +46,7 @@ que se le manda. La descripción lleva su **traducción ES de revisión** cuando
 | Arranca | **07:00 JST** (para que el mensaje llegue ~8:00; generar tarda 20–40 min) |
 | Delivery del job | `local` (el agente manda él mismo por Telegram; el cron no añade mensaje) |
 | Vigilante | `f26332fb1fe3` — `30 9 * * *` Asia/Tokyo, `no_agent`, script `/root/.hermes/scripts/vigilante_carrusel.py` |
+| Cron comentarios | `099091d255e9` — `0 10 * * *` **Asia/Tokyo**, en `tiktok_jr`: responde los comentarios de @hamaca.azul (ver abajo) |
 | Marca de entrega | El agente escribe una línea al día en `/root/desmenuzados-carrusel/entrega-diaria.log` (fecha JST + pids). El vigilante calla si está; si **no**, avisa **una** línea por Telegram. |
 
 - El scheduler es el **multiplexor del gateway** (sirve todos los perfiles); los jobs del perfil `tiktok_jr`
@@ -74,6 +75,25 @@ que se le manda. La descripción lleva su **traducción ES de revisión** cuando
   `registro-ttchop3-carrusel.md`, `carrusel-totocha-recreacion.md`, `reglas-por-canal.md`) y en el runbook
   [[desmenuzado-carrusel]] — esta página **enlaza**, no lo repite.
 - SOUL del agente: `~/.hermes/profiles/tiktok_jr/SOUL.md`. Memoria: `…/memories/MEMORY.md` (temas ya usados).
+
+## Responder comentarios de @hamaca.azul (10:00 JST, diario)
+
+Segundo trabajo del agente (pedido de Arturo, 2026-12-21): **todos los días a las 10am Osaka** responde
+los comentarios de @hamaca.azul.
+
+- **Cadena:** VPS → Pi 5 (`root@100.117.79.114`) → adb `RFGL42NBSHB` (teléfono). Los scripts corren **en el Pi**:
+  `/root/cacho/tools/celular-tiktok/` (`list_comments.py`, `reply_sweep.py`, `reply_one.sh`).
+- **Flujo:** `list_comments.py RFGL42NBSHB --pending` → el agente redacta una respuesta **breve y amable en
+  japonés** (+ traducción ES) → `reply_sweep.py … --dry-run` → `reply_sweep.py … replies.tsv` (corre de fondo).
+  **Verifica en el hilo del post** (la lista `Activity > Comments` **no** marca las respuestas).
+- **Cierre:** marca `review-comments` del canal `myBVTyPzu5Z5Rg0OKyOg` como hecho hoy y manda a Arturo el
+  resumen (quién + texto JP + ES) por Telegram.
+- **Guardas:** omite spam/insultos/dudas que necesiten decisión de Arturo (y lo dice); si el teléfono está
+  **bloqueado**, adb no lo ve, o sale **captcha/bloqueo**: avisa y **se detiene** sin reintentar.
+- Procedimiento y pitfalls completos: [[creator-search-insights-acceso]] §«Responder comentarios»; la versión
+  corta vive en el skill del agente `ttchop-content-ops` → `references/celular-tiktok-adb.md`.
+- **Nota:** antes la regla era «esperar el OK de Arturo» antes de responder; con el encargo diario la corrida
+  responde **sola** y le manda el registro después.
 
 ## Trampas
 
