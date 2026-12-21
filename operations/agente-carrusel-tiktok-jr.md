@@ -45,9 +45,9 @@ que se le manda. La descripción lleva su **traducción ES de revisión** cuando
 | Cron del job | `b5b2ff60955b` — `0 7 * * *`, **timezone Asia/Tokyo**, en el **perfil `tiktok_jr`** |
 | Arranca | **07:00 JST** (para que el mensaje llegue ~8:00; generar tarda 20–40 min) |
 | Delivery del job | `local` (el agente manda él mismo por Telegram; el cron no añade mensaje) |
-| Vigilante | `f26332fb1fe3` — `30 9 * * *` Asia/Tokyo, `no_agent`, script `/root/.hermes/scripts/vigilante_carrusel.py` |
+| Vigilante | **Retirado el 2026-12-21** (`f26332fb1fe3` eliminado): su comprobación la absorbió el agente [[agente-tecnico]], que revisa la marca del día. |
 | Cron comentarios | `099091d255e9` — `0 10 * * *` **Asia/Tokyo**, en `tiktok_jr`: responde los comentarios de @hamaca.azul (ver abajo) |
-| Marca de entrega | El agente escribe una línea al día en `/root/desmenuzados-carrusel/entrega-diaria.log` (fecha JST + pids). El vigilante calla si está; si **no**, avisa **una** línea por Telegram. |
+| Marca de entrega | El agente escribe una línea al día en `/root/desmenuzados-carrusel/entrega-diaria.log` (fecha JST + pids). El `technician` la lee en su barrido: si falta, avisa. |
 
 - El scheduler es el **multiplexor del gateway** (sirve todos los perfiles); los jobs del perfil `tiktok_jr`
   los tickea ese proceso. Comprobado: `hermes -p tiktok_jr cron status` → «1 active job(s)», heartbeat fresco.

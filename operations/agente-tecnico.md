@@ -58,8 +58,8 @@ exactamente el hueco que este agente cierra: **un fallo de cron no puede volver 
 
 ## Trampas
 
-- **Un `grep` por `running` en `hermes cron runs` se miente a sí mismo** (el proceso que espera se ve a sí
-  mismo): lee la tabla entera.
+- **El carrusel diario y los comentarios NO tienen vigilante propio**: su comprobación está **dentro** del barrido del `technician` (marca en `entrega-diaria.log` + que el run de comentarios haya terminado y entregado). No volver a crear un cron aparte para eso.
+- **Un `grep` por `running` en `hermes cron runs` se miente a sí mismo** (el proceso que espera se ve a sí mismo): lee la tabla entera.
 - **No todos los fallos son código**: un `HTTP 402 Insufficient credits` (OpenRouter) o un 400 de modelo no
   se arreglan con un parche — son decisión de Arturo.
 - `~/.hermes/scripts/` **no es repo git**: la copia canónica vive en `cacho/tools/<tema>/`; se edita la

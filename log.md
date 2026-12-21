@@ -6240,3 +6240,15 @@ Arturo: *«que revise en la tarde y en la noche y no hubo problemas con los cron
 - El cron `dd4ca81e278e` pasa de `0 12 * * *` a **`0 12,17,23 * * *`** (**Asia/Tokyo**): **12:00, 17:00 y
   23:00 JST**. Verificado en `cron list` (siguiente corrida 2026-12-21T17:00 JST).
 - Cada barrido revisa las **últimas 24 h** de todos los perfiles, así que el de la noche cierra el día.
+
+### [2026-12-21] edit | Se retira el vigilante del carrusel; lo absorbe el `technician`
+
+Arturo: *«tienes un cron de vigilar al carrusel, quítalo y debería entrar en lo que el técnico revisa»*.
+
+- **Eliminado** el cron `f26332fb1fe3` («Vigilante carrusel diario», `no_agent`, 09:30 JST) y borrado el
+  script huérfano `/root/.hermes/scripts/vigilante_carrusel.py`.
+- Su comprobación pasa **dentro del barrido del `technician`** (nuevo punto 4 del prompt, verificado en
+  `jobs.json`): exige la **marca del día** en `/root/desmenuzados-carrusel/entrega-diaria.log` y que el run
+  de comentarios de @hamaca.azul haya terminado y entregado. Si falta, es un fallo que se reporta.
+- Motivo: un cron dedicado por cada cosa es ruido; el técnico ya mira todos los entregables.
+- Docs actualizados: [[agente-tecnico]] y [[agente-carrusel-tiktok-jr]].
