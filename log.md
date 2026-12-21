@@ -6323,6 +6323,43 @@ de videos ai como los de la gaviota que hicimos»* → *«nombralo tt3_ai_video�
 - **Prueba en vivo tras el rename:** `OK` en `anthropic/claude-haiku-5.5`.
 - **Página:** [[agente-video-ia]]. Roster e índice actualizados.
 
+### [2026-12-21] fix | Toda la flota pasa a la SUSCRIPCIÓN de Claude (plugin), no a OpenRouter
+
+Arturo: *«te acabaste mis créditos de open router, conectaste todos los modelos a claude pero dentro de
+openrouter en vez de dentro anthropic… revisa bien conectarlos todos en anthropic claude haiku»*, y luego
+*«revisa bien el plugin de claude que está instalado para usar claude»*.
+
+**El error (mío):** al cambiar los modelos puse `model.default: anthropic/claude-haiku-5.5` con
+`model.provider: openrouter`. Eso **no** usa Claude: usa el modelo de Claude **facturado por OpenRouter**.
+Por eso se agotó el saldo. El nombre `anthropic/...` ahí es solo el prefijo de proveedor de OpenRouter.
+
+**La causa raíz de que «no conectara»:** hay un **plugin ya instalado**,
+`claude-subscription-directsdk-experimental` (*Claude Code (subscription)*, `kind: model-provider`), que
+maneja el **CLI oficial de Claude Code** para servir la suscripción **Pro/Max**. Exige **dos** cosas y
+faltaba una:
+
+1. El plugin instalado — estaba **solo en `ttchop_robot2`**.
+2. **El binario `claude`** — **no existía**; solo estaba el archivo de login `~/.claude/.credentials.json`.
+   Sin el ejecutable el plugin se niega a prestar el login (*«Claude Code is not installed where Hermes
+   runs»*), y el camino del `anthropic` integrado contesta *«No Anthropic credentials found»*. Se instaló
+   con `curl -fsSL https://claude.ai/install.sh | bash` → **`claude 2.1.353`** (el alias `haiku` pide
+   ≥2.1.293).
+
+**Lo aplicado:** el plugin copiado a **los 10 perfiles** (y al global) y cada uno apuntado a
+`model.provider: claude-subscription-directsdk-experimental` + `model.default: haiku` (alias de
+`claude-haiku-5-5`, Haiku 5.5), con `model.base_url` limpio.
+
+**Verificado perfil por perfil con llamada real** (`hermes -p <perfil> -z "Responde exactamente: OK"`):
+**los 10 en ✅ OK** — Manager, research, developer_ds, jr_developer, ttchop_robot, ttchop_robot2, tiktok_jr,
+technician, tt3_video, tt3_ai_video. Confirmado que la respuesta sale por
+`provider=claude-subscription-directsdk-experimental model=haiku`, o sea la suscripción.
+
+**Trampa documentada:** el plugin declara `serves_cli_logins = ("claude_code",)` — mientras está cargado,
+el `anthropic` integrado **deja de prestarse** ese login. Por eso el perfil **default** (sin plugin)
+funcionaba con `--provider anthropic` y un perfil con plugin fallaba: no son caminos alternativos.
+
+**Página:** [[conectar-claude-suscripcion-hermes]]. Roster, índice y mi memoria actualizados.
+
 ### [2026-12-21] fix | ttchop3: la «copia» del 42 vuelve a Terminada y se renombra como su variante B
 
 Arturo: *«la publicación … (copia) en tt3 aparece como recorded pero debería de ser ya Finished»*, y al
