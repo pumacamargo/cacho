@@ -33,6 +33,30 @@ frente a 18k en VS Code), porque devuelve un payload denso que se queda en la ve
 muchos resultados pequeños que se van evictando. *«Fewer tokens processed and a larger persistent footprint are both
 real at once»*. En sesiones largas con ventana pequeña hay que presupuestarlo.
 
+## Probado (2026-12-21): funciona, pero ojo con el tamaño del repo
+
+- **Indexar el repo de Hermes NO es viable en este VPS**: tiene **22 243 archivos de código** (3,3 GB con
+  `node_modules` de 467 MB) y su runtime de Node **abortó por `JavaScript heap out of memory`** a los ~950 MB, tras
+  7,5 minutos y 1,8 GB de índice a medias. No es un límite configurable desde fuera del CLI (no trae opciones de
+  memoria ni de exclusiones); es el tamaño del repo contra los 3,9 GB del VPS. El índice a medias y dos procesos
+  huérfanos se limpiaron a mano.
+- **Prueba válida con un repo pequeño**: `cacho` (144 archivos) → **6 281 nodos y 13 593 aristas en 5,1 s**, 15 MB.
+- **La herramienta MCP, probada de verdad**: `codegraph_explore` con una consulta devolvió en **una sola llamada**
+  24 símbolos, el *blast radius* y el **código verbatim** de 4 archivos (con líneas) — lo que antes costaba un grep
+  y varias lecturas. Es el ahorro que promete, comprobado.
+- **Detalle de git**: para que el índice no ensucie el repo, `.codegraph/` se añadió a `.git/info/exclude` (local, no
+  versionado) en lugar del `.gitignore`, para no interferir con `hermes update`. El propio CLI tiene `--local-only`.
+
+## Dónde SÍ conviene usarlo
+
+El ahorro automático aplica donde **el agente toca archivos locales en la misma máquina**:
+
+1. **Repos pequeños/medianos en este VPS** (como `cacho`) — funciona y es rápido.
+2. **La PC de Arturo**: ahí indexar repos grandes sí cabe (RAM de sobra) y es donde usa Claude Code/Codex.
+3. **Repos grandes aquí**: no, salvo que se suba la RAM del VPS. `vps-projects` tiene 7,9 GB y 50 GB libres, pero
+   **su índice no le sirve a este agente** (los repos no son locales a `vps-tools`); solo valdría para usar
+   `codegraph explore` a mano allí o si algún día corre un agente dentro de ese servidor.
+
 ## Instalado y conectado (2026-12-21)
 
 Arturo dio el OK. Hecho en `vps-tools`:
