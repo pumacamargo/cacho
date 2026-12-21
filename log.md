@@ -6322,3 +6322,16 @@ preguntársele cómo: *«aunque diga copia es un video original entonces ponle 4
 - Página actualizada: [[ttchop3-variaciones-pendientes]].
 - **Nota:** el script de restauración/renombrado vive solo en `/tmp/promote_42B.mjs` del vps (operación puntual);
   su inverso es `tools/ttchop3/quitar_copy_duplicado.mjs`.
+
+## [2026-12-21] create | Video 56 — guion del 7684 con «error de niño» en el hook (no traducción)
+
+Arturo: «ayúdame a hacer el 56 … que sea de traducción solo quiero intentar algo nuevo» → corregido a: **no es traducción**; guion = el del video con más vistas del mismo producto (publicación `tiktok-7684309639982337301`, ver [[ttchop3-variacion-reordenamiento]]), con una palabra mal dicha en el hook.
+
+- **Efecto:** la persona dice **変身します** («me transformo») donde el guion dice **返品します** («devuelvo»). **No se corrige**: el error lo nota el público, no la persona (aclaración de Arturo). El **subtítulo** muestra 返品します, para que el público vea la diferencia.
+- **Guion:** cotejo en español aprobado por Arturo; líneas 2–5 = v2 del 7684. Técnica y procedimiento en el skill `ttchop-content-ops` → `references/hook-palabra-mal-nino.md`.
+- **Voz:** PumaVoice01 1.25× (17.58 s), una toma, generada en vps-projects `/root/voz56/` (script `tools/ttchop3/voz_56.mjs`). Verificada por ASR por palabra: línea 1 = 変身します; líneas 2–5 coinciden.
+- **Montaje:** material = los 7 clips del caso 56 (`/root/caso56` y NAS `edits/56/input/recordings`, idénticos al 55). 5 tomas en vps-projects `/root/c56/` (`tools/ttchop3/build_base_56.sh`): hook 1.4 s de `…225247hook` · `…224727modelando` 17.0 · `…225212modelando` 5.0 · `…225659mostrando` 20.2 · `…225146explicando` 5.0. Rótulos `caption-overlay` (`props56.json`) con la píldora en `centerY 1400`, aviso «※個人の感想です» y portada en el último cuadro (cuadro a 12.0 s).
+- **Verificado:** 1080×1920 · 30 fps · 527 cuadros · 17.57 s · AAC mono 44.1 kHz · volumedetect media −17.8 dB / pico −0.7 dB · decode OK · hoja de contacto y último cuadro revisados (portada presente). Metadata limpia (`-fflags +bitexact`).
+- **Máster:** `/root/c56/edit/v56_master_clean.mp4` (vps-projects). Copia para chat en scratch de tt3_video.
+- **Título y hashtags (entregados):** 「これ、変身します？ちがう、返品！」 · `#TikTokShopこれ買い #薄型ストラップ #オープンショルダーストラップ #返品 #猫背`.
+- **Pendiente:** copia al NAS (`edits/56/`) y registro en ttchop3 (token de Firebase caducado: 401). Publica Arturo.

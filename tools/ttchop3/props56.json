@@ -1,0 +1,25 @@
+{
+  "videoSrc": "v56_base.mp4",
+  "duration": 17.58,
+  "pill": { "fontSize": 48, "padX": 26, "padY": 16, "radiusRatio": 0.42, "centerY": 1400, "fg": "#141414", "bg": "#ffffff", "fontWeight": 400 },
+  "captions": [
+    { "text": "これ、返品します", "start": 0.0000, "end": 1.1400 },
+    { "text": "このポンコツを返すのは", "start": 1.1400, "end": 2.5400 },
+    { "text": "姿勢をラクに保てるからでも", "start": 2.5400, "end": 4.3400 },
+    { "text": "あの猫背が気にならなくなるからでもなくて", "start": 4.3400, "end": 6.9200 },
+    { "text": "背が高く見えて", "start": 6.9200, "end": 8.1400 },
+    { "text": "自信が持てるからでもない", "start": 8.1400, "end": 9.7000 },
+    { "text": "服の見え方まで良くなるのに", "start": 9.7000, "end": 11.5600 },
+    { "text": "唯一の不満は", "start": 11.5600, "end": 12.5200 },
+    { "text": "今日値段が下がったこと", "start": 12.5200, "end": 13.8000 },
+    { "text": "数日前に買ったばかりなのに", "start": 13.8000, "end": 15.5800 },
+    { "text": "下のオレンジのカートからどうぞ", "start": 15.5800, "end": 17.5800 }
+  ],
+  "disc": { "text": "※個人の感想です", "start": 1.1400, "end": 17.58, "x": 540, "y": 1830, "fontSize": 26 },
+  "endCard": {
+    "image": "v56_cover.jpg",
+    "frames": 1,
+    "scrim": { "color": "#000000", "opacity": 0.28 },
+    "text": { "lines": ["これ、返品します", "値段が下がった"], "fontSize": 80, "lineHeight": 1.15, "centerY": 378, "outlineWidth": 6, "color": "#ffffff", "outlineColor": "#101010" }
+  }
+}
