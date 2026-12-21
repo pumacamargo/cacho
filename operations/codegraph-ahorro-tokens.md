@@ -33,6 +33,20 @@ frente a 18k en VS Code), porque devuelve un payload denso que se queda en la ve
 muchos resultados pequeños que se van evictando. *«Fewer tokens processed and a larger persistent footprint are both
 real at once»*. En sesiones largas con ventana pequeña hay que presupuestarlo.
 
+## RETIRADO el mismo día (2026-12-21)
+
+Tras la prueba, Arturo decidió **quitarlo del VPS**: no hay repos donde rinda. En este VPS solo estaba el de Hermes
+(22 243 archivos, no indexable aquí) y `cacho` (que es un wiki de markdown, sin símbolos que aprovechar). El ahorro
+era **teórico**, así que fuera.
+
+`codegraph uninstall -y` revirtió las configs y borró el CLI; a mano se quitaron `~/.codegraph`, `cacho/.codegraph`
+(el `uninit` pide confirmación interactiva) y la línea del `.git/info/exclude` de Hermes. **Verificado**: el comando ya
+no existe, el `config.yaml` no menciona codegraph y `hermes mcp list` no lo lista.
+
+**Lección para no repetirlo**: antes de instalar una herramienta de indexado, comprobar **cuántos archivos** tendría que
+indexar y **si el agente toca esos archivos en local**. Aquí ninguna de las dos cosas se cumple para los repos reales
+(viven en `vps-projects`, a los que se entra por SSH).
+
 ## Probado (2026-12-21): funciona, pero ojo con el tamaño del repo
 
 - **Indexar el repo de Hermes NO es viable en este VPS**: tiene **22 243 archivos de código** (3,3 GB con
