@@ -47,9 +47,10 @@ Claw3D / My Virtual Office / DeskRPG.
 ## Publicada (2026-12-21): `https://office.lemonsushi.com`
 
 - **URL**: `https://office.lemonsushi.com` — detrás de **Cloudflare** (proxied) y con **`basic_auth` de Caddy**
-  delante (usuario `arturo`; la contraseña está en `/root/n8n-server/oficina-basicauth.txt`, permisos 600, para que la
-  lea Arturo — **nunca por el chat**). Verificado: `HTTP 401` + `www-authenticate: Basic realm="restricted"` desde
-  internet, y `HTTP 200` en `http://100.116.242.53:3000` por Tailscale (los **dos accesos conviven**).
+  delante (usuario **`puma.camargo@gmail.com`**, que Arturo pidió cambiar desde `arturo` el mismo día; la contraseña
+  está en `/root/n8n-server/oficina-basicauth.txt`, permisos 600, para que la lea Arturo — **nunca por el chat**).
+  Verificado: `HTTP 401` + `www-authenticate: Basic realm="restricted"` desde internet, y `HTTP 200` en
+  `http://100.116.242.53:3000` por Tailscale (los **dos accesos conviven**).
 - **El registro DNS lo creó Arturo** como **`office`** (nube naranja, IP `161.97.163.67`).
 - **Bloque en el proxy**: `/root/n8n-server/Caddyfile` (el Caddy en contenedor `n8n-server-caddy-1`), `reverse_proxy`
   a `100.116.242.53:3000` — comprobado antes con `wget` desde dentro del contenedor que llega a la IP de Tailscale.
