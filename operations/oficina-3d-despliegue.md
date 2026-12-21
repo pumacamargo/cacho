@@ -111,6 +111,20 @@ Arturo pidió (primero español, luego) **inglés**. Se tradujo **la interfaz y 
 - **Verificado**: typecheck limpio, build correcto, servicio activo, `/api/hermes/agents` devolviendo los 6 perfiles.
   Quedan algunos textos secundarios (mensajes internos de error y los nombres de las salas de la oficina).
 
+## Retirada (2026-12-21): se prefiere Claw3D
+
+Arturo decidió **quitar la oficina traducida**: mantener un parche de traducción sobre el código de un tercero es
+deuda eterna (cada `git pull` lo rompe). Se retiró todo y se pasó a buscar una app con **inglés nativo** (→ Claw3D).
+
+- **Borrado**: `hermes-office.service` (stop + disable + unidad eliminada), el bloque de `office.lemonsushi.com` en el
+  Caddyfile (con la nota de retirada, y `docker restart` del proxy para que no leyera el inode viejo), la contraseña
+  `oficina-basicauth.txt`, y el código `/root/hermes-virtual-office` (**708 MB**, de los que 587 eran `node_modules`).
+- **Respaldado antes** en `~/.hermes/cache/scratch/oficina-respaldo/`: `data/office.db` (posibles actas) y el parche
+  `traduccion-ingles.patch` + su README, por si alguna vez se quiere reinstalar la versión traducida.
+- **Verificado**: la unidad «could not be found», el puerto 3000 libre, y **los otros dominios intactos**
+  (`hermes.lemonsushi.com` sigue respondiendo 302).
+- **Queda en manos de Arturo**: el registro DNS `office` en Cloudflare (hasta borrarlo, el dominio da 525).
+
 ## Comparado: `GENERAL009/Agent-Office` (Agent Office 3D) — 2026-12-21
 
 Arturo lo propuso como alternativa. **61★, MIT, TypeScript, actualizado 2026-12-06** (vivo). Es un **plugin de Claude
