@@ -6102,3 +6102,27 @@ Arturo: *«Bitacora tt3»*, tras cerrar el carrusel «5 cosas que te vuelven mag
 - **NAS:** no aplica a carruseles (el paso de NAS `edits/NN/` es del montaje de video); sin destino en Polaris
   para carruseles salvo que Arturo lo decida.
 - **Adjuntada al chat** como documento: Telegram `message_id` **3982** (`ok: true`).
+
+## [2026-12-21] create | Carrusel Hamaca Azul «人生の知恵 · 自分を好きになれない日に読みたい10の言葉» — CONTENIDO PROPIO
+
+Arturo: *«Ahora has el de hamaca azul, tienes mi autorización»*. Igual que Totocha el mismo día, el perfil
+de referencia `@mottoapp` estaba en **captcha de slider** en el Chromium del Pi → **default documentado:
+contenido propio**. Gate leído **en vivo**: `imageTextMode: background-only`, `imageModel: seedream-v4`,
+`concept` = CTA propio (suscribirse + like), B/N candid, un solo fondo, sin firma, japonés.
+
+- **11 láminas 1080×1440 (3:4)** = 10 frases + CTA. **Un solo fondo B/N candid** repetido
+  (hombre mayor de espaldas con bastón por un callejón de piedra al atardecer), elegido entre 2 conceptos
+  `seedream-v4` (**10 créditos**). Texto **HORIZONTAL** blanco, `NotoSansCJK-Bold` 64 px, bloque a ≈0.62;
+  etiqueta 「自分をいたわる言葉」; «N / 11» abajo al centro; **sin firma**.
+- **Tema nuevo** (no repite los previos: propio ritmo, pequeña felicidad, no exigirse de más, protegerte,
+  no compararte, relaciones, días malos, noches sin dormir, miedo a caer mal, psicología): **no obligarse a
+  quererse y tratarse con amabilidad los días difíciles**.
+- **Entrega Telegram:** 11 JPG q90 con `--photo`, `message_id` **3987–3997** (`ok: true`). PNG en `final/`,
+  JPG en `final_jpg/`.
+- **ttchop3:** publicación **`hjduIhyNZWXCoeXw4USH`** = «人生の知恵 · 自分を好きになれない日に読みたい10の言葉»,
+  `published:false`, cover = lámina 1; módulos **3, 8, 12, 13, 14, 15 `complete`**; **1, 2 y 4 `pending`**
+  (no hay post de referencia). **12 URLs verificadas (200, `image/*`)**. **Sin publicar** (publica Arturo).
+  Blacklist: no aplica.
+- **Caso en disco:** `/root/desmenuzados-carrusel/hamaca-azul-jibun-suki/` (README, ai/ + manifest, build.py,
+  final/, final_jpg/, tools/). Generación y registro en `vps-projects` (`/root/ham_jibun/`,
+  `/root/ham_jibun_media/`, `/root/ham_jibun_paso{1,2}.mjs`).
