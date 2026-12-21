@@ -6252,3 +6252,24 @@ Arturo: *«tienes un cron de vigilar al carrusel, quítalo y debería entrar en 
   de comentarios de @hamaca.azul haya terminado y entregado. Si falta, es un fallo que se reporta.
 - Motivo: un cron dedicado por cada cosa es ruido; el técnico ya mira todos los entregables.
 - Docs actualizados: [[agente-tecnico]] y [[agente-carrusel-tiktok-jr]].
+
+### [2026-12-21] fix | ttchop3: la «copia» del 42 vuelve a Terminada y se renombra como su variante B
+
+Arturo: *«la publicación … (copia) en tt3 aparece como recorded pero debería de ser ya Finished»*, y al
+preguntársele cómo: *«aunque diga copia es un video original entonces ponle 42B»* + *«y guárdalo en Finished»*.
+
+- **Diagnóstico (por qué salía Grabado):** su **`m15` (título/copy) estaba vacío y en `pending`**. Se había
+  vaciado el **2026-12-17** a petición de Arturo (`quitar_copy_duplicado.mjs`) porque su título duplicaba el del
+  **43**. Las 3 etapas salen del **dato**, no de un campo (`src/lib/publication-grid.js`): **Terminado** =
+  media (`m13`/`m14`) **+** copy (`m15`); con grabaciones en el `m5` y sin copy, cae en **Grabado**.
+- **Aplicado** (`promote_42B.mjs` en `/tmp` del vps, PATCH con lectura de vuelta): `name` y `m3.name` →
+  **`42B · Rasuradora 2en1 — Cómo saber si es la ORIGINAL`** (letra al frente, como el `49 A ·`/`49 B ·`; se quita
+  «(copia)»), y **`m15` restaurado** desde `/root/work/33_pelapapas_C/backup_copy_<pid>.json`
+  (`title` `2in1シェーバーの偽物に注意。本物の見分け方` + hashtags, `status: complete`).
+  **stage `recorded` → `finished`**; el video del `m13` (`copy_final4.mp4`) y las **8 grabaciones del `m5`** intactos.
+- **Reservas anotadas (Arturo decide):** (1) el título del `m15` **vuelve a coincidir con el del 43**
+  (`tiktok-7677875555370339605`), que lo conserva; (2) sigue existiendo la publicación base
+  **`42 · … ORIGINAL B`** (`tiktok-7716592916902268178`, producto B, video `42B_final.mp4`, `m11` pendiente).
+- Página actualizada: [[ttchop3-variaciones-pendientes]].
+- **Nota:** el script de restauración/renombrado vive solo en `/tmp/promote_42B.mjs` del vps (operación puntual);
+  su inverso es `tools/ttchop3/quitar_copy_duplicado.mjs`.

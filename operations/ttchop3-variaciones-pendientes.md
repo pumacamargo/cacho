@@ -1,7 +1,7 @@
 ---
 title: Variaciones multiproducto en ttchop3 — qué está hecho y qué falta
 created: 2026-12-17
-updated: 2026-12-17
+updated: 2026-12-21
 type: runbook
 tags: [ttchop3, video, variaciones, estado]
 status: active
@@ -27,7 +27,7 @@ OK. Por eso esta página existe — para que el pendiente quede escrito y no se 
 | **33** Mini rasuradora | A (`…862626`), B (`…-B`), C (`…-C`) | **completo** (B y C con copy propio, aprobado 2026-12-17) |
 | **36** Rasuradora 2en1 cuerpo | A (`…473159`), B (`…-B`), C (`…-C`) | **completo** |
 | **40** Rasuradora doble cabezal | A (`…458695`), C (`…-C`) | **falta B** |
-| **42** Rasuradora 2en1 (original/falsa) | B (`…268178`), A (`…-A`), copia (`…-copy`) | **falta C**; la copia quedó como *solo desmenuzado* |
+| **42** Rasuradora 2en1 (original/falsa) | B (`…268178`), A (`…-A`), y **`42B`** (`…-copy`) | **falta C**; la `-copy` se renombró **`42B` · … ORIGINAL** y se devolvió a **Terminada** el 2026-12-21 (Arturo) |
 
 Los tres productos del catálogo que se repiten en los cuatro casos (el `tag` de cada grabación):
 
