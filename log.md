@@ -6049,6 +6049,14 @@ reuniones. Detalle completo, trampas y pendientes en **[[oficina-3d-despliegue]]
   activa el firewall del VPS. El A2A sigue sin configurar: las reuniones en modo `simulasi` ya funcionan con el
   modelo configurado, las de modo `a2a` necesitan `platforms.a2a` encendido.
 
+**Cerrado el 2026-12-21**: la oficina quedó **publicada en `https://office.lemonsushi.com`** con **login `basic_auth`**
+de Caddy (contraseña en `/root/n8n-server/oficina-basicauth.txt`, 600, para que la lea Arturo), detrás de Cloudflare y
+**manteniendo** el acceso privado por Tailscale. El registro DNS lo creó Arturo. Dos trampas nuevas, ya escritas en el
+skill `vps-service-hosting`: el error **525** era que su registro se llama **`office`** y mi bloque decía `oficina` (se
+renombró el bloque, no el registro); y el contenedor de Caddy **seguía leyendo el inode viejo** del Caddyfile porque el
+montaje es de un solo archivo y el editor escribe-y-renombra — se ve con `tail` dentro del contenedor y se arregla con
+`docker restart` **solo del proxy**.
+
 ## [2026-12-21] create | Carrusel Totocha «5 cosas que te vuelven magnética (y no tienen que ver con tu cara)» — CONTENIDO PROPIO
 
 Arturo: *«Hasme el carrusel de totocha, tienes mi autorización»*. Se siguió el flujo de la cuenta

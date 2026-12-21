@@ -44,17 +44,36 @@ Claw3D / My Virtual Office / DeskRPG.
 - Rutas que expone (del build): `/api/hermes/{board,chat,control,cron,doctor,gateway-restart,meeting,models,
   observability,office,selfrepair,tasks,toolsets}`.
 
-## Pendiente para abrirlo desde cualquier navegador (sin Tailscale)
+## Publicada (2026-12-21): `https://office.lemonsushi.com`
 
-1. **Registro DNS** de `oficina.lemonsushi.com` en Cloudflare (`oficina` → el VPS, con proxy naranja). No existe
-   todavía y **no hay comodín** `*.lemonsushi.com`: sin el registro, Caddy no puede emitir el certificado.
-2. **Login delante, obligatorio**: la oficina ejecuta el CLI de Hermes, así que quien entre maneja los agentes y con
-   ellos la PC, los repos, ttchop y el NAS. Opciones: **Cloudflare Access** (lo más limpio; lo configura Arturo con
-   su cuenta) o **`basic_auth` de Caddy** con una contraseña generada que quede **en un archivo con permisos 600**
-   (nunca por el chat, ver la regla en `operations/chromecast-gtv-debloat.md` sobre no manejar secretos).
-3. **Firewall**: el VPS **no tiene ufw activo** (iptables en ACCEPT), por eso lo que escuche en `0.0.0.0` es público
-   desde internet — así estaban affine (3010) y n8n (5678) hasta que se apagaron el mismo día. Para publicar por
-   Caddy hay que decidir si se activa ufw (con la regla del 22 y de Tailscale puestas antes) o si se deja la oficina
-   escuchando en la red de Docker (`172.17.0.1`) para que **solo el proxy** la alcance.
-4. **A2A y reuniones reales**: `platforms.a2a` no está configurado en Hermes todavía; las reuniones en modo `simulasi`
+- **URL**: `https://office.lemonsushi.com` — detrás de **Cloudflare** (proxied) y con **`basic_auth` de Caddy**
+  delante (usuario `arturo`; la contraseña está en `/root/n8n-server/oficina-basicauth.txt`, permisos 600, para que la
+  lea Arturo — **nunca por el chat**). Verificado: `HTTP 401` + `www-authenticate: Basic realm="restricted"` desde
+  internet, y `HTTP 200` en `http://100.116.242.53:3000` por Tailscale (los **dos accesos conviven**).
+- **El registro DNS lo creó Arturo** como **`office`** (nube naranja, IP `161.97.163.67`).
+- **Bloque en el proxy**: `/root/n8n-server/Caddyfile` (el Caddy en contenedor `n8n-server-caddy-1`), `reverse_proxy`
+  a `100.116.242.53:3000` — comprobado antes con `wget` desde dentro del contenedor que llega a la IP de Tailscale.
+- **`ALLOWED_ORIGINS`** de la oficina incluye `office.lemonsushi.com` (sin eso, cada botón que cambia algo da 403).
+
+### Dos trampas del 21-12 (documentadas también en el skill `vps-service-hosting`)
+
+1. **Error 525 de Cloudflare = el nombre no coincidía.** El registro es **`office`** y el Caddyfile decía `oficina`:
+   Caddy servía su certificado por defecto y el handshake entre Cloudflare y el origen fallaba. Se renombró el bloque
+   al nombre que el usuario ya había creado (más rápido que pedirle rehacer el registro).
+2. **El contenedor leía una versión vieja del Caddyfile.** El montaje es **de un solo archivo**
+   (`/root/n8n-server/Caddyfile:/etc/caddy/Caddyfile`) y editarlo con una herramienta que escribe y renombra deja al
+   contenedor aferrado al **inodo anterior**: `caddy reload` decía que sí mientras el sitio nuevo no existía.
+   Se probó con `docker exec n8n-server-caddy-1 tail -8 /etc/caddy/Caddyfile` y se arregló con
+   `docker restart n8n-server-caddy-1` (**solo el proxy**, nunca el stack entero, que se lleva los dominios).
+
+## Pendiente
+
+1. **A2A y reuniones reales**: `platforms.a2a` no está configurado en Hermes todavía; las reuniones en modo `simulasi`
    funcionan con el modelo de `AI_*`, las de modo `a2a` necesitan ese platform encendido y agentes servidos.
+2. **Selector de modelos vacío** (`/api/hermes/models` → 503): consulta `custom_providers`, clave que el
+   `config.yaml` de Arturo no tiene (su proveedor vive en `model.provider`). **Es aditivo pero es su config de
+   producción: propuesto, no aplicado.**
+3. **Endurecer el acceso** (opcional): cambiar el `basic_auth` por **Cloudflare Access** (autentica con su cuenta de
+   Google y el tráfico ni llega al VPS si no es él).
+4. **Firewall del VPS**: sigue **sin ufw activo** (iptables en ACCEPT), por eso lo que escuche en `0.0.0.0` es público
+   desde internet — así estaban affine (3010) y n8n (5678) hasta que se apagaron el 2026-12-20.
