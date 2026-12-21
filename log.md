@@ -6232,3 +6232,11 @@ ejecutaron de manera correcta y no salen errores como el de kalodata y si hay al
 - **Bloqueo encontrado al crear:** el guard de Hermes bloquea escribir `SOUL.md` sin aprobación explícita
   (pasó con `tiktok_jr` y otra vez con `technician`); las notas que no caben en el SOUL se dejan en la
   **memoria** del perfil, que sí se carga cada turno.
+
+### [2026-12-21] edit | El `technician` hace 3 barridos al día (mediodía, tarde y noche)
+
+Arturo: *«que revise en la tarde y en la noche y no hubo problemas con los crons durante el día»*.
+
+- El cron `dd4ca81e278e` pasa de `0 12 * * *` a **`0 12,17,23 * * *`** (**Asia/Tokyo**): **12:00, 17:00 y
+  23:00 JST**. Verificado en `cron list` (siguiente corrida 2026-12-21T17:00 JST).
+- Cada barrido revisa las **últimas 24 h** de todos los perfiles, así que el de la noche cierra el día.

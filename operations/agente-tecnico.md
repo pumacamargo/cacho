@@ -33,7 +33,7 @@ errores como el de Kalodata del 2026-12-21 y **arreglarlos**. Reporta a Arturo p
 
 | Pieza | Valor |
 | --- | --- |
-| Cron | `dd4ca81e278e` — `0 12 * * *` **Asia/Tokyo**, en el perfil `technician` (12:00 JST, después de los crons de la mañana) |
+| Cron | `dd4ca81e278e` — `0 12,17,23 * * *` **Asia/Tokyo**, en el perfil `technician` — **3 barridos al día**: 12:00 (tras los crons de la mañana), 17:00 (tarde) y 23:00 (noche, cierra el día) |
 | Delivery | `local` (el agente manda él mismo por Telegram) |
 | Modelo | `gpt-6-luna` (`openai-codex`) — es el único que la suscripción ChatGPT acepta hoy (no depende de OpenRouter) |
 | Envío | texto: `tg_send_text.py`; archivos: `tg_send.py` (bot @Puma_gym_bot, token del `.env` de `ttchop_robot`) |
