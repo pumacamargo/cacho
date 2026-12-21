@@ -89,6 +89,28 @@ Arturo dudó de que «lo dejen en indonesio para todos» y pidió buscarlo. **Co
 **Plan acordado con Arturo (pendiente de su OK)**: traducir interfaz + prompts en la copia local **como parche** en
 `docs/patches/` (para no perderlo al actualizar) y abrir un issue al autor pidiendo i18n nativo.
 
+## Comparado: `GENERAL009/Agent-Office` (Agent Office 3D) — 2026-12-21
+
+Arturo lo propuso como alternativa. **61★, MIT, TypeScript, actualizado 2026-12-06** (vivo). Es un **plugin de Claude
+Code y Codex CLI** que da un escritorio en una oficina 3D a cada subagente: **vista aérea** por portada («Top view of
+the 3D office…»), **modo jefe** (tecla `B` para caminar por la oficina y `E` en el escritorio para leer la terminal del
+agente), etiquetas `CLAUDE`/`CODEX` y cielo real según el sol de tu ubicación. Visualmente está más trabajado que la de
+Hermes.
+
+- **No usa Hermes**: el README no menciona `NousResearch`, `hermes-agent`, el CLI `hermes`, `~/.hermes` ni perfiles.
+  Sus agentes son subagentes de Claude Code (`.claude/agents/*.md`); habría que escribirlo aparte para engancharlo.
+- **Memoria**: **no tiene servidor de memoria**. Persiste configuración en `.agent-office.json` por proyecto (agentes,
+  contenedores/logs a vigilar, reglas) y el puerto en `<temp>/agent-office/server.json`; la memoria conversacional es
+  la de **Claude Code / Codex** (el plugin solo escucha sus hooks: `SessionStart`, `PreToolUse`, `SubagentStart`…).
+  Contraste con Hermes Virtual Office, que **sí lee el store de sesiones de Hermes** y chatea como el perfil real.
+- **Modelo de negocio**: **no es freemium del autor**. El plugin es gratis y completo; la «premium office» (edificio
+  grande y amueblado, cocina, lounge, sala de servidores) requiere comprar **una vez** el pack de modelos **Synty
+  POLYGON Office** + Blender + animaciones de Mixamo (gratis) y se construye en tu propia máquina.
+- **Idioma**: documentación en **inglés** (con una sección en uzbeko, de donde es el autor).
+- **Conclusión**: no sustituye a la oficina de Hermes (no ve sus perfiles, ni cron, ni kanban), pero **puede convivir**
+  con ella para las sesiones de Claude Code / Codex de Arturo. Probarlo implica instalarlo donde vive Claude Code (su
+  PC), no en el VPS.
+
 ## Pendiente
 
 1. **A2A y reuniones reales**: `platforms.a2a` no está configurado en Hermes todavía; las reuniones en modo `simulasi`
