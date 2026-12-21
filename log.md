@@ -6147,3 +6147,31 @@ conmigo, vas a tener que delegar a los agentes y revisar que todo lo estén haci
   enlaza, no los duplica — el SOUL se carga en cada turno).
 - **Pendiente:** el resto de la reorganización que Arturo tenga en mente (¿nuevos roles, renombres,
   Telegram, modelos?); se irá registrando aquí conforme avance.
+
+## [2026-12-21] create | Agente nuevo `tiktok_jr` — carruseles diarios (Totocha + Hamaca Azul)
+
+Arturo: *«quiero un agente nuevo que se especialice en hacer los carruseles que hacemos todos los días.
+el de totocha y el de hamaca azul… y al final solo me mande el carrusel y la descripción con hashtags en
+formato código por telegram todos los días a las 8 am hora osaka, primero que haga el de totocha y después
+el de hamaca azul»*.
+
+- **Perfil `tiktok_jr`** creado clonando `ttchop_robot` (`hermes profile create tiktok_jr --clone-from
+  ttchop_robot`), para heredar el skill `ttchop-content-ops` y sus scripts probados (`gen_slide_ttchop3.py`,
+  `numerar.py`, `tg_send.py`). Modelo `deepseek-v4.1-flash` (`openrouter`).
+- **SOUL propio** (`~/.hermes/profiles/tiktok_jr/SOUL.md`) con la misión, el orden fijo (Totocha primero),
+  la rutina por cuenta, la entrega exacta y la regla de **revisar la documentación/builds pasados antes de
+  preguntar**. Memoria sembrada con los **temas ya usados** por cuenta.
+- **Smoke test real** (no «responde OK»): leyó el skill + el runbook, sacó los `channel id` en vivo
+  (Totocha `7TLUfw9lTfP7PYVUj4ID`, Hamaca Azul `myBVTyPzu5Z5Rg0OKyOg`), eligió temas nuevos sin repetir y
+  midió el costo (≈89 cr). 13 llamadas de herramienta. **Sin gastar créditos.**
+- **Cron** `b5b2ff60955b` (`0 7 * * *` **Asia/Tokyo**) en el perfil `tiktok_jr`, `deliver: local` (el agente
+  manda él mismo por Telegram). Arranca 07:00 JST para entregar ~08:00. **Vigilante** `f26332fb1fe3`
+  (`30 9 * * *`, `no_agent`, `/root/.hermes/scripts/vigilante_carrusel.py`) — silencioso salvo que falte la
+  marca de entrega del día en `/root/desmenuzados-carrusel/entrega-diaria.log`.
+- **Entrega sin bot propio:** usa el bot **@Puma_gym_bot** (token de `ttchop_robot`, solo para enviar);
+  verificado con `getChat` → `ok:True`, DM de Arturo (`chat_id 6407630145`).
+- **Decisiones de Arturo:** ~150 cr/día con aviso si no alcanza · bot @Puma_gym_bot · nombre `tiktok_jr`
+  (dijo «Titkok jr») · 8am Osaka.
+- **Página:** [[agente-carrusel-tiktok-jr]]. Roster e índice actualizados.
+- **Pendiente:** primera corrida real (mañana 07:00 JST) — Arturo revisa la función en vivo antes de darla
+  por buena; ofrecer una corrida supervisada si quiere.

@@ -1,5 +1,5 @@
 ---
-title: Hermes — Agentes persistentes (Manager, research, developer, developer_ds, jr_developer, ttchop_robot, ttchop_robot2)
+title: Hermes — Agentes persistentes (Manager, research, developer, developer_ds, jr_developer, tiktok_jr, ttchop_robot, ttchop_robot2)
 created: 2026-10-14
 updated: 2026-12-21
 type: entity
@@ -28,6 +28,7 @@ descartables): hablarlos por CLI (`hermes -p <nombre> chat` / alias) o bot-a-bot
 | **jr_developer** | `jr_developer` | Ejecutar tareas pequeñas y bien delimitadas de desarrollo | gpt-6-luna (`openai-codex`) | — |
 | **ttchop_robot** | `ttchop_robot` | Asistir el proyecto ttchop (pipeline, bot, webapps, servidores) | deepseek-v4.1-flash (`openrouter`) | conectado como @Puma_gym_bot |
 | **ttchop_robot2** | `ttchop_robot2` | **Segundo** asistente del proyecto ttchop, independiente (existe porque uno solo se ocupaba siempre) | deepseek-v4.1-flash (`openrouter`) | conectado como @ttchop_analizerBot |
+| **tiktok_jr** | `tiktok_jr` | **Carruseles diarios**: hace el de Totocha y el de Hamaca Azul cada día (primero Totocha), los registra en ttchop3 y los entrega a Arturo por Telegram a las 8am Osaka | deepseek-v4.1-flash (`openrouter`) | usa el bot @Puma_gym_bot (token de ttchop_robot, solo para enviar) |
 
 ## Notas comunes
 
