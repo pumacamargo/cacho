@@ -1,0 +1,42 @@
+# CodeGraph: menos tokens y menos llamadas al leer código (2026-12-21)
+
+Arturo preguntó si `colbymchenry/codegraph` serviría para **gastar menos tokens**. **Sí**, y está verificado.
+
+## Qué es
+
+Indexa un repositorio como **grafo de conocimiento** (símbolos, aristas de llamada, dependencias) y lo expone al
+agente para que pregunte **una vez** en vez de recorrer archivos con grep/glob/Read. Su lema: *«surgical context, not a
+file-by-file search»*.
+
+- **Metadatos (API, 2026-12-21)**: **80 561★**, 5 378 forks, TypeScript (kernel en **Rust**), **MIT**, creado 2026-01-18,
+  **pushed 2026-12-13**, 376 issues abiertos, 80 MB.
+- **Soporte de Hermes: explícito.** Aparece en su lista de agentes (README línea 9 y 1004) con su propio badge, y el
+  instalador `codegraph install` **auto-detecta Hermes Agent** y le **cablea el servidor MCP** (línea 118 y 406). Es un
+  **servidor MCP**, así que se conecta sin tocar código — el criterio que fijamos el mismo día.
+- **Instalación**: `curl -fsSL …/install.sh | sh` (trae su propio runtime, sin compilar) → nuevo terminal →
+  `codegraph install` (cablea los agentes) → `codegraph init` **por proyecto** (construye el índice).
+  Deshacer: `codegraph uninstall` (revierte las configs de los agentes; `--keep-cli` deja el CLI).
+  Los índices viven en `.codegraph/` por proyecto y se quitan con `codegraph uninit`.
+
+## El ahorro, con sus cifras
+
+En siete repos de referencia: **62% menos tokens · 44% menos coste · 88% menos llamadas de herramienta · 0 lecturas de
+archivo**. El agente responde con 1-4 llamadas a `codegraph_explore` donde antes necesitaba hasta 43 llamadas y 19
+lecturas. Varía según cuánta *descubrición* exija la pregunta (57-78% en las que el agente sin grafo necesitaba 28-43
+llamadas; casi nulo donde llegaba en 7).
+
+## La pega (la dicen ellos, y es importante)
+
+Lo medido es **throughput**: tokens *procesados* y dinero *gastado* para llegar a una respuesta. En **contexto
+residual** CodeGraph sale **peor**: deja ~**80% más contexto residente** al final de una sesión multiturno (67k tokens
+frente a 18k en VS Code), porque devuelve un payload denso que se queda en la ventana, mientras grep-and-read genera
+muchos resultados pequeños que se van evictando. *«Fewer tokens processed and a larger persistent footprint are both
+real at once»*. En sesiones largas con ventana pequeña hay que presupuestarlo.
+
+## Veredicto
+
+- **Sirve** para lo que lo quiere: trabajo de código sobre repos grandes (los suyos: `ttchop-server`, `webapp`) —
+  menos tokens y menos llamadas por pregunta.
+- **Cuidado** con las sesiones muy largas: el ahorro de proceso se paga en ocupación de ventana.
+- **No osbtante**: hay un producto de pago anunciado (*The CodeGraph platform*, para PRs) — el CLI/MCP es MIT y gratis.
+- **No instalado**: pendiente del OK de Arturo. Reversible en un comando.
