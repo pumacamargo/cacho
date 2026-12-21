@@ -6348,3 +6348,25 @@ Arturo: «dale a la de 47 de squishies» (tras recomendarla entre las que no tie
 - **Verificado:** 1080×1920 · 30 fps · 794 cuadros · 26.467 s · 84.3 MB · decode OK · volumedetect media −18.1 dB / pico −1.0 dB · hoja de contacto con rótulos legibles y producto en varias tomas · último cuadro con portada.
 - **tt3:** módulos `complete` 2,3,4,6,8,9,11,12,13,14,15 (5 y 7 pending, igual que el 47). HEAD 200 en video y portada.
 - **Pendiente:** publica Arturo. Copia al NAS sin hacer.
+
+## [2026-12-21] entrega | Corrida de las 17:08 JST — carrusel diario ya entregado hoy: reenvío, sin generar
+
+Arturo (cron de las 17:08 JST): «Haz el carrusel diario de hoy» (Totocha primero, Hamaca Azul después).
+Las dos cuentas ya tenían su carrusel de hoy entregado en la mañana (entradas `create` de arriba), así que
+esta corrida **no generó nada nuevo**:
+
+- **Saldo kie.ai medido en vivo:** 141.97 créditos (`GET /api/v1/chat/credit`, `code 200`).
+- **Gasto de hoy ya hecho:** Totocha «5 cosas…» 120 créditos + Hamaca «10 palabras» 10 créditos = **130**.
+  Un set nuevo de Totocha (7 × 12 = 84) superaría el techo de ~150/día; por eso **no** se generó otro tema.
+- **Reenvío a Telegram** (mismas láminas JPG q90, `--photo`, `ok: true`): Totocha `message_id` 10542–10548
+  (7 láminas) · Hamaca Azul 10549–10559 (11 láminas; la 06 se reintentó tras un `Connection reset`).
+- **Verificado en ttchop3 (lectura en vivo):** `SyTv9oK7MAMnGHeErAHc` y `hjduIhyNZWXCoeXw4USH` existen,
+  `published: false`, módulos 3, 8, 12, 13, 14, 15 `complete`, 1/2/4 `pending` (sin post de referencia).
+- **Tarea de canal `carousel-morning`:** ambos canales quedaron `doneToday: true`.
+  **Incidente:** en esta corrida ejecuté `tot3_tarea_marcar.mjs` una vez de más, sin leer antes el estado.
+  La herramienta es un **interruptor** (toggle): la primera pasada **desmarcó** las dos tareas (lastDoneAt
+  vacío) y la segunda las volvió a marcar. Estado final verificado (`doneToday: true`), pero el sello horario
+  original de la marca de la mañana se perdió (ahora dice 08:09Z). Regla: **nunca** correr ese script si la
+  tarea ya está `doneToday: true`; leer primero.
+- **Marca del día** en `entrega-diaria.log`: añadida.
+- Nada publicado en TikTok; publica Arturo.
