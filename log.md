@@ -6489,3 +6489,14 @@ Arturo pidió publicaciones nuevas (las de la mañana eran «5 cosas que te vuel
 - Lección: `tot3_tarea_marcar.mjs` **alterna** la marca; una segunda llamada la desmarca. Verificar `doneToday` antes de volver a correrlo.
 - Lección: el modelo omitió «1.» en la lámina 2 y luego duplicó el texto. Solucion: instrucción EXTRA estricta (`the first line must start with the digit one…` + «el texto aparece UNA sola vez») y verificar con visión.
 - Pendiente: publica Arturo.
+
+## [2026-12-22] create | Carruseles del día: Totocha «5 señales de que estás cansada de fingir que estás bien» + Hamaca Azul «朝がつらい日に読みたい10の言葉» — CONTENIDO PROPIO
+
+Corrida diaria de las 07:00 JST (pre-autorizada; sin preguntas). Orden: Totocha primero, Hamaca después.
+
+- **Totocha** — publicación `27WtBFQaKvveV630H2eU` (`published: false`). 7 láminas 1792×2400, `nano-banana-2` modo `complete`. Módulos `complete` 3, 8, 12, 13, 14, 15; **1, 2, 4 pendientes** (sin post de referencia). Créditos: 84 + 12 (regeneración de la lámina 2, que salió «2.» en vez de «1.») = **96**. Entregado por Telegram 10584–10593 (láminas, título, descripción+hashtags, sha256). Caso: `/root/desmenuzados-carrusel/totocha-fingir/` (BITACORA.md).
+- **Hamaca Azul** — publicación `AkGKTlNBAETyuVlkdaSZ` (`published: false`). Fondo `seedream-v4` (un solo fondo B/N candid, 2 conceptos = 10 créditos, se usó 1) + texto horizontal y «N / 11» en local. Módulos `complete` 3, 8, 12, 13, 14, 15; **1, 2, 4 pendientes**. Entregado por Telegram 10594–10607 (láminas, título, descripción JP + revisión ES, sha256). Caso: `/root/desmenuzados-carrusel/hamaca-azul-asa/` (BITACORA.md).
+- Tarea `carousel-morning` marcada hecha hoy en ambos canales (`doneToday: true`, leído de vuelta). Marca del día en `entrega-diaria.log`.
+- Lección (EXTRA): el dígito de la instrucción `EXTRA` debe ser el número del **punto del copy**, no el de la lámina; si no, el modelo escribe el número equivocado. Ver `references/carousel-image-workflow.md` del skill.
+- Lección (registro): `ham_tegi_paso1.mjs` traía el `cid` de Totocha; el paso 1 de Hamaca se corrige a `myBVTyPzu5Z5Rg0OKyOg` antes de correrlo.
+- Pendiente: publica Arturo.
