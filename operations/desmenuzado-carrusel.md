@@ -261,7 +261,11 @@ tamaño diminuto y mantiene la identidad B/N + texto blanco. Bio propuesta:
 フォローしてもらえると嬉しいです。」
 
 **Costos:** generar fondos = **5 créditos por imagen** (kie.ai, `bytedance/seedream-v4-text-to-image`).
-Los fallos del proveedor **no se cobran**. Pedir autorización de gasto antes de generar.
+Los fallos del proveedor **no se cobran**. **La corrida diaria del carrusel está pre-autorizada por Arturo
+(2026-12-21): no se pide autorización de gasto** para ella ni para completar el carrusel que él pida ese día
+— se mide el saldo para saber qué cabe, se genera el set completo y se le dice la cifra al entregar. Solo si
+el saldo no alcanza materialmente se reporta con la cifra exacta y se entrega lo que sí alcance. La *recarga*
+de créditos sí requiere su «sí».
 
 ## Caso 01 — Frases de psicología (Adler) · 2026-11-26
 

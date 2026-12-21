@@ -6401,3 +6401,24 @@ Arturo: «cambia solo el diálogo del shot 1, con longitud muy parecida para que
 - **Verificado:** ASR de la voz final: «1個買っただけなのにミニスクイーツが7個も付いてきた». Rótulo 1 correcto en el hook (0.8 s). Máster 1080×1920 · 794 cuadros · 26.467 s · decode OK · volumedetect media −18.4 / pico −1.2 dB.
 - **tt3 (`I3ltze63FZNXi6qWfhqw-B`):** m8 **v2** (guion con スクイーツ), m9 voz nueva, m11 rótulos, m13/m14 máster nuevo. `published:false`. Script `tools/ttchop3/voz47B_l1.mjs`, `registrar_47B_v2.mjs`.
 - **Pendiente:** publica Arturo. Copia al NAS sin hacer.
+
+## [2026-12-21] regla | Carrusel diario: autorización permanente (sin preguntas de permiso)
+
+Arturo corrigió al agente **tiktok_jr (Carousel)**: en vez de entregar la publicación nueva que pidió, abrió un
+`clarify` de créditos que nadie contestó y se quedó parado («no genero nada hasta que me digas»), y antes se
+había detenido por una aprobación de seguridad de un comando. Su instrucción: **la corrida está autorizada, se
+hace, y las dudas se resuelven con la documentación, las recetas y los carruseles pasados — nunca preguntándole.**
+
+Regla fijada (en dos partes): (1) la corrida diaria de los dos carruseles y cualquier carrusel que él pida ese día
+van **pre-autorizados** — no se abre `clarify` ni se pide permiso de tema, diseño o gasto; el techo ~150 cr/día es
+**referencia, no puerta**; (2) en la corrida **no hay usuario disponible**, así que una pregunta sin respuesta es
+trabajo no hecho: toda duda se resuelve con el skill, sus `references` y los casos de `/root/desmenuzados-carrusel/`
++ el final de `log.md`. Un bloqueo real es **técnico** (saldo insuficiente, comando que no corre, host caído) y se
+reporta con la cifra o el error en una línea, siguiendo con lo que sí se pueda. La *recarga* de créditos sigue
+requiriendo su «sí».
+
+Escrito en: `SOUL.md` del perfil `tiktok_jr` (§ «Autorización permanente de Arturo»), el prompt del cron
+`b5b2ff60955b`, la skill `ttchop-content-ops` (`SKILL.md`, `references/blacklist-y-candidatas.md`,
+`references/carousel-image-workflow.md`) y este runbook (§ Costos). Los comandos se arman como los documentados
+(scripts en `vps-projects`, p. ej. `nohup bash run_set.sh &`): un comando gigante en línea con `printf`/`>` dispara
+la aprobación de seguridad y se queda bloqueado esperando.
