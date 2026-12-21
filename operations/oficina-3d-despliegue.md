@@ -67,6 +67,28 @@ Claw3D / My Virtual Office / DeskRPG.
    Se probó con `docker exec n8n-server-caddy-1 tail -8 /etc/caddy/Caddyfile` y se arregló con
    `docker restart n8n-server-caddy-1` (**solo el proxy**, nunca el stack entero, que se lleva los dominios).
 
+## Idioma: está en indonesio y nadie lo ha traducido (investigado el 2026-12-21)
+
+Arturo dudó de que «lo dejen en indonesio para todos» y pidió buscarlo. **Comprobado: así es.**
+
+- **No hay i18n**: ninguna variable de entorno controla el idioma, no existen ficheros de traducción ni selector, y
+  los textos están escritos dentro de los componentes (`grep` de `i18n|locale|useTranslation|navigator.language`
+  solo devuelve falsos positivos). Muestreo: **78** cadenas indonesias solo con ocho palabras comunes (`Tugas`, `Papan`,
+  `Sistem`, `Ruang rapat`, `memuat`, `Simpan`, `Hapus`, `Batal`, `Kirim`).
+- **Y no es un descuido, es indonesio-first**: hay prompts en el código que **obligan** el idioma — `src/lib/hermes/soul.ts`
+  pide los SOUL «ringkas, **Bahasa Indonesia**», y `meeting-a2a.ts` pide las actas «dalam **Bahasa Indonesia**» —, así que
+  también las reuniones y los perfiles saldrían en indonesio.
+- **Nadie lo ha traducido**: los **5 issues/PRs** del repo son todos de bugs (ninguno de idioma), los **59 forks** llevan la
+  descripción del original sin anunciar traducción, y el repo va lento (último commit 2026-10-09 según la API).
+- **Lo único en español que apareció no sirve**: `ruloCode/hermes-os` (17★, MIT, activo, **UI y docs en español**, con una
+  **oficina 3D en vista aérea** de agentes) está construido sobre el **Claude Agent SDK** (usa la suscripción de Claude
+  Code, no Hermes). Es otra liga, no un fork traducible.
+- **Precedente para pedirlo**: en el repo de Hermes ya hay un issue pidiendo traducir la interfaz al español
+  (`NousResearch/hermes-agent#118085`) y existe `SECURITY.es.md` en español.
+
+**Plan acordado con Arturo (pendiente de su OK)**: traducir interfaz + prompts en la copia local **como parche** en
+`docs/patches/` (para no perderlo al actualizar) y abrir un issue al autor pidiendo i18n nativo.
+
 ## Pendiente
 
 1. **A2A y reuniones reales**: `platforms.a2a` no está configurado en Hermes todavía; las reuniones en modo `simulasi`
