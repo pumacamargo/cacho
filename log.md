@@ -6441,3 +6441,14 @@ Arturo: «la 50 dale, no te olvides de la palabra de niño y documenta cómo lo 
 - **tt3:** módulos `complete` 2,3,4,6,8,9,11,12,13,14,15 (m8 v2, m9 voz nueva, m11 rótulos, m13/m14 máster). Título B: 「もう買っちゃったの？洗えて滑らないラグマット」.
 - **Scripts:** `tools/ttchop3/voz50B_l1.mjs` (voz), `registrar_50B.mjs` (registro). Procedimiento general en el skill `ttchop-content-ops` → `references/hook-palabra-mal-nino.md` (sección «Cómo se hace una variación con la palabra de niño»).
 - **Pendiente:** publica Arturo. Copia al NAS sin hacer.
+
+## [2026-12-21] create | Carruseles del día: Totocha «5 señales de que ya es hora de soltar» + Hamaca Azul «未練を手放す10の言葉» — CONTENIDO PROPIO
+
+Arturo pidió publicaciones nuevas (las de la mañana eran «5 cosas que te vuelven magnética» y «自分を好きになれない日…»; hoy solo se reenviaron).
+
+- **Totocha** — publicación `Ps5ZnZYmIFzmfJAPRkgD` (`published: false`). 7 láminas 1792×2400, `nano-banana-2` modo `complete`. Módulos `complete` 3, 8, 12, 13, 14, 15; **1, 2, 4 pendientes** (sin post de referencia; captcha). Créditos ≈108 (84 + 2 regeneraciones de 12). Entregado por Telegram 10560–10566 + textos 10579–10582. Caso: `/root/desmenuzados-carrusel/totocha-soltar/` (BITACORA.md).
+- **Hamaca Azul** — publicación `DK1CHzKXp87PoPbhycen` (`published: false`). Fondo `seedream-v4` (5 créditos, un fondo B/N candid) + texto horizontal y «N / 11» en local. Módulos `complete` 3, 8, 12, 13, 14, 15; **1, 2, 4 pendientes**. Entregado por Telegram 10567–10577 + textos 10578–10582. Caso: `/root/desmenuzados-carrusel/hamaca-azul-tegi/` (BITACORA.md).
+- Tarea `carousel-morning` marcada hecha hoy en ambos canales (`doneToday: true`, leído de vuelta). Marca del día en `entrega-diaria.log`.
+- Lección: `tot3_tarea_marcar.mjs` **alterna** la marca; una segunda llamada la desmarca. Verificar `doneToday` antes de volver a correrlo.
+- Lección: el modelo omitió «1.» en la lámina 2 y luego duplicó el texto. Solucion: instrucción EXTRA estricta (`the first line must start with the digit one…` + «el texto aparece UNA sola vez») y verificar con visión.
+- Pendiente: publica Arturo.
