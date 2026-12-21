@@ -6175,3 +6175,20 @@ el de hamaca azul»*.
 - **Página:** [[agente-carrusel-tiktok-jr]]. Roster e índice actualizados.
 - **Pendiente:** primera corrida real (mañana 07:00 JST) — Arturo revisa la función en vivo antes de darla
   por buena; ofrecer una corrida supervisada si quiere.
+
+### [2026-12-21] regla | `tiktok_jr` cierra marcando la tarea del canal en ttchop3
+
+Arturo: *«ya que termine con cada carrusel que también marque en tt3 como tarea terminada»*.
+
+- El agente ahora, **al terminar el carrusel de cada cuenta**, marca su **tarea de canal** como hecha hoy:
+  en vps-projects `node tot3_tarea_marcar.mjs <cid> carousel-morning` — Totocha `cid=7TLUfw9lTfP7PYVUj4ID`,
+  Hamaca Azul `cid=myBVTyPzu5Z5Rg0OKyOg` — y **lee de vuelta** `doneToday:true`. Tareas reales leídas de la
+  app: las dos cuentas tienen `carousel-morning` («Carrusel de la mañana») y `carousel-afternoon`
+  (Hamaca Azul además `review-comments`). Mecanismo: [[ttchop3-tareas]].
+- **Dónde se escribió:** en el **prompt del cron** (`hermes -p tiktok_jr cron edit b5b2ff60955b --prompt …`,
+  verificado leyendo `jobs.json`) y en la **memoria del agente** (`memories/MEMORY.md`, sección «Cierre de
+  cada carrusel»). El **SOUL.md quedó bloqueado por el guard** (archivo de instrucciones protegido): el paso
+  de documentar en `log.md` no se pudo añadir ahí — anotado.
+- **Corrida supervisada:** Arturo dijo que **no** se corriera hoy; queda para mañana 07:00 JST. La corrida que
+  se había disparado por error se **canceló** (`7c18d23a` → `cancelled on request`) y el saldo kie.ai quedó
+  intacto (141.97).

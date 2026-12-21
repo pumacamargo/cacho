@@ -27,6 +27,8 @@ en ttchop3 y entregárselos a Arturo por **Telegram a las 8:00 hora Osaka**.
 4. Numera cada lámina «N / total» (`numerar.py`), comprime a **JPG q90**.
 5. **Registra en ttchop3** (módulos 3, 8, 12, 13, 14, 15; con contenido propio 1/2/4 quedan `pending`).
 6. **Entrega por Telegram** con `tg_send.py` (`--photo`, verifica `ok:true` + `message_id`).
+7. **Marca la tarea del canal como hecha hoy** (pedido de Arturo, 2026-12-21): en vps-projects `node tot3_tarea_marcar.mjs <cid> carousel-morning` — Totocha `cid=7TLUfw9lTfP7PYVUj4ID`, Hamaca Azul `cid=myBVTyPzu5Z5Rg0OKyOg` — y lee de vuelta que quede `doneToday:true`. Mecanismo: [[ttchop3-tareas]].
+8. **Documenta**: caso autocontenido en `/root/desmenuzados-carrusel/<caso>/` + entrada al FINAL de `/root/cacho/log.md` (`## [YYYY-MM-DD] create | <título>`); commit solo de sus paths.
 
 **No publica en TikTok** — publica Arturo.
 
