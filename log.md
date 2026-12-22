@@ -6592,3 +6592,12 @@ Arturo: «bitácora y tt3» (tras aprobar la versión B con timbre).
 ## [2026-12-22] confirm | Caso 57 · producto confirmado: correa de hombros
 
 Arturo: «sí, la correa de hombros es el producto». Módulo 6 de `UcIZlEW1tEAIPGsGO1zE` ya tiene `productId 1738069904921036492` (インビジブルオープンショルダーストラップ), leído en vivo: sin cambios. Nombre de la publicación sin cambios. Pendiente: copia al NAS y publicación por Arturo.
+
+## [2026-12-22] investigación | Caso 60 (`66BCifslIi5RyckmrgxD`) · hook de la rasuradora
+
+Arturo: «ahora con la misma técnica hazme este: 66BCifslIi5RyckmrgxD, el hook es igual cuando avienta la rasuradora». Y: «este es el producto: 1733606417301014304».
+
+- **Producto:** `1733606417301014304` = Enchenal Lab, 往復式 1枚刃 (rasuradora). Ya existe en el catálogo (log 2026-12-16 y anteriores). Módulo 6 de la publicación 60 pendiente de escribir.
+- **Material:** 5 grabaciones propias (`r1`…`r5`, 6.0–13.5 s) en `vps-projects:/root/c60/raw/`. Sin referencia.
+- **Hook:** en `r1` la rasuradora se lanza alrededor de **0.8–1.0 s** (sube el brazo con la rasuradora, la suelta). Las demás grabaciones no muestran el lanzamiento.
+- **Pendiente:** Arturo confirma inicio y fin del hook (cuadros numerados en `scratch/g60/hook60_frames.mp4`, 48 cuadros desde el 0.5 s de `r1`), y el guion/voz (la voz gasta créditos: requiere «sí»).
