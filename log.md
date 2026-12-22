@@ -6619,3 +6619,11 @@ Arturo: «ahora con la misma técnica… el hook es igual cuando avienta la rasu
 - **Pendiente:** claims de piel, barba y «verse más joven» no verificados en la ficha (revisar antes de publicar); copia al NAS `edits/60` sin hacer; Arturo publica.
 - **Scripts:** `tools/ttchop3/voz_60.mjs`, `build_base_60.sh`, `props60.json` (vps `/root/projects/ttchop/ttchop-post_templates/`), `registrar_60.mjs`.
 - **Incidente:** dos renders escribieron el mismo archivo a la vez y el primer caps salió corrupto. Se re-renderizó a un nombre nuevo (`v60_caps_ok.mp4`) antes de mux. Regla: nunca dos renders al mismo `--output`.
+
+## [2026-12-23] create | Carruseles del día: Totocha «5 formas de decir no sin sentir culpa» + Hamaca Azul «雨の日に読みたい10の言葉» — CONTENIDO PROPIO
+
+Corrida de las 07:00 JST (carrusel diario, Totocha primero y Hamaca Azul después). Autorización permanente; sin preguntas.
+
+- **Totocha** — publicación `SOKhnKyYv2BWPGCIwhtf` (`published: false`). 7 láminas 1792×2400, `nano-banana-2` modo `complete`. Módulos `complete` 3, 8, 12, 13, 14, 15; **1, 2, 4 pendientes** (sin post de referencia). Créditos: 84 + 24 (regeneración de las láminas 2 y 4: texto pegado arriba y texto vertical) = **108**. Entregado por Telegram 10619–10628 (láminas, título, descripción+hashtags, sha256). Caso: `/root/desmenuzados-carrusel/totocha-decir-no/` (BITACORA.md).
+- **Hamaca Azul** — publicación `ADMtVcBh9ZHFVUOfvWgs` (`published: false`). Fondo `seedream-v4` (un solo fondo B/N candid, 2 conceptos = 10 créditos) + texto horizontal y «N / 11» en local (bloque bajado a 0.78 bajo la figura). Módulos `complete` 3, 8, 12, 13, 14, 15; **1, 2, 4 pendientes**. Créditos: **10**. Entregado por Telegram 10629–10642 (láminas, título, descripción JP + revisión ES, sha256). Caso: `/root/desmenuzados-carrusel/hamaca-azul-ame/` (BITACORA.md).
+- Total del día: 118 créditos (saldo kie.ai 307,06 → 189,06). Marcas `carousel-morning` de ambos canales hechas y leídas (`doneToday: true`).
