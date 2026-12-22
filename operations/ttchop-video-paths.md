@@ -137,3 +137,7 @@ Para un comercial ilustrado, en lugar de montar clips: **[[ttchop-popup-book-com
 - **Sin precio, sin % inventado** y sin afirmaciones que la ficha del producto no respalde (los claims del habla del creador no están verificados).
 - **Verificar en vivo** lo entregado (`ffprobe`/`volumedetect`/decode + hoja de contacto + el último frame) y reportar lo que falte.
 - Los cambios de código en repos van **committeados y pusheados** (regla TTC-41) y verificados por cuenta propia.
+
+## Videos sin referencia (solo grabación propia)
+
+Arturo (2026-12-22): los videos que se arman **solo con grabaciones propias** se llaman **«sin referencia»**. La única referencia es la grabación; no hay video de creador ni desmenuzado. Procedimiento completo: skill `ttchop-content-ops` → `references/video-sin-referencia.md`. Los videos IA no se varían (ver `[2026-12-21] regla`).

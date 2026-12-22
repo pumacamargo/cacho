@@ -6546,3 +6546,20 @@ Arturo: «ayúdame a hacer una versión parecida a esa (7684) pero en esta publi
 - **tt3:** módulos `complete` 2, 3, 4, 5, 6, 8, 9, 11, 12, 13, 14, 15. El 3 y el 4 se completaron a mano con metadatos (la PATCH de fix quedó en `/root/fix57_m3m4.mjs`). `published:false`.
 - **Pendiente:** copia al NAS (`edits/57_grabacion_pendiente`, sin renombrar), confirmar el producto y la correa, y publica Arturo.
 - **Scripts:** `tools/ttchop3/voz_57.mjs`, `build_base_57.sh`, `registrar_57.mjs`.
+
+## [2026-12-22] docs | Videos «sin referencia» y correcciones del caso 57
+
+Arturo: «documenta bien lo que te corregí para que no pase en el futuro y revisa que la documentación esté bien definida. Estos videos los llamamos sin referencia: la única referencia es la grabación».
+
+- **Nombre:** «sin referencia» = video armado solo con grabaciones propias. Se documentó en `operations/ttchop-video-paths.md` y en el skill → `references/video-sin-referencia.md`.
+- **Correcciones del 57 que quedan como regla:**
+  1. El hook es la acción completa **primero** (quitarse y lanzar la prenda), no el gesto previo.
+  2. Los números de shot de Arturo no siguen el orden de los archivos: se anota `shot N ↔ archivo`.
+  3. Si Arturo fija inicio y fin, se usan tal cual. Se entrega **solo el clip del hook** con cuadros numerados antes de seguir.
+  4. Corte por número de cuadro (`-frames:v N+1` incluye el cuadro N).
+  5. La voz arranca en el cuadro 0 cuando el hook arranca en el 0; el retraso solo si Arturo lo pide.
+  6. **Cada segmento se usa una vez:** el shot del hook no vuelve en el cuerpo.
+  7. Ni overlays de revisión (contador de cuadros) en el máster.
+  8. No se adelanta el video completo cuando Arturo pide un paso.
+- **Actualizado:** `references/hook-palabra-mal-nino.md` (voz desde el inicio por defecto) y `SKILL.md` (enlace al nuevo documento).
+- **Pendiente del 57:** visto bueno del video final y registro en ttchop3 (sin registrar la versión v3 todavía).
