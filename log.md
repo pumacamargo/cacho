@@ -6577,3 +6577,18 @@ Arturo: «ok bitácora y tt3» (tras revisar `chat57v3.mp4`).
 - **Módulos complete:** 2, 3, 4, 5, 6, 8, 9, 11, 12, 13, 14, 15. Verificados en vivo (PATCH 200; HEAD 200 en video, portada y voz).
 - **Pendiente:** producto por confirmar (correa de hombros, deducida de las grabaciones); copia al NAS sin hacer; Arturo publica.
 - **Scripts (vps-projects `/root/c57/`):** `build_base_57_v3.sh`, `props57v3.json`, `registrar_57v3.mjs`. Versión local: `tools/ttchop3/build_base_57_v3.sh` y `registrar_57.mjs`.
+
+## [2026-12-22] tt3 | Caso KEMUJARA_OJI («毛むくじゃらの王子») · película final con música, timbre y recorte por cuadros (ai_video)
+
+Arturo: «bitácora y tt3» (tras aprobar la versión B con timbre).
+
+- **Qué es:** video IA de 30 s, bigfoot que se afeita y se vuelve un hombre japonés guapo. Carpeta local `/root/kemu/` (espejo del caso en el NAS pendiente).
+- **Entregable actual:** `pelicula_final_B_con_timbre.mp4` · 33,07 s · 9:16 · 480×854 · yuv420p · 24 fps · AAC 48 kHz · música Suno variación B (32,4 s, fundido) · timbre sintetizado en 14,20 s (mitad del B-roll del reloj). Video sin recodificar desde la versión con música (md5 igual).
+- **Costos medidos:** prueba de estilo 34,26 cr · masters 22,75 cr · caja 9,66 · placas 9,06 + 9,09 + 11,41 · hojas 30,26 · clip A 176,8 · clip B 231,2 · reloj (3 s) 40,8 · música Suno 12 cr. Saldo kie: 784,48 → 307,06 tras la música.
+- **Decisiones de Arturo registradas como desviación:** (1) manos y producto en la mano generados con IA (el método dice que se graban); (2) el render del producto aceptado en este caso aunque no tiene el cabezal de malla (regla general sin cambio); (3) sin precio en el video ni en la lámina; (4) la sonrisa del shot 5 se conserva en la primera mitad.
+- **Pendientes:** clip B tiene el hombre sin camisa en ~7–9 s y el objeto del beso se lee como celular; shots 4, 7 y 12 son preview a reemplazar por grabación; verificar la ficha del producto (la publicación no respondió al extractor) antes de publicar; congelar en NAS con SHA-256.
+- **Lección del recorte por cuadros:** ver `ai-animation-video-production` → `references/recorte-por-cuadros.md` (rótulo de cuadro, cómo quitar un rango por número de cuadro, verificación con conteo de cuadros).
+
+## [2026-12-22] confirm | Caso 57 · producto confirmado: correa de hombros
+
+Arturo: «sí, la correa de hombros es el producto». Módulo 6 de `UcIZlEW1tEAIPGsGO1zE` ya tiene `productId 1738069904921036492` (インビジブルオープンショルダーストラップ), leído en vivo: sin cambios. Nombre de la publicación sin cambios. Pendiente: copia al NAS y publicación por Arturo.
