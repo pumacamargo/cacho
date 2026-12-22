@@ -6578,7 +6578,7 @@ Arturo: «ok bitácora y tt3» (tras revisar `chat57v3.mp4`).
 - **Pendiente:** producto por confirmar (correa de hombros, deducida de las grabaciones); copia al NAS sin hacer; Arturo publica.
 - **Scripts (vps-projects `/root/c57/`):** `build_base_57_v3.sh`, `props57v3.json`, `registrar_57v3.mjs`. Versión local: `tools/ttchop3/build_base_57_v3.sh` y `registrar_57.mjs`.
 
-## [2026-12-22] tt3 | Caso KEMUJARA_OJI («毛むくじゃらの王子») · película final con música, timbre y recorte por cuadros (ai_video)
+## [2026-12-22] ai_video | Caso KEMUJARA_OJI («毛むくじゃらの王子») · NO registrado en ttchop3 · película final con música, timbre y recorte por cuadros (ai_video)
 
 Arturo: «bitácora y tt3» (tras aprobar la versión B con timbre).
 
@@ -6586,6 +6586,7 @@ Arturo: «bitácora y tt3» (tras aprobar la versión B con timbre).
 - **Entregable actual:** `pelicula_final_B_con_timbre.mp4` · 33,07 s · 9:16 · 480×854 · yuv420p · 24 fps · AAC 48 kHz · música Suno variación B (32,4 s, fundido) · timbre sintetizado en 14,20 s (mitad del B-roll del reloj). Video sin recodificar desde la versión con música (md5 igual).
 - **Costos medidos:** prueba de estilo 34,26 cr · masters 22,75 cr · caja 9,66 · placas 9,06 + 9,09 + 11,41 · hojas 30,26 · clip A 176,8 · clip B 231,2 · reloj (3 s) 40,8 · música Suno 12 cr. Saldo kie: 784,48 → 307,06 tras la música.
 - **Decisiones de Arturo registradas como desviación:** (1) manos y producto en la mano generados con IA (el método dice que se graban); (2) el render del producto aceptado en este caso aunque no tiene el cabezal de malla (regla general sin cambio); (3) sin precio en el video ni en la lámina; (4) la sonrisa del shot 5 se conserva en la primera mitad.
+- **Registro en ttchop3: PENDIENTE.** No existe publicación ni borrador en ttchop3 para este caso; solo el archivo local. El registro (publicación con `published:false`) lo hace `tt3_video` o se pide con su OK.
 - **Pendientes:** clip B tiene el hombre sin camisa en ~7–9 s y el objeto del beso se lee como celular; shots 4, 7 y 12 son preview a reemplazar por grabación; verificar la ficha del producto (la publicación no respondió al extractor) antes de publicar; congelar en NAS con SHA-256.
 - **Lección del recorte por cuadros:** ver `ai-animation-video-production` → `references/recorte-por-cuadros.md` (rótulo de cuadro, cómo quitar un rango por número de cuadro, verificación con conteo de cuadros).
 
@@ -6601,3 +6602,20 @@ Arturo: «ahora con la misma técnica hazme este: 66BCifslIi5RyckmrgxD, el hook 
 - **Material:** 5 grabaciones propias (`r1`…`r5`, 6.0–13.5 s) en `vps-projects:/root/c60/raw/`. Sin referencia.
 - **Hook:** en `r1` la rasuradora se lanza alrededor de **0.8–1.0 s** (sube el brazo con la rasuradora, la suelta). Las demás grabaciones no muestran el lanzamiento.
 - **Pendiente:** Arturo confirma inicio y fin del hook (cuadros numerados en `scratch/g60/hook60_frames.mp4`, 48 cuadros desde el 0.5 s de `r1`), y el guion/voz (la voz gasta créditos: requiere «sí»).
+
+## [2026-12-22] create | Caso 60 · Rasuradora 往復式 1枚刃 — sin referencia (publicación `66BCifslIi5RyckmrgxD`)
+
+Arturo: «ahora con la misma técnica… el hook es igual cuando avienta la rasuradora»; producto `1733606417301014304`; hook «del 20 al 68» y después «del 20 al 80»; tres palabras de niño; «sí» a la voz y al guion; título y hashtags pelón; «tt3 bitácora».
+
+- **Producto:** `1733606417301014304` = Enchenal Lab 往復式 1枚刃 【男の2台目に】, confirmado por Arturo. Sin precio ni cifras en el copy.
+- **Material:** 5 grabaciones propias (`r1`…`r5`), `vps-projects:/root/c60/raw/`. Sin referencia.
+- **Hook:** r1 **cuadros 20 a 80** (61 cuadros, ~2.03 s) con el lanzamiento de la rasuradora. La voz arranca en el cuadro 0.
+- **Cuerpo:** r2 0.5 s/4.5 s · r3 0.5 s/4.0 s · r4 1.0 s/4.4 s. Ningún segmento repetido.
+- **Palabras de niño (3):** línea 1 変身 («transformar», rótulo 返品); línea 2 照り («brillo», rótulo 剃り); línea 3 一枚歯 («un diente», rótulo 一枚刃). La persona no se corrige.
+- **Voz:** PumaVoice01 1.25×, 14.94 s, **una** llamada a ElevenLabs con «sí». Verificada con ASR por palabra (líneas 1 y 2 correctas).
+- **Máster:** `v60h80_master.mp4` · 1080×1920 · 448 cuadros · 14.933 s · decode OK · volumedetect media −17.6 / pico −0.8 dB. Hoja de contacto revisada.
+- **Título:** これ、変身？ちがう、返品！ · **Hashtags:** #TikTokShopこれ買い #カミソリ #往復式 #1枚刃 #返品 (entregados a Arturo).
+- **ttchop3:** módulos complete 2, 3, 4, 5, 6, 8, 9, 11, 12, 13, 14, 15; PATCH 200; HEAD 200 en video, portada y voz. `published:false`.
+- **Pendiente:** claims de piel, barba y «verse más joven» no verificados en la ficha (revisar antes de publicar); copia al NAS `edits/60` sin hacer; Arturo publica.
+- **Scripts:** `tools/ttchop3/voz_60.mjs`, `build_base_60.sh`, `props60.json` (vps `/root/projects/ttchop/ttchop-post_templates/`), `registrar_60.mjs`.
+- **Incidente:** dos renders escribieron el mismo archivo a la vez y el primer caps salió corrupto. Se re-renderizó a un nombre nuevo (`v60_caps_ok.mp4`) antes de mux. Regla: nunca dos renders al mismo `--output`.
