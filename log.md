@@ -6509,3 +6509,14 @@ Arturo: *«Créame 6 carpetas nuevas en el NAS para subir los videos que grabe»
 - Estructura por carpeta: `input/recordings/`, `editables/`, `breakdown/`, `tools/`.
 - Verificado: montaje rw temporal `/mnt/polaris_rw`, creación, lectura de vuelta de las 24 subcarpetas, y `ls` desde el montaje ro. Desmontado.
 - Nota en `operations/acceso-nas-polaris.md`.
+
+## [2026-12-22] entrega | Grabaciones de Hamaca Shop 57–62 subidas a tt3 (contenedores)
+
+Arturo: *«Ya subí los videos al NAS. Me los subes al tt3?»* → respondió: canal **Hamaca Shop**; subir **como grabación y también como input**; subir **todas** (incluida la 62, duplicada de la 60); **sin nombre de producto** (se renombra después).
+
+- **Publicaciones nuevas** (contenedor, `name` = número de carpeta, `published:false`): `57` = `UcIZlEW1tEAIPGsGO1zE` · `58` = `149gmnBxdG3P9iAW41kc` · `59` = `m4apoz9VneW0SuoUSWbV` · `60` = `66BCifslIi5RyckmrgxD` · `61` = `0wiEIytXjmzm3Gp0nNZy` · `62` = `6Xrzpvbnlzsk4YvRawmU`.
+- **Módulo 2 (input, VIDEO DE ENTRADA)** y **módulo 5 (grabaciones)**, ambos `complete`, con los 5 videos de cada carpeta (**30 videos**; **60 objetos** de Storage: 30 en m2 y 30 en m5).
+- **Verificación:** cada objeto de m5 leído con metadata autenticada → tamaño igual al local (60/60 OK); cada URL de m2 responde 200/206. Nombres de m5 iguales a los de la carpeta NAS.
+- **Pendiente:** módulo 4 (tomas + transcripción ASR) y renombrar las publicaciones con el producto cuando Arturo lo diga. Módulo 7 y 16/17 en pending.
+- **Nota:** 60 y 62 comparten el mismo archivo (`20261221_205145.mp4`, md5 `eea1c082…`); se subió a ambas por instrucción.
+- Script: `vps-projects:/root/grab_tt3/subir_grabaciones.mjs`; resumen en `/root/grab_tt3/resumen.json`.
