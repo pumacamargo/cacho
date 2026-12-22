@@ -6627,3 +6627,7 @@ Corrida de las 07:00 JST (carrusel diario, Totocha primero y Hamaca Azul despué
 - **Totocha** — publicación `SOKhnKyYv2BWPGCIwhtf` (`published: false`). 7 láminas 1792×2400, `nano-banana-2` modo `complete`. Módulos `complete` 3, 8, 12, 13, 14, 15; **1, 2, 4 pendientes** (sin post de referencia). Créditos: 84 + 24 (regeneración de las láminas 2 y 4: texto pegado arriba y texto vertical) = **108**. Entregado por Telegram 10619–10628 (láminas, título, descripción+hashtags, sha256). Caso: `/root/desmenuzados-carrusel/totocha-decir-no/` (BITACORA.md).
 - **Hamaca Azul** — publicación `ADMtVcBh9ZHFVUOfvWgs` (`published: false`). Fondo `seedream-v4` (un solo fondo B/N candid, 2 conceptos = 10 créditos) + texto horizontal y «N / 11» en local (bloque bajado a 0.78 bajo la figura). Módulos `complete` 3, 8, 12, 13, 14, 15; **1, 2, 4 pendientes**. Créditos: **10**. Entregado por Telegram 10629–10642 (láminas, título, descripción JP + revisión ES, sha256). Caso: `/root/desmenuzados-carrusel/hamaca-azul-ame/` (BITACORA.md).
 - Total del día: 118 créditos (saldo kie.ai 307,06 → 189,06). Marcas `carousel-morning` de ambos canales hechas y leídas (`doneToday: true`).
+
+## [2026-12-22] nas | Cinco carpetas más para grabaciones (63–67)
+
+Arturo: *«Hasme 5 carpetas más»*. Continúa la serie 57–62: `Tiktok/hamaca/edits/63_grabacion_pendiente` … `67_grabacion_pendiente`, cada una con `input/recordings/`, `editables/`, `breakdown/`, `tools/`. Verificado por lectura de vuelta desde el montaje rw temporal y `ls` del montaje ro; desmontado. Sin publicaciones en tt3 todavía.
