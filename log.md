@@ -6631,3 +6631,13 @@ Corrida de las 07:00 JST (carrusel diario, Totocha primero y Hamaca Azul despué
 ## [2026-12-22] nas | Cinco carpetas más para grabaciones (63–67)
 
 Arturo: *«Hasme 5 carpetas más»*. Continúa la serie 57–62: `Tiktok/hamaca/edits/63_grabacion_pendiente` … `67_grabacion_pendiente`, cada una con `input/recordings/`, `editables/`, `breakdown/`, `tools/`. Verificado por lectura de vuelta desde el montaje rw temporal y `ls` del montaje ro; desmontado. Sin publicaciones en tt3 todavía.
+
+## [2026-12-22] entrega | Grabaciones de Hamaca Shop 63–67 subidas a tt3 (contenedores)
+
+Arturo: *«Ya las subí al NAS, súbelas a tt3 como ayer»*. Mismo procedimiento que 57–62.
+
+- **Publicaciones nuevas** (`name` = número, `published:false`): 63 = `8THAzFlnHb8QOKYv4c4L` (2 videos) · 64 = `YxwrkdBRJ3BgcxuGFnKy` (1) · 65 = `Oj4gzSuYlqEZgc7Vt8uC` (1) · 66 = `2xE48Dh2top8WUprRc45` (1) · 67 = `jchJ48TBF06Cf6gBoEvw` (1). **6 videos** en total.
+- Módulos 2 (input) y 5 (grabaciones) en `complete` con los mismos videos. Sin nombres de producto.
+- **Verificación:** 12/12 objetos (m5 con metadata autenticada → tamaño igual al local; m2 con URL 200/206); nombres de m5 iguales a los del NAS; Hamaca Shop sin nombres duplicados (54 publicaciones).
+- **Incidencias:** la subida de 66 y 67 falló dos veces por `write ETIMEDOUT` hacia tt3 (antes de crear nada); se relanzaron cada una sola y entraron limpias. Sin duplicados ni publicaciones huérfanas.
+- Logs: `vps-projects:/root/grab_tt3/run2.log`, `run3.log`, `run4.log`.
