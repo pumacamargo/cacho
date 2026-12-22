@@ -6530,3 +6530,19 @@ Arturo: *«Ya subí los videos al NAS. Me los subes al tt3?»* → respondió: c
   - マロニー «妻なんですけど…» → ご意見ありがとうございます。それぞれの状況に合った、無理のない形で向き合えますように😊
 - Omitidos a propósito: 平野雄一 (2º comentario; autor duplicado, el script tomaría el 1º ya respondido: revisión manual); ゴエモン (dirigido a un tercero); user8236977276101 (tono de amenaza en broma: decisión de Arturo); 10 solo emoji/sticker.
 - Tarea review-comments marcada doneToday:true (vps-projects).
+
+## [2026-12-22] create | Caso 57 · Correa de hombros (Hamaca Shop) — video desde grabaciones propias con palabra de niño
+
+Arturo: «ayúdame a hacer una versión parecida a esa (7684) pero en esta publicación UcIZlEW1tEAIPGsGO1zE, usa la palabra de niño».
+
+- **Publicación:** `UcIZlEW1tEAIPGsGO1zE` (contenedor 57, Hamaca Shop, `published:false`). Renombrada «57 · Correa de hombros (オープンショルダーストラップ) — «変身 / 返品»».
+- **Material:** 5 grabaciones propias **sin habla** (21, 22, 6, 25, 11 s) de la correa de hombros. Se descargaron de m2 de ttchop3 (vps-projects `/root/c57/raw/`).
+- **Guion:** molde del 7684 (el mismo del 56). Línea 1 con la palabra de niño: la voz dice **変身します**; el rótulo muestra **返品します**. La persona no se corrige.
+- **Voz:** PumaVoice01 a 1.25× (19.38 s), **una** llamada a ElevenLabs, con «sí» de Arturo. Verificada por ASR por palabra.
+- **Montaje:** `tools/ttchop3/build_base_57.sh`. Tomas: L1 r4 (1.14 s) · L2 r1 (6.38 s) · L3 r3 (4.70 s) · L4 r2 (4.90 s) · L5 r5 (2.18 s). Fronteras de la voz: 0 / 1.14 / 7.52 / 12.22 / 17.10 / 19.38. Rótulos: `props57.json` (fronteras reescaladas desde el 56).
+- **Portada:** fotograma a 14.0 s; el texto de cierre es el mismo del 56 (`これ、返品します` / `値段が下がった`).
+- **Verificado:** 1080×1920 · 30 fps · 581 cuadros · 19.367 s · decode OK · volumedetect media −17.8 / pico −0.8 dB · hoja de contacto con rótulos legibles y la correa en varias tomas.
+- **Título:** 「猫背が変身？ちがう、返品！」 (propuesta de tt3, pendiente de confirmar por Arturo). Hashtags: #TikTokShopこれ買い #薄型ストラップ #オープンショルダーストラップ #返品 #猫背.
+- **tt3:** módulos `complete` 2, 3, 4, 5, 6, 8, 9, 11, 12, 13, 14, 15. El 3 y el 4 se completaron a mano con metadatos (la PATCH de fix quedó en `/root/fix57_m3m4.mjs`). `published:false`.
+- **Pendiente:** copia al NAS (`edits/57_grabacion_pendiente`, sin renombrar), confirmar el producto y la correa, y publica Arturo.
+- **Scripts:** `tools/ttchop3/voz_57.mjs`, `build_base_57.sh`, `registrar_57.mjs`.
