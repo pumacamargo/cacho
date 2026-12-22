@@ -6563,3 +6563,17 @@ Arturo: «documenta bien lo que te corregí para que no pase en el futuro y revi
   8. No se adelanta el video completo cuando Arturo pide un paso.
 - **Actualizado:** `references/hook-palabra-mal-nino.md` (voz desde el inicio por defecto) y `SKILL.md` (enlace al nuevo documento).
 - **Pendiente del 57:** visto bueno del video final y registro en ttchop3 (sin registrar la versión v3 todavía).
+
+## [2026-12-22] tt3 | Caso 57 · versión v3 registrada (sin referencia)
+
+Arturo: «ok bitácora y tt3» (tras revisar `chat57v3.mp4`).
+
+- **Publicación:** `UcIZlEW1tEAIPGsGO1zE` («57 · Correa de hombros (オープンショルダーストラップ) — «変身 / 返品»»), `published:false`.
+- **Máster registrado:** `v57_v3_master.mp4` · 1080×1920 · 583 cuadros · 19.433 s · 52.1 MB · voz `v57_1.25.mp3` (PumaVoice01 1.25×, 19.38 s, mismo audio aprobado).
+- **Hook:** shot 1 (`20261221_205920.mp4`, r3) del segundo 2.0 al cuadro 36 (37 cuadros); la voz arranca en el cuadro 0. Después r1, r2, r4, r5 sin repetir segmentos.
+- **Rótulos:** 11 `caption-overlay` (línea 1 = 返品します); `props57v3.json`.
+- **Portada:** fotograma a 14.5 s del propio máster (`v57_cover_v3.jpg`).
+- **Título y hashtags:** 猫背が変身？ちがう、返品！ · #TikTokShopこれ買い #薄型ストラップ #オープンショルダーストラップ #返品 #猫背 (mismo que entregué).
+- **Módulos complete:** 2, 3, 4, 5, 6, 8, 9, 11, 12, 13, 14, 15. Verificados en vivo (PATCH 200; HEAD 200 en video, portada y voz).
+- **Pendiente:** producto por confirmar (correa de hombros, deducida de las grabaciones); copia al NAS sin hacer; Arturo publica.
+- **Scripts (vps-projects `/root/c57/`):** `build_base_57_v3.sh`, `props57v3.json`, `registrar_57v3.mjs`. Versión local: `tools/ttchop3/build_base_57_v3.sh` y `registrar_57.mjs`.
