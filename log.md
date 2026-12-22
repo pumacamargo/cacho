@@ -6520,3 +6520,13 @@ Arturo: *«Ya subí los videos al NAS. Me los subes al tt3?»* → respondió: c
 - **Pendiente:** módulo 4 (tomas + transcripción ASR) y renombrar las publicaciones con el producto cuando Arturo lo diga. Módulo 7 y 16/17 en pending.
 - **Nota:** 60 y 62 comparten el mismo archivo (`20261221_205145.mp4`, md5 `eea1c082…`); se subió a ambas por instrucción.
 - Script: `vps-projects:/root/grab_tt3/subir_grabaciones.mjs`; resumen en `/root/grab_tt3/resumen.json`.
+
+## [2026-12-22] comentarios | Revisión diaria de comentarios @hamaca.azul (celular por adb)
+- Lista Activity > Comments: 70 comentarios, 13 pendientes al cierre, 57 respondidos.
+- Respondidos (4, con `reply_sweep.py`, todos ENVIADO; verificados en la lista con «View reply» y en el hilo de 鈴ムー):
+  - Y867953124 «そっか。。。そうなんだ» → そうなんですね。お話してくださってありがとうございます😊 (gracias por contarlo)
+  - 鈴ムー «関わりたくないです…» → ずっと大変な思いをされてきたんですね。ご自分を守る選択は、とても大切だと思います😊 (has pasado por momentos difíciles; cuidarte es muy importante)
+  - シャケ «そういうことじゃねんだよなぁ» → そうですよね、うまく言葉にするのは難しいですよね。お話ありがとうございます😊
+  - マロニー «妻なんですけど…» → ご意見ありがとうございます。それぞれの状況に合った、無理のない形で向き合えますように😊
+- Omitidos a propósito: 平野雄一 (2º comentario; autor duplicado, el script tomaría el 1º ya respondido: revisión manual); ゴエモン (dirigido a un tercero); user8236977276101 (tono de amenaza en broma: decisión de Arturo); 10 solo emoji/sticker.
+- Tarea review-comments marcada doneToday:true (vps-projects).
