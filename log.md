@@ -6795,3 +6795,15 @@ Arturo: «video de traducción igual que el 63»; corrección de overlays (frase
 - Nueva página `operations/papelera-temp.md` (sin_usar/usado).
 - `index.md` y `operations/mapa-documentacion.md` enlazan ambas páginas.
 - Pendiente: la copia de la skill en el perfil de tt3_video debe apuntar aquí (no tiene que duplicar el procedimiento). Lo indica la auditoría de technician_mamado.
+
+## [2026-12-23] create | Caso 66 · Afeitadora Mison Lab (traducción, un hablante) — publicación `2xE48Dh2top8WUprRc45`
+
+Arturo: correcciones de la transcripción; producto `1736465548831065304` (Mison Lab, ficha del catálogo de tt3); «sí» a la propuesta; palabras de niño; luego guion de la marca (la marca pidió mencionar IPX7, compacto y afeitado facial, sin comparación manual ni «todo el cuerpo impermeable»); «sí» a la voz; «bitácora y tt3 y pack».
+
+- **Material:** `20261222_205946.mp4` (56.7 s), recortado a 22.8 s (686 cuadros, 1080×1920).
+- **Voz:** PumaVoice01 1.25×, 8 líneas, regenerada completa con el guion de la marca (una tanda de ElevenLabs). Palabras de niño solo en el guion: ヘット (L2, rótulo ヘッド) y じゅうてん (L3, rótulo 充電). Verificado por ASR: el reconocimiento oye ヘッド y 充填, es decir, la palabra correcta; el texto del audio es el de la regla.
+- **Rótulos:** 8 frases clave, píldora centerY 505.
+- **Portada:** `v66_portada.jpg` (7.5 s, 防水・小型 / 持ち運びに便利, de la ficha). **Pendiente:** el máster NO lleva esta portada en el último cuadro; el `endCard` no se dibuja en el render. Hay que decidir si se mete al video.
+- **Telegram:** video copia recomprimida `10664` (guion anterior) y `10665` (guion de la marca); título y hashtags `10666`; imagen del último cuadro `10667` (incorrecta, texto del 56); portada `10668`.
+- **ttchop3:** módulos complete 2, 3, 5, 6, 8, 9, 11, 12, 13, 14, 15; `published:false`; producto `1736465548831065304`. Script `tools/ttchop3/registrar_66.mjs`, `voz66.mjs`.
+- **Pendiente:** portada en el video; mensaje de la marca (`cacho` lo tiene en la conversación, no guardado); archivado (en curso).
