@@ -6778,3 +6778,13 @@ Arturo: «video de traducción igual que el 63»; corrección de overlays (frase
 - **ttchop3:** módulos complete 2, 3, 5, 8, 9, 11, 12, 13, 14, 15; `published:false`; PATCH 200; HEAD 200 en video y voz.
 - **Pendiente:** **productId del termo** (módulo 6 sin producto; los claims de temperatura, tapa y «viral» no están verificados contra la ficha). Módulos 1, 4, 6, 7, 10, 16, 17 sin completar.
 - **Script:** `tools/ttchop3/registrar_64.mjs`, `voz64.mjs`.
+
+## [2026-12-23] vault | Caso 64 — ARCHIVADO en el NAS y borrado del VPS
+
+- **Ruta en el NAS:** `P:\Tiktok\hamaca\vault\2026-12-23_hamaca-shop_termo-traduccion-64.zip` (147 362 218 B).
+- **Contenido (18 archivos):** 1_grabaciones_originales (`m2_1` = 20261222_203104.mp4) · 2_assets (portada, voz 15 wav/mp3 de traducción, voz master, lines64.json) · 3_recetas (props64.json, voz64.mjs, registrar_64.mjs) · 4_render_aprobado (`v64d_master.mp4`, la versión corregida).
+- **Descartados (no archivados):** `v64_caps*`, `v64_master_clean`, `v64b_*`, `v64c_*`, `chat64*`, `v64_base.mp4`.
+- **SHA-256 VPS = PC = NAS:** `d50ea2bf32b42a8815522474f77bcedcb4ab375b8fe298695404ddc4384e9404`.
+- **Lectura desde NAS:** OK (18 archivos, 147 358 462 B, igual que la carpeta).
+- **Borrado:** VPS `/root/c64`, `/root/voz64`, `/root/vault64` y scripts sueltos (`dl64.mjs`, `voz64.mjs`, `registrar_64.mjs`). PC: intermedio `D:\staging\vault\` borrado. Scratch local: copia borrada.
+- **Pendiente:** productId del termo (módulo 6) y verificación de claims.
