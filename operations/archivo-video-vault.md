@@ -58,6 +58,16 @@ El NAS **no es una ruta del VPS**. Se alcanza por la PC de casa (PumaDeskAsus), 
 5. **Solo entonces** borrar del VPS la carpeta del proyecto y los renders descartados. Dejar constancia en el reporte: qué se borró y el SHA-256 del zip.
 6. Anotar en la bitácora del caso (`log.md` de Cacho) la ruta del zip en el NAS y el SHA-256.
 
+## Variaciones de un video pasado
+
+Cuando se quiere hacer una variación de un video ya archivado, el ciclo es:
+
+1. **Traer el video pasado del NAS al VPS.** Descargar el zip desde `P:\Tiktok\hamaca\vault\` a la PC (`Copy-Item` a `D:\staging\vault\`), luego scp de la PC al VPS. Verificar SHA-256 contra el registrado en la bitácora antes de usarlo.
+2. **Descomprimir en una carpeta de trabajo nueva** del VPS y hacer la variación. No modificar el zip original.
+3. **Archivar la variación nueva** con el procedimiento de arriba (zip, NAS, SHA-256, verificación).
+4. **Borrar del VPS el video pasado** (la carpeta descomprimida y el zip traído). Es seguro porque ya vive archivado en el NAS: antes de borrar, confirmar que su SHA-256 en el NAS sigue igual al registrado. Si no coincide, no borrar y avisar.
+5. Anotar en la bitácora del caso: de qué video pasado sale la variación, su zip de origen y el SHA-256 de la nueva.
+
 ## Lo que NO se hace
 
 - No borrar del VPS antes de verificar el hash en el NAS.
