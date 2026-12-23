@@ -6730,3 +6730,10 @@ El reporte anterior era incorrecto. Lo real:
   - `2026-12-23_work33_completo.zip`: no es de este lote; no se tocó.
 - **Pendiente:** reintentar la lectura de `fullcommercial`; después borrar su carpeta local y el intermedio de la PC. Las carpetas `fc20-v3`, `fc19-render`, `ttchop-video-bp6m33h`, `cicilife-variacion-1`, `nanoglass-shotlist` y `dermau-plan` **sí existen en este host** y no están archivadas.
 - **Scripts:** `cacho/tools/vault/archivar_zip.py`, `verificar_nas.ps1`, `verificar_fcv2.ps1`.
+
+## [2026-12-23] vault | verificación de lote (work33, carpet17-v3, fullcommercial_continuity_v2)
+
+- **work33:** archivada en el NAS como `2026-12-23_work33_completo.zip` (100 archivos, 465 091 829 bytes; SHA-256 igual en VPS y NAS; descompresión desde NAS verificada). La carpeta `/root/work33` la borró developer_ds tras la aprobación de Arturo; su reporte inicial decía lo contrario.
+- **carpet17-v3:** archivada en el NAS como `2026-12-23_carpet17-v3.zip` (37 archivos, 234 146 982 bytes). La carpeta de `/root` la borró tt3_video después de comparar el hash. El zip parcial desde vps-projects quedó renombrado `_vps-parcial.zip`.
+- **fullcommercial_continuity_v2:** sigue en `/root` sin borrar. El zip del NAS da error de lectura de red; no se borra hasta leerlo.
+- **Regla vigente:** ningún borrado en lote. Cada borrado lo confirma Arturo, y antes se comprueba hash y número de archivos en el NAS.
