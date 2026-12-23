@@ -6737,3 +6737,7 @@ El reporte anterior era incorrecto. Lo real:
 - **carpet17-v3:** archivada en el NAS como `2026-12-23_carpet17-v3.zip` (37 archivos, 234 146 982 bytes). La carpeta de `/root` la borró tt3_video después de comparar el hash. El zip parcial desde vps-projects quedó renombrado `_vps-parcial.zip`.
 - **fullcommercial_continuity_v2:** sigue en `/root` sin borrar. El zip del NAS da error de lectura de red; no se borra hasta leerlo.
 - **Regla vigente:** ningún borrado en lote. Cada borrado lo confirma Arturo, y antes se comprueba hash y número de archivos en el NAS.
+
+## [2026-12-23] regla | papelera_temp: sin_usar / usado
+
+Creada `/root/papelera_temp/` con `sin_usar/` (15 proyectos cerrados, 4.9 GB, movidos sin borrar) y `usado/`. Regla: al usar información de un proyecto de `sin_usar/`, se pasa a `usado/`. Borrar sigue requiriendo confirmación y copia verificada en el NAS. Procedimiento en [[archivo-video-vault]].

@@ -73,3 +73,7 @@ Cuando se quiere hacer una variación de un video ya archivado, el ciclo es:
 - No borrar del VPS antes de verificar el hash en el NAS.
 - No borrar renders que sean la entrega aprobada.
 - No archivar material de terceros sin derecho (ver reglas de copyright de cada perfil).
+
+## Papelera temporal (`/root/papelera_temp/`)
+
+Proyectos pasados que no están en uso activo se mueven a `papelera_temp/sin_usar/`. Regla de Arturo (2026-12-23): cada vez que se use información de un proyecto de `sin_usar/`, se mueve a `papelera_temp/usado/` antes de trabajar con él. Mover no borra; borrar sigue requiriendo la confirmación de Arturo y una copia verificada en el NAS. Detalle en `/root/papelera_temp/README.md`.
