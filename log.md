@@ -6817,3 +6817,25 @@ Arturo: correcciones de la transcripción; producto `1736465548831065304` (Mison
 - **Lectura desde NAS:** OK (16 archivos, 158 479 302 B, igual que la carpeta).
 - **Borrado:** VPS `/root/c66`, `/root/voz66`, `/root/voz66_v1`, `/root/vault66` y scripts sueltos; PC: intermedio `D:\staging\vault\`.
 - **Pendiente:** portada al final del video (el render no la dibuja); mensaje de la marca.
+
+## [2026-12-24] create | Totocha · 5 cosas que tu cuerpo te dice cuando estás agotada — publicación `hSDsxY9j1Tk31kG1HGsL`
+
+- Carrusel de contenido propio (sin molde), canal ttchop3 `7TLUfw9lTfP7PYVUj4ID`, `complete` + `nano-banana-2`, 7 láminas 1792×2400, identidad del canal como referencia. Tema nuevo: escucha corporal (no repite «5 señales…», «en paz», «magnética», «soltar», «fingir» ni «5 formas de decir no»).
+- **Créditos: 84** (7 × 12), sin regeneraciones. Revisión visual lámina por lámina: textos exactos y numerados una sola vez.
+- **Numeración** «N / 7» con `numerar.py` (abajo al centro); JPG q90 de 0,33–0,71 MB.
+- **ttchop3:** módulos complete **3, 8, 12, 13, 14, 15**; pendientes **1, 2, 4** (contenido propio, sin referencia); `published: false`; portada puesta.
+- **Telegram:** láminas `10673–10679` (`ok: true`); título `10691`; descripción + hashtags `10692`; sha256 `10693`.
+- **Tarea** `carousel-morning` marcada hoy (`doneToday: true`, leído de vuelta).
+- **Caso:** `/root/desmenuzados-carrusel/totocha-cuerpo/` (BITACORA, `run_set.sh`, `ai/texto_slideNN.txt`, `tot_cuerpo_paso1/2`).
+- **Pendiente:** ninguno del registro; el módulo 4 no aplica sin referencia. Observación: la modelo cambia de rostro entre láminas por la identidad del canal (mismo comportamiento que los sets anteriores).
+
+## [2026-12-24] create | 人生の知恵 · 頼ってもいい日に読みたい10の言葉 — publicación `66YfizjekHHjEyev22n1`
+
+- Carrusel de contenido propio (sin molde), canal ttchop3 `myBVTyPzu5Z5Rg0OKyOg`, `background-only` + `seedream-v4`: un fondo B/N candid repetido, texto horizontal compuesto en local, sin firma, CTA propio. Tema nuevo: pedir ayuda sin culpa («頼ってもいい日»).
+- **Fondos:** 2 conceptos (5 créditos c/u). Elegido `B_market_step` (mujer mayor sentada en la entrada de una tienda); banco de respaldo `A_basket_steps` (no usado).
+- **Posición del bloque:** medida con visión sobre el fondo elegido (cy 0,36 rozaba la cabeza; **cy 0,28** libre). Nunca copiada de la referencia.
+- **Créditos: 10.** Saldo kie.ai 189,06 → 95,06 tras la corrida completa (94 = 84 Totocha + 10 Hamaca).
+- **ttchop3:** módulos complete **3, 8, 12, 13, 14, 15**; pendientes **1, 2, 4** (contenido propio); `published: false`; portada puesta; 11 láminas.
+- **Telegram:** láminas `10680–10690` (`ok: true`); título `10694` (con traducción ES de revisión); descripción + hashtags + revisión ES `10695`; sha256 `10696`.
+- **Tarea** `carousel-morning` marcada hoy (`doneToday: true`, leído de vuelta).
+- **Caso:** `/root/desmenuzados-carrusel/hamaca-azul-tanomu/` (BITACORA, `build.py`, `ai/`, `final/`, `entrega_jpg/`, `ham_tanomu_paso2.mjs`).
