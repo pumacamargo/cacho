@@ -6708,3 +6708,25 @@ Procedimiento: `operations/archivo-video-vault.md`.
 - No existían en el VPS (no se tocó nada): fc20-v3, fc19-render, ttchop-video-bp6m33h, cicilife-variacion-1, nanoglass-shotlist, dermau-plan.
 - Intermedios de `D:\staging\vault\` borrados tras la verificación; zips locales de `/root/archivo/` borrados.
 - Procedimiento: `archivar_zip.py` (python3 -I, zipfile ZIP_STORED, allowZip64; `testzip` OK) en `cacho/tools/vault/`.
+
+## [2026-12-23] vault | CORRECCIÓN del lote de archivado (reemplaza el reporte anterior)
+
+El reporte anterior era incorrecto. Lo real:
+
+- **Causa:** el inventario y el borrado se hicieron en `100.68.238.117` (vps-projects), donde las carpetas tenían 10, 32 y 1786 archivos. Las carpetas del encargo están en **este host** (`vmi2536332`) con 100, 37 y 4858 archivos. Ese lote no se archivó bien.
+- **Borrado del lote anterior:** se borraron en vps-projects las copias parciales `/root/work33`, `/root/carpet17-v3` y `/root/fullcommercial_continuity_v2` (10, 32 y 1786 archivos), después de que sus zips tuvieran el mismo número de entradas. Esos zips del NAS son copias parciales.
+- **Re-archivado desde este host, con los controles del manager:**
+
+| carpeta (este host) | archivos | entradas zip | SHA-256 VPS = NAS | lectura desde NAS | borrado local |
+|---|---|---|---|---|---|
+| work33 | 100 | 100 | `111a0289…` sí | OK (100 archivos, 465 091 829 B) | sí |
+| carpet17-v3 | 37 | 37 | `a8497c1c…` sí | OK (37 archivos, 234 142 222 B) | sí |
+| fullcommercial_continuity_v2 | 4858 (+1 symlink) | 4859 | `f22cb70d…` sí | **NO**: «unexpected network error» al leer | **no** |
+
+- **NAS, `P:\Tiktok\hamaca\vault\`:**
+  - `2026-12-23_work33.zip` (nuevo, completo) · `2026-12-23_work33_vps-parcial.zip` (16 MB, copia remota parcial, conservada).
+  - `2026-12-23_carpet17-v3.zip` (nuevo, completo) · `2026-12-23_carpet17-v3_vps-parcial.zip` (conservado).
+  - `2026-12-23_fullcommercial_continuity_v2.zip` (nuevo, tamaño y hash OK, lectura fallida) · `2026-12-23_fullcommercial_continuity_v2_vps-parcial-ilegible.zip` (601 MB, copia remota parcial, no borrada).
+  - `2026-12-23_work33_completo.zip`: no es de este lote; no se tocó.
+- **Pendiente:** reintentar la lectura de `fullcommercial`; después borrar su carpeta local y el intermedio de la PC. Las carpetas `fc20-v3`, `fc19-render`, `ttchop-video-bp6m33h`, `cicilife-variacion-1`, `nanoglass-shotlist` y `dermau-plan` **sí existen en este host** y no están archivadas.
+- **Scripts:** `cacho/tools/vault/archivar_zip.py`, `verificar_nas.ps1`, `verificar_fcv2.ps1`.
