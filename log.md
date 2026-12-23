@@ -6765,3 +6765,16 @@ Por indicación de Arturo: borrados del NAS `2026-12-23_carpet17-v3_vps-parcial.
 - **Corrección en el skill (ya aplicada):** un rótulo = una frase clave de 4–10 caracteres por línea del guion, nunca el texto hablado partido; si no cabe, se acorta la frase clave. `video-traduccion.md` (paso 8) dice lo mismo. `recreated-video-montage-and-captions.md` (líneas 140–145): regla de frase clave y verificación de `pill.centerY == 505` al duplicar props.
 - **Caso 64 corregido:** 10 frases clave con su ventana (`props64.json`), píldora centerY 505. Enviado por Telegram como `10661` (el `10659` estaba dañado).
 - **Pendiente:** 57, 60 y 63 siguen con subtítulos y centerY 1400 en ttchop3; se rehacen si Arturo lo pide.
+
+## [2026-12-23] create | Caso 64 · Termo (video traducción, dos voces) — publicación `YxwrkdBRJ3BgcxuGFnKy`
+
+Arturo: «video de traducción igual que el 63»; corrección de overlays (frases clave, píldora 505); «bitácora y tt3» antes de archivar.
+
+- **Material:** grabación `20261222_203104.mp4` (39.2 s), recortada a 26.9 s (807 cuadros, 1080×1920, 30 fps).
+- **Guion:** 10 líneas confirmadas por Arturo. Palabras de niño: ぶた→ふた (L5) y ポタン→ボタン (L6). Voces: hombre PumaVoice01, mujer Momoko's Voice01, 1.25×, 0.25 s entre líneas. Máster de voz 26.15 s.
+- **Rótulos:** 10 frases clave (una por línea del guion), píldora centerY 505. Verificado en cuadros de 2.0, 10.8 y 14.5 s.
+- **Versión entregada:** `v64d_master.mp4` (la corregida). Versiones anteriores (`v64_caps*`, `v64_master_clean`, `chat64*`) no son entrega.
+- **Telegram:** video corregido `10661` (el `10659` llegó dañado por copia incompleta). Título y hashtags `10657` (ありがとう、これ何？タンブラーもらった！ / #TikTokShopこれ買い #タンブラー #保温タンブラー #ボトル #プレゼント).
+- **ttchop3:** módulos complete 2, 3, 5, 8, 9, 11, 12, 13, 14, 15; `published:false`; PATCH 200; HEAD 200 en video y voz.
+- **Pendiente:** **productId del termo** (módulo 6 sin producto; los claims de temperatura, tapa y «viral» no están verificados contra la ficha). Módulos 1, 4, 6, 7, 10, 16, 17 sin completar.
+- **Script:** `tools/ttchop3/registrar_64.mjs`, `voz64.mjs`.
