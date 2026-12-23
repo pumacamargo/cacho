@@ -6666,3 +6666,15 @@ Arturo: usar el **segundo clip** del 63 (`20261222_202719.mp4`, 38.3 s); product
 ## [2026-12-23] regla | Archivado de video en el NAS (vault)
 
 Arturo fijó el workflow: al terminar cada video se empaqueta (grabaciones, assets, recetas y solo el último render; los renders descartados no se archivan), se archiva en `P:\Tiktok\hamaca\vault\`, se verifica SHA-256 en origen y destino, y solo después se borra del VPS. Procedimiento en [[archivo-video-vault]].
+
+## [2026-12-23] vault | Archivo del caso 63 — PENDIENTE de copia al NAS (bloqueado)
+
+Procedimiento: `operations/archivo-video-vault.md`.
+
+- **Zip:** `vps-projects:/root/vault63/2026-12-23_hamaca-shop_afeitadora-traduccion-63.zip` · 242 215 906 B · `zip -T` OK · **SHA-256 `e22b1dd6c3d60209f9eb32984fac77377aa6592ce06d864b458fc94a28b91cfc`**.
+- **Contenido:** 1_grabaciones_originales (m2_1, m2_2) · 2_assets (cover, voz L01–L15 wav/mp3, voz63 máster y colocada, sil, list) · 3_recetas (props63, lines63, place63, scripts voz63.mjs y registrar_63.mjs) · 4_render_aprobado (`v63_master_clean2.mp4`, único render).
+- **Descartados (no archivados):** v63_caps, v63_caps2, v63_mux, v63b_mux, v63_master_clean (versiones intermedias), v63_base.mp4 (intermedio reproducible).
+- **PC:** copia en `D:\staging\2026-12-23_hamaca-shop_afeitadora-traduccion-63.zip`, SHA-256 verificado igual al origen.
+- **Bloqueo:** en la PC la unidad `P:` está **Unavailable** (`\\Polaris\Projects`), y `\\100.91.254.118\Projects` no es accesible desde la sesión SSH. No se tocaron mapeos ni credenciales.
+- **Borrado del VPS:** NINGUNO (la verificación en el NAS no se completó).
+- **Siguiente paso:** reparar la unidad P: en la PC (o autorizar la ruta SMB) y completar la copia a `P:\Tiktok\hamaca\vault\`; luego verificar SHA-256 en destino y `zip -T` y borrar del VPS.
