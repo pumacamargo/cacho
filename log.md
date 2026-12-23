@@ -6749,3 +6749,7 @@ Creada la estructura: `proyectos/tiktok/{shaver,otros}`, `proyectos/gerardo`, `p
 ## [2026-12-23] limpieza | borrado dualshaver-announcer
 
 Borrada `/root/dualshaver-announcer` (~0.86 GB) por confirmación de Arturo. No la usaba ningún cron; sí aparece como ejemplo en skills de ttchop-content-ops y en `desmenuzado-carrusel.md`. Esos ejemplos son históricos y siguen válidos como referencia.
+
+## [2026-12-23] limpieza | borrado fullcommercial_continuity_v2 (local y NAS)
+
+Por indicación de Arturo se borraron: el zip local `/root/archivo/2026-12-23_fullcommercial_continuity_v2.zip` y los dos zips del NAS con ese nombre (`…_v2.zip` 573 MB, sin lectura posible desde el NAS, y `…_vps-parcial-ilegible.zip`). La carpeta de `/root` ya se había borrado antes. El material de esa versión no tiene copia verificada.
