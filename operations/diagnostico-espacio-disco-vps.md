@@ -16,7 +16,9 @@ Auditoría de solo lectura del disco de [[hardware-vps-tools]] tras la alerta de
 
 `/dev/sda3` (raíz `/`): 96 GB totales, 87 GB usados, **4.4 GB libres (96 %)**.
 
-Confirmado en la revisión: **el espacio NO lo consumen copias de videos del NAS**. Todo el material audiovisual del VPS —clips de ttchop_robot, salidas de n8n y postiz, y el material del curso Gerardo Santiago— suma menos de 1 GB. Del curso solo hay 49 MB de video temporal y ~1.5 GB de entornos/modelos de transcripción en el scratch de `jr_developer`.
+Confirmado en la revisión: **el espacio NO lo consumen copias de videos del NAS**. Todo el material audiovisual del VPS —clips de ttchop_robot, salidas de n8n y postiz— suma menos de 1 GB.
+
+**Corrección 2026-12-23:** lo anterior no contemplaba `/root/gerardo_videos/` (11 GB, 70 carpetas). Se revisó contra el NAS (`Tiktok\Learning\gerardoSantiago_course`, 86 videos): 25 mp4 tenían copia exacta por tamaño y se borraron del VPS (~7 GB); 6 mp4 sin copia se subieron a `vps_rescate_2026-12-23\` con SHA-256 verificado y luego se borraron del VPS. Quedan en el VPS 297 fragmentos `.ts` (~0.13 GB), sin copia en el NAS. Disco tras la limpieza: 82 % usado, 17 GB libres.
 
 ## Consumidores principales
 
