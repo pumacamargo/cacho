@@ -6757,3 +6757,11 @@ Por indicación de Arturo se borraron: el zip local `/root/archivo/2026-12-23_fu
 ## [2026-12-23] limpieza | borrado de zips parciales y fragmentos .ts
 
 Por indicación de Arturo: borrados del NAS `2026-12-23_carpet17-v3_vps-parcial.zip` y `2026-12-23_work33_vps-parcial.zip` (copias parciales de la máquina vps-projects, ya sin uso). Borrados del VPS los 297 fragmentos `.ts` de `/root/gerardo_videos/` (~0.13 GB; eran segmentos HLS del curso Gerardo Santiago). `/root/gerardo_videos/` queda en 3.1 MB.
+
+## [2026-12-23] docs | Overlays: frase clave por línea, no subtítulos; píldora centerY 505
+
+- **Error:** en los casos 57, 60, 63 y 64 los rótulos se hicieron como subtítulos (la línea hablada partida en trozos) y con `pill.centerY 1400`, copiado del caso 56.
+- **Origen en la documentación:** `video-traduccion.md` tenía un paréntesis que decía «una línea de más de ~16 caracteres se parte en varios rótulos», y `recreated-video-montage-and-captions.md` decía «una línea larga del guion = varios rótulos». Ambos sugerían partir el texto hablado.
+- **Corrección en el skill (ya aplicada):** un rótulo = una frase clave de 4–10 caracteres por línea del guion, nunca el texto hablado partido; si no cabe, se acorta la frase clave. `video-traduccion.md` (paso 8) dice lo mismo. `recreated-video-montage-and-captions.md` (líneas 140–145): regla de frase clave y verificación de `pill.centerY == 505` al duplicar props.
+- **Caso 64 corregido:** 10 frases clave con su ventana (`props64.json`), píldora centerY 505. Enviado por Telegram como `10661` (el `10659` estaba dañado).
+- **Pendiente:** 57, 60 y 63 siguen con subtítulos y centerY 1400 en ttchop3; se rehacen si Arturo lo pide.
