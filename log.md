@@ -6678,3 +6678,11 @@ Procedimiento: `operations/archivo-video-vault.md`.
 - **Bloqueo:** en la PC la unidad `P:` está **Unavailable** (`\\Polaris\Projects`), y `\\100.91.254.118\Projects` no es accesible desde la sesión SSH. No se tocaron mapeos ni credenciales.
 - **Borrado del VPS:** NINGUNO (la verificación en el NAS no se completó).
 - **Siguiente paso:** reparar la unidad P: en la PC (o autorizar la ruta SMB) y completar la copia a `P:\Tiktok\hamaca\vault\`; luego verificar SHA-256 en destino y `zip -T` y borrar del VPS.
+
+## [2026-12-23] vault | Caso 63 — copia al NAS hecha y hash verificado; falta prueba de apertura (en curso)
+
+- Montaje temporal RW (`/mnt/polaris_rw`, `/root/.smb-polaris.cred`, según `operations/acceso-nas-polaris.md` § «Escribir al NAS desde el VPS»).
+- Destino: `//100.91.254.118/Projects/Tiktok/hamaca/vault/2026-12-23_hamaca-shop_afeitadora-traduccion-63.zip` · 242 215 906 B.
+- **SHA-256 origen = destino = `e22b1dd6c3d60209f9eb32984fac77377aa6592ce06d864b458fc94a28b91cfc`.**
+- Prueba de apertura en el NAS (`zip -T`, `unzip -t`) sigue corriendo más de 11 min sobre CIFS, sin resultado; se dejó en segundo plano. **No se ha borrado nada del VPS.**
+- Pendiente: resultado de `zip -T`, desmontar `/mnt/polaris_rw`, y solo después borrar del VPS.
