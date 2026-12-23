@@ -6741,3 +6741,7 @@ El reporte anterior era incorrecto. Lo real:
 ## [2026-12-23] regla | papelera_temp: sin_usar / usado
 
 Creada `/root/papelera_temp/` con `sin_usar/` (15 proyectos cerrados, 4.9 GB, movidos sin borrar) y `usado/`. Regla: al usar información de un proyecto de `sin_usar/`, se pasa a `usado/`. Borrar sigue requiriendo confirmación y copia verificada en el NAS. Procedimiento en [[archivo-video-vault]].
+
+## [2026-12-23] org | estructura /root/proyectos (primer lote)
+
+Creada la estructura: `proyectos/tiktok/{shaver,otros}`, `proyectos/gerardo`, `proyectos/otros`, y `herramientas/`. Movidos sin referencias activas: shaver18-overlays-v3…v7, shaver18-final-v2, shaver-book-full-delivery, dualshaver20-work-v3 (a `tiktok/shaver/`), y fc20-arturo (a `tiktok/otros/`). Dos con 1 referencia (`shaver18-origimages`, `shaver18-v3-prodc6ftp5t`) quedaron con enlace simbólico en la ruta vieja. No movidos: `dualshaver-announcer` (20 referencias) y `video-breakdown-19-dualshaver` (6), hasta actualizar esas rutas. Guía en `/root/proyectos/README.md`.
