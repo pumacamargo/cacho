@@ -6753,3 +6753,7 @@ Borrada `/root/dualshaver-announcer` (~0.86 GB) por confirmación de Arturo. No 
 ## [2026-12-23] limpieza | borrado fullcommercial_continuity_v2 (local y NAS)
 
 Por indicación de Arturo se borraron: el zip local `/root/archivo/2026-12-23_fullcommercial_continuity_v2.zip` y los dos zips del NAS con ese nombre (`…_v2.zip` 573 MB, sin lectura posible desde el NAS, y `…_vps-parcial-ilegible.zip`). La carpeta de `/root` ya se había borrado antes. El material de esa versión no tiene copia verificada.
+
+## [2026-12-23] limpieza | borrado de zips parciales y fragmentos .ts
+
+Por indicación de Arturo: borrados del NAS `2026-12-23_carpet17-v3_vps-parcial.zip` y `2026-12-23_work33_vps-parcial.zip` (copias parciales de la máquina vps-projects, ya sin uso). Borrados del VPS los 297 fragmentos `.ts` de `/root/gerardo_videos/` (~0.13 GB; eran segmentos HLS del curso Gerardo Santiago). `/root/gerardo_videos/` queda en 3.1 MB.
