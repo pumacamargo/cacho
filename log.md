@@ -6628,6 +6628,13 @@ Corrida de las 07:00 JST (carrusel diario, Totocha primero y Hamaca Azul despué
 - **Hamaca Azul** — publicación `ADMtVcBh9ZHFVUOfvWgs` (`published: false`). Fondo `seedream-v4` (un solo fondo B/N candid, 2 conceptos = 10 créditos) + texto horizontal y «N / 11» en local (bloque bajado a 0.78 bajo la figura). Módulos `complete` 3, 8, 12, 13, 14, 15; **1, 2, 4 pendientes**. Créditos: **10**. Entregado por Telegram 10629–10642 (láminas, título, descripción JP + revisión ES, sha256). Caso: `/root/desmenuzados-carrusel/hamaca-azul-ame/` (BITACORA.md).
 - Total del día: 118 créditos (saldo kie.ai 307,06 → 189,06). Marcas `carousel-morning` de ambos canales hechas y leídas (`doneToday: true`).
 
+## [2026-12-23] comentarios | Revisión diaria de comentarios @hamaca.azul (celular por adb) — sin respuestas nuevas
+- Teléfono SC-53F (RFGL42NBSHB) `device`, desbloqueado; TikTok abrió en «For You» → Inbox → Activity & new followers → menú ▾ → Comments. Cuenta: @hamaca.azul (la sesión ya estaba activa).
+- Lista Comments: 66 filas, pero **0 marcadas «View reply»** (el 21-dic marcaba 55 como respondidas). La lista no sirve para el estado; se cruzó con los logs de sweep (21 y 22-dic).
+- Ya contestados en lotes previos (ENVIADO en logs): 58 autores (incluye 4 del 22-dic: Y867953124, 鈴ムー, シャケ, マロニー). Nada nuevo se envió hoy.
+- Omitidos a propósito (igual que el 22-dic): 平野雄一 (2º comentario, autor duplicado: el script tomaría el 1º ya respondido → revisión manual); ゴエモン (dirigido a un tercero, 松村); user8236977276101 (tono de amenaza en broma: decisión de Arturo); 10 solo emoji/sticker (ちえぴ, Shoroz jutt, Asam Alrshed, カズ, 岡山賢, ayumi＊, HIRO4466, サスケ, にんじん, user7184381634598).
+- Tarea `review-comments` marcada: `tot3_tarea_marcar.mjs` dio 401 (token vencido, sin PATCH); `token_refresh.mjs` y reintento → PATCH 200, doneToday:true leído de vuelta.
+
 ## [2026-12-22] nas | Cinco carpetas más para grabaciones (63–67)
 
 Arturo: *«Hasme 5 carpetas más»*. Continúa la serie 57–62: `Tiktok/hamaca/edits/63_grabacion_pendiente` … `67_grabacion_pendiente`, cada una con `input/recordings/`, `editables/`, `breakdown/`, `tools/`. Verificado por lectura de vuelta desde el montaje rw temporal y `ls` del montaje ro; desmontado. Sin publicaciones en tt3 todavía.
@@ -6641,3 +6648,17 @@ Arturo: *«Ya las subí al NAS, súbelas a tt3 como ayer»*. Mismo procedimiento
 - **Verificación:** 12/12 objetos (m5 con metadata autenticada → tamaño igual al local; m2 con URL 200/206); nombres de m5 iguales a los del NAS; Hamaca Shop sin nombres duplicados (54 publicaciones).
 - **Incidencias:** la subida de 66 y 67 falló dos veces por `write ETIMEDOUT` hacia tt3 (antes de crear nada); se relanzaron cada una sola y entraron limpias. Sin duplicados ni publicaciones huérfanas.
 - Logs: `vps-projects:/root/grab_tt3/run2.log`, `run3.log`, `run4.log`.
+
+## [2026-12-23] create | Caso 63 · Afeitadora Mison Lab (video traducción ES→JA, dos voces) — publicación `8THAzFlnHb8QOKYv4c4L`
+
+Arturo: usar el **segundo clip** del 63 (`20261222_202719.mp4`, 38.3 s); producto `1736465548831065304`; transcripción separada por hablante, correcciones suyas, guion casual; voces hombre = PumaVoice01, mujer = Momoko's Voice01; 2–3 palabras de niño; video por Telegram; título y hashtags por Telegram; «bitácora y tt3».
+
+- **Guion:** 15 líneas confirmadas por Arturo. Palabras de niño: 照り→髭剃り (línea 8), コンタクト→コンパクト (línea 14). Rótulos con la palabra correcta.
+- **Voz:** 15 líneas, una llamada por línea (con «sí»). Máster de voz 25.13 s, colocado en secuencia (pausas de 0.25 s) sobre el video: 33.3 s.
+- **Montaje:** video base = clip 2 recortado a 33.305 s (1080×1920, 30 fps, 999 cuadros). Rótulos `props63.json`: 17 (la línea 14 partida en 3 por desborde del cuadro).
+- **Verificación:** decode OK, volumen media −20.0 / pico −3.4 dB, hoja de contacto revisada, fotogramas de los rótulos 14 revisados.
+- **Límite conocido:** la mujer no sale en cámara; solo se ve al hombre.
+- **Entrega:** Telegram mensaje `10654` (copia recomprimida 17 MB; el máster de 107 MB dio 413). Título y hashtags en mensaje `10655`.
+- **ttchop3:** módulos complete 2, 3, 5, 6, 8, 9, 11, 12, 13, 14, 15; `published:false`; PATCH 200; HEAD 200 en video y voz. Script `tools/ttchop3/registrar_63.mjs`, `voz63.mjs`.
+- **Pendiente:** revisión de Arturo; copia al NAS sin hacer; Arturo publica.
+- **Aprendizajes:** ver skill `ttchop-content-ops` → `references/video-traduccion-y-entrega.md` (transcripción por hablante, producto de tt3, límite 50 MB de Telegram, un render por archivo de salida).
