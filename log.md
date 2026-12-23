@@ -6745,3 +6745,7 @@ Creada `/root/papelera_temp/` con `sin_usar/` (15 proyectos cerrados, 4.9 GB, mo
 ## [2026-12-23] org | estructura /root/proyectos (primer lote)
 
 Creada la estructura: `proyectos/tiktok/{shaver,otros}`, `proyectos/gerardo`, `proyectos/otros`, y `herramientas/`. Movidos sin referencias activas: shaver18-overlays-v3…v7, shaver18-final-v2, shaver-book-full-delivery, dualshaver20-work-v3 (a `tiktok/shaver/`), y fc20-arturo (a `tiktok/otros/`). Dos con 1 referencia (`shaver18-origimages`, `shaver18-v3-prodc6ftp5t`) quedaron con enlace simbólico en la ruta vieja. No movidos: `dualshaver-announcer` (20 referencias) y `video-breakdown-19-dualshaver` (6), hasta actualizar esas rutas. Guía en `/root/proyectos/README.md`.
+
+## [2026-12-23] limpieza | borrado dualshaver-announcer
+
+Borrada `/root/dualshaver-announcer` (~0.86 GB) por confirmación de Arturo. No la usaba ningún cron; sí aparece como ejemplo en skills de ttchop-content-ops y en `desmenuzado-carrusel.md`. Esos ejemplos son históricos y siguen válidos como referencia.
