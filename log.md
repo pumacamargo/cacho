@@ -6662,3 +6662,7 @@ Arturo: usar el **segundo clip** del 63 (`20261222_202719.mp4`, 38.3 s); product
 - **ttchop3:** módulos complete 2, 3, 5, 6, 8, 9, 11, 12, 13, 14, 15; `published:false`; PATCH 200; HEAD 200 en video y voz. Script `tools/ttchop3/registrar_63.mjs`, `voz63.mjs`.
 - **Pendiente:** revisión de Arturo; copia al NAS sin hacer; Arturo publica.
 - **Aprendizajes:** ver skill `ttchop-content-ops` → `references/video-traduccion-y-entrega.md` (transcripción por hablante, producto de tt3, límite 50 MB de Telegram, un render por archivo de salida).
+
+## [2026-12-23] regla | Archivado de video en el NAS (vault)
+
+Arturo fijó el workflow: al terminar cada video se empaqueta (grabaciones, assets, recetas y solo el último render; los renders descartados no se archivan), se archiva en `P:\Tiktok\hamaca\vault\`, se verifica SHA-256 en origen y destino, y solo después se borra del VPS. Procedimiento en [[archivo-video-vault]].
