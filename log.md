@@ -6807,3 +6807,13 @@ Arturo: correcciones de la transcripción; producto `1736465548831065304` (Mison
 - **Telegram:** video copia recomprimida `10664` (guion anterior) y `10665` (guion de la marca); título y hashtags `10666`; imagen del último cuadro `10667` (incorrecta, texto del 56); portada `10668`.
 - **ttchop3:** módulos complete 2, 3, 5, 6, 8, 9, 11, 12, 13, 14, 15; `published:false`; producto `1736465548831065304`. Script `tools/ttchop3/registrar_66.mjs`, `voz66.mjs`.
 - **Pendiente:** portada en el video; mensaje de la marca (`cacho` lo tiene en la conversación, no guardado); archivado (en curso).
+
+## [2026-12-23] vault | Caso 66 — ARCHIVADO en el NAS y borrado del VPS
+
+- **Ruta en el NAS:** `P:\Tiktok\hamaca\vault\2026-12-23_hamaca-shop_afeitadora-traduccion-66.zip` (158 482 820 B).
+- **Contenido (16 archivos):** 1_grabaciones_originales (`20261222_205946.mp4`) · 2_assets (portada `v66_portada.jpg`, voz master y raw, `lines66.json`) · 3_recetas (`props66b.json`, `voz66.mjs`, `registrar_66.mjs`) · 4_render_aprobado (`v66c_master.mp4`).
+- **Descartados:** `v66_caps`, `v66b_*`, `v66c_caps`, `chat66*`, bases intermedias.
+- **SHA-256 VPS = PC = NAS:** `6fab3799aa92b0fc6cfdf1dc665768b4ca961c03f91f54259c55108cb27d6353`.
+- **Lectura desde NAS:** OK (16 archivos, 158 479 302 B, igual que la carpeta).
+- **Borrado:** VPS `/root/c66`, `/root/voz66`, `/root/voz66_v1`, `/root/vault66` y scripts sueltos; PC: intermedio `D:\staging\vault\`.
+- **Pendiente:** portada al final del video (el render no la dibuja); mensaje de la marca.
