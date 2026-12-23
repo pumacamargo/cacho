@@ -6696,3 +6696,15 @@ Procedimiento: `operations/archivo-video-vault.md`.
 - **Borrado del VPS:** `/root/vault63/` (zip y origen), `/root/c63/` (grabaciones, renders y ediciones intermedias) y `/root/voz63/` (voces y listas). Los renders descartados no se archivaron.
 - **Lo que queda en el VPS del caso:** nada.
 - Montaje temporal `/mnt/polaris_rw` desmontado y procesos de prueba terminados.
+
+## [2026-12-23] vault | Lote de archivado y limpieza (autorizado por Arturo, vía Manager)
+
+| carpeta | zip en NAS | SHA-256 (16) | coincide | borrado VPS |
+|---|---|---|---|---|
+| work33 | `P:\Tiktok\hamaca\vault\2026-12-23_work33.zip` (16 356 377 B) | 0670e131bc5a860d | sí (VPS = PC = NAS) | sí (16 MB) |
+| carpet17-v3 | `P:\Tiktok\hamaca\vault\2026-12-23_carpet17-v3.zip` (128 728 841 B) | d4c2bf5474baeb01 | sí | sí (123 MB) |
+| fullcommercial_continuity_v2 | `P:\Tiktok\hamaca\vault\2026-12-23_fullcommercial_continuity_v2.zip` (601 031 188 B) | 1936a479487b9235 | sí | sí (578 MB) |
+
+- No existían en el VPS (no se tocó nada): fc20-v3, fc19-render, ttchop-video-bp6m33h, cicilife-variacion-1, nanoglass-shotlist, dermau-plan.
+- Intermedios de `D:\staging\vault\` borrados tras la verificación; zips locales de `/root/archivo/` borrados.
+- Procedimiento: `archivar_zip.py` (python3 -I, zipfile ZIP_STORED, allowZip64; `testzip` OK) en `cacho/tools/vault/`.
