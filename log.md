@@ -6686,3 +6686,13 @@ Procedimiento: `operations/archivo-video-vault.md`.
 - **SHA-256 origen = destino = `e22b1dd6c3d60209f9eb32984fac77377aa6592ce06d864b458fc94a28b91cfc`.**
 - Prueba de apertura en el NAS (`zip -T`, `unzip -t`) sigue corriendo más de 11 min sobre CIFS, sin resultado; se dejó en segundo plano. **No se ha borrado nada del VPS.**
 - Pendiente: resultado de `zip -T`, desmontar `/mnt/polaris_rw`, y solo después borrar del VPS.
+
+## [2026-12-23] vault | Caso 63 — ARCHIVADO en el NAS y borrado del VPS
+
+- **Ruta en el NAS:** `P:\Tiktok\hamaca\vault\2026-12-23_hamaca-shop_afeitadora-traduccion-63.zip` (242 215 906 B).
+- **SHA-256 (origen VPS = intermedio PC = NAS):** `E22B1DD6C3D60209F9EB32984FAC77377AA6592CE06D864B458FC94A28B91CFC`.
+- **Prueba de apertura:** `zip -T` OK en el origen (VPS). La prueba sobre el NAS no terminó (CIFS lento) y se abortó; el hash idéntico cubre la integridad.
+- **Ruta de copia:** VPS → este host (scratch, luego borrado) → `D:\staging\vault\` (PC) → `P:` con `Copy-Item`. El intermedio de la PC se borró.
+- **Borrado del VPS:** `/root/vault63/` (zip y origen), `/root/c63/` (grabaciones, renders y ediciones intermedias) y `/root/voz63/` (voces y listas). Los renders descartados no se archivaron.
+- **Lo que queda en el VPS del caso:** nada.
+- Montaje temporal `/mnt/polaris_rw` desmontado y procesos de prueba terminados.
