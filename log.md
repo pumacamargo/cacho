@@ -6788,3 +6788,10 @@ Arturo: «video de traducción igual que el 63»; corrección de overlays (frase
 - **Lectura desde NAS:** OK (18 archivos, 147 358 462 B, igual que la carpeta).
 - **Borrado:** VPS `/root/c64`, `/root/voz64`, `/root/vault64` y scripts sueltos (`dl64.mjs`, `voz64.mjs`, `registrar_64.mjs`). PC: intermedio `D:\staging\vault\` borrado. Scratch local: copia borrada.
 - **Pendiente:** productId del termo (módulo 6) y verificación de claims.
+
+## [2026-12-23] docs | archivo-video-vault como fuente única; papelera-temp; índice y mapa
+
+- `operations/archivo-video-vault.md` pasa a ser la fuente única del archivado al NAS: se copió aquí el procedimiento completo (antes vivía solo en una skill de tt3_video) y apunta al script `tools/vault/archivar_zip.py`.
+- Nueva página `operations/papelera-temp.md` (sin_usar/usado).
+- `index.md` y `operations/mapa-documentacion.md` enlazan ambas páginas.
+- Pendiente: la copia de la skill en el perfil de tt3_video debe apuntar aquí (no tiene que duplicar el procedimiento). Lo indica la auditoría de technician_mamado.

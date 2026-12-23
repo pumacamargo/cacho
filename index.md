@@ -162,3 +162,9 @@
 ## Comparisons
 
 ## Queries
+
+## Runbooks de disco y archivo (2026-12-23)
+
+- [[archivo-video-vault]] — archivado de proyectos de video en el NAS: procedimiento completo, script `tools/vault/archivar_zip.py`, trampas y ciclo de variaciones.
+- [[papelera-temp]] — `/root/papelera_temp/`: `sin_usar/` y `usado/`, con la regla de mover antes de usar.
+- [[diagnostico-espacio-disco-vps]] — diagnóstico del espacio en disco del VPS.

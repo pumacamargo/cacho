@@ -64,6 +64,12 @@ duplicado se desincroniza y se paga dos veces (se lee en los dos lados).
 en **UNA copia canónica** y **se copia a los demás perfiles** — nunca dos veces a mano, o las copias divergen
 sin que nadie se entere (pasó el 2026-12-10). El vigilante del lunes avisa de las divergencias nuevas.
 
+## Disco y archivo de video (2026-12-23)
+
+- **Archivado de un caso de video al NAS** → [[archivo-video-vault]] (fuente única del procedimiento; las skills de los agentes apuntan aquí, no tienen copia propia).
+- **Proyectos pasados fuera de uso** (`/root/papelera_temp/sin_usar/` y `usado/`) → [[papelera-temp]].
+- **Organización de `/root`** → `/root/proyectos/README.md` (tiktok/shaver, tiktok/otros, gerardo, otros); la guía vive en el VPS, no en el wiki.
+
 ## Qué se le exige a la documentación (estándar de Arturo)
 
 1. **Que exista y sea encontrable**: toda página nueva entra a `index.md` con un resumen de **una línea**
