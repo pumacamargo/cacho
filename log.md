@@ -6852,3 +6852,14 @@ Arturo subió 7 videos a `Tiktok/hamaca/edits/meantime/` separados en 5 carpetas
 - Resultado: 68 = 2 videos · 69 = 2 · 70 = 1 · 71 = 1 · 72 = 1. `meantime` quedó vacío (0 archivos). Montaje rw desmontado.
 - Script: `vps-projects:/root/grab_tt3/mover_meantime.sh`, log `mover.log`.
 - Pendiente: subir a tt3 cuando Arturo lo pida (no hecho todavía).
+
+## [2026-12-23] create + vault | Caso 67 · Manta de Navidad (traducción EN→JA, dos voces) — publicación `jchJ48TBF06Cf6gBoEvw`
+
+- **Material:** `20261222_204244.mp4` (37.8 s), recortado a 28.0 s (841 cuadros, 1080×1920).
+- **Guion:** 12 líneas, traducción fiel del original EN confirmada por Arturo. Hombre PumaVoice01, mujer Momoko's Voice01, 1.25×. Palabras de niño: ブランケッツ (L3, rótulo ブランケット) y やらわかい (L5, rótulo やわらかい).
+- **Claims:** «viral», «súper cálida» y «favorito» NO verificados (sin productId). Arturo: «no estamos prometiendo nada».
+- **Rótulos:** 12 frases clave, píldora centerY 505.
+- **Portada:** `v67_portada.jpg` (7.5 s, ブランケット / クリスマスプレゼント), hecha aparte. El último cuadro del máster aún NO la lleva (el render no dibuja el endCard). Problema del 66 repetido.
+- **Telegram:** video `10669` (dañado) y `10670` (copia verificada); título y hashtags `10671`.
+- **ttchop3:** módulos complete 2, 3, 5, 8, 9, 11, 12, 13, 14, 15; módulo 6 (producto) vacío por instrucción; `published:false`. Script `tools/ttchop3/registrar_67.mjs`, `voz67.mjs`.
+- **Pendiente:** productId del producto; portada en el último cuadro.
