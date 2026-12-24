@@ -135,3 +135,11 @@ Arturo pidió 6 carpetas para subir sus grabaciones. Se crearon en `Tiktok/hamac
 - `57_grabacion_pendiente` · `58_grabacion_pendiente` · `59_grabacion_pendiente` · `60_grabacion_pendiente` · `61_grabacion_pendiente` · `62_grabacion_pendiente`
 
 Estructura en cada una: `input/recordings/` (grabaciones crudas), `editables/`, `breakdown/`, `tools/`. Verificado por lectura de vuelta desde el montaje rw temporal; desmontado después.
+
+## Incidente 2026-12-24: montaje rw colgado y reinicio de vps-projects
+
+- `mount -t cifs … rw` se quedó en estado D (bloqueado) en vps-projects; fallo interno del cliente cifs del kernel (oops previo el 23-dic en `_cifsFileInfo_put`). Los procesos D no se pueden matar: solo un reinicio los libera.
+- Acciones autorizadas por Arturo: 1) borrar carpetas falsas creadas en el disco local bajo `/mnt/polaris_rw` (sin montaje activo; no tocó el NAS); 2) reiniciar vps-projects.
+- Tras el reinicio: `ttchop-server` y `ttchop-post` online (3002/3001); `ttchop-bot` estaba **parado antes del incidente** y sigue parado (no se arrancó). Montaje ro OK; rw OK con prueba de escritura.
+- Carpetas 68–71 creadas en el NAS y verificadas (`input/recordings`, `editables`, `breakdown`, `tools`).
+- Procedimiento para montar rw: `mount -t cifs … rw` con timeout; si se cuelga, no reintentar en bucle (cada intento deja un proceso D).
