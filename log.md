@@ -6940,3 +6940,11 @@ Arturo: *«ahora súbelos a tt3»*. Mismo procedimiento que 57–67. Hamaca Shop
 - **Lectura desde NAS:** OK (9 archivos, 73 913 344 B).
 - **Borrado:** VPS `/root/c71`, `/root/voz71_dlg`, `/root/vault71`, scripts sueltos; PC: intermedio borrado.
 - **Pendiente:** título y hashtags del 71 (propuesta en Telegram `10720`, sin aprobación).
+
+## [2026-12-25] create | Carruseles del día: Totocha «Lo que este año te dejó (5 lecciones)» + Hamaca Azul «やる気が出ない日に読みたい10の言葉» — CONTENIDO PROPIO
+
+Corrida de las 07:00 JST (carrusel diario, Totocha primero y Hamaca Azul después). Autorización permanente; sin preguntas.
+
+- **Totocha** — publicación `QAFPbECXvgj9IEQR2Q82` (`published: false`). 7 láminas 1792×2400, `nano-banana-2` modo `complete`. Módulos `complete` 3, 8, 12, 13, 14, 15; **1, 2, 4 pendientes** (sin post de referencia). Créditos: **84** (7 × 12). Entregado por Telegram 10724–10733 (láminas, título, descripción+hashtags, sha256). **Defecto señalado, no regenerado:** la portada deja el bloque en el tercio superior (≈0.14–0.29), no centrado; con 6,06 cr no alcanzaba para regenerarla (12 cr). Caso: `/root/desmenuzados-carrusel/totocha-lecciones-anio/` (BITACORA.md).
+- **Hamaca Azul** — publicación `rTjg5MLO528mFXrpZnYD` (`published: false`). Fondo `seedream-v4` (un concepto, B/N candid: hombre mayor en banca de parque), texto horizontal y «N / 11» compuestos en local; degradado de sombra en la parte baja. Módulos `complete` 3, 8, 12, 13, 14, 15; **1, 2, 4 pendientes**. Créditos: **5**. Entregado por Telegram 10734–10747 (láminas, título, descripción JP + revisión ES, sha256). Caso: `/root/desmenuzados-carrusel/hamaca-azul-yaruki/` (BITACORA.md).
+- Saldo kie.ai: 95,06 antes de la corrida → 6,06 después (89 cr en total). Marcas `carousel-morning` de ambos canales hechas y leídas (`doneToday: true`).
