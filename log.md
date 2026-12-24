@@ -6930,3 +6930,13 @@ Arturo: *«ahora súbelos a tt3»*. Mismo procedimiento que 57–67. Hamaca Shop
 - **Portada:** 1枚刃 / 往復式シェーバー, del nombre del producto, último segundo (ffmpeg).
 - **Telegram:** video `10719`; título y hashtags `10720` (propuesta del agente, pendiente de aprobación).
 - **ttchop3:** módulos complete 2, 3, 5, 6, 8, 9, 11, 12, 13, 14, 15; `published:false`. Script `tools/ttchop3/registrar_71.mjs`, `voz71_dialogue.mjs`.
+
+## [2026-12-24] fix + vault | Caso 71 — corrección de sincronía y ARCHIVADO
+
+- **Corrección:** Arturo señaló que el audio iba adelantado. Se quitaron los primeros 2 s del video (toma desde 2.0 s del original); el audio no cambió. Rótulos sin cambios (siguen a la voz). Máster nuevo `v71_final.mp4` (20.97 s, 629 cuadros). Telegram `10721`.
+- **ttchop3:** re-registrado con el máster nuevo (`registrar_71.mjs --write`): PATCH 200, módulos 2, 3, 5, 6, 8, 9, 11–15 complete, `published:false`.
+- **Ruta en el NAS:** `P:\Tiktok\hamaca\vault\2026-12-24_hamaca-shop_afeitadora-1mai-traduccion-71.zip` (9 archivos).
+- **SHA-256 VPS = PC = NAS:** `f7aa4410d11c6218e46b136b3c7224429c0b2d516d1d5c6437df71c8a7e8a01c`.
+- **Lectura desde NAS:** OK (9 archivos, 73 913 344 B).
+- **Borrado:** VPS `/root/c71`, `/root/voz71_dlg`, `/root/vault71`, scripts sueltos; PC: intermedio borrado.
+- **Pendiente:** título y hashtags del 71 (propuesta en Telegram `10720`, sin aprobación).
