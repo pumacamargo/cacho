@@ -6899,3 +6899,16 @@ Arturo: *«ahora súbelos a tt3»*. Mismo procedimiento que 57–67. Hamaca Shop
 - **SHA-256 VPS = PC = NAS:** `6cc07ae07b8138ce379455deda7b202d628091792a24054403a7d44d4e32b6d9`.
 - **Lectura desde NAS:** OK (29 archivos, 144 678 612 B).
 - **Borrado:** VPS `/root/c70`, `/root/voz70`, `/root/vault70` y scripts sueltos; PC: intermedio `D:\staging\vault\` borrado.
+
+## [2026-12-24] create + vault | Caso 69 · Corrector de postura (traducción EN→JA, dos grabaciones, una voz) — publicación `hXIRBolRmutcdQwvNny4`
+
+- **Material:** `20261223_193224.mp4` (34.6 s, diálogo) y `20261223_193357.mp4` (39.3 s, monólogo). Usado: grabación 1 desde 10.0 s hasta 12.4 s; grabación 2 desde 1.3 s (sin el conteo «one, two, three», que termina en 0.84 s). Corte en la línea 11 (12.4 s).
+- **Guion:** 16 líneas en español aprobado por Arturo, traducido a japonés. Palabras de niño: ラッコ (L14, rótulo 楽になる) y ストレッチャー (L15, rótulo ストレッチ).
+- **Voz:** una sola generación con Text to Dialogue (H = PumaVoice01, M = Momoko's Voice01), 1.25×, 33.96 s. Arturo la aprobó («si esta mucho mejor»). Las 16 líneas por separado quedan descartadas.
+- **Rótulos:** 16 frases clave, píldora centerY 505. Tiempos derivados de silencios/ASR (sin alineación exacta; pendiente de revisión auditiva).
+- **Producto:** `1738069904921036492` (correa de hombros invisible, mismo que 49, 55, 56 y 57).
+- **Claims pendientes:** líneas 12, 13 y 15 (postura, espalda recta) no están en la ficha.
+- **Portada:** `d69_portada.jpg` (ストレッチ / 姿勢ケア); «姿勢ケア» es redacción propia, pendiente de aprobación.
+- **Telegram:** prueba de voz de una generación `10716`; video con voz nueva `10717`. Título y hashtags NO enviados todavía.
+- **ttchop3:** módulos complete 2, 3, 5, 6, 8, 9, 11, 12, 13, 14; pendientes 15 (título/hashtags), 1, 4, 7, 10, 16, 17; `published:false`. Script `tools/ttchop3/registrar_69.mjs`, `voz69.mjs`, `voz69_dialogue.mjs`.
+- **Lección:** el cambio de grabación se fijó con la voz real (no con el tiempo del guion). Antes de publicar hay que escucharlo.
