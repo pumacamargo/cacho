@@ -6912,3 +6912,11 @@ Arturo: *«ahora súbelos a tt3»*. Mismo procedimiento que 57–67. Hamaca Shop
 - **Telegram:** prueba de voz de una generación `10716`; video con voz nueva `10717`. Título y hashtags NO enviados todavía.
 - **ttchop3:** módulos complete 2, 3, 5, 6, 8, 9, 11, 12, 13, 14; pendientes 15 (título/hashtags), 1, 4, 7, 10, 16, 17; `published:false`. Script `tools/ttchop3/registrar_69.mjs`, `voz69.mjs`, `voz69_dialogue.mjs`.
 - **Lección:** el cambio de grabación se fijó con la voz real (no con el tiempo del guion). Antes de publicar hay que escucharlo.
+
+## [2026-12-24] vault | Caso 69 — ARCHIVADO en el NAS y borrado del VPS
+
+- **Ruta en el NAS:** `P:\Tiktok\hamaca\vault\2026-12-24_hamaca-shop_corrector-postura-traduccion-69.zip` (173 147 789 B).
+- **Contenido (13 archivos):** dos grabaciones originales, assets (portada, voz, lines69.json), recetas (props69d.json, build.py, run.sh, portada.py, voz69_dialogue.mjs, registrar_69.mjs) y el render `d69_final.mp4`.
+- **SHA-256 VPS = PC = NAS:** `1a1a386a842c44132032cf2d551f617f54d067796d04ccab833d10e94ad5e6c5`.
+- **Lectura desde NAS:** OK (13 archivos, 173 147 789 B).
+- **Borrado:** VPS `/root/c69`, `/root/voz69`, `/root/voz69_dlg`, `/root/vault69` y scripts sueltos; PC: intermedio `D:\staging\vault\` borrado.
