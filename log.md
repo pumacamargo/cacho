@@ -6880,3 +6880,14 @@ Arturo: *«ahora súbelos a tt3»*. Mismo procedimiento que 57–67. Hamaca Shop
 - 68 = `LKxltMFEKbDEcmrYbFLl` (2 videos) · 69 = `hXIRBolRmutcdQwvNny4` (2) · 70 = `OLogKvcWgIxfHS2jSR0v` (1) · 71 = `rtF8wTrMirKRNWaAi54w` (1) · 72 = `eO8T6bE1NbYyQgDyjKFE` (1). **7 videos**.
 - Módulos 2 y 5 en `complete`. Verificado: 14/14 objetos (m5 con metadata autenticada, tamaño = local; m2 con URL 200/206); nombres iguales al NAS; sin duplicados (53 publicaciones).
 - Logs: `vps-projects:/root/grab_tt3/run5.log`.
+
+## [2026-12-23] create + vault | Caso 70 · Squishies ぷにぷに (traducción EN→JA, dos voces) — publicación `OLogKvcWgIxfHS2jSR0v`
+
+- **Material:** `20261223_193730.mp4` (57.6 s), recortado a 35.3 s en el máster (1060 cuadros, 1080×1920).
+- **Guion:** 21 líneas, traducción del original EN confirmada por Arturo. M = Momoko's Voice01, H = PumaVoice01, 1.25×. Palabras de niño: ぷにゅぷにゅ (L4, rótulo ぷにぷに) y ななこ (L7, rótulo 7個).
+- **Claims:** línea 21 cambiada a «今がチャンス» (sin descuento). «Sin precio ni cifras».
+- **Audio:** desplazado +2 s para sincronizar con el video; rótulos desplazados +2 s. Portada (ぷにぷに / クリスマスプレゼント) agregada como último segundo con ffmpeg (el render no dibuja el endCard).
+- **Producto:** `1735477978855147359` (mismo squishy que 47 y 51).
+- **Telegram:** prueba sin rótulos `10709`; video completo `10710`; título y hashtags `10711`.
+- **ttchop3:** módulos complete 2, 3, 5, 6, 8, 9, 11, 12, 13, 14, 15; `published:false`. Script `tools/ttchop3/registrar_70.mjs`, `voz70.mjs`.
+- **Pendiente:** módulos 1, 4, 7, 10, 16, 17 sin completar (no están en la lista de obligatorios).
