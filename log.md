@@ -6891,3 +6891,11 @@ Arturo: *«ahora súbelos a tt3»*. Mismo procedimiento que 57–67. Hamaca Shop
 - **Telegram:** prueba sin rótulos `10709`; video completo `10710`; título y hashtags `10711`.
 - **ttchop3:** módulos complete 2, 3, 5, 6, 8, 9, 11, 12, 13, 14, 15; `published:false`. Script `tools/ttchop3/registrar_70.mjs`, `voz70.mjs`.
 - **Pendiente:** módulos 1, 4, 7, 10, 16, 17 sin completar (no están en la lista de obligatorios).
+
+## [2026-12-23] vault | Caso 70 — ARCHIVADO en el NAS y borrado del VPS
+
+- **Ruta en el NAS:** `P:\Tiktok\hamaca\vault\2026-12-23_hamaca-shop_squishies-traduccion-70.zip` (144 678 612 B).
+- **Contenido (29 archivos):** grabación original, assets (portada, voz raw y master, lines70.json), recetas (props70.json, voz70.mjs, registrar_70.mjs) y el render aprobado `v70_final.mp4`.
+- **SHA-256 VPS = PC = NAS:** `6cc07ae07b8138ce379455deda7b202d628091792a24054403a7d44d4e32b6d9`.
+- **Lectura desde NAS:** OK (29 archivos, 144 678 612 B).
+- **Borrado:** VPS `/root/c70`, `/root/voz70`, `/root/vault70` y scripts sueltos; PC: intermedio `D:\staging\vault\` borrado.
