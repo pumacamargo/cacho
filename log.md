@@ -6863,3 +6863,12 @@ Arturo subió 7 videos a `Tiktok/hamaca/edits/meantime/` separados en 5 carpetas
 - **Telegram:** video `10669` (dañado) y `10670` (copia verificada); título y hashtags `10671`.
 - **ttchop3:** módulos complete 2, 3, 5, 8, 9, 11, 12, 13, 14, 15; módulo 6 (producto) vacío por instrucción; `published:false`. Script `tools/ttchop3/registrar_67.mjs`, `voz67.mjs`.
 - **Pendiente:** productId del producto; portada en el último cuadro.
+
+## [2026-12-23] vault | Caso 67 — ARCHIVADO en el NAS y borrado del VPS
+
+- **Ruta en el NAS:** `P:\Tiktok\hamaca\vault\2026-12-23_hamaca-shop_manta-navidad-traduccion-67.zip` (154 724 892 B).
+- **Contenido (20 archivos):** grabación original, assets (portada, voz raw y master, lines67.json), recetas (props67.json, voz67.mjs, registrar_67.mjs) y el render `v67_master.mp4`.
+- **SHA-256 VPS = PC = NAS:** `f69a3945619faaf7b1dab30d5f3642b47241ddc6559d3c08b560b935801402aa`.
+- **Lectura desde NAS:** OK (20 archivos, 154 720 410 B). El primer intento de lectura dio «unexpected network error»; el reintento tras 90 s funcionó.
+- **Borrado:** VPS `/root/c67`, `/root/voz67`, `/root/vault67` y scripts sueltos; PC: intermedio `D:\staging\vault\`.
+- **Pendiente:** productId (módulo 6); portada en el último cuadro.
