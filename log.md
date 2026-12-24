@@ -6872,3 +6872,11 @@ Arturo subió 7 videos a `Tiktok/hamaca/edits/meantime/` separados en 5 carpetas
 - **Lectura desde NAS:** OK (20 archivos, 154 720 410 B). El primer intento de lectura dio «unexpected network error»; el reintento tras 90 s funcionó.
 - **Borrado:** VPS `/root/c67`, `/root/voz67`, `/root/vault67` y scripts sueltos; PC: intermedio `D:\staging\vault\`.
 - **Pendiente:** productId (módulo 6); portada en el último cuadro.
+
+## [2026-12-24] entrega | Videos de 68–72 (ex-meantime) subidos a tt3 (contenedores)
+
+Arturo: *«ahora súbelos a tt3»*. Mismo procedimiento que 57–67. Hamaca Shop, `name` = número, `published:false`, sin nombre de producto.
+
+- 68 = `LKxltMFEKbDEcmrYbFLl` (2 videos) · 69 = `hXIRBolRmutcdQwvNny4` (2) · 70 = `OLogKvcWgIxfHS2jSR0v` (1) · 71 = `rtF8wTrMirKRNWaAi54w` (1) · 72 = `eO8T6bE1NbYyQgDyjKFE` (1). **7 videos**.
+- Módulos 2 y 5 en `complete`. Verificado: 14/14 objetos (m5 con metadata autenticada, tamaño = local; m2 con URL 200/206); nombres iguales al NAS; sin duplicados (53 publicaciones).
+- Logs: `vps-projects:/root/grab_tt3/run5.log`.
