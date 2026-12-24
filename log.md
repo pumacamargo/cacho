@@ -6839,3 +6839,7 @@ Arturo: correcciones de la transcripción; producto `1736465548831065304` (Mison
 - **Telegram:** láminas `10680–10690` (`ok: true`); título `10694` (con traducción ES de revisión); descripción + hashtags + revisión ES `10695`; sha256 `10696`.
 - **Tarea** `carousel-morning` marcada hoy (`doneToday: true`, leído de vuelta).
 - **Caso:** `/root/desmenuzados-carrusel/hamaca-azul-tanomu/` (BITACORA, `build.py`, `ai/`, `final/`, `entrega_jpg/`, `ham_tanomu_paso2.mjs`).
+
+## [2026-12-24] nas | Carpeta 72 para grabaciones
+
+Arturo: *«ayúdame a crear una carpeta más»*. `Tiktok/hamaca/edits/72_grabacion_pendiente` con `input/recordings/`, `editables/`, `breakdown/`, `tools/`. Verificado por lectura de vuelta y listado desde el montaje ro; montaje rw desmontado.
