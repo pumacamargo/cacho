@@ -6920,3 +6920,13 @@ Arturo: *«ahora súbelos a tt3»*. Mismo procedimiento que 57–67. Hamaca Shop
 - **SHA-256 VPS = PC = NAS:** `1a1a386a842c44132032cf2d551f617f54d067796d04ccab833d10e94ad5e6c5`.
 - **Lectura desde NAS:** OK (13 archivos, 173 147 789 B).
 - **Borrado:** VPS `/root/c69`, `/root/voz69`, `/root/voz69_dlg`, `/root/vault69` y scripts sueltos; PC: intermedio `D:\staging\vault\` borrado.
+
+## [2026-12-24] create | Caso 71 · Afeitadora Enchenal Lab 1枚刃 (traducción EN→JA, dos voces) — publicación `rtF8wTrMirKRNWaAi54w`
+
+- **Material:** `20261223_193943.mp4` (28.9 s), toma 0–20.9 s (629 cuadros, 1080×1920).
+- **Guion:** 8 líneas en español aprobado por Arturo («si dale»), traducido a japonés. H = PumaVoice01, M = Momoko's Voice01, una sola generación Text to Dialogue (19.17 s a 1.25×). Palabras de niño: ヒット (L4, rótulo フィット) y キャンペン (L6, rótulo キャンペーン). El ASR oyó キャンペーン en L6: la palabra de niño puede no notarse.
+- **Producto:** `1733606417301014304` (Enchenal Lab 往復式 1枚刃; mismo que el 60).
+- **Claims:** «muy buena» y «se ajusta muy bien» son opinión del hablante. Descuento como «キャンペーン», sin porcentaje ni precio.
+- **Portada:** 1枚刃 / 往復式シェーバー, del nombre del producto, último segundo (ffmpeg).
+- **Telegram:** video `10719`; título y hashtags `10720` (propuesta del agente, pendiente de aprobación).
+- **ttchop3:** módulos complete 2, 3, 5, 6, 8, 9, 11, 12, 13, 14, 15; `published:false`. Script `tools/ttchop3/registrar_71.mjs`, `voz71_dialogue.mjs`.
