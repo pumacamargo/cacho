@@ -6843,3 +6843,12 @@ Arturo: correcciones de la transcripción; producto `1736465548831065304` (Mison
 ## [2026-12-24] nas | Carpeta 72 para grabaciones
 
 Arturo: *«ayúdame a crear una carpeta más»*. `Tiktok/hamaca/edits/72_grabacion_pendiente` con `input/recordings/`, `editables/`, `breakdown/`, `tools/`. Verificado por lectura de vuelta y listado desde el montaje ro; montaje rw desmontado.
+
+## [2026-12-24] nas | Videos de `meantime` repartidos a 68–72 (input/recordings)
+
+Arturo subió 7 videos a `Tiktok/hamaca/edits/meantime/` separados en 5 carpetas (01–05). Se movieron así: 01→68, 02→69, 03→70, 04→71, 05→72 (asumido por orden de las carpetas nuevas; avisar si no era así).
+
+- Cada video: copia a `input/recordings/`, sha256 igual al origen y mismo tamaño, y solo después borrado del origen.
+- Resultado: 68 = 2 videos · 69 = 2 · 70 = 1 · 71 = 1 · 72 = 1. `meantime` quedó vacío (0 archivos). Montaje rw desmontado.
+- Script: `vps-projects:/root/grab_tt3/mover_meantime.sh`, log `mover.log`.
+- Pendiente: subir a tt3 cuando Arturo lo pida (no hecho todavía).
