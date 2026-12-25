@@ -7043,3 +7043,7 @@ Verificado por Manager antes de borrar (no solo por el reporte del agente): zip 
 carpet17-final-v1 (255), carpet17-variation-ja-v1 (192), caso36-fc-tools (798), cicilife-variacion-1 (203), comparativa (31), dermau-plan (106), fc19-render (13), fc20-v3 (14), montaje-30carpet (40).
 
 Pendiente: nanoglass-shotlist (copia en NAS sin hash legible por error de red; NO borrado). Sin empezar: ng21-edit, slides-hamaca, squishy-variation, ttchop-video-bp6m33h, vox_full_images_v2.
+
+## [2026-12-25] technician | Google Flow en el Pi: sesión recordada (runbook nuevo)
+
+Arturo inició sesión con su cuenta de Google a mano en la ventana de Chromium del Pi (perfil `chromium-flow-visible`, `--password-store=basic`). Cerrada con SIGTERM (cierre ordenado) y reabierta: Arturo confirmó que la sesión se recordó. Nuevo runbook [[google-flow-acceso]] (indexado). Kalodata (9222) relanzado y verificado en `/product` sin pedir login. El agente no leyó ni tecleó credenciales.
