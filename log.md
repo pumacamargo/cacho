@@ -7090,3 +7090,9 @@ Arturo fijó la marca **Lemon Sushi** (con espacio), con categorías dentro y l�
 - SHA-256 VPS = intermedio = NAS: b7f5198213bf75c19f332cf20c5e40eb7d671e78c43e7efb21404a59ffa5dbb7. Tamaño en NAS 2232261968 bytes.
 - Sin sobrescribir: el nombre no existía antes de copiar.
 - Hallazgo (no corregido en el script): `archivar_zip.py` usa os.walk, cuenta los 20 enlaces simbólicos de node_modules/.bin como archivos y guarda su contenido. Los INDICE de los zips posteriores (vox) no excluyen su propio archivo en el recuento; los anteriores no se rehicieron.
+
+## [2026-12-25] vault | lote 1 cerrado: papelera_temp/sin_usar vacía
+
+Verificado por Manager antes de borrar: `vox_full_images_v2` zip en NAS con SHA-256 = zip local (b7f51982…a5ffdbb7); `testzip` OK; 13 433 entradas = origen (13 413 archivos + 20 enlaces simbólicos guardados como archivos). Borrados origen y zip local. Con esto `/root/papelera_temp/sin_usar/` queda vacía: los 15 proyectos están en el vault del NAS (`P:\Tiktok\hamaca\vault\2026-12-25_papelera_<proyecto>.zip`).
+
+Hallazgos pendientes: `archivar_zip.py` cuenta enlaces simbólicos como archivos y guarda su destino; el INDICE del zip dice «incluido este INDICE» pero el recuento no lo incluye (+1) en los 14 zips anteriores a la corrección.
