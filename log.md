@@ -7026,3 +7026,13 @@ Corrida de las 07:00 JST (carrusel diario, Totocha primero y Hamaca Azul despué
 - **Pendiente de lote 1:** verificar el hash del NAS de `nanoglass-shotlist`; después `caso`, `dermau-plan` (ya verificado), y el resto: `ng21-edit`, `slides-hamaca`, `squishy-variation`, `ttchop-video-bp6m33h`, `vox_full_images_v2` (2,2 GB).
 - **Origen en /root/papelera_temp/sin_usar, intacto** (todos los proyectos). Nada borrado en este lote.
 - **Observación:** `/root/archivo/` estaba vacío al empezar el lote; los zips verificados de work33 y fullcommercial del turno anterior ya no están en el VPS. No los borró este lote. Confirmar con quien los movió.
+
+## [2026-12-25] tt3 + vault | Caso 72 — título propuesto en módulo 15 y ARCHIVADO
+
+- **Título (propuesta, pendiente de aprobación):** ふわふわの毛布、買っちゃった… / hashtags `#TikTokShopこれ買い #毛布 #ブランケット #ふわふわ #クリスマスプレゼント`. Telegram `10767`.
+- **ttchop3:** `eO8T6bE1NbYyQgDyjKFE` con módulo 15 y video del factor nuevo. Módulos complete 2, 3, 5, 8, 9, 11–15; pendiente módulo 6 (producto, sin productId por pedido de Arturo); `published:false`.
+- **Ruta en el NAS:** `P:\Tiktok\hamaca\vault\2026-12-25_hamaca-shop_manta-traduccion-72.zip` (9 archivos).
+- **SHA-256 VPS = PC = NAS:** `f9213fbfba473dbe427c43f1ac8146ea0eb664c07796f35ec3befb6011d253b1`.
+- **Lectura desde NAS:** OK (9 archivos).
+- **Borrado:** VPS `/root/c72`, `/root/voz72_dlg`, `/root/vault72` y scripts sueltos; PC: intermedio borrado.
+- **Pendiente:** productId (módulo 6); aprobación del título.

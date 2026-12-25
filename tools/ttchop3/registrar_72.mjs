@@ -74,6 +74,8 @@ mods['13'] = {status: 'complete', data: {path: urlVideo, postPath: urlVideo, wid
   inputs: 'Grabación 20261223_194034.mp4 desde 1.1 s, factor 0.7107; voz 13 líneas; rótulos caption-overlay; portada 1 s al final.',
   note: 'Máster 1080×1920. Publica Arturo a mano.'}};
 mods['14'] = {status: 'complete', data: {path: urlVideo, postPath: urlVideo, note: 'El post es el montaje (m13).'}};
+mods['15'] = {status: 'complete', data: {title: 'ふわふわの毛布、買っちゃった…', hashtags: '#TikTokShopこれ買い #毛布 #ブランケット #ふわふわ #クリスマスプレゼント',
+  title_es: 'Compré una manta súper suave', nota: 'Propuesta del agente (2026-12-25), enviada a Arturo por Telegram (10767); pendiente de aprobación.'}};
 
 const w = await fetch(`${api}/${base}?updateMask.fieldPaths=modules&updateMask.fieldPaths=coverUrl&updateMask.fieldPaths=name&updateMask.fieldPaths=updatedAt`,
   {method: 'PATCH', headers: auth, body: JSON.stringify({fields: {modules: enc(mods), coverUrl: {stringValue: urlPortada}, name: {stringValue: NOMBRE}, updatedAt: {stringValue: new Date().toISOString()}}})});
