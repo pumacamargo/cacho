@@ -7047,3 +7047,7 @@ Pendiente: nanoglass-shotlist (copia en NAS sin hash legible por error de red; N
 ## [2026-12-25] technician | Google Flow en el Pi: sesión recordada (runbook nuevo)
 
 Arturo inició sesión con su cuenta de Google a mano en la ventana de Chromium del Pi (perfil `chromium-flow-visible`, `--password-store=basic`). Cerrada con SIGTERM (cierre ordenado) y reabierta: Arturo confirmó que la sesión se recordó. Nuevo runbook [[google-flow-acceso]] (indexado). Kalodata (9222) relanzado y verificado en `/product` sin pedir login. El agente no leyó ni tecleó credenciales.
+
+## [2026-12-25] technician | Google Flow: proceso de generación de imágenes documentado
+
+Generadas 4 imágenes (Nano Banana 3, x4, 4:3) en el proyecto de Arturo a petición suya. Runbook nuevo [[google-flow-generar-imagenes]] (indexado) y scripts CDP en `tools/google-flow/`. Coste: la UI indicó "0 credits"; saldo no leído. Ventana de Flow con depuración en 127.0.0.1:9223.
