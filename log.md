@@ -7169,3 +7169,13 @@ Hallazgos pendientes: `archivar_zip.py` cuenta enlaces simbólicos como archivos
 - Hallazgo: archivar_zip.py cuenta enlaces simbólicos como archivos. En qa_detector_developer hay 5 enlaces (venv/lib64 es un directorio enlazado y no se recorre; venv/bin/python* se guardan como archivos).
 - Hallazgo: en el INDICE de algunos casos sale "DESMENUZADO (, shots/)" (sin breakdown_es.md; cosmético).
 - Sin enlazar a 'tools' y 'qa_detector_developer' (no son casos de video): archivados por la regla de subcarpetas.
+
+## [2026-12-26] create | Hamaca Azul · 怒りが消えない日に読みたい10の言葉 (Totocha bloqueada por saldo)
+
+- Cuenta: Hamaca Azul (canal `myBVTyPzu5Z5Rg0OKyOg`), contenido propio, `background-only` + `seedream-v4`, japonés.
+- Publicación ttchop3 `X7WF5ydnxpWAKfW7k8lI` (`published: false`, portada puesta, 11 láminas). Módulos completos: 3, 8, 12, 13, 14, 15. Pendientes: 1, 2, 4 (contenido propio, sin post de referencia). Entregado, no publicado.
+- Caso autocontenido: `/root/desmenuzados-carrusel/hamaca-azul-ikari/` (README, BITACORA, `tools/` con paso1/paso2 y descripción).
+- Créditos: 5 (1 fondo seedream-v4). Saldo kie.ai 6,06 → 1,06.
+- Telegram: láminas JPG q90 `message_id` 10776–10786 (ok true); título 10787; descripción + hashtags + revisión ES 10788; sha256 10789.
+- Tarea `carousel-morning` de Hamaca marcada hoy (`doneToday: true`, leído de vuelta).
+- **Totocha 2026-12-26: NO generada.** Bloqueo técnico por saldo: 6,06 cr; modo `complete` = 12 cr por lámina, set de 7 = 84 cr (faltan 78). Aviso por Telegram (10790). Pendiente: recarga (requiere «sí» de Arturo) y luego corrida de Totocha con tema nuevo.
