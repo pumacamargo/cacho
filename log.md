@@ -7106,3 +7106,12 @@ Hallazgos pendientes: `archivar_zip.py` cuenta enlaces simbólicos como archivos
 - **Píldora:** 1660 (en 1100 tapaba la cara del gancho).
 - **Telegram:** video `10770` (píldora 1100), `10772` (píldora 1660), `10773` (gancho 68_2); título y hashtags `10774` (propuesta, pendiente).
 - **ttchop3:** módulos complete 2, 3, 5, 6, 8, 9, 11–15; `published:false`. Script `tools/ttchop3/registrar_73.mjs`, `fetch68.mjs`.
+
+## [2026-12-25] vault | Caso 73 — ARCHIVADO en el NAS y borrado del VPS
+
+- **Ruta en el NAS:** `P:\Tiktok\hamaca\vault\2026-12-25_hamaca-shop_xreal-1video-3clips-73.zip` (12 archivos).
+- **Contenido:** clips originales 68_1, 68_2, 20261208_224721, 20261208_224759; assets (portada, voz); recetas (props73.json, build73.py, run73.sh, voz73_dialogue.mjs, registrar_73.mjs); máster `v73_final.mp4`.
+- **SHA-256 VPS = PC = NAS:** `1dcb3592a8b8b6e948e42e74cf81d4c3581f7973cf2351d1a5d2035de293ee39`.
+- **Lectura desde NAS:** OK (12 archivos).
+- **Borrado:** VPS `/root/s68`, `/root/c73`, `/root/voz73_dlg`, `/root/vault73` y scripts sueltos; PC: intermedio borrado.
+- **Pendiente:** aprobación del título (`10774`).
