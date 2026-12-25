@@ -6985,3 +6985,14 @@ Corrida de las 07:00 JST (carrusel diario, Totocha primero y Hamaca Azul despué
 - Regla de Arturo: cuando el texto de la píldora queda sobre la cara, se baja hasta que no la tape (no se sube ni se cambia el texto).
 - Documentada en `ttchop-content-ops` → `references/video-traduccion-sincronia.md`, sección «Posición de la píldora».
 - Caso de referencia: 71 (centerY 505 tapaba los ojos; 1100 queda libre).
+
+## [2026-12-25] create | Caso 72 · Manta (traducción EN→JA, dos voces) — publicación `eO8T6bE1NbYyQgDyjKFE`
+
+- **Material:** `20261223_194034.mp4` (34.9 s). Sin el conteo «one, two, three» (corte en 1.1 s). Factor 0.7107, fuente 33.8 s, voz 23.22 s + 0.8 s de cierre.
+- **Guion:** 13 líneas en español aprobado por Arturo, traducido a japonés. H = PumaVoice01, M = Momoko's Voice01, 1.25×, una generación. Palabras de niño: ほわほわ (L4, rótulo ふわふわ) y あっかい (L6, rótulo あったかい). El reconocimiento oyó フワフワ y 赤い: la diferencia puede no notarse (pendiente de escucha de Arturo).
+- **Rótulos:** 13 frases clave, píldora centerY 1100 (a 505 tapaba la cara; a 9.5 s queda sobre la manta, sin tapar la cara).
+- **Portada:** último segundo, ふわふわ / あったか毛布 (ffmpeg).
+- **Producto:** NO registrado (módulo 6 pendiente, sin productId, por pedido de Arturo). Título y hashtags (módulo 15) pendientes de aprobación.
+- **Telegram:** video `10765`.
+- **ttchop3:** módulos complete 2, 3, 5, 8, 9, 11, 12, 13, 14; pendientes 1, 4, 6, 7, 10, 15, 16, 17; `published:false`. Script `tools/ttchop3/registrar_72.mjs`, `voz72_dialogue.mjs`.
+- **Pendiente:** productId (módulo 6); título/hashtags; archivado del caso.
