@@ -6970,3 +6970,12 @@ Corrida de las 07:00 JST (carrusel diario, Totocha primero y Hamaca Azul despué
 - **Caso 71:** grabación 28.92 s, inicio 2.0 s, fuente 26.92 s, voz 19.62 s, objetivo 20.42 s, factor 0.7585. Aprobado por Arturo («quedo perfecto»).
 - **Errores registrados:** cortar en el último texto reconocido (perdió 2.3 s); olvidar `-ss` al quitar el inicio; rótulos con tiempos del guion; `adelay` heredado.
 - **Pendiente:** registrar en ttchop3 y archivar el 71 con el máster de la prueba aprobada (`v71t_final.mp4`). El zip anterior en el NAS tiene la versión sin corregir.
+
+## [2026-12-25] create + vault | Caso 71 v2 (versión con sincronía aprobada) — registro y archivado
+
+- **Versión aprobada:** `v71t_final.mp4` (21.43 s, 1080×1920). Grabación completa desde 2.0 s (`-ss 2.0`), fuente 26.92 s, factor 0.7585, voz 19.62 s + 0.8 s de cierre. Procedimiento en `references/video-traduccion-sincronia.md`.
+- **ttchop3:** `rtF8wTrMirKRNWaAi54w` re-registrado con el máster v2 y `props71t.json` (píldora centerY 1100, rótulos en tiempos de la voz). PATCH 200; módulos 2, 3, 5, 6, 8, 9, 11–15 complete; `published:false`.
+- **NAS:** `P:\Tiktok\hamaca\vault\2026-12-24_hamaca-shop_afeitadora-1mai-traduccion-71-v2.zip` (10 archivos). SHA-256 `402cfd94206b625aa828982179b42b5d23fd5ae59024e1ba17f3782f9442ca1b`, igual en VPS, PC y NAS. Lectura desde NAS OK (10 archivos).
+- **Zip anterior** (versión sin sincronía, `…-71.zip`): renombrado a `…-71_superado-sin-sincronia.zip` y conservado.
+- **Borrado:** VPS `/root/c71`, `/root/vault71v2`, `/root/voz71_dlg`, scripts sueltos; PC: intermedio `D:\staging\vault\`.
+- **Pendiente:** título y hashtags del 71 (propuesta en Telegram `10720`, sin aprobación). Píldora centerY 1100 como excepción para traducción con persona en zona alta: propuesta de documentar, sin aprobar.
