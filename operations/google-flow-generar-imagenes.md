@@ -30,7 +30,7 @@ Prerrequisito: la sesión de Google de Arturo está guardada en el perfil de Flo
 
 ## Coste
 
-- El menú dice "Generating will use 0 credits" para esta configuración. No se leyó el saldo después: revisar en Flow si importa.
+- El menú dice "Generating will use 0 credits" para esta configuración, pero **eso no es fiable**. El 2026-12-25, tras varias tandas del mismo día, una generación falló con «You've reached your usage limit. Please try again later… You have not been charged for this generation». Es un límite de uso diario de Flow (no un coste por imagen). Antes de volver a generar hay que esperar al reinicio del límite o revisar el plan. No reintentar en bucle.
 
 ## Scripts (en `tools/google-flow/`)
 
