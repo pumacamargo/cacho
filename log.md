@@ -7036,3 +7036,10 @@ Corrida de las 07:00 JST (carrusel diario, Totocha primero y Hamaca Azul despué
 - **Lectura desde NAS:** OK (9 archivos).
 - **Borrado:** VPS `/root/c72`, `/root/voz72_dlg`, `/root/vault72` y scripts sueltos; PC: intermedio borrado.
 - **Pendiente:** productId (módulo 6); aprobación del título.
+
+## [2026-12-25] vault | lote 1 (papelera_temp/sin_usar): verificado y borrado (9 de 10)
+
+Verificado por Manager antes de borrar (no solo por el reporte del agente): zip local = zip en NAS (SHA-256 igual), `testzip` OK, entradas del zip = archivos de la carpeta de origen. Borrado el origen en `/root/papelera_temp/sin_usar/` y el zip local de `/root/archivo/`:
+carpet17-final-v1 (255), carpet17-variation-ja-v1 (192), caso36-fc-tools (798), cicilife-variacion-1 (203), comparativa (31), dermau-plan (106), fc19-render (13), fc20-v3 (14), montaje-30carpet (40).
+
+Pendiente: nanoglass-shotlist (copia en NAS sin hash legible por error de red; NO borrado). Sin empezar: ng21-edit, slides-hamaca, squishy-variation, ttchop-video-bp6m33h, vox_full_images_v2.
