@@ -7115,3 +7115,26 @@ Hallazgos pendientes: `archivar_zip.py` cuenta enlaces simbólicos como archivos
 - **Lectura desde NAS:** OK (12 archivos).
 - **Borrado:** VPS `/root/s68`, `/root/c73`, `/root/voz73_dlg`, `/root/vault73` y scripts sueltos; PC: intermedio borrado.
 - **Pendiente:** aprobación del título (`10774`).
+
+
+## [2026-12-25] archive | Lote 2 — /root/proyectos/tiktok (shaver y otros)
+
+| proyecto | zip en NAS | archivos (incl. INDICE) | bytes | SHA-256 (16) | lectura OK | estado |
+|---|---|---|---|---|---|---|
+| shaver18-origimages | 2026-12-25_tiktok_shaver18-origimages.zip | 17 | 483371083 | 5d4a053acfebfa5b | sí | verificado; origen intacto |
+| shaver18-v3-prodc6ftp5t | 2026-12-25_tiktok_shaver18-v3-prodc6ftp5t.zip | 19 | 143424257 | 78c9c60472012eeb | sí | verificado; origen intacto |
+| shaver18-final-v2 | 2026-12-25_tiktok_shaver18-final-v2.zip | 117 | 266412160 | 6e5d7deddc0c86e8 | sí | verificado; origen intacto |
+| shaver18-overlays-v3 | 2026-12-25_tiktok_shaver18-overlays-v3.zip | 190 | 397883380 | ec27af58eac47422 | sí | verificado; origen intacto |
+| shaver18-overlays-v4 | 2026-12-25_tiktok_shaver18-overlays-v4.zip | 122 | 147516783 | 77371e89cdc431f8 | sí | verificado; origen intacto (reintento de copia; el archivo ya estaba con el mismo SHA) |
+| shaver18-overlays-v5 | 2026-12-25_tiktok_shaver18-overlays-v5.zip | 78 | 123673235 | 44c611e861617b82 | sí | verificado; origen intacto |
+| shaver18-overlays-v6 | 2026-12-25_tiktok_shaver18-overlays-v6.zip | 87 | 125791021 | cace83b155db5262 | sí | verificado; origen intacto (reintento de copia; el archivo ya estaba con el mismo SHA) |
+| shaver18-overlays-v7 | 2026-12-25_tiktok_shaver18-overlays-v7.zip | 76 | 110868995 | 520b377d9cc424e4 | sí | verificado; origen intacto |
+| shaver-book-full-delivery | 2026-12-25_tiktok_shaver-book-full-delivery.zip | 457 | 221805104 | 72b3fe6afe4c2348 | sí | verificado; origen intacto |
+| dualshaver20-work-v3 | 2026-12-25_tiktok_dualshaver20-work-v3.zip | 43 | 226152276 | 1ef2a5d5f678f44d | sí | verificado; origen intacto |
+| fc20-arturo | 2026-12-25_tiktok_fc20-arturo.zip | 28 | 119167290 | 2f818f9c327520d4 | sí | verificado; origen intacto (reintento de copia; el archivo ya estaba con el mismo SHA) |
+
+- Nombres: 2026-12-25_tiktok_<proyecto>.zip. Cada zip incluye su INDICE.md (recuento incluye el propio INDICE, corregido).
+- /root/shaver18-origimages y /root/shaver18-v3-prodc6ftp5t son enlaces a shaver/…: no se tocaron; se archivó el destino real.
+- Origen intacto en /root/proyectos/tiktok/. Pendiente de borrado (decide Arturo).
+- Hallazgo: archivar_zip.py cuenta enlaces simbólicos como archivos (no encontrados en este lote, sí en lote 3 y vox).
+- Hallazgo: en D:\staging\vault\ hay un intermedio ajeno `2026-12-23_fullcommercial_continuity_v2.zip`; no es de este lote.
