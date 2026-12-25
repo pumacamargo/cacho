@@ -7096,3 +7096,13 @@ Arturo fijó la marca **Lemon Sushi** (con espacio), con categorías dentro y l�
 Verificado por Manager antes de borrar: `vox_full_images_v2` zip en NAS con SHA-256 = zip local (b7f51982…a5ffdbb7); `testzip` OK; 13 433 entradas = origen (13 413 archivos + 20 enlaces simbólicos guardados como archivos). Borrados origen y zip local. Con esto `/root/papelera_temp/sin_usar/` queda vacía: los 15 proyectos están en el vault del NAS (`P:\Tiktok\hamaca\vault\2026-12-25_papelera_<proyecto>.zip`).
 
 Hallazgos pendientes: `archivar_zip.py` cuenta enlaces simbólicos como archivos y guarda su destino; el INDICE del zip dice «incluido este INDICE» pero el recuento no lo incluye (+1) en los 14 zips anteriores a la corrección.
+
+## [2026-12-25] create + vault | Caso 73 · XREAL xbx a01+ (1 video, 3 clips) — publicación `LKxltMFEKbDEcmrYbFLl` (68)
+
+- **Estructura:** gancho = clip 68_2 (metro, x1.5, 0–4.3 s); desarrollo = 20261208_224721 (POV, 9.0 s) y 20261208_224759 (POV, 11.2 s de 13.7). Máster 25.48 s, 1080×1920.
+- **Guion:** ES y JA aprobados por Arturo. Un hablante (PumaVoice01), 1.25×, una generación (23.72 s). Palabras de niño en el audio: ディスプレー (ディスプレイ) y ぜたい (ぜったい). El ASR las oyó como ディスプレイ y 絶対.
+- **Claims:** 62 g, HDR10, 120 Hz, 3D, 147 pulgadas equivalentes (ficha). «Nadie ve lo que ves» = experiencia del hablante.
+- **Producto:** `1736405219281372416` (XREAL xbx a01+), confirmado por Arturo.
+- **Píldora:** 1660 (en 1100 tapaba la cara del gancho).
+- **Telegram:** video `10770` (píldora 1100), `10772` (píldora 1660), `10773` (gancho 68_2); título y hashtags `10774` (propuesta, pendiente).
+- **ttchop3:** módulos complete 2, 3, 5, 6, 8, 9, 11–15; `published:false`. Script `tools/ttchop3/registrar_73.mjs`, `fetch68.mjs`.
