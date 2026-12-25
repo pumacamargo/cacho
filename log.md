@@ -6996,3 +6996,9 @@ Corrida de las 07:00 JST (carrusel diario, Totocha primero y Hamaca Azul despué
 - **Telegram:** video `10765`.
 - **ttchop3:** módulos complete 2, 3, 5, 8, 9, 11, 12, 13, 14; pendientes 1, 4, 6, 7, 10, 15, 16, 17; `published:false`. Script `tools/ttchop3/registrar_72.mjs`, `voz72_dialogue.mjs`.
 - **Pendiente:** productId (módulo 6); título/hashtags; archivado del caso.
+
+## [2026-12-25] fix | Caso 72 — quitado el primer segundo del video
+
+- Arturo pidió quitar el primer segundo del video (audio y rótulos sin cambio).
+- Inicio de la grabación: 2.507 s (1.1 s del conteo + 1.41 s de la original, equivalente a 1.0 s de salida a factor 0.71). Factor nuevo 0.7416, fuente 32.39 s, duración final 25.03 s.
+- Telegram `10766`. ttchop3 re-registrado (PATCH 200, mismos módulos).
