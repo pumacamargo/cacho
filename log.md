@@ -6948,3 +6948,17 @@ Corrida de las 07:00 JST (carrusel diario, Totocha primero y Hamaca Azul despué
 - **Totocha** — publicación `QAFPbECXvgj9IEQR2Q82` (`published: false`). 7 láminas 1792×2400, `nano-banana-2` modo `complete`. Módulos `complete` 3, 8, 12, 13, 14, 15; **1, 2, 4 pendientes** (sin post de referencia). Créditos: **84** (7 × 12). Entregado por Telegram 10724–10733 (láminas, título, descripción+hashtags, sha256). **Defecto señalado, no regenerado:** la portada deja el bloque en el tercio superior (≈0.14–0.29), no centrado; con 6,06 cr no alcanzaba para regenerarla (12 cr). Caso: `/root/desmenuzados-carrusel/totocha-lecciones-anio/` (BITACORA.md).
 - **Hamaca Azul** — publicación `rTjg5MLO528mFXrpZnYD` (`published: false`). Fondo `seedream-v4` (un concepto, B/N candid: hombre mayor en banca de parque), texto horizontal y «N / 11» compuestos en local; degradado de sombra en la parte baja. Módulos `complete` 3, 8, 12, 13, 14, 15; **1, 2, 4 pendientes**. Créditos: **5**. Entregado por Telegram 10734–10747 (láminas, título, descripción JP + revisión ES, sha256). Caso: `/root/desmenuzados-carrusel/hamaca-azul-yaruki/` (BITACORA.md).
 - Saldo kie.ai: 95,06 antes de la corrida → 6,06 después (89 cr en total). Marcas `carousel-morning` de ambos canales hechas y leídas (`doneToday: true`).
+
+## [2026-12-25] comentarios | Revisión diaria de comentarios @hamaca.azul (celular por adb) — 4 respondidos
+
+- Teléfono SC-53F (RFGL42NBSHB) `device`, desbloqueado; TikTok en «For You» → Inbox → Activity & new followers → menú ▾ → Comments. Cuenta: @hamaca.azul.
+- Lista Comments: 74 comentarios (lectura completa arriba→abajo; unión de lecturas = 74). Ya contestados en lotes previos (logs 21–22-dic + 8-dic): 56. Hoy: 4 enviados. Sin responder: 14.
+- Respondidos hoy (`reply_sweep.py`, todos ENVIADO; verificados en el hilo del post 11-26 人生の知恵):
+  - ys «私の大嫌いなあいつ…» → そういう方、いますよね😂 ご自分の気持ちを大切にしてくださいね😊 (hay gente así; cuida tus sentimientos)
+  - トシ «不機嫌ハラスメント…» → 本当に大変ですよね…。ご自分を守ることも大切にしてくださいね😊 (muy difícil; cuidarte es importante)
+  - Nemophila «無視かスルーが一番» → 無視もスルーも、ご自分を守るための大切な選択ですよね😊 (ignorar también es una elección para protegerte)
+  - pansy «夫がそんな人だったら？…結婚して33年» → ご家族のこと、長い間いろいろ大変な思いをされてきたんですね。お話ありがとうございます😊 (has vivido dificultades con tu familia; gracias por contarlo)
+- Omitidos a propósito: 11 solo emoji/sticker (yuka, にんじん, user7184381634598, ちえぴ, Shoroz jutt, Asam Alrshed, カズ, 岡山賢, ayumi＊, HIRO4466, サスケ); ゴエモン (dirigido a un tercero, 松村); user8236977276101 (tono de amenaza en broma: decisión de Arturo).
+- Pendiente de revisión manual: 平野雄一, 2º comentario («不機嫌で来られた俺も…»): mismo autor que el 1º ya respondido; el script no lo envía.
+- Tarea `review-comments` marcada: 401 → `token_refresh.mjs` → PATCH 200, doneToday:true leído de vuelta.
+- Telegram: resumen a Arturo, message_id 10758.
