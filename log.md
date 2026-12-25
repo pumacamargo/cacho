@@ -7002,3 +7002,27 @@ Corrida de las 07:00 JST (carrusel diario, Totocha primero y Hamaca Azul despué
 - Arturo pidió quitar el primer segundo del video (audio y rótulos sin cambio).
 - Inicio de la grabación: 2.507 s (1.1 s del conteo + 1.41 s de la original, equivalente a 1.0 s de salida a factor 0.71). Factor nuevo 0.7416, fuente 32.39 s, duración final 25.03 s.
 - Telegram `10766`. ttchop3 re-registrado (PATCH 200, mismos módulos).
+
+
+## [2026-12-25] archive | Lote 1 — papelera_temp/sin_usar (PARCIAL, parado en nanoglass-shotlist)
+
+- Procedimiento: `cacho/operations/archivo-video-vault.md`; script `tools/vault/archivar_zip.py`. Cada zip lleva dentro su `INDICE.md`. Driver de un solo uso en scratch del perfil developer_ds.
+- NAS: `P:\Tiktok\hamaca\vault\`. Espacio: `fsutil` en `\\Polaris\Projects` muestra 8.5 TB libres (`Get-PSDrive P` reporta 0, dato no fiable).
+- Orden de comprobaciones por proyecto: zip → entradas == archivos y suma de bytes igual → testzip → SHA-256 VPS → scp a `D:\staging\vault\` → copia a NAS → SHA-256 de intermedio y NAS → lectura del zip del NAS con Expand-Archive a `D:\staging\tmp` y recuento → limpieza de tmp e intermedio. **Ningún borrado de origen.**
+| proyecto | zip en NAS | archivos | bytes | SHA-256 (16) | lectura OK | estado |
+|---|---|---|---|---|---|---|
+| carpet17-final-v1 | 2026-12-25_papelera_carpet17-final-v1.zip | 255 | 144745297 | a5217fd22d9f0cf7 | sí | verificado; origen NO borrado |
+| carpet17-variation-ja-v1 | 2026-12-25_papelera_carpet17-variation-ja-v1.zip | 192 | 121732096 | 1b0539208edb41d0 | sí | verificado; origen NO borrado |
+| caso36-fc-tools | 2026-12-25_papelera_caso36-fc-tools.zip | 798 | 952773825 | 7a72e4f5a303992d | sí | verificado; origen NO borrado |
+| cicilife-variacion-1 | 2026-12-25_papelera_cicilife-variacion-1.zip | 203 | 311131319 | 34d3ca91e945162e | sí | verificado; origen NO borrado |
+| comparativa | 2026-12-25_papelera_comparativa.zip | 31 | 87281256 | fb103e02c624b7bc | sí | verificado; origen NO borrado |
+| dermau-plan | 2026-12-25_papelera_dermau-plan.zip | 106 | 194683675 | c36515e09c277e8d | sí | verificado; origen NO borrado |
+| fc19-render | 2026-12-25_papelera_fc19-render.zip | 13 | 131824255 | 684d1920e8b97ee3 | sí | verificado; origen NO borrado |
+| fc20-v3 | 2026-12-25_papelera_fc20-v3.zip | 14 | 194486949 | 5be0b9736e81f843 | sí | verificado; origen NO borrado |
+| montaje-30carpet | 2026-12-25_papelera_montaje-30carpet.zip | 40 | 77905154 | 12c68d17dcea7c09 | sí | verificado; origen NO borrado |
+| nanoglass-shotlist | 2026-12-25_papelera_nanoglass-shotlist.zip (copia en NAS, sin verificar lectura) | 216 | 322729225 | 9920b7880299c00d | **NO** (error de red al leer el hash en NAS) | **PARADO** |
+
+- **Parada:** `nanoglass-shotlist`: la copia al NAS quedó con el mismo tamaño que el zip local (322 765 925 bytes), pero `Get-FileHash` sobre el NAS devolvió `An unexpected network error occurred`. Sin hash ni lectura del NAS no se da por válido; el intermedio `D:\staging\vault\` no se borró (el script se paró antes).
+- **Pendiente de lote 1:** verificar el hash del NAS de `nanoglass-shotlist`; después `caso`, `dermau-plan` (ya verificado), y el resto: `ng21-edit`, `slides-hamaca`, `squishy-variation`, `ttchop-video-bp6m33h`, `vox_full_images_v2` (2,2 GB).
+- **Origen en /root/papelera_temp/sin_usar, intacto** (todos los proyectos). Nada borrado en este lote.
+- **Observación:** `/root/archivo/` estaba vacío al empezar el lote; los zips verificados de work33 y fullcommercial del turno anterior ya no están en el VPS. No los borró este lote. Confirmar con quien los movió.
