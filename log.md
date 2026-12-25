@@ -7051,3 +7051,7 @@ Arturo inició sesión con su cuenta de Google a mano en la ventana de Chromium 
 ## [2026-12-25] technician | Google Flow: proceso de generación de imágenes documentado
 
 Generadas 4 imágenes (Nano Banana 3, x4, 4:3) en el proyecto de Arturo a petición suya. Runbook nuevo [[google-flow-generar-imagenes]] (indexado) y scripts CDP en `tools/google-flow/`. Coste: la UI indicó "0 credits"; saldo no leído. Ventana de Flow con depuración en 127.0.0.1:9223.
+
+## [2026-12-25] technician | Lemon Sushi: marca paraguas y línea de humor (decidido por Arturo)
+
+Arturo fijó la marca **Lemon Sushi** (con espacio), con categorías dentro y línea general de **playeras de humor**. Actualizado [[proyecto-lemon-sushi]] (sección «Marca y catálogo»). Pendiente: verificar registrabilidad (clase 25).

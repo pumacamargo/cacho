@@ -34,6 +34,13 @@ pedido y arte llamativo**, no de diseños de la comunidad), con diseños **propi
   no como consumidor» de los términos del seller.
 - **Imprime y plancha él mismo** (sobre pedido), no un taller externo.
 
+## Marca y catálogo (decidido por Arturo, 2026-12-25)
+
+- **Marca: Lemon Sushi** (con espacio; el nombre técnico `LemonSushi` de carpetas y dominio `lemon-sushi.com` no cambia).
+- **Dentro de la marca** habrá **categorías** de producto.
+- **Línea general: playeras de humor.** Ese es el hilo de los diseños; las categorías se definen dentro de ese tono.
+- Pendiente: verificar que «Lemon Sushi» sea registrable (商標, clase 25) antes de invertir en la marca. La decisión de marca paraguas ya está tomada; la comprobación legal no.
+
 ## Estado: pre-arranque
 
 No hay tienda abierta, ni producto publicado, ni primer pedido. Lo que existe es **material de diseño en el
@@ -54,9 +61,8 @@ NAS** y el repaso de cumplimiento de esta sesión.
 
 - Dominio **lemon-sushi.com** (el mismo hosting FTPS de [[acceso-ftps-lemon-sushi]] que publica los
   dashboards; el dominio no implica que la marca ya esté registrada).
-- **Coherencia pendiente**: el logo (limón + sushi) no dice nada de los estampados. Decidir si Lemon Sushi
-  es el paraguas de todo o si las playeras llevan otra marca, y **verificar que el nombre sea registrable**
-  (商標, clase 25) antes de invertir en él.
+- **Marca paraguas decidida**: Lemon Sushi (ver arriba). Queda pendiente **verificar que el nombre sea
+  registrable** (商標, clase 25) antes de invertir en él.
 
 ## Lo que falta para que sea negocio
 
