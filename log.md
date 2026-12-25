@@ -7138,3 +7138,34 @@ Hallazgos pendientes: `archivar_zip.py` cuenta enlaces simbólicos como archivos
 - Origen intacto en /root/proyectos/tiktok/. Pendiente de borrado (decide Arturo).
 - Hallazgo: archivar_zip.py cuenta enlaces simbólicos como archivos (no encontrados en este lote, sí en lote 3 y vox).
 - Hallazgo: en D:\staging\vault\ hay un intermedio ajeno `2026-12-23_fullcommercial_continuity_v2.zip`; no es de este lote.
+
+
+## [2026-12-25] archive | Lote 3 — /root/desmenuzados-video (19 casos)
+
+| caso | zip en NAS | archivos (incl. INDICE) | bytes | SHA-256 (16) | lectura OK | tipo (INDICE) | estado |
+|---|---|---|---|---|---|---|---|
+| 26_gomitas_mx | 2026-12-25_desmenuzados_26_gomitas_mx.zip | 329 | 13015439 | 0324520ad0423de2 | sí | ver INDICE | verificado; origen intacto |
+| 27_creatine-coffee_mx | 2026-12-25_desmenuzados_27_creatine-coffee_mx.zip | 432 | 945888967 | 2027b1af9d16125b | sí | ver INDICE | verificado; origen intacto |
+| 28_gel-ducha_mx | 2026-12-25_desmenuzados_28_gel-ducha_mx.zip | 350 | 395834479 | ba707208b2c2b3e1 | sí | ver INDICE | verificado; origen intacto |
+| 38_rasuradora-2en1-rosa-elcapitanc1_mx | 2026-12-25_desmenuzados_38_rasuradora-2en1-rosa-elcapitanc1_mx.zip | 1114 | 29501964 | 396a646778934e45 | sí | ver INDICE | verificado; origen intacto |
+| 39_rasuradora-2en1-original-elcapitanc1_mx | 2026-12-25_desmenuzados_39_rasuradora-2en1-original-elcapitanc1_mx.zip | 1129 | 30461201 | 31327eeb982484b0 | sí | ver INDICE | verificado; origen intacto |
+| 41_gyro | 2026-12-25_desmenuzados_41_gyro.zip | 575 | 319075563 | 2b5d01fcd5802a5f | sí | ver INDICE | verificado; origen intacto |
+| 42_elcapitanc1-7677875555370339605 | 2026-12-25_desmenuzados_42_elcapitanc1-7677875555370339605.zip | 43 | 19673675 | 844eeaf54203967c | sí | ver INDICE | verificado; origen intacto |
+| 43_elcapitanc1-7717739998212099346 | 2026-12-25_desmenuzados_43_elcapitanc1-7717739998212099346.zip | 184 | 163971628 | 5e3a68d77c916629 | sí | ver INDICE | verificado; origen intacto |
+| 44_elcapitanc1-7684309639982337301 | 2026-12-25_desmenuzados_44_elcapitanc1-7684309639982337301.zip | 130 | 95132680 | 6a54d363ac5c5519 | sí | ver INDICE | verificado; origen intacto |
+| 45_elcapitanc1-7687913306178473237 | 2026-12-25_desmenuzados_45_elcapitanc1-7687913306178473237.zip | 146 | 162000071 | 17b4935326a93c6a | sí | ver INDICE | verificado; origen intacto |
+| 46_mimin_diet80-7711745117287288082 | 2026-12-25_desmenuzados_46_mimin_diet80-7711745117287288082.zip | 58 | 14346898 | 75c6956c48b02180 | sí | ver INDICE | verificado; origen intacto |
+| chuyfinds-7713361824346852626 | 2026-12-25_desmenuzados_chuyfinds-7713361824346852626.zip | 12 | 6288978 | ff1ae10138baefe3 | sí | ver INDICE | verificado; origen intacto |
+| D13_video_usuario | 2026-12-25_desmenuzados_D13_video_usuario.zip | 1737 | 121690491 | daf94c6f77959307 | sí | ver INDICE | verificado; origen intacto |
+| D14_videos_usuario | 2026-12-25_desmenuzados_D14_videos_usuario.zip | 3 | 363454 | a67c4014f88277b8 | sí | ver INDICE | verificado; origen intacto |
+| elcapitanc1-7592481602605731092 | 2026-12-25_desmenuzados_elcapitanc1-7592481602605731092.zip | 161 | 7699634 | 9625b38b3095a632 | sí | ver INDICE | verificado; origen intacto |
+| elcapitanc1-7716304472443473159 | 2026-12-25_desmenuzados_elcapitanc1-7716304472443473159.zip | 177 | 19363700 | 9e3451e73c761f05 | sí | ver INDICE | verificado; origen intacto |
+| qa_detector_developer | 2026-12-25_desmenuzados_qa_detector_developer.zip | 3020 | 506726673 | f5db0e0a0c06eef7 | sí | ver INDICE | verificado; origen intacto |
+| shaver18-var2-assets | 2026-12-25_desmenuzados_shaver18-var2-assets.zip | 54 | 304466967 | 78c5311c2defe03c | sí | ver INDICE | verificado; origen intacto |
+| tools | 2026-12-25_desmenuzados_tools.zip | 12 | 10140718 | 490c803c714d9ad8 | sí | ver INDICE | verificado; origen intacto |
+
+- Nombres: 2026-12-25_desmenuzados_<caso>.zip (el caso `_tools` se llama `tools`). Cada zip incluye INDICE.md con recuento corregido.
+- Origen intacto en /root/desmenuzados-video/. Pendiente de borrado (decide Arturo). Ningún zip local borrado.
+- Hallazgo: archivar_zip.py cuenta enlaces simbólicos como archivos. En qa_detector_developer hay 5 enlaces (venv/lib64 es un directorio enlazado y no se recorre; venv/bin/python* se guardan como archivos).
+- Hallazgo: en el INDICE de algunos casos sale "DESMENUZADO (, shots/)" (sin breakdown_es.md; cosmético).
+- Sin enlazar a 'tools' y 'qa_detector_developer' (no son casos de video): archivados por la regla de subcarpetas.
