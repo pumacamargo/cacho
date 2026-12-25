@@ -6979,3 +6979,9 @@ Corrida de las 07:00 JST (carrusel diario, Totocha primero y Hamaca Azul despué
 - **Zip anterior** (versión sin sincronía, `…-71.zip`): renombrado a `…-71_superado-sin-sincronia.zip` y conservado.
 - **Borrado:** VPS `/root/c71`, `/root/vault71v2`, `/root/voz71_dlg`, scripts sueltos; PC: intermedio `D:\staging\vault\`.
 - **Pendiente:** título y hashtags del 71 (propuesta en Telegram `10720`, sin aprobación). Píldora centerY 1100 como excepción para traducción con persona en zona alta: propuesta de documentar, sin aprobar.
+
+## [2026-12-25] docs | Píldora de rótulo: si tapa la cara, se baja
+
+- Regla de Arturo: cuando el texto de la píldora queda sobre la cara, se baja hasta que no la tape (no se sube ni se cambia el texto).
+- Documentada en `ttchop-content-ops` → `references/video-traduccion-sincronia.md`, sección «Posición de la píldora».
+- Caso de referencia: 71 (centerY 505 tapaba los ojos; 1100 queda libre).
