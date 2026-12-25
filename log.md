@@ -7055,3 +7055,27 @@ Generadas 4 imágenes (Nano Banana 3, x4, 4:3) en el proyecto de Arturo a petici
 ## [2026-12-25] technician | Lemon Sushi: marca paraguas y línea de humor (decidido por Arturo)
 
 Arturo fijó la marca **Lemon Sushi** (con espacio), con categorías dentro y línea general de **playeras de humor**. Actualizado [[proyecto-lemon-sushi]] (sección «Marca y catálogo»). Pendiente: verificar registrabilidad (clase 25).
+
+
+## [2026-12-25] archive | Lote 1 — papelera_temp/sin_usar (continuación)
+
+- Verificados en NAS (SHA-256 VPS = intermedio = NAS; lectura desde NAS con recuento igual). Origen en `/root/papelera_temp/sin_usar/` intacto por este lote; borrado decide Arturo.
+| proyecto | zip en NAS | archivos | bytes | SHA-256 (16) | lectura OK | estado |
+|---|---|---|---|---|---|---|
+| carpet17-final-v1 | 2026-12-25_papelera_carpet17-final-v1.zip | 255 | 144745297 | a5217fd22d9f0cf7 | sí | verificado; origen intacto (pendiente de borrado) |
+| carpet17-variation-ja-v1 | 2026-12-25_papelera_carpet17-variation-ja-v1.zip | 192 | 121732096 | 1b0539208edb41d0 | sí | verificado; origen intacto (pendiente de borrado) |
+| caso36-fc-tools | 2026-12-25_papelera_caso36-fc-tools.zip | 798 | 952773825 | 7a72e4f5a303992d | sí | verificado; origen intacto (pendiente de borrado) |
+| cicilife-variacion-1 | 2026-12-25_papelera_cicilife-variacion-1.zip | 203 | 311131319 | 34d3ca91e945162e | sí | verificado; origen intacto (pendiente de borrado) |
+| comparativa | 2026-12-25_papelera_comparativa.zip | 31 | 87281256 | fb103e02c624b7bc | sí | verificado; origen intacto (pendiente de borrado) |
+| dermau-plan | 2026-12-25_papelera_dermau-plan.zip | 106 | 194683675 | c36515e09c277e8d | sí | verificado; origen intacto (pendiente de borrado) |
+| fc19-render | 2026-12-25_papelera_fc19-render.zip | 13 | 131824255 | 684d1920e8b97ee3 | sí | verificado; origen intacto (pendiente de borrado) |
+| fc20-v3 | 2026-12-25_papelera_fc20-v3.zip | 14 | 194486949 | 5be0b9736e81f843 | sí | verificado; origen intacto (pendiente de borrado) |
+| montaje-30carpet | 2026-12-25_papelera_montaje-30carpet.zip | 40 | 77905154 | 12c68d17dcea7c09 | sí | verificado; origen intacto (pendiente de borrado) |
+| ng21-edit | 2026-12-25_papelera_ng21-edit.zip | 62 | 81624811 | b79971abd107b793 | sí | verificado; origen intacto (pendiente de borrado) |
+| slides-hamaca | 2026-12-25_papelera_slides-hamaca.zip | 11 | 84060313 | 073df673e9c70c2d | sí | verificado; origen intacto (pendiente de borrado) |
+| squishy-variation | 2026-12-25_papelera_squishy-variation.zip | 165 | 69244862 | 6a16da20f1caec8c | sí | verificado; origen intacto (pendiente de borrado) |
+| ttchop-video-bp6m33h | 2026-12-25_papelera_ttchop-video-bp6m33h.zip | 99 | 215676466 | e2428c8275cf9cb2 | sí | verificado; origen intacto (pendiente de borrado) |
+| nanoglass-shotlist | 2026-12-25_papelera_nanoglass-shotlist.zip | 216 | 322729225 | 9920b7880299c00d | sí (SHA NAS repetido 1 vez: OK) | verificado; origen intacto (pendiente de borrado) |
+| vox_full_images_v2 | NO SUBIDO | 13433 (incl. 20 enlaces) | 2228838828 | b7f5198213bf75c1 | n/a | zip local verificado; **pendiente tu OK de subida (2,23 GB)** |
+- **Error de método, corregido en la bitácora:** los `INDICE.md` dicen «incluido este INDICE» pero el número de archivos excluía el propio INDICE (+1). Además `archivar_zip.py` cuenta enlaces simbólicos de `node_modules/.bin` como archivos y guarda su contenido (20 en vox; también puede haber en otros). Las sumas de bytes sí cuadran con ese criterio. Los zips ya subidos no se rehacen.
+- Pendiente: subida de vox (2,23 GB, >1 GB, requiere OK).
