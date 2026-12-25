@@ -20,12 +20,12 @@ Prerrequisito: la sesión de Google de Arturo está guardada en el perfil de Flo
 1. **Abrir el proyecto** en la ventana (`https://flow.google.com/project/<id>`). Si no hay proyecto, botón "New project" (`button` con texto `New project`) y clic real con `Input.dispatchMouseEvent`.
 2. **Ajustes** (botón de la barra inferior con texto `🍌 Nano Banana 3 · crop_16_9 · x2`, se localiza por texto):
    - Abrirlo, luego `x4` (la opción de cantidad; el texto del botón pasa a `x4`).
-   - Relación de aspecto: el desplegable `16:9` (dentro del popover) → opción `4:3 | TV`. **No hay 1:1 en este menú** en la versión del 2026-12-25; usa 4:3 o 16:9.
+   - Relación de aspecto: el desplegable `16:9` (dentro del popover) → opción `4:3 | TV`. En el listado del 2026-12-25 solo aparecieron 16:9 y 4:3 (no se encontró 1:1, pero no se revisó exhaustivamente: si se necesita cuadrado, revisar el desplegable con captura antes de dar por hecho).
    - Modo `Image` (no `Video`). Modelo `Nano Banana 3`.
    - Cerrar el popover con Escape.
 3. **Escribir el prompt**: clic en el editor `.ProseMirror` (placeholder "What do you want to create?") y luego `Input.insertText` con el texto completo. **No** usar `type` por tecla ni `fill`: un primer intento sin texto quedó vacío y Flow respondió "Prompt must be provided". Verificar con `document.querySelector('.ProseMirror').innerText` antes de enviar.
 4. **Enviar**: el botón flecha (`arrow_forward`) a la derecha de la barra. Esperar ~100 s (4 imágenes).
-5. **Descargar**: desde la página, `img` con `naturalWidth > 300` y `src` http; `fetch` dentro de la página y pasar el blob a base64 (las URLs no son descargables desde el VPS sin la sesión). Las imágenes salen en **WebP**.
+5. **Descargar**: desde la página, `img` con `naturalWidth > 300` y `src` http; `fetch` dentro de la página y pasar el blob a base64 (así se usa la sesión del navegador). Las imágenes salen en **WebP**. (No se probó bajarlas directamente con `curl` desde fuera; el método de la página es el que funcionó.)
 6. **Convertir a JPG** (Arturo prefiere JPG comprimido) y verificar medidas. Entregar en el chat con `MEDIA:/ruta/absoluta.jpg`.
 
 ## Coste

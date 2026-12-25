@@ -33,7 +33,18 @@ ssh root@100.117.79.114 'sudo -u pi env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_D
 
 - El entorno (`XDG_RUNTIME_DIR`, `WAYLAND_DISPLAY`, `DISPLAY=:0`) es obligatorio para que la ventana aparezca en la pantalla del Pi. Sin él, la ventana se lanza en otra sesión y no se ve.
 - `--password-store=basic` guarda las credenciales dentro del perfil (no depende del keyring D-Bus de `pi`, que no existe cuando se lanza desde root).
-- No se usa `--remote-debugging-port`: esta ventana no se controla por CDP.
+- Para control por CDP (lo que usan los scripts de generación), relanzar con depuración solo en localhost, puerto 9223, con el mismo perfil:
+
+```bash
+ssh root@100.117.79.114 'sudo -u pi env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-0 DISPLAY=:0 setsid nohup chromium \
+  --user-data-dir=/home/pi/.config/chromium-flow-visible --password-store=basic \
+  --no-first-run --no-default-browser-check --start-maximized \
+  --remote-debugging-port=9223 --remote-debugging-address=127.0.0.1 --remote-allow-origins=* \
+  "https://flow.google.com/" >/tmp/chromium-flow3.log 2>&1 < /dev/null &'
+```
+
+- Desde el VPS: `ssh -f -N -L 9223:127.0.0.1:9223 root@100.117.79.114` (comprobar con `curl localhost:9223/json/version`).
+- Si la ventana ya está abierta sin puerto, cerrarla con SIGTERM y relanzarla con este comando (la sesión sobrevive en el perfil).
 
 ## Cómo cerrar y reabrir sin perder la sesión
 
