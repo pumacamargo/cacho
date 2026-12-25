@@ -7079,3 +7079,14 @@ Arturo fijó la marca **Lemon Sushi** (con espacio), con categorías dentro y l�
 | vox_full_images_v2 | NO SUBIDO | 13433 (incl. 20 enlaces) | 2228838828 | b7f5198213bf75c1 | n/a | zip local verificado; **pendiente tu OK de subida (2,23 GB)** |
 - **Error de método, corregido en la bitácora:** los `INDICE.md` dicen «incluido este INDICE» pero el número de archivos excluía el propio INDICE (+1). Además `archivar_zip.py` cuenta enlaces simbólicos de `node_modules/.bin` como archivos y guarda su contenido (20 en vox; también puede haber en otros). Las sumas de bytes sí cuadran con ese criterio. Los zips ya subidos no se rehacen.
 - Pendiente: subida de vox (2,23 GB, >1 GB, requiere OK).
+
+
+## [2026-12-25] archive | Lote 1 — vox_full_images_v2 (cierre del lote)
+
+| proyecto | zip en NAS | archivos | bytes | SHA-256 (16) | lectura OK | estado |
+|---|---|---|---|---|---|---|
+| vox_full_images_v2 | 2026-12-25_papelera_vox_full_images_v2.zip | 13433 (los 20 enlaces simbólicos guardados como archivos) | 2228838828 | b7f5198213bf75c1 | sí (13433 archivos, 0 reparse points) | verificado; origen en /root/papelera_temp/sin_usar intacto (pendiente de borrado) |
+
+- SHA-256 VPS = intermedio = NAS: b7f5198213bf75c19f332cf20c5e40eb7d671e78c43e7efb21404a59ffa5dbb7. Tamaño en NAS 2232261968 bytes.
+- Sin sobrescribir: el nombre no existía antes de copiar.
+- Hallazgo (no corregido en el script): `archivar_zip.py` usa os.walk, cuenta los 20 enlaces simbólicos de node_modules/.bin como archivos y guarda su contenido. Los INDICE de los zips posteriores (vox) no excluyen su propio archivo en el recuento; los anteriores no se rehicieron.
