@@ -7179,3 +7179,12 @@ Hallazgos pendientes: `archivar_zip.py` cuenta enlaces simbólicos como archivos
 - Telegram: láminas JPG q90 `message_id` 10776–10786 (ok true); título 10787; descripción + hashtags + revisión ES 10788; sha256 10789.
 - Tarea `carousel-morning` de Hamaca marcada hoy (`doneToday: true`, leído de vuelta).
 - **Totocha 2026-12-26: NO generada.** Bloqueo técnico por saldo: 6,06 cr; modo `complete` = 12 cr por lámina, set de 7 = 84 cr (faltan 78). Aviso por Telegram (10790). Pendiente: recarga (requiere «sí» de Arturo) y luego corrida de Totocha con tema nuevo.
+
+## [2026-12-27] create | Totocha + Hamaca Azul · carrusel diario BLOQUEADO por saldo (1,06 cr)
+
+- Corrida 07:00 JST. Saldo kie.ai medido: 1,06 cr (GET /api/v1/chat/credit, código 200).
+- Totocha (`complete`, 12 cr/lámina, set de 7 = 84 cr): no generada. Tema preparado: «Lo que te debes a ti misma cuando nadie te aplaude» (`/root/desmenuzados-carrusel/totocha-permisos-propios/`).
+- Hamaca Azul (`background-only`, seedream-v4, 5 cr): no generada. Tema preparado: 迷ったときに読みたい10の言葉 (`/root/desmenuzados-carrusel/hamaca-azul-迷い/`).
+- Sin pid nuevo, sin registro en ttchop3, tareas `carousel-morning` NO marcadas (no hay carrusel entregado).
+- Aviso a Arturo por Telegram: message_id 10797 (ok true). Pide «sí» a la recarga; sin él no se genera.
+- Marca en `entrega-diaria.log`: `totocha=none hamaca=none` (bloqueado).
