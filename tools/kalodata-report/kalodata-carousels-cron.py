@@ -155,14 +155,21 @@ def traducir(titulos, timeout=45):
     return out
 
 
+def causa_fallo(r) -> str:
+    """Causa real de un fallo: la última línea JSON del scraper, no la carpeta de salida."""
+    for ln in reversed((r.stdout or "").strip().splitlines()):
+        if ln.strip().startswith("{"):
+            return ln.strip()[:300]
+    return ((r.stderr or r.stdout or "").strip().splitlines() or ["no output"])[-1][:300]
+
+
 def main() -> int:
     esperar_al_cron_de_videos()
 
     r = subprocess.run(["bash", SH], capture_output=True, text=True, timeout=900)
     salida = (r.stdout or "").strip().splitlines()
     if r.returncode != 0:
-        print("KALODATA CAROUSELS FAILED: " +
-              (((r.stderr or r.stdout or "").strip().splitlines() or ["no output"])[-1][:300]))
+        print("KALODATA CAROUSELS FAILED: " + causa_fallo(r))
         return 1
     outdir = salida[-1] if salida else ""
     resumen = {}

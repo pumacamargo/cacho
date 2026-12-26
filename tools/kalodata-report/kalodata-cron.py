@@ -172,12 +172,21 @@ def caption(filtro: str, orden: str, lineas: list[str], total: int, nota: str) -
     return "\n".join(cabe)[:CAPTION_MAX]
 
 
+def causa_fallo(r) -> str:
+    """Causa real de un fallo: la última línea JSON del scraper (p.ej. DATOS_ENMASCARADOS),
+    no la última línea de stdout, que es la carpeta de salida y oculta el motivo."""
+    for ln in reversed((r.stdout or "").strip().splitlines()):
+        if ln.strip().startswith("{"):
+            return ln.strip()[:300]
+    return ((r.stderr or r.stdout or "").strip().splitlines() or ["no output"])[-1][:300]
+
+
 def main() -> int:
     r = subprocess.run(["bash", os.path.join(TOOL, "kalodata-report.sh")],
                        capture_output=True, text=True, timeout=900)
     salida = (r.stdout or "").strip().splitlines()
     if r.returncode != 0:
-        print("KALODATA FAILED: " + ((r.stderr or r.stdout or "").strip().splitlines() or ["no output"])[-1][:300])
+        print("KALODATA FAILED: " + causa_fallo(r))
         return 1
 
     outdir = salida[-1] if salida else ""
