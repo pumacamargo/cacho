@@ -106,14 +106,23 @@ async def main():
         so = await first(r"[·•]\s*(high|low)")
         if so and not json.loads(so)[0]["t"].lower().startswith("item sold"):
             o = json.loads(so)[0]
-            await click(o["x"], o["y"])
-            await asyncio.sleep(3)
-            isold = await first(r"item sold")
-            if isold:
-                op = json.loads(isold)
-                cand = [x for x in op if x["y"] > o["y"] and abs(x["y"] - o["y"]) < 400] or op
-                await click(cand[0]["x"], cand[0]["y"])
-                await asyncio.sleep(8)
+            # El menú de orden a veces tarda en renderizar: reintentar apertura (no asumir "[]" = encontrado).
+            op = []
+            for intento in range(1, 4):
+                await click(o["x"], o["y"])
+                await asyncio.sleep(2 + 2 * intento)
+                isold = await first(r"item sold")
+                op = json.loads(isold) if isold else []
+                if op:
+                    break
+                await ev("document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))")
+                await asyncio.sleep(2)
+            if not op:
+                print(json.dumps({"error": "ORDEN_ITEM_SOLD_NO_ENCONTRADO"}))
+                sys.exit(5)
+            cand = [x for x in op if x["y"] > o["y"] and abs(x["y"] - o["y"]) < 400] or op
+            await click(cand[0]["x"], cand[0]["y"])
+            await asyncio.sleep(8)
         orden = await ev("(()=>{const m=(document.body.innerText).replace(/\\s+/g,' ').match(/(Revenue|Item Sold|Views)\\s*[·•]\\s*(High|Low)[^A-Za-z]{0,3}to[^A-Za-z]{0,3}(High|Low)/i);return m?m[0]:'(no)';})()")
 
         # vista de lista
@@ -146,7 +155,13 @@ async def main():
     except Exception:
         pass
 
-    data = {"filtro": filtro, "orden": orden, "jpeg": JPEG, "rows": json.loads(rows or "[]")}
+    filas = json.loads(rows or "[]")
+    # Guard: si Kalodata enmascara las métricas (plan/suscripción), NO mandar una tabla de "****".
+    datos = [f for f in filas if "Revenue" not in f[:80] and f.strip()]
+    if datos and all("****" in f for f in datos):
+        print(json.dumps({"error": "DATOS_ENMASCARADOS: Kalodata oculta métricas (****); revisar plan/suscripción"}))
+        sys.exit(7)
+    data = {"filtro": filtro, "orden": orden, "jpeg": JPEG, "rows": filas}
     open(JSON_OUT, "w", encoding="utf-8").write(json.dumps(data, ensure_ascii=False, indent=1))
     print(json.dumps({"filtro": filtro, "orden": orden, "jpeg": JPEG, "json": JSON_OUT,
                       "filas": len(data["rows"])}, ensure_ascii=False))
