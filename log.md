@@ -7188,3 +7188,22 @@ Hallazgos pendientes: `archivar_zip.py` cuenta enlaces simbólicos como archivos
 - Sin pid nuevo, sin registro en ttchop3, tareas `carousel-morning` NO marcadas (no hay carrusel entregado).
 - Aviso a Arturo por Telegram: message_id 10797 (ok true). Pide «sí» a la recarga; sin él no se genera.
 - Marca en `entrega-diaria.log`: `totocha=none hamaca=none` (bloqueado).
+
+## [2026-12-27] entrega | Totocha «Lo que te debes a ti misma cuando nadie te aplaude» — regenerado tras bloqueo por saldo
+
+Arturo: *«creo que el carrusel de totocha no se hizo por créditos… revisa el cron y mándalo de nuevo»*.
+
+- **Causa:** las corridas del 26 y 27-dic quedaron **BLOQUEADAS por saldo** (6,06 cr y 1,06 cr). El 26 nunca se generó;
+  el 27 se avisó (Telegram 10797) y pedía «sí» de recarga. Saldo al reenviar: **1001,06 cr** (GET /api/v1/chat/credit).
+- **Cron:** `cronjob list` del perfil vacío; sin job de ttchop en el crontab de root del VPS. **Origen de la
+  corrida 07:00 JST por confirmar con Arturo.**
+- **Generación:** 7 láminas `nano-banana-2` `complete` (84 cr) + regeneración de la **lámina 2** que salió sin «1.»
+  (12 cr). Total **96 cr**. Hoja de contacto verificada (1/7…7/7, 1.–5. en orden).
+- **Defecto conocido (no regenerado):** portada con bloque en la parte alta (≈0.12–0.45).
+- **Entrega:** láminas Telegram **10815–10821** · título **10822** · descripción+hashtags **10823** · sha256 **10824**.
+- **ttchop3:** publicación `pWUNjZduNDjGhqX7LInz` · módulos **3, 8, 12, 13, 14, 15** complete (1, 2, 4 pending, sin
+  referencia) · `published: false` · leído de vuelta.
+- **Tarea `carousel-morning`** de Totocha marcada hoy (`lastDoneAt` 2026-12-27T01:20Z; leído de vuelta `doneToday: true`).
+  Recordatorio: `tot3_tarea_marcar.mjs` es un **interruptor** — leer el estado antes.
+- **Pendiente:** Hamaca Azul del 27 sigue sin generar por saldo (tema `迷ったときに読みたい10の言葉`).
+- Caso: `/root/desmenuzados-carrusel/totocha-permisos-propios/` (`BITACORA …2026-12-27.md`, `entrega/`).
