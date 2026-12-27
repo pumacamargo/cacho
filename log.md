@@ -7219,3 +7219,13 @@ Arturo: *«creo que el carrusel de totocha no se hizo por créditos… revisa el
 - **Telegram:** video `10839`; título y hashtags `10840`.
 - **ttchop3:** `LwwI12wLuQGQLsSrbiPd-B` creada con `published:false`; módulos complete 2, 3, 6, 8, 9, 11, 12, 13, 14, 15. Pendiente: módulo 5 (recordings, sin cargar en el original), aprobación del título.
 - **Archivado:** zip local/VPS `2026-12-25_hamaca-shop_squishy-51-reordenamiento-B.zip` (10 archivos), SHA-256 `2e15f68688a4f41bf47c7c9871b7c9123e1a2db7017a3f2a9cd77e1c95c6d3c2`. **Pendiente:** copia a la PC/NAS (la PC no respondió: timeout en 100.126.157.51:22). NO borrar el origen hasta verificar NAS.
+
+
+## [2026-12-28] create | Totocha «Llorar no te hace débil» + Hamaca Azul · 迷ったときに読みたい10の言葉 (carrusel diario)
+
+- Corrida 07:00 JST del 28-dic. Saldo kie.ai antes 905,06 cr; después **816,06 cr** (gasto 89 cr: Totocha 7×12 = 84, Hamaca 1×5 = 5).
+- **Totocha** (`7TLUfw9lTfP7PYVUj4ID`, `complete`, nano-banana-2): pid `inCaVS1pbw8Z26xA82Hb`. Módulos completos 3, 8, 12, 13, 14, 15; pendientes 1, 2, 4 (contenido propio, sin referencia). `published: false`. Entregado, no publicado. Caso: `/root/desmenuzados-carrusel/totocha-llorar/` (BITACORA_2026-12-28.md).
+- **Hamaca Azul** (`myBVTyPzu5Z5Rg0OKyOg`, `background-only`, seedream-v4): pid `kpZ9eUe6LhyFcrURI87L`. Módulos completos 3, 8, 12, 13, 14, 15; pendiente 4 (sin referencia), 1 y 2 (sin referencia). `published: false`. Entregado, no publicado. Caso: `/root/desmenuzados-carrusel/hamaca-azul-迷い/` (BITACORA_2026-12-28.md; fondo nuevo `C_arcade_bench`, bloque a CY 0.45).
+- Telegram: Totocha láminas 10850–10856, título 10869, descripción 10870, sha256 10873. Hamaca láminas 10857–10868, título 10871, descripción 10872, sha256 10874. Todos ok: true.
+- Tareas `carousel-morning` de ambos canales marcadas hoy (leídas antes; leídas de vuelta `doneToday: true`).
+- Marca del día en `/root/desmenuzados-carrusel/entrega-diaria.log`.
