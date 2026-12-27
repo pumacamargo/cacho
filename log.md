@@ -7207,3 +7207,15 @@ Arturo: *«creo que el carrusel de totocha no se hizo por créditos… revisa el
   Recordatorio: `tot3_tarea_marcar.mjs` es un **interruptor** — leer el estado antes.
 - **Pendiente:** Hamaca Azul del 27 sigue sin generar por saldo (tema `迷ったときに読みたい10の言葉`).
 - Caso: `/root/desmenuzados-carrusel/totocha-permisos-propios/` (`BITACORA …2026-12-27.md`, `entrega/`).
+
+## [2026-12-25] create + vault (PARCIAL) | Caso 51-B · variación de reordenamiento — publicación `LwwI12wLuQGQLsSrbiPd-B`
+
+- **Base:** caso 51 (squishy ぷにぷに con mini de regalo), sin variación previa. Grabación original 47.29 s (1280×720, recorte 9:16 centrado). Factor 0.7312, objetivo 34.58 s.
+- **Orden nuevo (9 líneas, aprobado por Arturo):** empieza por «este, este y este» y el regalo; frase de estrés después. Quitados los claims de precio («ahora está más barato», «un día más te ahorrabas») y la urgencia del original.
+- **Palabras de niño (2):** ミナスクイーズ (audio) → rótulo ミニが7個 (L3); ストレス解凍 (audio) → rótulo ストレス解消 (L4).
+- **Voz:** una generación Text to Dialogue (M Momoko's Voice01, H PumaVoice01), 33.78 s a 1.25×.
+- **Rótulos:** 9 frases clave, píldora centerY 1100 (cara arriba, sin tapar).
+- **Máster:** `v51v_final.mp4` 35.57 s (incluye 1 s de portada), 1080×1920, decodifica sin errores.
+- **Telegram:** video `10839`; título y hashtags `10840`.
+- **ttchop3:** `LwwI12wLuQGQLsSrbiPd-B` creada con `published:false`; módulos complete 2, 3, 6, 8, 9, 11, 12, 13, 14, 15. Pendiente: módulo 5 (recordings, sin cargar en el original), aprobación del título.
+- **Archivado:** zip local/VPS `2026-12-25_hamaca-shop_squishy-51-reordenamiento-B.zip` (10 archivos), SHA-256 `2e15f68688a4f41bf47c7c9871b7c9123e1a2db7017a3f2a9cd77e1c95c6d3c2`. **Pendiente:** copia a la PC/NAS (la PC no respondió: timeout en 100.126.157.51:22). NO borrar el origen hasta verificar NAS.
