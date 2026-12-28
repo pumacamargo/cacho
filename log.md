@@ -7399,3 +7399,9 @@ Arturo decidió que el agente tt3_video puede publicar en TikTok cuando él lo p
 
 - Arturo confirmó: la cuenta a guardar es **Hamaca Shop** (canal `Fbf0gEmVBtRtNbe6NP6M`, verificado en ttchop3).
 - Documentado en `references/studio-extraer-y-subir-firebase.md`. Pendiente: cargar la extensión de ttchop3 en el perfil del Pi y probar el botón antes de subir nada.
+
+## [2026-12-28] ops | Extensión de ttchop3 cargada en el Chromium del Pi (sin subir nada)
+
+- Copiada a `/home/pi/extensions/ttchop3-studio` (v1.1.5). Chromium `chromium-tiktok-cuenta` reiniciado con `--load-extension`, misma sesión.
+- Verificado con captura: botón «Upload metrics to TTChop3» en Studio. Posts 378, Drafts 0.
+- Pendiente: OK de Arturo para pulsar el botón y subir (escribe en Firestore, canal Hamaca Shop).
