@@ -7363,3 +7363,9 @@ Arturo decidió que el agente tt3_video puede publicar en TikTok cuando él lo p
 - Título aprobado: ぷにぷにスクイーズ、ミニ7個おまけ付き！ · hashtags: #TikTokShopこれ買い #スクイーズ #ぷにぷに #ストレス解消グッズ #おもちゃ.
 - **Regla:** las primeras 20 publicaciones desde el celular se confirman antes de cada toque (sin clics a ciegas). Después de 20 confirmadas, Arturo autoriza clics a ciegas. Contador: 0/20 (el 51-B es incidente, no cuenta).
 - Documentada en `ttchop-content-ops` → `references/subir-video-borradores-celular.md`, sección «REGLA DE ARTURO».
+
+## [2026-12-28] ops | Perfil nuevo de Chromium en el Pi para la cuenta de TikTok de Arturo
+
+- Perfil: `/home/pi/.config/chromium-tiktok-cuenta` (separado de Flow y Kalodata). Lanzado como `pi` con `--password-store=basic`, pantalla `:0`, en `https://www.tiktok.com/login`.
+- Sin puerto de depuración (no se abrió CDP). El login lo hace Arturo a mano por VNC. El agente no escribe credenciales ni captura la pantalla con contraseñas visibles.
+- Pendiente: que Arturo confirme el login y cierre el navegador con SIGTERM (no kill -9) para que la sesión quede guardada.
