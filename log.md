@@ -7442,3 +7442,12 @@ Pendiente: `2026-12-25_desmenuzados_tools.zip` en el NAS (hash OK), no borrado: 
 - Telegram: video `10914`.
 - ttchop3: registrado (PATCH 200). Completos 2,3,4,5,6,8,9,11,12,13,14. Pendiente módulo 15 (título y hashtags sin aprobar). Nombre corregido a «61».
 - Pendiente: título/hashtags (Arturo); revisar la línea de precio en la portada y en el guion (regla de precios); archivado (no hecho).
+
+## [2026-12-28] ops | Caso 61 subido a Borradores desde el celular (no publicado)
+
+- Video `chat61.mp4` (16.5 s, 7.07 MB) copiado al Pi (`/home/pi/tt61_chat.mp4`) y empujado con adb a `/sdcard/DCIM/Camera/tt61_chat.mp4`. Intento de subida desde el Chromium del Pi cancelado por Arturo («mejor del celular»).
+- Ruta en el celular: + (360,1466) → galería (76,1444) → pestaña Videos (344,286) → miniatura de 00:17 (120,420) → Next (526,1444) → Next en el editor (526,1454) → Preview → **Drafts** (186,1442). Post no se tocó.
+- Descripción vacía: título y hashtags de la 61 sin aprobación.
+- Verificado en el perfil: «Drafts: 1» (7.0 MB). Sin publicar.
+- Problema: el video nuevo no aparecía en la galería hasta forzar el escaneo de medios y volver a abrirla (mismo problema que el 51).
+- Regla vigente: en las primeras 20 publicaciones desde el celular, confirmar cada toque (se hizo con captura antes de cada paso).
