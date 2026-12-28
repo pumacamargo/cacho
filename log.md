@@ -7418,3 +7418,8 @@ Arturo decidió que el agente tt3_video puede publicar en TikTok cuando él lo p
 - Pulsado «Upload metrics to TTChop3» desde el Chromium del Pi. Verificado en Firestore: **24 publicaciones actualizadas hoy** de 54 en el canal (52 con `metrics`).
 - Nota: la extensión solo actualiza publicaciones que ya existen en el canal; no crea nuevas. No filtra por fecha: pueden entrar publicaciones anteriores al 28 de oct.
 - Pendiente: decidir si el filtro por fecha se agrega al código (`studio-upload.js`) para próximas subidas.
+
+## [2026-12-28] docs | Procedimiento «actualizar views en tt3»
+
+- Documentado en `ttchop-content-ops` → `references/actualizar-views-tt3.md` (requisitos, pasos, qué hace la extensión y qué no, verificación en Firestore, pitfalls) y enlazado desde SKILL.md.
+- Regla: solo con la orden de Arturo; la sesión de la extensión la entra Arturo a mano.
