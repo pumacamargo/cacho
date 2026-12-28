@@ -7411,3 +7411,10 @@ Arturo decidió que el agente tt3_video puede publicar en TikTok cuando él lo p
 - Refresh de la página del Pi; scroll cada paso con revisión de fecha cada 2 scrolls. Script `tools/ttchop3/studio_scroll_fechas.py`.
 - Resultado: 6 scrolls; fecha más antigua cargada 22 oct 2026 (ya pasó el 28 oct). Log en `/root/scroll_log.txt` del host.
 - Pendiente: decisión sobre el cambio de código para filtrar por fecha en `studio-upload.js` antes de pulsar «Upload metrics to TTChop3». No se ha subido nada.
+
+## [2026-12-28] ops | Subida de métricas de TikTok Studio a ttchop3 (Hamaca Shop)
+
+- Arturo inició sesión en el popup de la extensión (ttchop3) a mano por VNC. Yo no escribí credenciales.
+- Pulsado «Upload metrics to TTChop3» desde el Chromium del Pi. Verificado en Firestore: **24 publicaciones actualizadas hoy** de 54 en el canal (52 con `metrics`).
+- Nota: la extensión solo actualiza publicaciones que ya existen en el canal; no crea nuevas. No filtra por fecha: pueden entrar publicaciones anteriores al 28 de oct.
+- Pendiente: decidir si el filtro por fecha se agrega al código (`studio-upload.js`) para próximas subidas.
