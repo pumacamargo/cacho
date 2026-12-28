@@ -7431,3 +7431,14 @@ Verificación independiente de Manager antes de borrar, sobre los 30 zips en el 
 Borrados del VPS (origen + zip local) los 29 verificados: los 19 casos de `/root/desmenuzados-video/` (excepto `tools`) y 10 de `/root/proyectos/tiktok/` (shaver18-origimages, shaver18-v3-prodc6ftp5t, shaver18-final-v2, shaver18-overlays-v3..v7, shaver-book-full-delivery, dualshaver20-work-v3, fc20-arturo). Quitados también los dos enlaces rotos `/root/shaver18-origimages` y `/root/shaver18-v3-prodc6ftp5t`.
 
 Pendiente: `2026-12-25_desmenuzados_tools.zip` en el NAS (hash OK), no borrado: no se encontró carpeta de origen `/root/desmenuzados-video/tools`; hay que localizarla antes de tocar nada.
+
+## [2026-12-28] create | Caso 61 · misma receta que el 60 (guion idéntico) — publicación `0wiEIytXjmzm3Gp0nNZy`
+
+- Autorización de Arturo: armar completo y mandar por Telegram. Producto `1733606417301014304` (confirmado por Arturo).
+- Tomas: 5 grabaciones de la 61 (21 dic). Receta de la 60: hook r1 cuadros 20–80; r2 0.5/4.5; r3 0.5/4.0; r4 1.0/5.0 (alargada para cubrir la voz de 15.54 s).
+- Guion: el de la 60 tal cual, incluida la línea 3 con el precio (Arturo lo autorizó explícitamente; se señaló que la regla de precios no lo permite). JA de la 60 (voz generada con `voz_61.mjs`, PumaVoice01 1.25×).
+- Rótulos: 9 frases clave, reubicados con los silencios de la voz nueva. Píldora centerY 1100 (la 60 tenía 1400). Portada 1 s con «これ、返品します / 値段が下がった» (incluye el precio; pendiente de revisión).
+- Máster `final61.mp4`: 16.53 s, 1080×1920, decodifica sin errores. Verificado a 9 s: rótulo completo, sin tapar cara ni producto.
+- Telegram: video `10914`.
+- ttchop3: registrado (PATCH 200). Completos 2,3,4,5,6,8,9,11,12,13,14. Pendiente módulo 15 (título y hashtags sin aprobar). Nombre corregido a «61».
+- Pendiente: título/hashtags (Arturo); revisar la línea de precio en la portada y en el guion (regla de precios); archivado (no hecho).
