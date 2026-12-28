@@ -7521,3 +7521,14 @@ Con esto los lotes 1, 2 y 3 quedan archivados en el NAS (`P:\Tiktok\hamaca\vault
 
 - Reintentos: gaviota y videos-kalodata: la primera copia al NAS se creó, la lectura de vuelta falló por red y el reintento encontró el archivo con el mismo SHA-256 (sin sobrescribir).
 - Hallazgo: archivar_zip.py cuenta enlaces simbólicos como archivos; en este lote no hubo enlaces dentro del material archivado (cacho_inmotion/public: 0).
+
+## [2026-12-28] create | Caso 58 · mismo guion que el 57 (publicación `149gmnBxdG3P9iAW41kc`)
+
+- Arturo: «sí, hasta el final». Producto `1738069904921036492` (correa de hombros, igual que el 57). Guion: el del 57 (v1 aprobada, ES y JA), con la palabra de niño 変身 en la línea 1 y el rótulo 返品.
+- Voz: PumaVoice01 1.25×, 21.42 s (`voz_58.mjs`, `/root/voz58`). Créditos gastados con autorización de Arturo.
+- Tomas: 5 grabaciones propias, una por línea, sin repetir: L1 r3 (quitar y avientar la correa, hook) · L2 r1 · L3 r2 · L4 r4 · L5 r5 (habla a cámara). `build_base_58.sh`.
+- Rótulos: los 11 del 57 reubicados con la voz nueva (escala 21.42/19.33); píldora centerY 1100. Portada 1 s «これ、返品します / 値段が下がった».
+- Máster `final58.mp4` 23.27 s, decodifica OK. Verificado: rótulos legibles, sin tapar cara ni producto, portada al final.
+- Telegram: video `10916`; título y hashtags enviados después.
+- ttchop3: 11 módulos completos, `published: false`. Título y hashtags copiados del 57 (`猫背が変身？ちがう、返品！`).
+- Pendiente: que Arturo revise el título (es el del 57); el guion mantiene la línea de precio del 57, como se aprobó.
