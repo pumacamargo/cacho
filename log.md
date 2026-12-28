@@ -7241,3 +7241,10 @@ Arturo: *«creo que el carrusel de totocha no se hizo por créditos… revisa el
 - Regla de Arturo: todo guion nuevo (variación o video nuevo) va numerado y side by side en español: `Original:` y debajo `Propuesta:`, enunciado por enunciado. Nunca en japonés antes de su aprobación; el japonés va después de su «sí».
 - Excepción: solo si Arturo pide no mandar el original o no requerir aprobación.
 - Documentada en `ttchop-content-ops` → SKILL.md («Regla fija: formato del guion nuevo»).
+
+## [2026-12-25] docs | «Armalo completo» = ejecutar todo sin volver a preguntar
+
+- Regla de Arturo: cuando aprueba el guion y pide armarlo completo, ejecutar la cadena entera (voz, montaje, render, verificación, Telegram, registro, bitácora, archivado) sin pedir otra confirmación.
+- Sigue vigente: no publicar en TikTok, sin precio/descuento/urgencia, verificar antes de entregar.
+- Documentada en `ttchop-content-ops` → SKILL.md, «Regla fija: «armalo completo»».
+- Contexto: la variación 51 quedó con voz generada (31.16 s) y el montaje pendiente tras un bloqueo de herramienta.
