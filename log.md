@@ -7532,3 +7532,15 @@ Con esto los lotes 1, 2 y 3 quedan archivados en el NAS (`P:\Tiktok\hamaca\vault
 - Telegram: video `10916`; título y hashtags enviados después.
 - ttchop3: 11 módulos completos, `published: false`. Título y hashtags copiados del 57 (`猫背が変身？ちがう、返品！`).
 - Pendiente: que Arturo revise el título (es el del 57); el guion mantiene la línea de precio del 57, como se aprobó.
+
+## [2026-12-28] vault | lote 4 verificado y borrado del VPS
+
+Verificación de Manager sobre los 13 zips `2026-12-28_lote4_*` en el NAS: SHA-256 VPS = NAS en los 13.
+
+Borrados completos (origen): cacho_inmotion/public, n8n-media/output, hooks-batch/named, kalodata/pink1826, kalodata/2026-12-08, recording-cuts/evidence, videos-kalodata, dualshaver20-final-v2, dualshaver20-final-v3.
+
+Borrados parciales (solo los archivos incluidos en el zip, comparados por nombre y tamaño; 0 sin coincidir): gaviota (71 de render/ y media_pub/), work (23 videos), clipping-campana-03 (10 de downloads/ y tools/), kalodata-videos (79 videos).
+
+Se conservó el código y el material que no es video en esos proyectos. Zips locales del lote 4 borrados de /root/archivo/.
+
+Sin tocar: `/root/.hermes/profiles/ttchop_robot`, `vault_staging`, `vps-projects`, y los videos dentro de `/var/lib/docker` (volúmenes de postiz y onboarding de otra app).
