@@ -7305,3 +7305,10 @@ Arturo: *«creo que el carrusel de totocha no se hizo por créditos… revisa el
 - Se copió a `/sdcard/DCIM/Camera/` (carpeta de la cámara) y se pidió escaneo de medios. Verificado con `ls`: mismo tamaño.
 - Al abrirlo con visor del sistema apareció el selector de apps (ResolverActivity); se cerró con Atrás. No se tocó nada más.
 - Pendiente: que aparezca en la pestaña Videos de la galería de TikTok (el índice de medios no se confirmó).
+
+## [2026-12-28] ops | Título y hashtags en el celular (pantalla Preview) — detenido antes de Drafts
+
+- Video 51-B (variación por palabras) seleccionado en la galería y llevado a la pantalla de publicar.
+- Título y hashtags escritos con ADB Keyboard (`ADB_INPUT_B64`): «ぷにぷにスクイーズ、ミニ7個おまけ付き！ / #TikTokShopこれ買い #スクイーズ #ぷにぷに #ストレス解消グッズ #おもちゃ» (texto ya registrado en ttchop3 módulo 15). Legible en captura.
+- **Bloqueo:** la lista de sugerencias de hashtags tapa los botones Drafts y Post. Atrás cerró el teclado, pero no la lista. Un toque en «Preview» abrió la vista previa a pantalla completa (se salió con la flecha, sin tocar Post).
+- **No se publicó nada ni se guardó borrador.** Pendiente: decidir cómo cerrar la lista de sugerencias y devolver el teclado Samsung (`ime set com.samsung.android.honeyboard/.service.HoneyBoardService`).
