@@ -7328,3 +7328,11 @@ Arturo: *«creo que el carrusel de totocha no se hizo por créditos… revisa el
 - Incidente: un toque a ciegas en la barra inferior abrió **LIVE** (pantalla con «Go LIVE» activo). No se transmitió nada. Salido con Atrás. Captura Telegram `10904`.
 - Procedimiento y pitfalls actualizados en `ttchop-content-ops/references/subir-video-borradores-celular.md`.
 - Pendientes: título 51-B sin aprobar (hashtags y título son propuesta); devolver teclado Samsung (`ime set com.samsung.android.honeyboard/.service.HoneyBoardService`).
+
+## [2026-12-28] ops | Borrador 51-B: portada cambiada desde el celular (sin publicar)
+
+- Ruta: perfil → «Drafts: 1» → borrador → Next → pantalla de publicar → **Edit cover** → Choose cover.
+- Portada: se eligió un fotograma de la tira donde el hombre aparece de frente con el rótulo «絶対気に入る» (en vez de la espalda). Guardada con **Save**.
+- Después se tocó **Drafts** (guarda el borrador otra vez). **Post no se tocó.** Lista de borradores: «1 draft», 15.8 MB.
+- Capturas en Telegram: 10907–10912.
+- Pendientes: aprobación del título; devolver teclado Samsung.
