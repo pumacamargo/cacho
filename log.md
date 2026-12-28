@@ -7291,3 +7291,10 @@ Arturo: *«creo que el carrusel de totocha no se hizo por créditos… revisa el
 - No se tocaron contactos, ubicación, fotos ni otros permisos. No se cambió «Notifications».
 - Verificado con captura: el botón + (360,1464) ya abre la pantalla de crear (cámara, PHOTO/15s/60s, galería).
 - Pendiente: Arturo indica los pasos para subir el video a borradores. No se grabó nada ni se publicó.
+
+## [2026-12-28] ops | Galería en el celular: pedido de permiso de fotos y videos
+
+- Desde la pantalla de crear se tocó el cuadro de galería (abajo a la izquierda, ≈(76,1444) en 720×1600).
+- TikTok pidió acceso a fotos y videos. Arturo eligió **Allow all** (vía consulta).
+- Tras conceder, la app volvió a SplashActivity (recarga). Hay que reabrir + y el cuadro de galería.
+- **Nota de Arturo:** TikTok cambia de lugar los botones (p. ej. el cuadro de galería o la cruz) para evitar bots. No fijar coordenadas: verificar con captura o `uiautomator` antes de cada toque.
