@@ -7558,3 +7558,50 @@ Sin tocar: `/root/.hermes/profiles/ttchop_robot`, `vault_staging`, `vps-projects
 - **Caso 58:** `2026-12-28_hamaca-shop_caso58-mismo-guion-57.zip`, 20 entradas (15 archivos), testzip OK, 165 837 136 B, SHA-256 `9bb7dd80…0a91`. VPS = PC (`D:\staging\vault\`) = NAS (`P:\Tiktok\hamaca\vault\`). Lectura desde el NAS OK (20 entradas, 15 archivos, mismo hash). Borrados: `/root/pack58`, `/root/pack58.zip`, `/root/c58`, `/root/voz58` del VPS; intermedio de la PC; copia local.
 - **Caso 61:** la lectura desde el NAS, pendiente en el commit anterior, ya funciona: 20 entradas (15 archivos), SHA-256 `3cb5cffe…1193d` = origen. Borrados `/root/pack61`, `/root/pack61.zip`, `/root/c61`, `/root/voz61` del VPS; intermedio de la PC.
 - Regla aplicada: no se borra nada hasta que la lectura desde el NAS cuadra (los errores de red se reintentaron).
+
+
+## [2026-12-28] archive | Lote 5 — workspace de ttchop_robot (35 subcarpetas)
+
+| subcarpeta | zip NAS | archivos (incl. INDICE) | bytes | SHA-256 (16) | lectura OK |
+|---|---|---|---|---|---|
+| 17_carpet_var2 | 2026-12-28_lote5_ttchop-robot_17_carpet_var2_2.zip (copia buena; la original en NAS está corrupta) | 24 | 78542652 | 5a0a7aa8feaf68b8 | sí |
+| 22_shavers_AB | 2026-12-28_lote5_ttchop-robot_22_shavers_AB.zip | 283 | 408804313 | a4c2c3ad6538b667 | sí |
+| 22_shavers_C | 2026-12-28_lote5_ttchop-robot_22_shavers_C.zip | 274 | 882911963 | dd7af73d80656292 | sí |
+| 23_shavers_A | 2026-12-28_lote5_ttchop-robot_23_shavers_A.zip | 743 | 1664546237 | b58d95d502db040d | sí |
+| 23_shavers_B | 2026-12-28_lote5_ttchop-robot_23_shavers_B.zip | 212 | 841312807 | 4aea1269b2ea2a30 | sí |
+| 23_shavers_C | 2026-12-28_lote5_ttchop-robot_23_shavers_C.zip | 122 | 777672665 | 270f3cdc38f7c92f | sí |
+| 24_shavers_A | 2026-12-28_lote5_ttchop-robot_24_shavers_A.zip | 119 | 677106986 | 7fc536d651c25107 | sí |
+| 24_shavers_B | 2026-12-28_lote5_ttchop-robot_24_shavers_B.zip | 396 | 970992708 | e0dfa9f02394f941 | sí |
+| 24_shavers_C | 2026-12-28_lote5_ttchop-robot_24_shavers_C.zip | 68 | 647015134 | ed0572e4de039553 | sí |
+| 27_creatine-coffee_preflight | 2026-12-28_lote5_ttchop-robot_27_creatine-coffee_preflight.zip | 199 | 557207032 | 2afed0a16de68e1b | sí |
+| 28_gel-ducha_preflight | 2026-12-28_lote5_ttchop-robot_28_gel-ducha_preflight.zip | 86 | 142960208 | 57f061a334e639df | sí |
+| 29_shavers_A | 2026-12-28_lote5_ttchop-robot_29_shavers_A.zip | 201 | 614746077 | 557cca85a278ef90 | sí |
+| 29_shavers_B | 2026-12-28_lote5_ttchop-robot_29_shavers_B.zip | 120 | 780297382 | cf001cc10ae8a879 | sí |
+| 30_carpet | 2026-12-28_lote5_ttchop-robot_30_carpet.zip | 102 | 348323732 | a3ed9e9f260e7d06 | sí |
+| cand_motto | 2026-12-28_lote5_ttchop-robot_cand_motto.zip | 6 | 1408029 | e0a79338dd348ea4 | sí |
+| desmenuzado-07d268451356 | 2026-12-28_lote5_ttchop-robot_desmenuzado-07d268451356.zip | 217 | 22607153 | 934fda78f5fa99ef | sí |
+| desmenuzado-c6b806b422f7 | 2026-12-28_lote5_ttchop-robot_desmenuzado-c6b806b422f7.zip | 60 | 15152502 | 7265c1320da0c022 | sí |
+| dualshaver_A_7715 | 2026-12-28_lote5_ttchop-robot_dualshaver_A_7715.zip | 89 | 313281886 | f456df5f92169f8c | sí |
+| kalodata-top5-20261205 | 2026-12-28_lote5_ttchop-robot_kalodata-top5-20261205.zip | 23 | 111655234 | 948357151bfe9bb8 | sí |
+| motto-7460804501306461458 | 2026-12-28_lote5_ttchop-robot_motto-7460804501306461458.zip | 19 | 1226304 | e59025116c710014 | sí |
+| motto-b1dc481e | 2026-12-28_lote5_ttchop-robot_motto-b1dc481e.zip | 13 | 1468926 | 59c50a5ad16ae2ba | sí |
+| neon_23e913c9506e | 2026-12-28_lote5_ttchop-robot_neon_23e913c9506e.zip | 8837 | 851374998 | 10cce90b5ccc7376 | sí |
+| rafael-flores-40fda7dc | 2026-12-28_lote5_ttchop-robot_rafael-flores-40fda7dc.zip | 11 | 2512839 | 768ddb4e2fb4fc4e | sí |
+| rafael-flores-61fa307f | 2026-12-28_lote5_ttchop-robot_rafael-flores-61fa307f.zip | 8 | 2069433 | 61e18f36b22618aa | sí |
+| rafael-flores-d3248626 | 2026-12-28_lote5_ttchop-robot_rafael-flores-d3248626.zip | 3 | 1049325 | 1685e7f5b29e27d7 | sí |
+| shaver18_var2 | 2026-12-28_lote5_ttchop-robot_shaver18_var2.zip | 4 | 4018 | 2284dff8cabe815a | sí |
+| tiktok-7713790979169389842 | 2026-12-28_lote5_ttchop-robot_tiktok-7713790979169389842.zip | 19 | 4534345 | 8bf2869f776eabf6 | sí |
+| tiktok-7715481636976004359 | 2026-12-28_lote5_ttchop-robot_tiktok-7715481636976004359.zip | 15 | 7303080 | 0617238263813a1c | sí |
+| tiktok-7715482989517458695 | 2026-12-28_lote5_ttchop-robot_tiktok-7715482989517458695.zip | 18 | 6079308 | 58ad0f12ed30c62b | sí |
+| tiktok-ZSssADUoP | 2026-12-28_lote5_ttchop-robot_tiktok-ZSssADUoP.zip | 28 | 11328258 | f512faf748d79066 | sí |
+| tiktok-ZSssLS1hr | 2026-12-28_lote5_ttchop-robot_tiktok-ZSssLS1hr.zip | 25 | 17557482 | f4f1a37b786ed002 | sí |
+| tiktok-ZSssLpFHn | 2026-12-28_lote5_ttchop-robot_tiktok-ZSssLpFHn.zip | 31 | 18079530 | 3be3b701cbeabd2c | sí |
+| tiktok-ZSsseHKbd | 2026-12-28_lote5_ttchop-robot_tiktok-ZSsseHKbd.zip | 19 | 12446739 | 5928dc7f5e3b6551 | sí |
+| ttchop3-central-public | 2026-12-28_lote5_ttchop-robot_ttchop3-central-public.zip | 28 | 12154222 | ce43528ff6f2fb29 | sí |
+| video-a22d1e357439-carrusel | 2026-12-28_lote5_ttchop-robot_video-a22d1e357439-carrusel.zip | 220 | 128040902 | 36209b02d3aee398 | sí |
+
+- Origen: /root/.hermes/profiles/ttchop_robot/workspace (solo lectura; no borrado). Antes de empezar: sin procesos escribiendo en el workspace ni cambios en la última hora.
+- Enlaces simbólicos en neon_23e913c9506e/.venv (5, al intérprete de /root/.hermes/tools): excluidos del zip y anotados en su INDICE.
+- 111 archivos sueltos en la raíz del workspace (0,9 MB, scripts): no están en ninguna subcarpeta; no archivados; pendiente de decisión.
+- Incidente: copia al NAS de 17_carpet_var2 con SHA distinto (mismo tamaño). Corrupta en NAS: 2026-12-28_lote5_ttchop-robot_17_carpet_var2.zip (SHA CDB155F4…). No borrada ni sobrescrita; copia buena subida como _2 (SHA 5A0A7AA8…, verificada). Pendiente: borrar la corrupta.
+- Zips locales: /root/archivo/2026-12-28_lote5_ttchop-robot_*.zip (35).
