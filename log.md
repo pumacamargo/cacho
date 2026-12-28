@@ -7229,3 +7229,9 @@ Arturo: *«creo que el carrusel de totocha no se hizo por créditos… revisa el
 - Telegram: Totocha láminas 10850–10856, título 10869, descripción 10870, sha256 10873. Hamaca láminas 10857–10868, título 10871, descripción 10872, sha256 10874. Todos ok: true.
 - Tareas `carousel-morning` de ambos canales marcadas hoy (leídas antes; leídas de vuelta `doneToday: true`).
 - Marca del día en `/root/desmenuzados-carrusel/entrega-diaria.log`.
+
+## [2026-12-25] docs | Variación con receta de menos de 3 tomas: solo cambia el guion
+
+- Regla de Arturo: si la receta original tiene menos de 3 tomas (videos/clips), el orden no se cambia. Solo cambia el guion (palabras); la estructura sigue igual. Las palabras son lo único que varía.
+- Documentada en `ttchop-content-ops` → `references/variacion-reordenamiento.md`, sección «Regla de Arturo: receta con menos de 3 tomas».
+- Nota: la variación 51-B (ttchop3 `LwwI12wLuQGQLsSrbiPd-B`) reordenó las tomas, y el original 51 tiene 1 grabación; con esta regla no correspondía reordenar. Pendiente: Arturo decide si se rehace o se descarta.
