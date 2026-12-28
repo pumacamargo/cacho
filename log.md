@@ -7479,3 +7479,11 @@ Con esto los lotes 1, 2 y 3 quedan archivados en el NAS (`P:\Tiktok\hamaca\vault
 
 - Preview → Edit cover (576,430) → arrastre de la imagen hacia abajo (swipe 360,500→360,700) → el rótulo pasó de y≈130 a y≈200 (escala 360×800), legible. Save (654,116). Vuelve a Preview; la miniatura muestra el rótulo más abajo.
 - Sigue abierta la lista de sugerencias de hashtags, que tapa Drafts y Post. No publicado.
+
+## [2026-12-28] ops | Caso 61 publicado en TikTok (@hamaca.shop) con portada corregida
+
+- Preview: flecha de atrás (52,112) → editor → Next (530,1454) → Preview limpio (Drafts y Post visibles). Post (530,1440).
+- Confirmado en el feed: «Hamaca · 1s ago» con título y hashtags «これ、変身？ちがう、返品！ #TikTokShop これ買い #カミソリ #往復式 #1枚刃 #返品».
+- Portada: el rótulo se bajó en el editor de cover (y≈130→200) antes de publicar.
+- ttchop3: publicación `0wiEIytXjmzm3Gp0nNZy` sigue con `published:false`; falta marcarla (pendiente).
+- Procedimiento documentado en `ttchop-content-ops` → `references/subir-video-borradores-celular.md`.
