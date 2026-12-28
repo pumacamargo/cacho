@@ -7268,3 +7268,10 @@ Arturo: *«creo que el carrusel de totocha no se hizo por créditos… revisa el
 - Procedimiento: `scp` del video al Pi (`/root/`), `adb -s RFGL42NBSHB push <archivo> /sdcard/Download/`, verificar tamaño con `adb shell ls -l`, y borrar la copia temporal del Pi.
 - Prueba: variación 51 (`chat.mp4`, 16 325 037 B, 32.97 s) en `/sdcard/Download/tt3_51b_variacion_palabras.mp4`. Tamaño verificado en el teléfono. Pi limpio.
 - Solo copia para revisar en el teléfono; no se publica nada.
+
+## [2026-12-28] ops | Cambio a @hamaca.shop en el celular (verificado)
+
+- Arturo pidió cambiar la sesión a hamaca.shop y mandar captura. Resultado: sesión en `@hamaca.shop` (perfil Hamaca), confirmada en captura. Telegram enviado.
+- Ruta que funcionó (nota de la documentación): Inbox → Profile (barra inferior, x≈646 y≈1448 en 720×1600). Desde Profile se toca el nombre de la cuenta en el encabezado (x≈240, y≈224 en la vista con 人生の知恵), se abre «Switch account» y se toca la fila `hamaca.shop` (x≈360, y≈1292). La app recarga por SplashActivity (esperar ~15 s).
+- Pitfall: desde Activity el toque en (650,1476) abrió comentarios/compartir de videos; Activity no muestra la barra inferior. Salir a Inbox con Atrás antes de tocar.
+- La documentación de Switch account (creator-search-insights-acceso §«Cambiar de cuenta») tenía coordenadas del encabezado distintas; se confirmó la posición real del nombre con captura antes de tocar.
