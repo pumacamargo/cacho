@@ -7544,3 +7544,11 @@ Borrados parciales (solo los archivos incluidos en el zip, comparados por nombre
 Se conservó el código y el material que no es video en esos proyectos. Zips locales del lote 4 borrados de /root/archivo/.
 
 Sin tocar: `/root/.hermes/profiles/ttchop_robot`, `vault_staging`, `vps-projects`, y los videos dentro de `/var/lib/docker` (volúmenes de postiz y onboarding de otra app).
+
+## [2026-12-28] ops | Caso 58 publicado en TikTok (@hamaca.shop)
+
+- Arturo: «Publícalo, asegúrate de poner el thumbnail bien».
+- Pasos con captura antes de cada toque: + (360,1464) → galería (70,1444) → 00:23 (círculo 686,362) → Next (524,1444) → Next del editor (530,1454) → Preview → Edit cover (576,430) → último cuadro (520,1216) → arrastre para bajar el rótulo (swipe 360,500→360,700) → Save (654,116).
+- Título y hashtags con ADB_INPUT_B64 (texto completo verificado). Lista de hashtags tapó Post: atrás (52,112) → Next (530,1454) → Preview limpio → Post (530,1442).
+- Verificado en el feed: «Hamaca · 1s ago», título «猫背が変身？ちがう、返品！ #TikTokShop…». Portada con rótulo visible en Preview.
+- ttchop3 (`149gmnBxdG3P9iAW41kc`): `published: true` (PATCH 200).
