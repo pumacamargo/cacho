@@ -7605,3 +7605,13 @@ Sin tocar: `/root/.hermes/profiles/ttchop_robot`, `vault_staging`, `vps-projects
 - 111 archivos sueltos en la raíz del workspace (0,9 MB, scripts): no están en ninguna subcarpeta; no archivados; pendiente de decisión.
 - Incidente: copia al NAS de 17_carpet_var2 con SHA distinto (mismo tamaño). Corrupta en NAS: 2026-12-28_lote5_ttchop-robot_17_carpet_var2.zip (SHA CDB155F4…). No borrada ni sobrescrita; copia buena subida como _2 (SHA 5A0A7AA8…, verificada). Pendiente: borrar la corrupta.
 - Zips locales: /root/archivo/2026-12-28_lote5_ttchop-robot_*.zip (35).
+
+## [2026-12-29] create | Totocha «Dejar de compararte también es descansar» + Hamaca Azul · 比べてしまう日に読みたい10の言葉 (carrusel diario)
+
+- Corrida 07:00 JST del 29-dic. Saldo kie.ai antes 816,06 cr; después **715,06 cr** (gasto 101 cr: Totocha 7×12 = 84 + 1 regeneración de lámina 12 = 96; Hamaca 1×5 = 5).
+- **Totocha** (`7TLUfw9lTfP7PYVUj4ID`, `complete`, nano-banana-2): pid `mEVZ09bE1z0fFI3DVHGC`. Módulos completos 3, 8, 12, 13, 14, 15; pendientes 1, 2, 4 (contenido propio, sin referencia). `published: false`. Entregado, no publicado. Caso: `/root/desmenuzados-carrusel/totocha-comparar/` (BITACORA_2026-12-29.md). Lámina 6 regenerada una vez por quedar arriba.
+- **Hamaca Azul** (`myBVTyPzu5Z5Rg0OKyOg`, `background-only`, seedream-v4): pid `QArzYDnBh88Od5kQAlr5`. Módulos completos 3, 8, 12, 13, 14, 15; pendiente 4 (sin referencia), 1 y 2 (sin referencia). `published: false`. Entregado, no publicado. Caso: `/root/desmenuzados-carrusel/hamaca-azul-comparar/` (BITACORA_2026-12-29.md; fondo `C_tatami_tea`, bloque CY 0.60).
+- Telegram: Totocha láminas 10919–10925, título 10926, descripción 10927, sha256 10928. Hamaca láminas 10929–10940, título 10941, descripción 10942, revisión ES 10943, sha256 10944. Todos ok: true.
+- Tareas `carousel-morning` de ambos canales marcadas hoy (leídas de vuelta `doneToday: true`).
+- Marca del día en `/root/desmenuzados-carrusel/entrega-diaria.log`.
+
