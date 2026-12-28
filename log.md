@@ -7369,3 +7369,10 @@ Arturo decidió que el agente tt3_video puede publicar en TikTok cuando él lo p
 - Perfil: `/home/pi/.config/chromium-tiktok-cuenta` (separado de Flow y Kalodata). Lanzado como `pi` con `--password-store=basic`, pantalla `:0`, en `https://www.tiktok.com/login`.
 - Sin puerto de depuración (no se abrió CDP). El login lo hace Arturo a mano por VNC. El agente no escribe credenciales ni captura la pantalla con contraseñas visibles.
 - Pendiente: que Arturo confirme el login y cierre el navegador con SIGTERM (no kill -9) para que la sesión quede guardada.
+
+## [2026-12-28] ops | Sesión de TikTok de Arturo guardada en el perfil `chromium-tiktok-cuenta`
+
+- Arturo entró a mano. Chromium se cerró con SIGTERM (cierre ordenado) y el proceso principal terminó.
+- Verificado sin leer valores: `Default/Cookies` con 33 cookies de tiktok (solo nombres), incluida una cookie de sesión.
+- Para reabrirlo con la sesión: mismo comando de lanzamiento (`--user-data-dir=/home/pi/.config/chromium-tiktok-cuenta --password-store=basic`, como `pi`, `DISPLAY=:0`).
+- Regla: el perfil contiene la sesión; no copiarlo fuera del Pi.
