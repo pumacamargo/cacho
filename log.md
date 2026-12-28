@@ -7320,3 +7320,11 @@ Arturo: *«creo que el carrusel de totocha no se hizo por créditos… revisa el
 - **No verificado:** que el borrador exista. Perfil y pantalla de crear no mostraron acceso ni contador de borradores.
 - NO se publicó nada. Post no se tocó.
 - Pendientes: confirmar borrador con Arturo; devolver teclado Samsung (`ime set com.samsung.android.honeyboard/.service.HoneyBoardService`); aprobar título 51-B.
+
+## [2026-12-28] ops | Borrador 51-B VERIFICADO en el perfil de @hamaca.shop
+
+- Dónde: perfil → cuadrícula de videos → «Drafts: 1» (primera miniatura, 15.8 MB, sudadera roja, rótulo ぷにぷに/ミニ7個). Captura Telegram `10906`.
+- No se publicó. Post no se tocó.
+- Incidente: un toque a ciegas en la barra inferior abrió **LIVE** (pantalla con «Go LIVE» activo). No se transmitió nada. Salido con Atrás. Captura Telegram `10904`.
+- Procedimiento y pitfalls actualizados en `ttchop-content-ops/references/subir-video-borradores-celular.md`.
+- Pendientes: título 51-B sin aprobar (hashtags y título son propuesta); devolver teclado Samsung (`ime set com.samsung.android.honeyboard/.service.HoneyBoardService`).
