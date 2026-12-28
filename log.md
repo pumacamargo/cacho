@@ -7275,3 +7275,10 @@ Arturo: *«creo que el carrusel de totocha no se hizo por créditos… revisa el
 - Ruta que funcionó (nota de la documentación): Inbox → Profile (barra inferior, x≈646 y≈1448 en 720×1600). Desde Profile se toca el nombre de la cuenta en el encabezado (x≈240, y≈224 en la vista con 人生の知恵), se abre «Switch account» y se toca la fila `hamaca.shop` (x≈360, y≈1292). La app recarga por SplashActivity (esperar ~15 s).
 - Pitfall: desde Activity el toque en (650,1476) abrió comentarios/compartir de videos; Activity no muestra la barra inferior. Salir a Inbox con Atrás antes de tocar.
 - La documentación de Switch account (creator-search-insights-acceso §«Cambiar de cuenta») tenía coordenadas del encabezado distintas; se confirmó la posición real del nombre con captura antes de tocar.
+
+## [2026-12-28] ops | Botón «+» (crear) en el celular: pide permiso de cámara y micrófono — ALTO
+
+- La barra inferior de hamaca.shop tiene 5 botones: Home, Community, + (centro, ≈(360,1464) en 720×1600), Inbox, Profile.
+- Al tocar «+» la app abre la cámara y pide permiso de **cámara y micrófono** («Allow TikTok to access your camera and microphone», con «Open settings»).
+- Regla de la documentación: no se concede un permiso nuevo ni se abren los ajustes por iniciativa propia. Se salió con Atrás (no se tocó «Open settings»).
+- Pendiente: decisión de Arturo. Para subir el video a borradores hace falta decidir si se concede el permiso (o si se sube desde «galería» sin cámara; ese acceso también puede pedir permiso de fotos/videos).
