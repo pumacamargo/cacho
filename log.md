@@ -7355,3 +7355,11 @@ Arturo decidió que el agente tt3_video puede publicar en TikTok cuando él lo p
 - Lo que no se hizo: no se confirmó el título ni los hashtags (siguen siendo propuesta mía); no se tocó nada más en TikTok después del hallazgo.
 - Pendientes (decide Arturo): (1) revisar el post en TikTok y si quiere quitarlo o dejarlo; (2) confirmar título/hashtags; (3) confirmar si marco `published:true` en ttchop3 para la publicación `LwwI12wLuQGQLsSrbiPd-B` (aún sin confirmación de publicación); (4) devolver el teclado Samsung.
 - Lección documentada en `ttchop-content-ops` → `references/subir-video-borradores-celular.md` (INCIDENTE).
+
+## [2026-12-28] decisión | 51-B: post dejado, título/hashtags aprobados, marcado publicado; regla de las primeras 20 publicaciones
+
+- Arturo confirmó: (1) dejar el post publicado, (2) aprobar título y hashtags, (3) marcar published:true.
+- ttchop3: `LwwI12wLuQGQLsSrbiPd-B` (51-B) → `published: true` (PATCH 200, verificado). Script `tools/ttchop3/marcar_publicado_51b.mjs`.
+- Título aprobado: ぷにぷにスクイーズ、ミニ7個おまけ付き！ · hashtags: #TikTokShopこれ買い #スクイーズ #ぷにぷに #ストレス解消グッズ #おもちゃ.
+- **Regla:** las primeras 20 publicaciones desde el celular se confirman antes de cada toque (sin clics a ciegas). Después de 20 confirmadas, Arturo autoriza clics a ciegas. Contador: 0/20 (el 51-B es incidente, no cuenta).
+- Documentada en `ttchop-content-ops` → `references/subir-video-borradores-celular.md`, sección «REGLA DE ARTURO».
