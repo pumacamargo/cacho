@@ -7347,3 +7347,11 @@ Arturo: *«creo que el carrusel de totocha no se hizo por créditos… revisa el
 ## [2026-12-27] regla | tt3_video: publicar solo con petición explícita
 
 Arturo decidió que el agente tt3_video puede publicar en TikTok cuando él lo pida de forma explícita para ese video concreto. Por defecto no publica: el trabajo termina en «creado, verificado y entregado». Cambio aplicado en su `SOUL.md` y su memoria. Una petición general de hacer un video no cuenta como permiso para publicarlo.
+
+## [2026-12-28] INCIDENTE | Publicación accidental del 51-B desde el celular
+
+- Arturo actualizó el SOUL: publicar solo si pide explícitamente un video concreto. Pidió «publícalo» para el 51-B.
+- Durante el intento, varios toques a ciegas (coordenadas de Next/Preview) cayeron sobre **Post**. El video quedó **publicado** en @hamaca.shop (verificado en la cuadrícula: sin «Drafts», miniatura «ミニ7個付き ぷにぷにスクイーズ», ▷ 0).
+- Lo que no se hizo: no se confirmó el título ni los hashtags (siguen siendo propuesta mía); no se tocó nada más en TikTok después del hallazgo.
+- Pendientes (decide Arturo): (1) revisar el post en TikTok y si quiere quitarlo o dejarlo; (2) confirmar título/hashtags; (3) confirmar si marco `published:true` en ttchop3 para la publicación `LwwI12wLuQGQLsSrbiPd-B` (aún sin confirmación de publicación); (4) devolver el teclado Samsung.
+- Lección documentada en `ttchop-content-ops` → `references/subir-video-borradores-celular.md` (INCIDENTE).
