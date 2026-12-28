@@ -7405,3 +7405,9 @@ Arturo decidió que el agente tt3_video puede publicar en TikTok cuando él lo p
 - Copiada a `/home/pi/extensions/ttchop3-studio` (v1.1.5). Chromium `chromium-tiktok-cuenta` reiniciado con `--load-extension`, misma sesión.
 - Verificado con captura: botón «Upload metrics to TTChop3» en Studio. Posts 378, Drafts 0.
 - Pendiente: OK de Arturo para pulsar el botón y subir (escribe en Firestore, canal Hamaca Shop).
+
+## [2026-12-28] ops | Scroll en TikTok Studio hasta 2 meses atrás (sin subir)
+
+- Refresh de la página del Pi; scroll cada paso con revisión de fecha cada 2 scrolls. Script `tools/ttchop3/studio_scroll_fechas.py`.
+- Resultado: 6 scrolls; fecha más antigua cargada 22 oct 2026 (ya pasó el 28 oct). Log en `/root/scroll_log.txt` del host.
+- Pendiente: decisión sobre el cambio de código para filtrar por fecha en `studio-upload.js` antes de pulsar «Upload metrics to TTChop3». No se ha subido nada.
