@@ -7336,3 +7336,10 @@ Arturo: *«creo que el carrusel de totocha no se hizo por créditos… revisa el
 - Después se tocó **Drafts** (guarda el borrador otra vez). **Post no se tocó.** Lista de borradores: «1 draft», 15.8 MB.
 - Capturas en Telegram: 10907–10912.
 - Pendientes: aprobación del título; devolver teclado Samsung.
+
+## [2026-12-28] docs | Borrador 51-B listo para que Arturo publique (portada, título, hashtags)
+
+- Estado: video 51-B en Borradores de @hamaca.shop (1 draft, 18.3 MB). Portada elegida (fotograma de la cara con el rótulo «ミニ7個付き / ぷにぷにスクイーズ» en la parte alta). Título y hashtags escritos en Preview; **pendientes de aprobación de Arturo**.
+- **No se publicó.** Post lo toca Arturo desde su teléfono; el agente no toca Post aunque lo pida desde el chat.
+- Pendientes: (1) aprobación del título y hashtags; (2) si quiere la portada con el texto centrado, regenerarla fuera del celular (el texto está grabado en la imagen); (3) devolver el teclado Samsung (`ime set com.samsung.android.honeyboard/.service.HoneyBoardService`).
+- Procedimiento completo: `ttchop-content-ops` → `references/subir-video-borradores-celular.md` (secciones de portada y de publicar).
