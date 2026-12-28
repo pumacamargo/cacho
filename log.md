@@ -7465,3 +7465,12 @@ Pendiente: `2026-12-25_desmenuzados_tools.zip` en el NAS (hash OK), no borrado: 
 Origen localizado: `/root/desmenuzados-video/_tools` (indicado en el INDICE del zip). Verificado por Manager: SHA-256 del zip en NAS = local (490c803c…854cf86); 12 archivos en origen = 12 en zip; `testzip` OK. Borrados origen y zip local. `/root/archivo/` vacío.
 
 Con esto los lotes 1, 2 y 3 quedan archivados en el NAS (`P:\Tiktok\hamaca\vault\2026-12-25_*`) y sin origen en el VPS.
+
+## [2026-12-28] ops | Caso 61: miniatura corregida desde el video; publicación pendiente
+
+- Publicación borrada por Arturo. El video de la 61 se volvió a seleccionar en la galería (círculo de selección de la miniatura de 00:17). Coordenadas: en el teléfono 720×1600, la captura se reduce a 360×800; los toques se multiplican por 2.
+- Miniatura: Edit cover → último cuadro del video, que muestra el rótulo «これ、返品します / 値段が下がった». Guardada (Save). Verificada en Preview.
+- Título escrito: «これ、変身？ちがう、返品！» (ADB Keyboard).
+- Hashtags: NO se escribieron. Los envíos con «#» no llegan al campo de descripción.
+- Aviso de TikTok «Allow TikTok to curate memories» apareció al tocar la miniatura; se cerró con el botón atrás del sistema sin aceptar.
+- **No publicado.** Pendiente: hashtags (vía botón Hashtags) y decidir si la portada/guion con la línea de precio se mantiene.
