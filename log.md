@@ -7451,3 +7451,11 @@ Pendiente: `2026-12-25_desmenuzados_tools.zip` en el NAS (hash OK), no borrado: 
 - Verificado en el perfil: «Drafts: 1» (7.0 MB). Sin publicar.
 - Problema: el video nuevo no aparecía en la galería hasta forzar el escaneo de medios y volver a abrirla (mismo problema que el 51).
 - Regla vigente: en las primeras 20 publicaciones desde el celular, confirmar cada toque (se hizo con captura antes de cada paso).
+
+## [2026-12-28] INCIDENTE 2 | Caso 61 publicado sin querer desde el celular
+
+- Al intentar cambiar la portada del borrador de la 61, dos toques a ciegas (Next y Preview) cayeron cuando la app se había reiniciado. Post se tocó y el video quedó **publicado** en @hamaca.shop («Video posted! Everyone can view»).
+- Estado real: sin título ni hashtags (no se escribieron); miniatura automática sin rótulo (la portada preparada no se aplicó).
+- Pendiente (decide Arturo): cómo corregir la miniatura y la descripción en el post publicado, y si se marca `published:true` en ttchop3 para `0wiEIytXjmzm3Gp0nNZy`.
+- Regla de Arturo: el título y los hashtags aprobados ya no requieren autorización del agente cada vez; la miniatura se confirma antes de publicar.
+- Documentado en `ttchop-content-ops` → `references/subir-video-borradores-celular.md` (INCIDENTE 2).
