@@ -7423,3 +7423,11 @@ Arturo decidió que el agente tt3_video puede publicar en TikTok cuando él lo p
 
 - Documentado en `ttchop-content-ops` → `references/actualizar-views-tt3.md` (requisitos, pasos, qué hace la extensión y qué no, verificación en Firestore, pitfalls) y enlazado desde SKILL.md.
 - Regla: solo con la orden de Arturo; la sesión de la extensión la entra Arturo a mano.
+
+## [2026-12-28] vault | lotes 2 y 3 verificados por Manager y borrados del VPS
+
+Verificación independiente de Manager antes de borrar, sobre los 30 zips en el NAS: SHA-256 del VPS = SHA-256 del NAS en los 30 (`P:\Tiktok\hamaca\vault\`); número de entradas del zip = archivos de la carpeta de origen (incluidos enlaces simbólicos) en 29; `testzip` OK en los 30.
+
+Borrados del VPS (origen + zip local) los 29 verificados: los 19 casos de `/root/desmenuzados-video/` (excepto `tools`) y 10 de `/root/proyectos/tiktok/` (shaver18-origimages, shaver18-v3-prodc6ftp5t, shaver18-final-v2, shaver18-overlays-v3..v7, shaver-book-full-delivery, dualshaver20-work-v3, fc20-arturo). Quitados también los dos enlaces rotos `/root/shaver18-origimages` y `/root/shaver18-v3-prodc6ftp5t`.
+
+Pendiente: `2026-12-25_desmenuzados_tools.zip` en el NAS (hash OK), no borrado: no se encontró carpeta de origen `/root/desmenuzados-video/tools`; hay que localizarla antes de tocar nada.
