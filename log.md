@@ -7459,3 +7459,9 @@ Pendiente: `2026-12-25_desmenuzados_tools.zip` en el NAS (hash OK), no borrado: 
 - Pendiente (decide Arturo): cómo corregir la miniatura y la descripción en el post publicado, y si se marca `published:true` en ttchop3 para `0wiEIytXjmzm3Gp0nNZy`.
 - Regla de Arturo: el título y los hashtags aprobados ya no requieren autorización del agente cada vez; la miniatura se confirma antes de publicar.
 - Documentado en `ttchop-content-ops` → `references/subir-video-borradores-celular.md` (INCIDENTE 2).
+
+## [2026-12-28] vault | cierre de desmenuzados_tools
+
+Origen localizado: `/root/desmenuzados-video/_tools` (indicado en el INDICE del zip). Verificado por Manager: SHA-256 del zip en NAS = local (490c803c…854cf86); 12 archivos en origen = 12 en zip; `testzip` OK. Borrados origen y zip local. `/root/archivo/` vacío.
+
+Con esto los lotes 1, 2 y 3 quedan archivados en el NAS (`P:\Tiktok\hamaca\vault\2026-12-25_*`) y sin origen en el VPS.
