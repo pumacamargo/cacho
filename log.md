@@ -7282,3 +7282,12 @@ Arturo: *«creo que el carrusel de totocha no se hizo por créditos… revisa el
 - Al tocar «+» la app abre la cámara y pide permiso de **cámara y micrófono** («Allow TikTok to access your camera and microphone», con «Open settings»).
 - Regla de la documentación: no se concede un permiso nuevo ni se abren los ajustes por iniciativa propia. Se salió con Atrás (no se tocó «Open settings»).
 - Pendiente: decisión de Arturo. Para subir el video a borradores hace falta decidir si se concede el permiso (o si se sube desde «galería» sin cámara; ese acceso también puede pedir permiso de fotos/videos).
+
+## [2026-12-28] ops | Permiso de cámara y micrófono dado a TikTok (pedido de Arturo)
+
+- Arturo pidió dar el permiso. Se entró a Ajustes → Apps → TikTok → Permisos.
+- **Cámara:** «Allow only while using the app» (antes «Don't allow»).
+- **Micrófono:** «Allow only while using the app» (antes «Don't allow»).
+- No se tocaron contactos, ubicación, fotos ni otros permisos. No se cambió «Notifications».
+- Verificado con captura: el botón + (360,1464) ya abre la pantalla de crear (cámara, PHOTO/15s/60s, galería).
+- Pendiente: Arturo indica los pasos para subir el video a borradores. No se grabó nada ni se publicó.
