@@ -7552,3 +7552,9 @@ Sin tocar: `/root/.hermes/profiles/ttchop_robot`, `vault_staging`, `vps-projects
 - Título y hashtags con ADB_INPUT_B64 (texto completo verificado). Lista de hashtags tapó Post: atrás (52,112) → Next (530,1454) → Preview limpio → Post (530,1442).
 - Verificado en el feed: «Hamaca · 1s ago», título «猫背が変身？ちがう、返品！ #TikTokShop…». Portada con rótulo visible en Preview.
 - ttchop3 (`149gmnBxdG3P9iAW41kc`): `published: true` (PATCH 200).
+
+## [2026-12-28] pack | Casos 58 y 61 archivados en NAS (verificados); origen del VPS borrado
+
+- **Caso 58:** `2026-12-28_hamaca-shop_caso58-mismo-guion-57.zip`, 20 entradas (15 archivos), testzip OK, 165 837 136 B, SHA-256 `9bb7dd80…0a91`. VPS = PC (`D:\staging\vault\`) = NAS (`P:\Tiktok\hamaca\vault\`). Lectura desde el NAS OK (20 entradas, 15 archivos, mismo hash). Borrados: `/root/pack58`, `/root/pack58.zip`, `/root/c58`, `/root/voz58` del VPS; intermedio de la PC; copia local.
+- **Caso 61:** la lectura desde el NAS, pendiente en el commit anterior, ya funciona: 20 entradas (15 archivos), SHA-256 `3cb5cffe…1193d` = origen. Borrados `/root/pack61`, `/root/pack61.zip`, `/root/c61`, `/root/voz61` del VPS; intermedio de la PC.
+- Regla aplicada: no se borra nada hasta que la lectura desde el NAS cuadra (los errores de red se reintentaron).
