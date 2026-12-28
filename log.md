@@ -7394,3 +7394,8 @@ Arturo decidió que el agente tt3_video puede publicar en TikTok cuando él lo p
 - Error mío: afirmé que la extensión de ttchop3 para Studio no existía. Existe: `/root/projects/ttchop/ttchop3/extension/` (vps-projects), v1.1.5, con `studio-interceptor.js`, `studio-content.js`, `studio-button.js` y `studio-upload.js` (botón «Subir a TTChop3» en TikTok Studio). ttchop2 solo es referencia.
 - Corregidos: `ttchop-content-ops` → `references/studio-extraer-y-subir-firebase.md` y la nota en `operations/ttchop3-plan.md`.
 - Pendiente: cuenta destino y probar el botón en el perfil del Pi.
+
+## [2026-12-28] decisión | Cuenta destino de Studio → Hamaca Shop
+
+- Arturo confirmó: la cuenta a guardar es **Hamaca Shop** (canal `Fbf0gEmVBtRtNbe6NP6M`, verificado en ttchop3).
+- Documentado en `references/studio-extraer-y-subir-firebase.md`. Pendiente: cargar la extensión de ttchop3 en el perfil del Pi y probar el botón antes de subir nada.
