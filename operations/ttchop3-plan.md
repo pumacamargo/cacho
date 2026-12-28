@@ -925,5 +925,5 @@ agente** — las dos formas, así que el módulo tiene que aceptar las dos y no 
 ## Nota 2026-12-28: extracción desde TikTok Studio (procedimiento)
 
 - Procedimiento y modelo de datos (`tiktok_videos/{uid}_{itemId}`, contenedor `imports`, lotes de 400): `ttchop-content-ops` → `references/studio-extraer-y-subir-firebase.md`.
-- Estado: la extensión de ttchop3 para Studio **no existe todavía**; la referencia es `webapp2-rules-deploy/extension/` (studio-interceptor.js + studio-content.js) en vps-projects.
+- Estado (corregido): la extensión de ttchop3 **ya tiene** la captura de Studio (`/root/projects/ttchop/ttchop3/extension/`, v1.1.5: studio-interceptor, studio-content, studio-button, studio-upload). La lógica viene de ttchop2 (referencia).
 - Lectura desde el Chromium del Pi (perfil `chromium-tiktok-cuenta`, sesión de Arturo, `https://www.tiktok.com/tiktokstudio/content`, 378 publicaciones el 2026-12-28).

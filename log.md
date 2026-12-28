@@ -7388,3 +7388,9 @@ Arturo decidió que el agente tt3_video puede publicar en TikTok cuando él lo p
 - Documentado en `ttchop-content-ops` → `references/studio-extraer-y-subir-firebase.md` y en `operations/ttchop3-plan.md` (nota 2026-12-28).
 - Base: la extensión de ttchop2 (`studio-interceptor.js` lee `item_list` al vuelo; `studio-content.js` deduplica por item_id; background escribe a Firestore con el token del usuario). El modelo es `tiktok_videos/{uid}_{itemId}`, contenedor `imports` aparte, lotes de 400.
 - Estado: **no construido** para ttchop3 (Fase 5 del plan). No se ejecutó ninguna escritura a Firestore; solo se documentó.
+
+## [2026-12-28] docs | Corrección: la extensión de Studio es de ttchop3, no de ttchop2
+
+- Error mío: afirmé que la extensión de ttchop3 para Studio no existía. Existe: `/root/projects/ttchop/ttchop3/extension/` (vps-projects), v1.1.5, con `studio-interceptor.js`, `studio-content.js`, `studio-button.js` y `studio-upload.js` (botón «Subir a TTChop3» en TikTok Studio). ttchop2 solo es referencia.
+- Corregidos: `ttchop-content-ops` → `references/studio-extraer-y-subir-firebase.md` y la nota en `operations/ttchop3-plan.md`.
+- Pendiente: cuenta destino y probar el botón en el perfil del Pi.
