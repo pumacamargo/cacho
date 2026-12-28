@@ -7494,3 +7494,4 @@ Con esto los lotes 1, 2 y 3 quedan archivados en el NAS (`P:\Tiktok\hamaca\vault
 - SHA-256 VPS = PC (`D:\staging\vault\`) = NAS (`P:\Tiktok\hamaca\vault\`): `3cb5cffe…51193d`. Tamaño igual en los tres.
 - **Pendiente:** leer el zip desde el NAS (abrir y contar entradas) falló con «unexpected network error» (3 intentos). El origen en el VPS **no se borra** hasta que se verifique la lectura desde el NAS.
 - ttchop3 (`0wiEIytXjmzm3Gp0nNZy`): `published: true`; módulo 15 completo con título y hashtags aprobados. PATCH 200.
+- Referencia: `operations/ttchop3-plan.md` (nota del caso 61) actualizado en el mismo commit siguiente.
