@@ -7474,3 +7474,8 @@ Con esto los lotes 1, 2 y 3 quedan archivados en el NAS (`P:\Tiktok\hamaca\vault
 - Hashtags: NO se escribieron. Los envíos con «#» no llegan al campo de descripción.
 - Aviso de TikTok «Allow TikTok to curate memories» apareció al tocar la miniatura; se cerró con el botón atrás del sistema sin aceptar.
 - **No publicado.** Pendiente: hashtags (vía botón Hashtags) y decidir si la portada/guion con la línea de precio se mantiene.
+
+## [2026-12-28] ops | Caso 61: portada bajada en el editor de cover
+
+- Preview → Edit cover (576,430) → arrastre de la imagen hacia abajo (swipe 360,500→360,700) → el rótulo pasó de y≈130 a y≈200 (escala 360×800), legible. Save (654,116). Vuelve a Preview; la miniatura muestra el rótulo más abajo.
+- Sigue abierta la lista de sugerencias de hashtags, que tapa Drafts y Post. No publicado.
