@@ -7261,3 +7261,10 @@ Arturo: *«creo que el carrusel de totocha no se hizo por créditos… revisa el
 - **Archivado:** `P:\Tiktok\hamaca\vault\2026-12-25_hamaca-shop_squishy-51-variacion-palabras.zip` (9 archivos), SHA-256 `79dde3ac6c1654002d2c1d0b7379a0cdd64ae6f76549f53e3946afefd7f4cb6b` = VPS = PC = NAS (lectura desde NAS OK tras reintento).
 - **Borrado:** VPS (`/root/v51`, `/root/v51b2`, `/root/vault51c`, `/root/vault51b` y voces) y intermedio de la PC.
 - **Nota:** el zip de la variación de reordenamiento anterior (`vault51b`) se borró del VPS sin haberse archivado en el NAS, porque su contenido es el de la versión descartada.
+
+## [2026-12-28] ops | Pasar un video al celular por Tailscale + adb (primera vez)
+
+- Cadena: este host (tt3_video) → Tailscale → Pi 5 `100.117.79.114` → USB → Samsung SC-53F (serial `RFGL42NBSHB`).
+- Procedimiento: `scp` del video al Pi (`/root/`), `adb -s RFGL42NBSHB push <archivo> /sdcard/Download/`, verificar tamaño con `adb shell ls -l`, y borrar la copia temporal del Pi.
+- Prueba: variación 51 (`chat.mp4`, 16 325 037 B, 32.97 s) en `/sdcard/Download/tt3_51b_variacion_palabras.mp4`. Tamaño verificado en el teléfono. Pi limpio.
+- Solo copia para revisar en el teléfono; no se publica nada.
