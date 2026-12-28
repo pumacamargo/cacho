@@ -7312,3 +7312,11 @@ Arturo: *«creo que el carrusel de totocha no se hizo por créditos… revisa el
 - Título y hashtags escritos con ADB Keyboard (`ADB_INPUT_B64`): «ぷにぷにスクイーズ、ミニ7個おまけ付き！ / #TikTokShopこれ買い #スクイーズ #ぷにぷに #ストレス解消グッズ #おもちゃ» (texto ya registrado en ttchop3 módulo 15). Legible en captura.
 - **Bloqueo:** la lista de sugerencias de hashtags tapa los botones Drafts y Post. Atrás cerró el teclado, pero no la lista. Un toque en «Preview» abrió la vista previa a pantalla completa (se salió con la flecha, sin tocar Post).
 - **No se publicó nada ni se guardó borrador.** Pendiente: decidir cómo cerrar la lista de sugerencias y devolver el teclado Samsung (`ime set com.samsung.android.honeyboard/.service.HoneyBoardService`).
+
+## [2026-12-28] ops | Subir 51-B a Borradores desde el celular — procedimiento documentado (Drafts NO verificado)
+
+- Pasos completos (cruz +, galería/Videos, Next, Next, título y hashtags con ADB Keyboard, Drafts): `ttchop-content-ops` → `references/subir-video-borradores-celular.md`.
+- Estado: título y hashtags escritos en Preview (confirmado en captura). Se tocó Drafts (≈186,1440); la app volvió al feed.
+- **No verificado:** que el borrador exista. Perfil y pantalla de crear no mostraron acceso ni contador de borradores.
+- NO se publicó nada. Post no se tocó.
+- Pendientes: confirmar borrador con Arturo; devolver teclado Samsung (`ime set com.samsung.android.honeyboard/.service.HoneyBoardService`); aprobar título 51-B.
