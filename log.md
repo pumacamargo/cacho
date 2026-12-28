@@ -7343,3 +7343,7 @@ Arturo: *«creo que el carrusel de totocha no se hizo por créditos… revisa el
 - **No se publicó.** Post lo toca Arturo desde su teléfono; el agente no toca Post aunque lo pida desde el chat.
 - Pendientes: (1) aprobación del título y hashtags; (2) si quiere la portada con el texto centrado, regenerarla fuera del celular (el texto está grabado en la imagen); (3) devolver el teclado Samsung (`ime set com.samsung.android.honeyboard/.service.HoneyBoardService`).
 - Procedimiento completo: `ttchop-content-ops` → `references/subir-video-borradores-celular.md` (secciones de portada y de publicar).
+
+## [2026-12-27] regla | tt3_video: publicar solo con petición explícita
+
+Arturo decidió que el agente tt3_video puede publicar en TikTok cuando él lo pida de forma explícita para ese video concreto. Por defecto no publica: el trabajo termina en «creado, verificado y entregado». Cambio aplicado en su `SOUL.md` y su memoria. Una petición general de hacer un video no cuenta como permiso para publicarlo.
