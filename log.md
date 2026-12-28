@@ -7298,3 +7298,10 @@ Arturo: *«creo que el carrusel de totocha no se hizo por créditos… revisa el
 - TikTok pidió acceso a fotos y videos. Arturo eligió **Allow all** (vía consulta).
 - Tras conceder, la app volvió a SplashActivity (recarga). Hay que reabrir + y el cuadro de galería.
 - **Nota de Arturo:** TikTok cambia de lugar los botones (p. ej. el cuadro de galería o la cruz) para evitar bots. No fijar coordenadas: verificar con captura o `uiautomator` antes de cada toque.
+
+## [2026-12-28] ops | Video de prueba en la galería del celular
+
+- El video `tt3_51b_variacion_palabras.mp4` (16 325 037 B) estaba en `/sdcard/Download/`. La galería de TikTok no lo mostraba.
+- Se copió a `/sdcard/DCIM/Camera/` (carpeta de la cámara) y se pidió escaneo de medios. Verificado con `ls`: mismo tamaño.
+- Al abrirlo con visor del sistema apareció el selector de apps (ResolverActivity); se cerró con Atrás. No se tocó nada más.
+- Pendiente: que aparezca en la pestaña Videos de la galería de TikTok (el índice de medios no se confirmó).
