@@ -7235,3 +7235,9 @@ Arturo: *«creo que el carrusel de totocha no se hizo por créditos… revisa el
 - Regla de Arturo: si la receta original tiene menos de 3 tomas (videos/clips), el orden no se cambia. Solo cambia el guion (palabras); la estructura sigue igual. Las palabras son lo único que varía.
 - Documentada en `ttchop-content-ops` → `references/variacion-reordenamiento.md`, sección «Regla de Arturo: receta con menos de 3 tomas».
 - Nota: la variación 51-B (ttchop3 `LwwI12wLuQGQLsSrbiPd-B`) reordenó las tomas, y el original 51 tiene 1 grabación; con esta regla no correspondía reordenar. Pendiente: Arturo decide si se rehace o se descarta.
+
+## [2026-12-25] docs | Formato obligatorio del guion nuevo
+
+- Regla de Arturo: todo guion nuevo (variación o video nuevo) va numerado y side by side en español: `Original:` y debajo `Propuesta:`, enunciado por enunciado. Nunca en japonés antes de su aprobación; el japonés va después de su «sí».
+- Excepción: solo si Arturo pide no mandar el original o no requerir aprobación.
+- Documentada en `ttchop-content-ops` → SKILL.md («Regla fija: formato del guion nuevo»).
