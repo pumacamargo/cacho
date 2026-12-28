@@ -7495,3 +7495,29 @@ Con esto los lotes 1, 2 y 3 quedan archivados en el NAS (`P:\Tiktok\hamaca\vault
 - **Pendiente:** leer el zip desde el NAS (abrir y contar entradas) falló con «unexpected network error» (3 intentos). El origen en el VPS **no se borra** hasta que se verifique la lectura desde el NAS.
 - ttchop3 (`0wiEIytXjmzm3Gp0nNZy`): `published: true`; módulo 15 completo con título y hashtags aprobados. PATCH 200.
 - Referencia: `operations/ttchop3-plan.md` (nota del caso 61) actualizado en el mismo commit siguiente.
+
+
+## [2026-12-28] archive | Lote 4 — videos y proyectos sueltos del VPS (13 zips)
+
+- Nombres: 2026-12-28_lote4_<proyecto>.zip. Cada zip incluye INDICE.md (recuento incluye el propio INDICE). Orígenes intactos (sin INDICE escrito dentro); borrado pendiente de decisión de Arturo.
+- Reglas aplicadas: subconjunto explícito donde se pidió (gaviota: render/ + videos de media_pub; work: solo videos; clipping downloads y kalodata-videos: solo videos); carpeta entera en el resto (incluye pink1826, que mezcla código: 3 archivos de código dentro del zip).
+- Sin archivar fuera de alcance: código de /root/gaviota (raíz, audio/, cta/, portada/, titulo/), /root/work (1925 archivos no-video), /root/cacho_inmotion (código; solo public/), productos/ de kalodata (sin videos).
+
+| proyecto | zip en NAS | archivos (incl. INDICE) | bytes | SHA-256 (16) | lectura OK |
+|---|---|---|---|---|---|
+| gaviota | 2026-12-28_lote4_gaviota.zip | 72 | 338849553 | cb3938ef9e01a434 | sí |
+| kalodata_pink1826 | 2026-12-28_lote4_kalodata_pink1826.zip | 225 | 401168816 | 1defda741614f24f | sí |
+| kalodata_2026-12-08 | 2026-12-28_lote4_kalodata_2026-12-08.zip | 18 | 118762326 | a8dee91cd1fcf42b | sí |
+| cacho_inmotion_public | 2026-12-28_lote4_cacho_inmotion_public.zip | 60 | 171659273 | 6ff0ad25a9f743d1 | sí |
+| n8n-media_output | 2026-12-28_lote4_n8n-media_output.zip | 7 | 72536791 | 3684dd8ce48b4431 | sí |
+| work | 2026-12-28_lote4_work.zip | 24 | 221844832 | 7f86cad2697cfcf5 | sí |
+| recording-cuts_evidence | 2026-12-28_lote4_recording-cuts_evidence.zip | 29 | 48137016 | 30c0fe56f5d127cd | sí |
+| clipping-campana-03 | 2026-12-28_lote4_clipping-campana-03.zip | 11 | 30773475 | ef335790c056f880 | sí |
+| hooks-batch_named | 2026-12-28_lote4_hooks-batch_named.zip | 13 | 29948403 | 814e9cdc4bdf4c0d | sí |
+| videos-kalodata | 2026-12-28_lote4_videos-kalodata.zip | 118 | 87690107 | 72013a97032ad5fb | sí |
+| kalodata-videos | 2026-12-28_lote4_kalodata-videos.zip | 80 | 322218729 | d805f8bc1a13da41 | sí |
+| dualshaver20-final-v2 | 2026-12-28_lote4_dualshaver20-final-v2.zip | 20 | 34659034 | edc9f3300526bc01 | sí |
+| dualshaver20-final-v3 | 2026-12-28_lote4_dualshaver20-final-v3.zip | 17 | 30063868 | b7b3614e445b0367 | sí |
+
+- Reintentos: gaviota y videos-kalodata: la primera copia al NAS se creó, la lectura de vuelta falló por red y el reintento encontró el archivo con el mismo SHA-256 (sin sobrescribir).
+- Hallazgo: archivar_zip.py cuenta enlaces simbólicos como archivos; en este lote no hubo enlaces dentro del material archivado (cacho_inmotion/public: 0).
