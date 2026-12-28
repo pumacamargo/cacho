@@ -7248,3 +7248,16 @@ Arturo: *«creo que el carrusel de totocha no se hizo por créditos… revisa el
 - Sigue vigente: no publicar en TikTok, sin precio/descuento/urgencia, verificar antes de entregar.
 - Documentada en `ttchop-content-ops` → SKILL.md, «Regla fija: «armalo completo»».
 - Contexto: la variación 51 quedó con voz generada (31.16 s) y el montaje pendiente tras un bloqueo de herramienta.
+
+## [2026-12-25] create + vault | Caso 51 · variación por palabras (mismo orden) — `LwwI12wLuQGQLsSrbiPd-B`
+
+- **Regla aplicada:** receta con 1 toma → orden intacto; solo cambian las palabras.
+- **Guion:** 10 líneas aprobadas en español; japonés generado después del «sí».
+- **Palabras de niño:** ミナスクイーズ (audio, rótulo ミニ7個付き) y ストレス解凍 (audio, rótulo ストレス解消).
+- **Voz:** 31.16 s a 1.25×, dos hablantes, una generación.
+- **Máster:** 33.0 s, 1080×1920, decodifica sin errores. Verificado a 9 s: rótulo completo, sin tapar cara ni producto.
+- **Telegram:** video `10876`.
+- **ttchop3:** reemplaza el borrador anterior de reordenamiento en `LwwI12wLuQGQLsSrbiPd-B` (`published:false`). Completos 2, 3, 6, 8, 9, 11–15. Título pendiente de aprobación.
+- **Archivado:** `P:\Tiktok\hamaca\vault\2026-12-25_hamaca-shop_squishy-51-variacion-palabras.zip` (9 archivos), SHA-256 `79dde3ac6c1654002d2c1d0b7379a0cdd64ae6f76549f53e3946afefd7f4cb6b` = VPS = PC = NAS (lectura desde NAS OK tras reintento).
+- **Borrado:** VPS (`/root/v51`, `/root/v51b2`, `/root/vault51c`, `/root/vault51b` y voces) y intermedio de la PC.
+- **Nota:** el zip de la variación de reordenamiento anterior (`vault51b`) se borró del VPS sin haberse archivado en el NAS, porque su contenido es el de la versión descartada.
