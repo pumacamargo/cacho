@@ -7487,3 +7487,10 @@ Con esto los lotes 1, 2 y 3 quedan archivados en el NAS (`P:\Tiktok\hamaca\vault
 - Portada: el rótulo se bajó en el editor de cover (y≈130→200) antes de publicar.
 - ttchop3: publicación `0wiEIytXjmzm3Gp0nNZy` sigue con `published:false`; falta marcarla (pendiente).
 - Procedimiento documentado en `ttchop-content-ops` → `references/subir-video-borradores-celular.md`.
+
+## [2026-12-28] pack | Caso 61: archivado en curso (NO borrado del VPS)
+
+- Pack `/root/pack61` (raw r1–r5, receta, voz, máster `final61.mp4`, portada; LEEME.txt). Zip `2026-12-28_hamaca-shop_caso61-misma-receta-60.zip`: 20 entradas (15 archivos + 5 carpetas), testzip OK, 107 994 102 B.
+- SHA-256 VPS = PC (`D:\staging\vault\`) = NAS (`P:\Tiktok\hamaca\vault\`): `3cb5cffe…51193d`. Tamaño igual en los tres.
+- **Pendiente:** leer el zip desde el NAS (abrir y contar entradas) falló con «unexpected network error» (3 intentos). El origen en el VPS **no se borra** hasta que se verifique la lectura desde el NAS.
+- ttchop3 (`0wiEIytXjmzm3Gp0nNZy`): `published: true`; módulo 15 completo con título y hashtags aprobados. PATCH 200.
