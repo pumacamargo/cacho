@@ -921,3 +921,9 @@ piden **descripción larga con hashtags** y *videos* solo **título con hashtags
 **Confirmado por Arturo (2026-12-05):** la renumeración **sí** (el nuevo es el **15**, y el 15 y el
 16 corren a 16 y 17). Y el título y la descripción se pueden escribir **a mano** o **llenarlos un
 agente** — las dos formas, así que el módulo tiene que aceptar las dos y no obligar a ninguna.
+
+## Nota 2026-12-28: extracción desde TikTok Studio (procedimiento)
+
+- Procedimiento y modelo de datos (`tiktok_videos/{uid}_{itemId}`, contenedor `imports`, lotes de 400): `ttchop-content-ops` → `references/studio-extraer-y-subir-firebase.md`.
+- Estado: la extensión de ttchop3 para Studio **no existe todavía**; la referencia es `webapp2-rules-deploy/extension/` (studio-interceptor.js + studio-content.js) en vps-projects.
+- Lectura desde el Chromium del Pi (perfil `chromium-tiktok-cuenta`, sesión de Arturo, `https://www.tiktok.com/tiktokstudio/content`, 378 publicaciones el 2026-12-28).

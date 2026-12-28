@@ -7382,3 +7382,9 @@ Arturo decidió que el agente tt3_video puede publicar en TikTok cuando él lo p
 - Reabierto `chromium-tiktok-cuenta` con el mismo perfil. Carga TikTok Studio **logueado** (sin login ni captcha).
 - Captura de la pantalla del Pi (grim): la lista de publicaciones muestra el 51-B «ぷにぷにスクイーズ、ミニ7個おまけ付き！» (28 dic, Everyone, 3 vistas). Confirma que está publicado.
 - Studio muestra 378 publicaciones y 0 borradores.
+
+## [2026-12-28] docs | Sacar las publicaciones de TikTok Studio y subirlas a Firebase (procedimiento)
+
+- Documentado en `ttchop-content-ops` → `references/studio-extraer-y-subir-firebase.md` y en `operations/ttchop3-plan.md` (nota 2026-12-28).
+- Base: la extensión de ttchop2 (`studio-interceptor.js` lee `item_list` al vuelo; `studio-content.js` deduplica por item_id; background escribe a Firestore con el token del usuario). El modelo es `tiktok_videos/{uid}_{itemId}`, contenedor `imports` aparte, lotes de 400.
+- Estado: **no construido** para ttchop3 (Fase 5 del plan). No se ejecutó ninguna escritura a Firestore; solo se documentó.
