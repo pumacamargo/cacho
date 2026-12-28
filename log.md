@@ -7376,3 +7376,9 @@ Arturo decidió que el agente tt3_video puede publicar en TikTok cuando él lo p
 - Verificado sin leer valores: `Default/Cookies` con 33 cookies de tiktok (solo nombres), incluida una cookie de sesión.
 - Para reabrirlo con la sesión: mismo comando de lanzamiento (`--user-data-dir=/home/pi/.config/chromium-tiktok-cuenta --password-store=basic`, como `pi`, `DISPLAY=:0`).
 - Regla: el perfil contiene la sesión; no copiarlo fuera del Pi.
+
+## [2026-12-28] ops | Verificación: la sesión de TikTok en el Pi funciona
+
+- Reabierto `chromium-tiktok-cuenta` con el mismo perfil. Carga TikTok Studio **logueado** (sin login ni captcha).
+- Captura de la pantalla del Pi (grim): la lista de publicaciones muestra el 51-B «ぷにぷにスクイーズ、ミニ7個おまけ付き！» (28 dic, Everyone, 3 vistas). Confirma que está publicado.
+- Studio muestra 378 publicaciones y 0 borradores.
