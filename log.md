@@ -7624,3 +7624,12 @@ Sin tocar: `/root/.hermes/profiles/ttchop_robot`, `vault_staging`, `vps-projects
 - Causa probable: la app cambió de cuenta activa entre pasos (no se revisó el nombre de la cuenta antes de Post).
 - Pendiente (decide Arturo): borrar la publicación de @hamaca.azul; no cambié nada más en la app.
 - ttchop3 no se marcó como publicada; la publicación correcta en @hamaca.shop no existe.
+
+## [2026-12-28] ops | Caso 50-C publicado en @hamaca.shop (correcto)
+
+- Arturo borró la publicación de @hamaca.azul. Esta vez se verificó el @usuario antes de elegir el video (perfil del @hamaca.shop: pestaña de videos).
+- Flujo: + → galería (Videos) → 00:35 «下のカートから» (círculo arriba a la izquierda, 204,362) → Next (530,1444) → Next del editor (530,1454) → Preview → Edit cover (576,430) → último fotograma (530,1216) → arrastre para bajar el rótulo (swipe 360,500→360,700; y≈130→195) → Save (654,116) → descripción con ADB_INPUT_B64 → atrás (52,112) → Next (530,1454) → Preview limpio → Post (530,1442).
+- Verificado en el perfil de @hamaca.shop: miniatura «洗える・滑らない / 極厚ラグマット», 0 vistas.
+- ttchop3 `ZRPtWdrBsFbC0ILoAv7e-C`: `published: true` (PATCH 200).
+- Teclado devuelto a Samsung (honeyboard).
+- Procedimiento y reglas de cuenta: `ttchop-content-ops` → `references/subir-video-borradores-celular.md` («CUENTA CORRECTA ANTES DE PUBLICAR»).
