@@ -7673,3 +7673,17 @@ Workspace de ttchop_robot: 11 GB → 912 MB.
 - Verificado: feed «Hamaca · 2s ago»; perfil @hamaca.shop con miniatura nueva y 0 vistas.
 - ttchop3 `6Xrzpvbnlzsk4YvRawmU`: `published: true` (PATCH 200).
 - Durante el paso, un toque abrió una página de producto de otra tienda con «Buy now». No se tocó; se salió con atrás.
+
+## [2026-12-30] create | Totocha · Cuando sientes que vas tarde para el año nuevo (pid YgudOUKnYsoO3eZG33Om)
+
+- Caso: `/root/desmenuzados-carrusel/totocha-anio-nuevo/` (README + BITACORA_2026-12-30.md). Contenido propio, 7 láminas `complete` / nano-banana-2 (3:4, 1792×2400), 96 cr.
+- ttchop3: pid `YgudOUKnYsoO3eZG33Om`, módulos completos 3, 8, 12, 13, 14, 15; pendientes 1, 2 y 4 (sin post de referencia). `published: false`. Entregado, no publicado.
+- Incidencias: láminas 1 y 4 con `500 Internal Error` del proveedor (fail, 0 cr); lámina 5 regenerada por «sir-/ve» partido (12 cr).
+- Tarea `carousel-morning` marcada (`doneToday: true`). Telegram: láminas 10950–10956, título 10957, descripción 10958, sha256 10959.
+
+## [2026-12-30] create | Hamaca Azul · 新しい年に読みたい10の言葉 (pid ni3G9ovHGitktsVoi3A2)
+
+- Caso: `/root/desmenuzados-carrusel/hamaca-azul-anio-nuevo/` (README + BITACORA_2026-12-30.md). Contenido propio, 1 fondo `background-only` / seedream-v4 (5 cr) + composición local, 12 láminas.
+- ttchop3: pid `ni3G9ovHGitktsVoi3A2`, módulos completos 3, 8, 12, 13, 14, 15; pendientes 1, 2 y 4 (sin post de referencia). `published: false`. Entregado, no publicado.
+- Posición del bloque CY 0.82 (medida con visión: 0.60 cae sobre la ropa blanca; 0.30 sube sobre el tope 0.42).
+- Tarea `carousel-morning` marcada (`doneToday: true`). Telegram: láminas 10960–10971, título 10972, descripción 10973, revisión ES 10974, sha256 10975.
