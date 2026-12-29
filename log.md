@@ -7687,3 +7687,8 @@ Workspace de ttchop_robot: 11 GB → 912 MB.
 - ttchop3: pid `ni3G9ovHGitktsVoi3A2`, módulos completos 3, 8, 12, 13, 14, 15; pendientes 1, 2 y 4 (sin post de referencia). `published: false`. Entregado, no publicado.
 - Posición del bloque CY 0.82 (medida con visión: 0.60 cae sobre la ropa blanca; 0.30 sube sobre el tope 0.42).
 - Tarea `carousel-morning` marcada (`doneToday: true`). Telegram: láminas 10960–10971, título 10972, descripción 10973, revisión ES 10974, sha256 10975.
+
+## [2026-12-30] update | Totocha soltar — lámina 5/7 rehecha
+
+- Publicación `Ps5ZnZYmIFzmfJAPRkgD`: lámina 5 regenerada (12 créditos), actualizada en ttchop3 módulos 12 y 14. Entregada por Telegram `message_id` 10976 (sha256 `1062ce90…d32a`).
+- Detalle y motivo: `/root/desmenuzados-carrusel/totocha-soltar/BITACORA.md` (sección «Corrección 2026-12-30»).
