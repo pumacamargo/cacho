@@ -7663,3 +7663,13 @@ Borrados del VPS (origen + zip local) los 33 verificados, en `/root/.hermes/prof
 - Los archivos sueltos en la raíz del workspace (111 aprox.) no estaban en ninguna subcarpeta y no están archivados.
 
 Workspace de ttchop_robot: 11 GB → 912 MB.
+
+## [2026-12-29] ops | Caso 62 publicado en @hamaca.shop
+
+- Arturo: «dale» y luego «ahora sí publícalo». Cuenta verificada en el perfil: @hamaca.shop (no @hamaca.azul).
+- Video elegido: el archivo más reciente (`tt62_chat.mp4`, copiado a las 15:34), arriba a la izquierda de la galería (00:17, número 1). Se distinguió del 61 por la hora de copia, porque los dos tienen el mismo rótulo.
+- Portada: Edit cover → último fotograma (520,1216) → arrastre para bajar el rótulo (y≈130→195) → Save (654,116).
+- Título y hashtags del 61 (ya aprobados): これ、変身？ちがう、返品！ #TikTokShopこれ買い #カミソリ #往復式 #1枚刃 #返品. La lista de hashtags tapó Post: atrás (52,112) → Next (530,1454) → Post (530,1440).
+- Verificado: feed «Hamaca · 2s ago»; perfil @hamaca.shop con miniatura nueva y 0 vistas.
+- ttchop3 `6Xrzpvbnlzsk4YvRawmU`: `published: true` (PATCH 200).
+- Durante el paso, un toque abrió una página de producto de otra tienda con «Buy now». No se tocó; se salió con atrás.
