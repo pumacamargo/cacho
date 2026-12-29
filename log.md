@@ -7615,3 +7615,12 @@ Sin tocar: `/root/.hermes/profiles/ttchop_robot`, `vault_staging`, `vps-projects
 - Tareas `carousel-morning` de ambos canales marcadas hoy (leídas de vuelta `doneToday: true`).
 - Marca del día en `/root/desmenuzados-carrusel/entrega-diaria.log`.
 
+
+## [2026-12-28] INCIDENTE 3 | Caso 50-C publicado en la cuenta equivocada (@hamaca.azul)
+
+- Variación C del caso 50 (alfombra, guion nuevo aprobado en español, japonés ajustado a los huecos). Video `final50c.mp4` 35.2 s; Telegram `10946`; ttchop3 `ZRPtWdrBsFbC0ILoAv7e-C` registrada con `published:false`.
+- En el celular, Preview con portada corregida y título/hashtags. Post tocado (530,1442). La app volvió al feed.
+- Al verificar en el perfil, la cuenta abierta fue **@hamaca.azul** («人生の知恵»), no @hamaca.shop. La miniatura nueva («洗える・滑らない / 極厚ラグマット», 0 vistas) aparece en esa cuenta. **El video quedó publicado en la cuenta equivocada.**
+- Causa probable: la app cambió de cuenta activa entre pasos (no se revisó el nombre de la cuenta antes de Post).
+- Pendiente (decide Arturo): borrar la publicación de @hamaca.azul; no cambié nada más en la app.
+- ttchop3 no se marcó como publicada; la publicación correcta en @hamaca.shop no existe.
