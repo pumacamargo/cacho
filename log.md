@@ -7650,3 +7650,16 @@ Sin tocar: `/root/.hermes/profiles/ttchop_robot`, `vault_staging`, `vps-projects
 - Arturo confirmó «si dale»: producto `1733606417301014304` (el mismo del 60 y del 61). Guion y portada sin cambios (incluye la línea de precio, como en el 61).
 - ttchop3 `6Xrzpvbnlzsk4YvRawmU`: módulo 6 completo (ficha copiada del 61). PATCH 200. Todos los módulos completos. `published: false`.
 - Pendiente: publicar solo por orden de Arturo; archivar el caso.
+
+## [2026-12-29] vault | lote 5 verificado por Manager y borrado del VPS (33 de 35)
+
+Verificación de Manager sobre los 35 zips `2026-12-28_lote5_ttchop-robot_*` en el NAS: SHA-256 VPS = NAS en los 35; `testzip` OK en los 35. Conteo de entradas (sin contar `INDICE.md`) = archivos del origen en 33.
+
+Borrados del VPS (origen + zip local) los 33 verificados, en `/root/.hermes/profiles/ttchop_robot/workspace/`: 22_shavers_AB, 22_shavers_C, 23_shavers_A/B/C, 24_shavers_A/B/C, 27_creatine-coffee_preflight, 28_gel-ducha_preflight, 29_shavers_A/B, 30_carpet, cand_motto, desmenuzado-07d268451356, desmenuzado-c6b806b422f7, dualshaver_A_7715, kalodata-top5-20261205, motto-7460804501306461458, motto-b1dc481e, rafael-flores-40fda7dc/61fa307f/d3248626, shaver18_var2, tiktok-7713790979169389842, tiktok-7715481636976004359, tiktok-7715482989517458695, tiktok-ZSssADUoP/LS1hr/LpFHn/HKbd (ZSsseHKbd), ttchop3-central-public, video-a22d1e357439-carrusel.
+
+**No borrado, sigue en el VPS:**
+- `neon_23e913c9506e`: el zip tiene 8 836 archivos y la carpeta 8 836 más 4 enlaces simbólicos que no entraron al zip. Hay que decidir si se archivan esos enlaces antes de borrar.
+- `17_carpet_var2`: la copia original en el NAS (`2026-12-28_lote5_ttchop-robot_17_carpet_var2.zip`) está corrupta (SHA distinto). La copia buena es `_2.zip`. La corrupta debe borrarse del NAS con confirmación de Arturo.
+- Los archivos sueltos en la raíz del workspace (111 aprox.) no estaban en ninguna subcarpeta y no están archivados.
+
+Workspace de ttchop_robot: 11 GB → 912 MB.
