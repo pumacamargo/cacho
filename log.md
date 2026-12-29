@@ -7633,3 +7633,14 @@ Sin tocar: `/root/.hermes/profiles/ttchop_robot`, `vault_staging`, `vps-projects
 - ttchop3 `ZRPtWdrBsFbC0ILoAv7e-C`: `published: true` (PATCH 200).
 - Teclado devuelto a Samsung (honeyboard).
 - Procedimiento y reglas de cuenta: `ttchop-content-ops` → `references/subir-video-borradores-celular.md` («CUENTA CORRECTA ANTES DE PUBLICAR»).
+
+## [2026-12-28] create | Caso 62 · receta del 60, mismo guion que el 61 (publicación `6Xrzpvbnlzsk4YvRawmU`)
+
+- Pedido: «el 62 en base al 60 como ayer». Tomas: 5 grabaciones de la 62 (r1 hook 6.76 s, r2 14.9 s, r3 12.6 s, r4 12.0 s, r5 13.5 s). Misma receta que el 61: hook r1 cuadros 20–80; r2 0.5/4.5; r3 0.5/4.0; r4 1.0/5.0. Mismas 4 tomas, orden fijo (5 tomas).
+- Voz: reutilizada la del 61 (mismo texto, PumaVoice01 1.25×): sin nueva generación, sin créditos.
+- Rótulos y portada: los del 61 (props61.json con videoSrc v62_base). Máster `final62.mp4` 16.53 s, decode OK; verificado a 3 s, 9 s y 16 s (rótulos legibles, sin tapar cara/producto, portada al final).
+- Telegram: video `10947`.
+- ttchop3: registrada. Módulos completos 2,3,4,5,8,9,11,12,13,14,15 (título y hashtags aprobados del 61). **Módulo 6 pendiente: producto por confirmar** (no asignado).
+- Nota: el guion y la portada conservan la línea de precio («値段が下がった»), como en 60/61.
+- Pendiente: Arturo confirma el producto; publicar solo por orden; archivar.
+- Recuperación: `/root/c61` se había borrado al archivar el 61; la receta y la voz se recuperaron del paquete del NAS (hash `3cb5cffe…` verificado).
