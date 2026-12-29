@@ -7644,3 +7644,9 @@ Sin tocar: `/root/.hermes/profiles/ttchop_robot`, `vault_staging`, `vps-projects
 - Nota: el guion y la portada conservan la línea de precio («値段が下がった»), como en 60/61.
 - Pendiente: Arturo confirma el producto; publicar solo por orden; archivar.
 - Recuperación: `/root/c61` se había borrado al archivar el 61; la receta y la voz se recuperaron del paquete del NAS (hash `3cb5cffe…` verificado).
+
+## [2026-12-28] update | Caso 62: producto confirmado por Arturo
+
+- Arturo confirmó «si dale»: producto `1733606417301014304` (el mismo del 60 y del 61). Guion y portada sin cambios (incluye la línea de precio, como en el 61).
+- ttchop3 `6Xrzpvbnlzsk4YvRawmU`: módulo 6 completo (ficha copiada del 61). PATCH 200. Todos los módulos completos. `published: false`.
+- Pendiente: publicar solo por orden de Arturo; archivar el caso.
