@@ -7771,3 +7771,9 @@ Arturo pidió borrarlo explícitamente, sin copia verificada. El NAS no devolvi�
 - Arturo pidió documentar cuántos tokens de Claude usó cada video.
 - Medido por llamada desde `logs/agent.log` del perfil yt_video: los dos videos de prueba de 10 s = 82 llamadas, 22.29 M tokens procesados (≈$8.00 a precio API, estimado). Vía A (Hidden Logic) 4.63 M (≈$1.66); vía B (Enigmatik) 13.56 M (≈$4.87); compartido 4.11 M (≈$1.47). Preparación previa (instalar Blender, estilo de tinta) 8.92 M (≈$3.21).
 - Página: [[tokens-claude-por-video]]. Script: `/root/.hermes/profiles/yt_video/work/tools/token_report.py`.
+
+## [2026-12-30] ops | WhyIsTogether: vía C (ricksclips3000/UDNIA) probada y sus tokens
+
+- Prueba de flujo completo con la demo del kit en vps-tools (Node, Chrome, sin GPU): video de 7.0 s, 1080x1920 30 fps, −15.0 LUFS, render de imagen 184 s. Archivos en `P:\contentCreation\projects\whyIsTogether\tests\route-c\`.
+- Tokens de Claude: 21 llamadas, 8.55 M (≈$3.07 a precio API). Página: [[tokens-claude-por-video]].
+- `docs/05-tools.md` del proyecto: 5 correcciones de la revisión del kit UDNIA (rutas `%USERPROFILE%`, vía B en Docker, vía C también en Linux, descarga de Whisper, música por código) y la fila de resultados de la vía C.

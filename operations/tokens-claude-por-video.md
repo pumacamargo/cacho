@@ -43,6 +43,7 @@ python3 -I /root/.hermes/profiles/yt_video/work/tools/token_report.py SESSION_ID
 | Video 10 s, compartido (guiones, reportes, NAS, docs) | 16 | 4.11 M | 7 K | 4.05 M | $1.47 |
 | **Los dos videos de 10 s, total** | **82** | **22.29 M** | **54 K** | **22.07 M** | **$8.00** |
 | Este reporte de tokens | 9 | 3.04 M | 7 K | 3.01 M | $1.09 |
+| **Video 7 s, vía C (ricksclips3000 / UDNIA)**, misma sesión, más tarde | 21 | 8.55 M | 14.5 K | 8.49 M | **≈ $3.07** |
 
 Estimado de Hermes para toda la sesión con Opus: **$12.31** (`cost_status=estimated`, `provider_cost_api`).
 El 23-dic la misma sesión revisó el vault con 27 llamadas (1.94 M tokens) en Haiku: no entra en la tabla.
