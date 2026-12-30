@@ -7736,3 +7736,14 @@ Disco: 54 % usado, 42 GB libres. Workspace de ttchop_robot: 835 MB.
 ## [2026-12-29] vault | neon_23e913c9506e borrado sin copia verificada en NAS
 
 Arturo pidió borrarlo explícitamente, sin copia verificada. El NAS no devolvió el hash en cinco intentos (2026-12-29). Borrados la carpeta de origen (8 836 archivos y un venv con enlaces simbólicos) y el zip local `2026-12-28_lote5_ttchop-robot_neon_23e913c9506e.zip` (SHA-256 10cce90b…d1e37). No queda copia en el VPS ni en el NAS verificada.
+
+## [2026-12-30] create | Caso 60-B · variación del 60 (rasuradora 1枚刃), publicación `66BCifslIi5RyckmrgxD-B`
+
+- Arturo: guion ES aprobado («Si dale») y luego «hasta el final». Guion nuevo de 4 líneas, sin precios; japonés aprobado implícitamente con el final.
+- Palabras de niño (2): 歯→刃 (línea 2, rótulo 刃が原因じゃない) y ふけて→老けて (línea 2, rótulo 老けて見えるから).
+- Voz: PumaVoice01 1.25× (15.26 s), generada con voz_60b.mjs (créditos ElevenLabs con la orden de Arturo).
+- Montaje: receta de la 60/61 (hook r1 20–80; r2, r3, r4). Base 15.53 s. Rótulos 7 (píldora centerY 1100). Portada 1 s «これ、返品します / 老けて見えない».
+- Máster final60b.mp4 16.54 s, decode OK. Verificado: rótulos legibles, sin tapar cara ni producto.
+- Telegram: video 10982, SIN PUBLICAR.
+- ttchop3: registrada, `published: false`. Módulo 6 con producto 1733606417301014304. Módulo 15 pendiente (título y hashtags sin aprobar).
+- Pendiente: título y hashtags; orden para publicar; archivado.
