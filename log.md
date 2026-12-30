@@ -7786,3 +7786,18 @@ Arturo pidió borrarlo explícitamente, sin copia verificada. El NAS no devolvi�
 ## [2026-12-30] ops | WhyIsTogether: vía A con Haiku y Sonnet
 
 - Mismo video de la vía A hecho por Haiku (high, $0.48, 43 llamadas) y Sonnet (high, $1.50, 47 llamadas) desde un brief con solo guion y voz. Los dos entregaron 1080x1920, ~10 s, -14 LUFS. Archivos en `tests\route-a\models\`. Página: [[tokens-claude-por-video]].
+
+## [2026-12-31] create | Totocha · «Si terminas el año agotada, no te exijas más» (contenido propio, ttchop3 `cOOp2TI3siRed3T3t5bq`)
+
+- Carrusel diario de Totocha, contenido propio (sin molde): portada + 5 puntos + CTA propio. Modo `complete` (nano-banana-2, 3:4 2K), 7 láminas, 84 cr. Caso: `/root/desmenuzados-carrusel/totocha-cansada-anio/` (README + BITACORA).
+- Registro ttchop3: módulos 3, 8, 12, 13, 14, 15 completos; 1, 2 y 4 pendientes (sin post de referencia). `published: false`.
+- Entregado por Telegram (JPG q90, `--photo`, message_id 10984–10990; título 10991; descripción 10992; sha256 10993). Entregado, no publicado.
+- Tarea `carousel-morning` marcada hoy (`doneToday: true`). Saldo kie.ai 602,06 → 513,06.
+
+## [2026-12-31] create | Hamaca Azul · 「ひとりで迎える年越しに…」 (contenido propio, ttchop3 `bFIjP4BJoFI2ktMhfmKd`)
+
+- Carrusel diario de Hamaca Azul, contenido propio: portada + 5 frases + CTA propio. `background-only` con `seedream-v4` (1 fondo, 5 cr) y composición local horizontal 1080×1440, 7 láminas. Caso: `/root/desmenuzados-carrusel/hamaca-azul-hitori-toshikoshi/` (README + BITACORA).
+- Posición del bloque medida con visión (CY 0.82 sobre la parte baja oscura). Etiqueta con +16 px de aire tras revisión en detalle.
+- Registro ttchop3: módulos 3, 8, 12, 13, 14, 15 completos; 1, 2 y 4 pendientes (sin referencia). `published: false`.
+- Entregado por Telegram (JPG q90, `--photo`, message_id 10994–11000; título 11001; descripción JP 11002; revisión ES 11003; sha256 11004). Entregado, no publicado.
+- Tarea `carousel-morning` marcada hoy (`doneToday: true`).
