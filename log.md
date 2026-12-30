@@ -7754,3 +7754,14 @@ Arturo pidió borrarlo explícitamente, sin copia verificada. El NAS no devolvi�
 - Cuando un título y sus hashtags ya están en el guion o en el registro del caso, el agente los usa directamente, sin volver a pedir confirmación.
 - Si el título falta, el agente lo escribe con la mejor propuesta, lo registra en ttchop3 (módulo 15) y publica cuando Arturo da la orden de publicar.
 - La confirmación de la cuenta (@hamaca.shop en el perfil), de la portada y del Preview antes de Post sigue siendo obligatoria.
+
+## [2026-12-30] ops | Caso 60-B publicado en @hamaca.shop
+
+- Arturo: «publicalo», luego «si». Cuenta verificada en el perfil: @hamaca.shop.
+- Video: tt60b_chat.mp4 (16.5 s), el más reciente de la galería (20:25), miniatura de arriba a la izquierda (00:17, número 1).
+- Portada: Edit cover → último fotograma (516,1214) → arrastre para bajar el rótulo (y≈128→195) → Save (654,116).
+- Título: もういらないや、まじで…？返品しちゃった理由. Hashtags: #TikTokShopこれ買い #カミソリ #往復式 #1枚刃 #返品. La lista de hashtags tapó Post: atrás (52,112) → Next (530,1454) → Post (530,1442).
+- Verificado: feed «Hamaca · 1s ago»; perfil @hamaca.shop con la miniatura nueva y 0 vistas.
+- ttchop3 66BCifslIi5RyckmrgxD-B: published true. Antes lo marqué true por error y lo revertí a false antes de publicar.
+- Incidente: un toque abrió la edición de perfil (salido con atrás, sin cambios).
+- Teclado devuelto a Samsung.
