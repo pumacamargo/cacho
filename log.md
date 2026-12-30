@@ -7692,3 +7692,11 @@ Workspace de ttchop_robot: 11 GB → 912 MB.
 
 - Publicación `Ps5ZnZYmIFzmfJAPRkgD`: lámina 5 regenerada (12 créditos), actualizada en ttchop3 módulos 12 y 14. Entregada por Telegram `message_id` 10976 (sha256 `1062ce90…d32a`).
 - Detalle y motivo: `/root/desmenuzados-carrusel/totocha-soltar/BITACORA.md` (sección «Corrección 2026-12-30»).
+
+## [2026-12-30] pack | Caso 62 archivado en NAS (verificado); origen del VPS borrado
+
+- Zip `2026-12-30_hamaca-shop_caso62-receta-60-guion-61.zip`: 18 entradas (13 archivos), testzip OK, 109 851 160 B, SHA-256 `4aed572f…af567`.
+- Contenido: 5 grabaciones (r1..r5), receta (`build_base_62.sh`, `portada62.py`, `props62.json`, `registrar_62.mjs`), voz `v62_1.25.mp3` (reutilizada del 61, sin créditos nuevos), máster `final62.mp4` y portada. `LEEME.txt` incluido. Los renders descartados no van.
+- SHA-256 VPS = PC (`D:\staging\vault\`) = NAS (`P:\Tiktok\hamaca\vault\`). Lectura desde el NAS OK (18 entradas, 13 archivos, mismo hash).
+- Borrados: `/root/pack62`, `/root/pack62.zip`, `/root/c62`, `/root/restore61`, `/root/pack61_restore.zip` del VPS; intermedio de la PC; copia local.
+- Nota: el pack del 61 también se verificó desde el NAS (ver entrada del 58/61).
