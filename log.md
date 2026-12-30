@@ -7777,3 +7777,8 @@ Arturo pidió borrarlo explícitamente, sin copia verificada. El NAS no devolvi�
 - Prueba de flujo completo con la demo del kit en vps-tools (Node, Chrome, sin GPU): video de 7.0 s, 1080x1920 30 fps, −15.0 LUFS, render de imagen 184 s. Archivos en `P:\contentCreation\projects\whyIsTogether\tests\route-c\`.
 - Tokens de Claude: 21 llamadas, 8.55 M (≈$3.07 a precio API). Página: [[tokens-claude-por-video]].
 - `docs/05-tools.md` del proyecto: 5 correcciones de la revisión del kit UDNIA (rutas `%USERPROFILE%`, vía B en Docker, vía C también en Linux, descarga de Whisper, música por código) y la fila de resultados de la vía C.
+
+## [2026-12-30] ops | WhyIsTogether: vías B y C rehechas con el mismo video que la A
+
+- Arturo: la prueba era el mismo video en las 3 vías. Se rehicieron B (`test-b02`, termo hecho con OBJETOS.md, 10.5 s) y C (`test-c02`, termo en GLB por código, 9.2 s) con el guion y la voz de la A.
+- Tokens desde cero: B 24 llamadas, 9.80 M (≈$3.46); C 12 llamadas, 1.62 M (≈$0.57). Página: [[tokens-claude-por-video]]. Videos y tokens en `tests\route-b\` y `tests\route-c\` del proyecto.

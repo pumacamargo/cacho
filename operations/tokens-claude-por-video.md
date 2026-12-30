@@ -65,3 +65,15 @@ El 23-dic la misma sesión revisó el vault con 27 llamadas (1.94 M tokens) en H
 2. **Renders largos con un solo aviso al terminar**, sin consultar el avance a cada rato.
 3. Los pasos fijos (voz → render → montaje → chequeo) en un script que devuelva una línea, como
    `run_a04.ps1`.
+
+## Comparación justa: el mismo video en las 3 vías (2026-12-30, 15:56-16:12)
+
+Arturo aclaró que la prueba debía ser **el mismo video** en los 3 kits. Las pruebas B (`test-b01`) y C (`test-c01`) de arriba usaron la escena de ejemplo de cada kit: no se comparan. Se rehicieron con el termo, el mismo guion y la misma toma de voz que la vía A, y se contaron desde cero:
+
+| Vía | Video | Llamadas | Tokens procesados | ≈ USD a precio API |
+|---|---|---:|---:|---:|
+| A Hidden Logic | `test-a04`, 10 s | 16 | 4.63 M | $1.66 |
+| B Enigmatik | `test-b02`, 10.5 s (termo con `OBJETOS.md`) | 24 | 9.80 M | $3.46 |
+| C ricksclips3000 | `test-c02`, 9.2 s (modelos GLB por código) | 12 | 1.62 M | $0.57 |
+
+Ojo: la vía C corrió justo después de compactar la conversación (~130 K por llamada contra ~400 K de la B), así que parte de su ahorro es eso. Comparar también por llamadas. Archivos: `P:\contentCreation\projects\whyIsTogether\tests\route-*\claude-tokens.md`.
