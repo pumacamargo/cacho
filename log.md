@@ -7782,3 +7782,7 @@ Arturo pidió borrarlo explícitamente, sin copia verificada. El NAS no devolvi�
 
 - Arturo: la prueba era el mismo video en las 3 vías. Se rehicieron B (`test-b02`, termo hecho con OBJETOS.md, 10.5 s) y C (`test-c02`, termo en GLB por código, 9.2 s) con el guion y la voz de la A.
 - Tokens desde cero: B 24 llamadas, 9.80 M (≈$3.46); C 12 llamadas, 1.62 M (≈$0.57). Página: [[tokens-claude-por-video]]. Videos y tokens en `tests\route-b\` y `tests\route-c\` del proyecto.
+
+## [2026-12-30] ops | WhyIsTogether: vía A con Haiku y Sonnet
+
+- Mismo video de la vía A hecho por Haiku (high, $0.48, 43 llamadas) y Sonnet (high, $1.50, 47 llamadas) desde un brief con solo guion y voz. Los dos entregaron 1080x1920, ~10 s, -14 LUFS. Archivos en `tests\route-a\models\`. Página: [[tokens-claude-por-video]].

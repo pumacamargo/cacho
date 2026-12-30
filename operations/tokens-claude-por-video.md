@@ -77,3 +77,16 @@ Arturo aclaró que la prueba debía ser **el mismo video** en los 3 kits. Las pr
 | C ricksclips3000 | `test-c02`, 9.2 s (modelos GLB por código) | 12 | 1.62 M | $0.57 |
 
 Ojo: la vía C corrió justo después de compactar la conversación (~130 K por llamada contra ~400 K de la B), así que parte de su ahorro es eso. Comparar también por llamadas. Archivos: `P:\contentCreation\projects\whyIsTogether\tests\route-*\claude-tokens.md`.
+
+## Mismo video A con otros modelos (2026-12-30, 17:00-19:43)
+
+Haiku y Sonnet, cada uno en una sesión nueva de Hermes con razonamiento alto, recibieron solo el guion, la voz y los tiempos de palabra (brief en `tests\route-a\models\model-test_brief.md`), sin ver los intentos anteriores:
+
+| Modelo | Llamadas | Tokens | ≈ USD (todo incluido) | Resultado |
+|---|---:|---:|---:|---|
+| Opus 5.5 (`test-a04`) | 16 | 4.63 M | $1.66 + parte de $3.21 de preparación | 3 planos, kit tal cual |
+| Haiku, high (`test-a05`) | 43 | 5.56 M | **$0.48** | 4 planos, brillos en las palabras; resolvió solo el render cortado (WMI) |
+| Sonnet, high (`test-a06`) | 47 | 4.96 M | **$1.50** | 4 planos + flechas de calor; ensanchó el hueco para que se lea |
+
+Costo por sesión: `sessions.estimated_cost_usd` en `state.db`. Para lanzarlos: `hermes chat --query-file brief.md -m haiku|sonnet --reasoning high --provider claude-subscription-directsdk-experimental --oneshot --format stream-json` (`--run-budget` no se admite en ese modo).
+
