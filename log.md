@@ -7700,3 +7700,17 @@ Workspace de ttchop_robot: 11 GB → 912 MB.
 - SHA-256 VPS = PC (`D:\staging\vault\`) = NAS (`P:\Tiktok\hamaca\vault\`). Lectura desde el NAS OK (18 entradas, 13 archivos, mismo hash).
 - Borrados: `/root/pack62`, `/root/pack62.zip`, `/root/c62`, `/root/restore61`, `/root/pack61_restore.zip` del VPS; intermedio de la PC; copia local.
 - Nota: el pack del 61 también se verificó desde el NAS (ver entrada del 58/61).
+
+## [2026-12-30] ops | Caso 59 publicado en @hamaca.shop
+
+- Arturo: «si dale publicalo». Cuenta verificada en el perfil: @hamaca.shop al inicio y antes de publicar.
+- Video: `tt59_chat.mp4` (23.3 s, 1080×1920, 10.5 MB), copiado a la carpeta de la cámara con nombre propio. Tras reiniciar TikTok, la galería lo mostró arriba a la izquierda (00:23, número 1), que es el más reciente. Antes se había seleccionado por error el 58 (mismo rótulo, misma duración) y se deseleccionó sin publicar.
+- Montaje: mismo script que el 58 (5 tomas, una por línea; hook r3). Voz: la del 58 (PumaVoice01 1.25×, reutilizada, sin créditos nuevos).
+- Portada: Edit cover → último fotograma (520,1216) → arrastre para bajar el rótulo (y≈130→195) → Save (654,116).
+- Título y hashtags: los del 58 (`猫背が変身？ちがう、返品！ #TikTokShopこれ買い #薄型ストラップ #オープンショルダーストラップ #返品 #猫背`).
+- Producto: asumido correa de hombros (`1738069904921036492`), pendiente de confirmación de Arturo (ver notas del caso).
+- Verificado: feed «Hamaca · 2s ago»; perfil @hamaca.shop con la miniatura nueva y 0 vistas.
+- ttchop3 `m4apoz9VneW0SuoUSWbV`: `published: true` (PATCH 200).
+- Incidentes en el camino: un toque abrió «Select template» (salido con atrás, sin elegir plantilla); un toque abrió la edición de perfil (salido con atrás, sin cambios).
+- Teclado devuelto a Samsung.
+- Pendiente: pack/archivado del 59 (el NAS dio error de red al copiar el pack del 58).
