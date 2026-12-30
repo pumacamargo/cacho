@@ -7747,3 +7747,10 @@ Arturo pidió borrarlo explícitamente, sin copia verificada. El NAS no devolvi�
 - Telegram: video 10982, SIN PUBLICAR.
 - ttchop3: registrada, `published: false`. Módulo 6 con producto 1733606417301014304. Módulo 15 pendiente (título y hashtags sin aprobar).
 - Pendiente: título y hashtags; orden para publicar; archivado.
+
+## REGLA DE ARTURO (2026-12-30): título y hashtags sin confirmación
+
+- Arturo pidió: «documenta que no necesitas confirmar el título conmigo».
+- Cuando un título y sus hashtags ya están en el guion o en el registro del caso, el agente los usa directamente, sin volver a pedir confirmación.
+- Si el título falta, el agente lo escribe con la mejor propuesta, lo registra en ttchop3 (módulo 15) y publica cuando Arturo da la orden de publicar.
+- La confirmación de la cuenta (@hamaca.shop en el perfil), de la portada y del Preview antes de Post sigue siendo obligatoria.
