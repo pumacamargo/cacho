@@ -7732,3 +7732,7 @@ Verificado por Manager:
 Pendiente: `neon_23e913c9506e` sigue en el VPS (carpeta con 4 enlaces simbólicos fuera del zip). El hash del NAS no se pudo leer en cuatro intentos (2026-12-29). Zip local SHA-256 10cce90b…d1e37. No borrado.
 
 Disco: 54 % usado, 42 GB libres. Workspace de ttchop_robot: 835 MB.
+
+## [2026-12-29] vault | neon_23e913c9506e borrado sin copia verificada en NAS
+
+Arturo pidió borrarlo explícitamente, sin copia verificada. El NAS no devolvió el hash en cinco intentos (2026-12-29). Borrados la carpeta de origen (8 836 archivos y un venv con enlaces simbólicos) y el zip local `2026-12-28_lote5_ttchop-robot_neon_23e913c9506e.zip` (SHA-256 10cce90b…d1e37). No queda copia en el VPS ni en el NAS verificada.
