@@ -7801,3 +7801,8 @@ Arturo pidió borrarlo explícitamente, sin copia verificada. El NAS no devolvi�
 - Registro ttchop3: módulos 3, 8, 12, 13, 14, 15 completos; 1, 2 y 4 pendientes (sin referencia). `published: false`.
 - Entregado por Telegram (JPG q90, `--photo`, message_id 10994–11000; título 11001; descripción JP 11002; revisión ES 11003; sha256 11004). Entregado, no publicado.
 - Tarea `carousel-morning` marcada hoy (`doneToday: true`).
+
+## [2026-12-31] decision | WhyIsTogether: vía A (Hidden Logic) elegida; Haiku como modelo por defecto
+
+- Arturo eligió la vía A por dar mejores resultados en la prueba del mismo video. Modelo por defecto: Claude Haiku (razonamiento alto); Sonnet para objetos que el kit no trae o si Haiku falla dos veces; revisión de la hoja de cuadros antes de entregar.
+- Documentado en `P:\contentCreation\projects\whyIsTogether\docs\05-tools.md` sección 9 y en el README del proyecto. Video comparativo: `tests\routes_side-by-side_ABC.mp4`.
