@@ -7765,3 +7765,9 @@ Arturo pidió borrarlo explícitamente, sin copia verificada. El NAS no devolvi�
 - ttchop3 66BCifslIi5RyckmrgxD-B: published true. Antes lo marqué true por error y lo revertí a false antes de publicar.
 - Incidente: un toque abrió la edición de perfil (salido con atrás, sin cambios).
 - Teclado devuelto a Samsung.
+
+## [2026-12-30] ops | Tokens de Claude por video (WhyIsTogether, YT Video)
+
+- Arturo pidió documentar cuántos tokens de Claude usó cada video.
+- Medido por llamada desde `logs/agent.log` del perfil yt_video: los dos videos de prueba de 10 s = 82 llamadas, 22.29 M tokens procesados (≈$8.00 a precio API, estimado). Vía A (Hidden Logic) 4.63 M (≈$1.66); vía B (Enigmatik) 13.56 M (≈$4.87); compartido 4.11 M (≈$1.47). Preparación previa (instalar Blender, estilo de tinta) 8.92 M (≈$3.21).
+- Página: [[tokens-claude-por-video]]. Script: `/root/.hermes/profiles/yt_video/work/tools/token_report.py`.

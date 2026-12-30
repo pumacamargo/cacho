@@ -6,7 +6,7 @@ type: runbook
 tags: [costos, tokens, hermes, optimizacion, runbook, infraestructura]
 status: active
 confidence: high
-related: [hermes-agentes, ttchop-server-ops, cuentas-tiktok-shop-affiliate]
+related: [hermes-agentes, ttchop-server-ops, cuentas-tiktok-shop-affiliate, tokens-claude-por-video]
 ---
 
 # Costo de tokens de IA — dónde se va y cómo bajarlo
@@ -50,6 +50,8 @@ para pesar una herramienta se usa `length(content)` como proxy (~4 caracteres = 
 - **Relecturas medidas:** `operations/recrear-video-creadores-edits.md` (125KB) leído **88 veces** =
   11.1 MB — es el archivo más leído del repo; `log.md` (241KB) 55 veces = 13.3 MB. En skills:
   `ttchop-content-ops/SKILL.md` (101KB) visto **78 veces**.
+
+Medición por video (YouTube): [[tokens-claude-por-video]].
 
 ## El modelo mental correcto
 
