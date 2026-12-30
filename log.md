@@ -7721,3 +7721,14 @@ Workspace de ttchop_robot: 11 GB → 912 MB.
 - VPS = PC (`D:\staging\vault\`) = NAS (`P:\Tiktok\hamaca\vault\`) en hash y tamaño.
 - Lectura desde el NAS: falló con «unexpected network error» (varios intentos). Origen `/root/c59`, `/root/pack59.zip` y el intermedio de la PC **NO se borran** hasta que la lectura cuadre.
 - Pendiente: confirmar producto (correa `1738069904921036492`).
+
+## [2026-12-29] vault | lote 5 cerrado: sueltos de raíz, copia corrupta de 17 y origen de 17
+
+Verificado por Manager:
+- Sueltos de la raíz de `ttchop_robot/workspace` (111 archivos, 0.87 MB) empaquetados en `2026-12-29_lote5_ttchop-robot_sueltos-raiz.zip` (112 entradas con INDICE.md, `testzip` OK). Subido al NAS con SHA-256 igual al local (e197002e…f86f84d). Borrados los 111 de origen.
+- `17_carpet_var2`: copia buena en NAS `2026-12-28_lote5_ttchop-robot_17_carpet_var2_2.zip` con SHA-256 = local (5a0a7aa8…6b68a); 23 entradas = 23 archivos de origen. Borrada la copia corrupta del NAS (`…17_carpet_var2.zip`, sin `_2`) y el origen.
+- Zips locales de sueltos y de 17 borrados de `/root/archivo/` (vacío).
+
+Pendiente: `neon_23e913c9506e` sigue en el VPS (carpeta con 4 enlaces simbólicos fuera del zip). El hash del NAS no se pudo leer en cuatro intentos (2026-12-29). Zip local SHA-256 10cce90b…d1e37. No borrado.
+
+Disco: 54 % usado, 42 GB libres. Workspace de ttchop_robot: 835 MB.
