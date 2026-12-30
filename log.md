@@ -7806,3 +7806,7 @@ Arturo pidió borrarlo explícitamente, sin copia verificada. El NAS no devolvi�
 
 - Arturo eligió la vía A por dar mejores resultados en la prueba del mismo video. Modelo por defecto: Claude Haiku (razonamiento alto); Sonnet para objetos que el kit no trae o si Haiku falla dos veces; revisión de la hoja de cuadros antes de entregar.
 - Documentado en `P:\contentCreation\projects\whyIsTogether\docs\05-tools.md` sección 9 y en el README del proyecto. Video comparativo: `tests\routes_side-by-side_ABC.mp4`.
+
+## [2026-12-31] decision | WhyIsTogether: estilo realista (el del kit Hidden Logic)
+
+- Arturo aprobó el estilo realista del kit A; se descarta el de contornos de tinta. Actualizados `docs/04-visual-style.md` (v0.6), `01-definition.md`, `05-tools.md` y el README del proyecto. Pendiente: color de acento y prueba de tres imágenes.
