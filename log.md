@@ -7714,3 +7714,10 @@ Workspace de ttchop_robot: 11 GB → 912 MB.
 - Incidentes en el camino: un toque abrió «Select template» (salido con atrás, sin elegir plantilla); un toque abrió la edición de perfil (salido con atrás, sin cambios).
 - Teclado devuelto a Samsung.
 - Pendiente: pack/archivado del 59 (el NAS dio error de red al copiar el pack del 58).
+
+## [2026-12-30] pack | Caso 59: zip en NAS con hash igual; lectura desde NAS pendiente (origen conservado)
+
+- Zip `2026-12-30_hamaca-shop_caso59-correa-mismo-script-58.zip`: 18 entradas (13 archivos), testzip OK, 157 943 731 B, SHA-256 `a2be734a…25`.
+- VPS = PC (`D:\staging\vault\`) = NAS (`P:\Tiktok\hamaca\vault\`) en hash y tamaño.
+- Lectura desde el NAS: falló con «unexpected network error» (varios intentos). Origen `/root/c59`, `/root/pack59.zip` y el intermedio de la PC **NO se borran** hasta que la lectura cuadre.
+- Pendiente: confirmar producto (correa `1738069904921036492`).
