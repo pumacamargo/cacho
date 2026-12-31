@@ -7861,3 +7861,10 @@ Arturo (2026-12-31): «documéntalo, me tienes que avisar por Telegram, no hagas
 - Final 15.33 s, decodifica OK. Telegram `11008`.
 - ttchop3 `tiktok-7684309639982337301-C`: `published: false`, módulos 2,3,5,6,8,9,11–14 completos; 15 pendiente (título y hashtags).
 - Error del primer intento: el tag tapaba la cara; se quitó y se volvió a renderizar.
+
+## [2026-12-31] fix | Corrector de postura C: encuadre rehecho (plano completo, sin zoom)
+
+- Arturo: «le hiciste un zoom muy raro, no se ve nada». Causa: el recorte 9:16 de 405 px de una toma 16:9 cortaba brazos y correa.
+- Recetas revisadas: el caso 33/40 usa el mismo recorte fill; no se rehacen. Nueva regla en `ttchop-content-ops/references/encuadre-grabacion-horizontal.md`: plano completo sobre fondo desenfocado para variaciones con toma horizontal.
+- Re-renderizado: 15.33 s, decodifica OK. Telegram `11009` (sin publicar). Portada regenerada desde un cuadro sin rótulos.
+- ttchop3 `tiktok-7684309639982337301-C` actualizado (PATCH 200), `published: false`.
