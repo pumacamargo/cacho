@@ -7888,3 +7888,7 @@ Arturo (2026-12-31): «documéntalo, me tienes que avisar por Telegram, no hagas
 - Contenido: 3 grabaciones de la B, receta (`run_post2.sh`, `voz_post.mjs`, `propspost.json`, `regpost.mjs`), voz `vpost_1.25.mp3`, máster `finalpost.mp4` (publicado) y portada. `LEEME.txt` incluido.
 - La PC (`100.126.157.51`) no responde por SSH (timeout). Falta: copia a `D:\staging\vault\` y `P:\Tiktok\hamaca\vault\`, verificación de hash y lectura desde el NAS.
 - Origen `/root/cpost`, `/root/packpost`, `/root/packpost.zip` NO se borran hasta que el NAS esté verificado.
+
+## [2026-12-31] ops | WhyIsTogether video 01: estilo aprobado (v3, Sonnet)
+
+- Arturo aprobó la v3 de la prueba de tres imágenes; luz cálida y 8 pistones estimados se quedan. Paso 4 costó ≈$10.42 (Haiku 2 pasadas $2.43, Sonnet $7.99; la PC se apagó a mitad, Kernel-Power 41 sin volcado, 3 veces en 4 días). Sonnet sigue con los pasos 5-7 (modelos, escena, primer cuadro).
