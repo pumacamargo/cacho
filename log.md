@@ -7814,3 +7814,5 @@ Arturo pidió borrarlo explícitamente, sin copia verificada. El NAS no devolvi�
 ## [2026-12-31] decision | WhyIsTogether: 10 temas propuestos; primer video = la bola de 660 t de Taipei 101
 
 - Lista en `P:\contentCreation\projects\whyIsTogether\docs\06-topics.md`, revisada contra los 2,127 Shorts de los 7 competidores (yt-dlp). Arturo eligió el tema 1.
+
+- Método para buscar temas documentado en `docs/03-script-guide.md` §3 del proyecto; script `research/competitors/catalog.py` y listas de títulos `catalog-2026-12-31/`.
