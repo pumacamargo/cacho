@@ -7892,3 +7892,10 @@ Arturo (2026-12-31): «documéntalo, me tienes que avisar por Telegram, no hagas
 ## [2026-12-31] ops | WhyIsTogether video 01: estilo aprobado (v3, Sonnet)
 
 - Arturo aprobó la v3 de la prueba de tres imágenes; luz cálida y 8 pistones estimados se quedan. Paso 4 costó ≈$10.42 (Haiku 2 pasadas $2.43, Sonnet $7.99; la PC se apagó a mitad, Kernel-Power 41 sin volcado, 3 veces en 4 días). Sonnet sigue con los pasos 5-7 (modelos, escena, primer cuadro).
+
+## [2027-01-01] create | Totocha · Mereces un día sin explicarte (pid U1IoWAz6CNhI6fHYNZ0F) y Hamaca Azul · 初日の出を見なくてもいい。 (pid Ztgl9synGdLnhZuMCpWW), entregados, sin publicar
+
+- **Totocha** (`7TLUfw9lTfP7PYVUj4ID`, contenido propio, `complete` + nano-banana-2, 7 láminas 1792×2400, 96 cr = 7×12 + 1 regeneración de la lámina 5 por bloque de texto bajo). Módulos 3, 8, 12, 13, 14, 15 completos; 1, 2, 4 pendientes (sin post de referencia). Numeradas «N / 7» (`numerar.py`, fy 0.89). Tarea `carousel-morning` marcada: `doneToday: true`. Telegram: láminas 11013–11019, título 11020, descripción 11021, sha256 11022 (ok: true en todos). Caso: `/root/desmenuzados-carrusel/totocha-descanso-sin-explicarte/`.
+- **Hamaca Azul** (`myBVTyPzu5Z5Rg0OKyOg`, contenido propio, `background-only` + seedream-v4, 1 fondo 5 cr + composición local, 11 láminas 1080×1440, «N / 11» abajo al centro, CY 0.82). Módulos 3, 8, 12, 13, 14, 15 completos; 1, 2, 4 pendientes. Tarea `carousel-morning`: `doneToday: true` (marcada sin leer antes `lastDoneAt`; estado final correcto). Telegram: láminas 11023–11033, título 11034, descripción 11035, traducción ES 11036, sha256 11037 (ok: true en todos). Caso: `/root/desmenuzados-carrusel/hamaca-azul-hatsuhinode/`.
+- **Créditos:** 101 cr; saldo kie.ai 513,06 → 412,06.
+- **Pendiente:** publica Arturo (el bot no publica). Push de este commit bloqueado en cron si aplica: queda local.
