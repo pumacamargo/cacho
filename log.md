@@ -7868,3 +7868,16 @@ Arturo (2026-12-31): «documéntalo, me tienes que avisar por Telegram, no hagas
 - Recetas revisadas: el caso 33/40 usa el mismo recorte fill; no se rehacen. Nueva regla en `ttchop-content-ops/references/encuadre-grabacion-horizontal.md`: plano completo sobre fondo desenfocado para variaciones con toma horizontal.
 - Re-renderizado: 15.33 s, decodifica OK. Telegram `11009` (sin publicar). Portada regenerada desde un cuadro sin rótulos.
 - ttchop3 `tiktok-7684309639982337301-C` actualizado (PATCH 200), `published: false`.
+
+## [2026-12-31] ops | Corrector de postura · variación C publicada en @hamaca.shop
+
+- Arturo: «mucho mejor publicalo». Antes de publicar el celular estaba en @hamaca.azul: NO se publicó ahí. Se cambió a @hamaca.shop desde el selector de cuentas (perfil → nombre de usuario) y se verificó el @usuario en el perfil.
+- Video: `tt_postura_c.mp4` (15.3 s, copia nueva de 15:53), la miniatura de arriba a la izquierda (00:15, número 1).
+- Portada: Edit cover → último fotograma (500,1216) → arrastre para bajar el texto (y≈128→195) → Save (654,116).
+- Título: 姿勢がラクに…？返品するけど理由はこれ. Hashtags: #TikTokShopこれ買い #姿勢 #猫背 #姿勢矯正 #返品 (escritos por el agente, sin confirmación, según la regla).
+- Lista de hashtags: atrás (52,112) → Next (530,1454) → Post (530,1440).
+- Verificado: feed «Hamaca · 3s ago»; perfil con username hamaca.shop.
+- ttchop3 `tiktok-7684309639982337301-C`: published true (PATCH 200), módulo 15 completo con título y hashtags.
+- Incidentes: al abrir TikTok el celular mostró @hamaca.azul y un comentario de otro video; un primer toque en el selector no cambió la cuenta (coordenadas mal escaladas), el segundo sí. Un toque abrió la edición del perfil (salido con atrás, sin cambios).
+- Teclado devuelto a Samsung.
+- Pendiente: archivado del caso (pack).
