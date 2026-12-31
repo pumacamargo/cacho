@@ -7816,3 +7816,9 @@ Arturo pidió borrarlo explícitamente, sin copia verificada. El NAS no devolvi�
 - Lista en `P:\contentCreation\projects\whyIsTogether\docs\06-topics.md`, revisada contra los 2,127 Shorts de los 7 competidores (yt-dlp). Arturo eligió el tema 1.
 
 - Método para buscar temas documentado en `docs/03-script-guide.md` §3 del proyecto; script `research/competitors/catalog.py` y listas de títulos `catalog-2026-12-31/`.
+
+## [2026-12-30] pack | Caso 60-B: zip en NAS con hash igual; lectura desde NAS pendiente (origen conservado)
+
+- Zip `2026-12-30_hamaca-shop_caso60b-variacion-guion-nuevo.zip`: 17 entradas (12 archivos), testzip OK, 102 109 774 B, SHA-256 `62ad10e3…8fe2b`.
+- VPS = PC (`D:\staging\vault\`) = NAS (`P:\Tiktok\hamaca\vault\`) en hash.
+- Lectura desde el NAS: «unexpected network error» en todos los intentos (incluido el 59). Origen `/root/c60b`, `/root/pack60b.zip` y el intermedio de la PC NO se borran.
