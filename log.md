@@ -7810,3 +7810,7 @@ Arturo pidió borrarlo explícitamente, sin copia verificada. El NAS no devolvi�
 ## [2026-12-31] decision | WhyIsTogether: estilo realista (el del kit Hidden Logic)
 
 - Arturo aprobó el estilo realista del kit A; se descarta el de contornos de tinta. Actualizados `docs/04-visual-style.md` (v0.6), `01-definition.md`, `05-tools.md` y el README del proyecto. Pendiente: color de acento y prueba de tres imágenes.
+
+## [2026-12-31] decision | WhyIsTogether: 10 temas propuestos; primer video = la bola de 660 t de Taipei 101
+
+- Lista en `P:\contentCreation\projects\whyIsTogether\docs\06-topics.md`, revisada contra los 2,127 Shorts de los 7 competidores (yt-dlp). Arturo eligió el tema 1.
