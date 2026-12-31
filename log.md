@@ -7849,3 +7849,15 @@ Arturo (2026-12-31): «documéntalo, me tienes que avisar por Telegram, no hagas
 - ttchop3 `tiktok-7713361824346852626-D`: `published: false`, módulos 2,3,5,6,8,9,11–14 completos; 15 pendiente (título y hashtags).
 - Pendiente: título y hashtags (se escriben sin confirmación); orden de publicar; archivado.
 - ERROR DETECTADO en publicados: 59 (`m4apoz9VneW0SuoUSWbV`) y 60-B (`66BCifslIi5RyckmrgxD-B`) tienen en la portada un rótulo de otro momento («あの猫背が気にならなくなるからでもなくて» y «買ったのに使わない»). Corregir la portada en TikTok requiere OK de Arturo. Regla nueva en `ttchop-content-ops/references/portada-sin-rotulos.md`.
+
+## [2026-12-31] create | Corrector de postura · variación C (producto 1738069904921036492), sin publicar
+
+- Arturo pidió una variación del strap de postura. Se eligió la referencia `tiktok-7684309639982337301` (la B tiene la versión más antigua, 20 dic, con 3 grabaciones). Producto confirmado en m6 de ttchop3.
+- Guion: 4 líneas en español, aprobado con «dale». Japonés aprobado con «dale» (voz). Sin precios.
+- Voz: PumaVoice01 1.25×, 14.32 s. Sin palabras de niño.
+- Montaje: 3 grabaciones de la B (hook r3 3.5–6.4 s; r2 0.5–3.8; r1 0–5.1 y 16.5–19.5). Cortes por línea según palabras transcritas: 2.9 / 3.3 / 5.1 / 3.0 s.
+- Rótulos 4 (frase clave por línea), disclaimer. Sin tag ni flecha (el tag tapaba la cara).
+- Portada: 1 s «姿勢がラクに / 背が高く見える» desde un cuadro de 9 s sin rótulos.
+- Final 15.33 s, decodifica OK. Telegram `11008`.
+- ttchop3 `tiktok-7684309639982337301-C`: `published: false`, módulos 2,3,5,6,8,9,11–14 completos; 15 pendiente (título y hashtags).
+- Error del primer intento: el tag tapaba la cara; se quitó y se volvió a renderizar.
