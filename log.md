@@ -7881,3 +7881,10 @@ Arturo (2026-12-31): «documéntalo, me tienes que avisar por Telegram, no hagas
 - Incidentes: al abrir TikTok el celular mostró @hamaca.azul y un comentario de otro video; un primer toque en el selector no cambió la cuenta (coordenadas mal escaladas), el segundo sí. Un toque abrió la edición del perfil (salido con atrás, sin cambios).
 - Teclado devuelto a Samsung.
 - Pendiente: archivado del caso (pack).
+
+## [2026-12-31] pack | Corrector de postura C: zip listo en el VPS, copia a la PC y al NAS pendientes (PC sin conexión)
+
+- Zip `2026-12-31_hamaca-shop_postura-variacion-C.zip`: 16 entradas (11 archivos), testzip OK, 103 777 047 B, SHA-256 `cb3da1d1…83bb`.
+- Contenido: 3 grabaciones de la B, receta (`run_post2.sh`, `voz_post.mjs`, `propspost.json`, `regpost.mjs`), voz `vpost_1.25.mp3`, máster `finalpost.mp4` (publicado) y portada. `LEEME.txt` incluido.
+- La PC (`100.126.157.51`) no responde por SSH (timeout). Falta: copia a `D:\staging\vault\` y `P:\Tiktok\hamaca\vault\`, verificación de hash y lectura desde el NAS.
+- Origen `/root/cpost`, `/root/packpost`, `/root/packpost.zip` NO se borran hasta que el NAS esté verificado.
