@@ -7827,3 +7827,12 @@ Arturo pidió borrarlo explícitamente, sin copia verificada. El NAS no devolvi�
 
 - Haiku analizó 166 videos (88 débiles, 78 fuertes, 6 canales): el guion casi no difiere; dos señales débiles (narración lenta, "you" en el título). Costo ≈$2.26 (2 sesiones; YouTube bloqueó el VPS, transcripciones bajadas desde la PC).
 - Guion `scripts/01-taipei-damper.md`: 191 palabras, ~64-67 s, esperando aprobación de Arturo.
+
+## [2026-12-31] regla | Captcha de referencia: avisar por Telegram, no cambiar formato, abrir TikTok solo desde el Pi
+
+Arturo (2026-12-31): «documéntalo, me tienes que avisar por Telegram, no hagas contenido propio».
+- Captcha = avisar por Telegram SIEMPRE; no cambiar el formato de la cuenta (no contenido propio) sin su OK.
+- Sin candidata de referencia → mensaje por Telegram. Si ya no quedan publicaciones de referencia nuevas → repetir publicaciones ya hechas.
+- Para esta tarea (captcha / leer TikTok): solo desde el Pi (`root@100.117.79.114`, Chromium 9222), nunca desde el VPS.
+- Aviso enviado por Telegram: message_id 11006 (texto en `/root/desmenuzados-carrusel/aviso-captcha-2026-12-31.txt`).
+- Error mío del 21-dic: cambié a contenido propio sin avisar.
