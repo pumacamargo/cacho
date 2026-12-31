@@ -7822,3 +7822,8 @@ Arturo pidió borrarlo explícitamente, sin copia verificada. El NAS no devolvi�
 - Zip `2026-12-30_hamaca-shop_caso60b-variacion-guion-nuevo.zip`: 17 entradas (12 archivos), testzip OK, 102 109 774 B, SHA-256 `62ad10e3…8fe2b`.
 - VPS = PC (`D:\staging\vault\`) = NAS (`P:\Tiktok\hamaca\vault\`) en hash.
 - Lectura desde el NAS: «unexpected network error» en todos los intentos (incluido el 59). Origen `/root/c60b`, `/root/pack60b.zip` y el intermedio de la PC NO se borran.
+
+## [2026-12-31] ops | WhyIsTogether: análisis de videos débiles (§19) y guion 01 Taipei 101 en borrador
+
+- Haiku analizó 166 videos (88 débiles, 78 fuertes, 6 canales): el guion casi no difiere; dos señales débiles (narración lenta, "you" en el título). Costo ≈$2.26 (2 sesiones; YouTube bloqueó el VPS, transcripciones bajadas desde la PC).
+- Guion `scripts/01-taipei-damper.md`: 191 palabras, ~64-67 s, esperando aprobación de Arturo.
