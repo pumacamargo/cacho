@@ -7836,3 +7836,16 @@ Arturo (2026-12-31): «documéntalo, me tienes que avisar por Telegram, no hagas
 - Para esta tarea (captcha / leer TikTok): solo desde el Pi (`root@100.117.79.114`, Chromium 9222), nunca desde el VPS.
 - Aviso enviado por Telegram: message_id 11006 (texto en `/root/desmenuzados-carrusel/aviso-captcha-2026-12-31.txt`).
 - Error mío del 21-dic: cambié a contenido propio sin avisar.
+
+## [2026-12-31] create | Caso 33-D · variación de la mini rasuradora (producto 1733606417301014304), sin publicar
+
+- Arturo pidió una variación de 1733606417301014304 («vamos haciendo solo 1»). Se eligió la 33 base A (su producto es ese). La 36 se descartó: su producto no es ese.
+- Guion: 6 líneas en español (original de la v2 japonesa aprobada → propuesta sin precios), aprobado con «Si dale». Japonés aprobado con «si dale».
+- Voz: PumaVoice01 1.25×, 24.32 s. Créditos gastados con «dale» (confirmación de voz). Sin palabras de niño.
+- Montaje: 9 clips y trims de la receta 33 A (`/root/work/33_pelapapas/recipe.json`), sin repetir tramos. Cortes por línea de las palabras transcritas (faster-whisper): 4.88 / 2.98 / 5.74 / 4.16 / 2.20 / 4.31 s. Base 730 cuadros.
+- Rótulos (6, frase clave por línea), tag, flecha y disclaimer. Final `final33v.mp4` 25.27 s, decodifica OK.
+- Portada: 1 s «肌にやさしい / 0.05mm極薄シェーバー» desde un cuadro de 20 s SIN rótulos (la primera versión, desde 7.5 s, traía «その刃が原因» pegado: se corrigió antes de enviar).
+- Telegram `11007` (11.3 MB). Sin publicar.
+- ttchop3 `tiktok-7713361824346852626-D`: `published: false`, módulos 2,3,5,6,8,9,11–14 completos; 15 pendiente (título y hashtags).
+- Pendiente: título y hashtags (se escriben sin confirmación); orden de publicar; archivado.
+- ERROR DETECTADO en publicados: 59 (`m4apoz9VneW0SuoUSWbV`) y 60-B (`66BCifslIi5RyckmrgxD-B`) tienen en la portada un rótulo de otro momento («あの猫背が気にならなくなるからでもなくて» y «買ったのに使わない»). Corregir la portada en TikTok requiere OK de Arturo. Regla nueva en `ttchop-content-ops/references/portada-sin-rotulos.md`.
