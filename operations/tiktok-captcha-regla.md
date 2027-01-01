@@ -86,7 +86,7 @@ arreglar el navegador del Pi ✓. Se detuvo todo y se le avisó ✓. Arturo lo r
 **2026-12-12 — @mottoapp (lectura de referencia para un carrusel de Hamaca Azul):** al abrir el perfil, la
 página quedó en **`title: "Log in | TikTok"`** (pantalla de login / reto, no la rejilla) con el texto que
 dispara la guarda (`認証`) → `captcha: true`. El agente **se detuvo en seco** ✓ (sin clic, sin scroll, sin
-refresh), **cerró la pestaña** que había abierto y **avisó por Telegram y **no** cambió a contenido propio (corrección 2026-12-31)**,
+refresh), **cerró la pestaña** que había abierto y **avisó por Telegram y no cambió a contenido propio** (corrección 2026-12-31),
 avisándolo en la entrega. Pendiente de que Arturo **inicie sesión de TikTok** en el Chromium del Pi para
 volver a poder desmenuzar `@mottoapp` (la sesión parece caída, no solo un reto puntual).
 
