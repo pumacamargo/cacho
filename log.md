@@ -7906,3 +7906,7 @@ Arturo: «corrígelo todo». Error mío: desde el 21-dic usé «contenido propio
 - Corregido en: `SOUL.md` (tiktok_jr), skill `ttchop-content-ops` (`SKILL.md`, `references/blacklist-y-candidatas.md`, `references/reglas-por-canal.md`), `operations/tiktok-captcha-regla.md`.
 - Regla vigente: captcha o sin candidata → aviso por Telegram, no cambio de formato. Contenido propio solo con OK expreso de Arturo. Si ya no quedan publicaciones de referencia nuevas → repetir las ya hechas.
 - Los carruseles de contenido propio hechos desde el 21-dic (incluidos `Ps5ZnZYmIFzmfJAPRkgD` y `DK1CHzKXp87PoPbhycen` de hoy) quedan **pendientes de decisión de Arturo**: usar, descartar o rehacer con referencia. No se publican.
+
+## [2026-12-31] ops | WhyIsTogether video 01: preview aprobado salvo 2 cambios
+
+- Arturo: nombre del canal escondido en 5 lugares (regla nueva en `docs/02-production-guide.md` §6; faltaba porque la escena se armó fuera de `studio.py film`) y frase firma con CTA de suscripción al final de todos los videos (`docs/03-script-guide.md` §10, contra la evidencia de los 28 top; se medirá). Voz v2 de 71.6 s. Sonnet hace el preview v2 y mide el plan del render final.
