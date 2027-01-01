@@ -150,3 +150,11 @@ y se lee de la base, no de la página.
 - **Si falta un dato de la ficha:** se pide a Arturo o se usa lo que ya está guardado ✗ — **no** se
   navega. Y si de verdad hay que leer una página del sitio, **eso es trabajo de la extensión/lector
   autorizado con su sesión**, no de un agente abriendo pestañas a mano.
+
+
+## Correcciones 2027-01-01 (vigentes; mandan sobre lo anterior)
+- Captcha o login: aviso por Telegram siempre; no cambiar de formato; contenido propio solo con OK de Arturo.
+- TikTok y navegador: solo desde el Pi. Nunca desde el VPS.
+- Listas reiniciadas cuando Arturo lo pide: sin filtros; casos de disco también repetibles (orden pendiente).
+- Fondo de Hamaca Azul: persona en acción (no retrato), dos conceptos, CY medido con visión, CTA en CY 0.20 si ocupa 4 líneas.
+- Registro: módulos 1, 2, 3, 8, 12-15 (y 4 si la salida existe) + marca en blacklist «ya lo hicimos», con conteo antes → después.

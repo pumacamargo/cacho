@@ -451,3 +451,11 @@ Cuando Arturo manda la página del descargador (`snaptik.fi`, «Saved by Blink»
 - Si pide rehacer, rehaz **solo la pieza pedida**, verifica con visión (**0 créditos**) y no vuelvas a tocar el set.
 - Saldo: `curl -s -H "Authorization: Bearer $KIEAI_API_KEY" https://api.kie.ai/api/v1/chat/credit` (la key vive en
   `/root/projects/ttchop/ttchop-server/.env`; **nunca imprimirla**).
+
+
+## Correcciones 2027-01-01 (vigentes; mandan sobre lo anterior)
+- Captcha o login: aviso por Telegram siempre; no cambiar de formato; contenido propio solo con OK de Arturo.
+- TikTok y navegador: solo desde el Pi. Nunca desde el VPS.
+- Listas reiniciadas cuando Arturo lo pide: sin filtros; casos de disco también repetibles (orden pendiente).
+- Fondo de Hamaca Azul: persona en acción (no retrato), dos conceptos, CY medido con visión, CTA en CY 0.20 si ocupa 4 líneas.
+- Registro: módulos 1, 2, 3, 8, 12-15 (y 4 si la salida existe) + marca en blacklist «ya lo hicimos», con conteo antes → después.

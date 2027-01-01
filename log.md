@@ -7910,3 +7910,10 @@ Arturo: «corrígelo todo». Error mío: desde el 21-dic usé «contenido propio
 ## [2026-12-31] ops | WhyIsTogether video 01: preview aprobado salvo 2 cambios
 
 - Arturo: nombre del canal escondido en 5 lugares (regla nueva en `docs/02-production-guide.md` §6; faltaba porque la escena se armó fuera de `studio.py film`) y frase firma con CTA de suscripción al final de todos los videos (`docs/03-script-guide.md` §10, contra la evidencia de los 28 top; se medirá). Voz v2 de 71.6 s. Sonnet hace el preview v2 y mide el plan del render final.
+
+## [2027-01-01] corrección | Documentación actualizada (SOUL, skill, runbooks) y registro de Hamaca 綺麗事じゃない名言
+
+- Arturo pidió actualizar todas las documentaciones para no repetir errores: SOUL.md de tiktok_jr, skill `ttchop-content-ops` (`reglas-por-canal.md`, `blacklist-y-candidatas.md`), `operations/desmenuzado-carrusel.md` y `operations/tiktok-captcha-regla.md`. Cada sección nueva está fechada 2027-01-01.
+- Registro: publicación `G06fwfhgFogembB6v9m0` (`published: false`). Módulos complete 1, 2, 3, 8, 12, 13, 14, 15. Módulo 4 no completado (salida faltante). Media: 1 fondo + 11 láminas + 13 del molde.
+- Blacklist `@mottoapp`: 1 → 2 (`7460434221430000903`, «ya lo hicimos»), verificado de vuelta.
+- Pendiente: decidir el orden de repetición de casos de disco. Totocha con el pool en cero: `7712867998146596117` es el top y ya tiene caso en disco.
