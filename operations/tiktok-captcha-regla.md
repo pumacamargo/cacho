@@ -86,7 +86,7 @@ arreglar el navegador del Pi ✓. Se detuvo todo y se le avisó ✓. Arturo lo r
 **2026-12-12 — @mottoapp (lectura de referencia para un carrusel de Hamaca Azul):** al abrir el perfil, la
 página quedó en **`title: "Log in | TikTok"`** (pantalla de login / reto, no la rejilla) con el texto que
 dispara la guarda (`認証`) → `captcha: true`. El agente **se detuvo en seco** ✓ (sin clic, sin scroll, sin
-refresh), **cerró la pestaña** que había abierto y **siguió con el default documentado** (contenido propio),
+refresh), **cerró la pestaña** que había abierto y **avisó por Telegram y **no** cambió a contenido propio (corrección 2026-12-31)**,
 avisándolo en la entrega. Pendiente de que Arturo **inicie sesión de TikTok** en el Chromium del Pi para
 volver a poder desmenuzar `@mottoapp` (la sesión parece caída, no solo un reto puntual).
 
@@ -99,7 +99,7 @@ reta a los perfiles leídos sin sesión ✗.
 y una captura mostró miniaturas, pero los lectores (`perfil_tiktok.py`, `leer_grilla_abierta.py`,
 `leer_perfil_frente.py`) devolvieron **0 posts** y, a fuerza de lecturas, apareció el modal
 «Drag the slider to fit the puzzle» ✓ (captura tomada por CDP **sin navegar**). Se **detuvo todo** y se siguió
-con el **default documentado (contenido propio)**, avisando en la entrega ✓. ⚠️ **Error propio a no repetir:**
+**sin cambiar de formato**; corrección 2026-12-31: se avisa por Telegram, no se hace contenido propio sin OK de Arturo ✓. ⚠️ **Error propio a no repetir:**
 esa corrida hizo **scroll** en la pestaña cuando el captcha **ya estaba presente** (una expresión de lectura
 lanzada antes de saberlo) — suma señales en contra. **Regla añadida:** el chequeo de captcha va **antes de
 cualquier scroll o clic**, y si el lector devuelve 0 posts no se insiste más de 1–2 veces.
