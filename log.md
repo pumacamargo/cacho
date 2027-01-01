@@ -7944,3 +7944,10 @@ Arturo: «corrígelo todo». Error mío: desde el 21-dic usé «contenido propio
 - ttchop3 `UcIZlEW1tEAIPGsGO1zE-V`: published true (PATCH 200), módulo 15 con título y hashtags.
 - Incidentes: el celular abrió @hamaca.azul; el primer toque en el selector cerró el panel sin cambiar cuenta; el segundo sí. Un toque en el editor abrió la lista de hashtags (cerrada con atrás) y otro volvió al editor (Next para regresar a Preview).
 - Pendiente: archivado del caso (pack).
+
+## [2026-12-31] pack | Correa de hombros 57-V y corrector C: zips en NAS con hash igual; lectura desde NAS pendiente (origen conservado)
+
+- `2026-12-31_hamaca-shop_correa-variacion-57v.zip`: 18 entradas (13 archivos), testzip OK, 130 005 432 B, SHA-256 `1aae791e…1326`.
+- `2026-12-31_hamaca-shop_postura-variacion-C.zip` (corrector C, pendiente de ayer): 16 entradas, SHA-256 `cb3da1d1…83bb`.
+- La PC volvió a responder (clave `id_ed25519_pumadeskasus`). VPS = PC (`D:\staging\vault\`) = NAS (`P:\Tiktok\hamaca\vault\`) en hash para los dos zips.
+- Lectura desde el NAS: «unexpected network error» en todos los intentos. Origen (`/root/pack57v`, `/root/pack57v.zip`, `/root/packpost.zip`, `/root/cpost`, `/root/c57v`) y los intermedios de la PC NO se borran hasta que la lectura cuadre.
