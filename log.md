@@ -7917,3 +7917,10 @@ Arturo: «corrígelo todo». Error mío: desde el 21-dic usé «contenido propio
 - Registro: publicación `G06fwfhgFogembB6v9m0` (`published: false`). Módulos complete 1, 2, 3, 8, 12, 13, 14, 15. Módulo 4 no completado (salida faltante). Media: 1 fondo + 11 láminas + 13 del molde.
 - Blacklist `@mottoapp`: 1 → 2 (`7460434221430000903`, «ya lo hicimos»), verificado de vuelta.
 - Pendiente: decidir el orden de repetición de casos de disco. Totocha con el pool en cero: `7712867998146596117` es el top y ya tiene caso en disco.
+
+## [2027-01-01] regla | Listas en cero (Arturo: «limpia cualquier lista con filtro y empieza de cero»)
+
+- Blacklist Totocha (`7TLUfw9lTfP7PYVUj4ID`): 0 → 0. Blacklist Hamaca (`myBVTyPzu5Z5Rg0OKyOg`): 2 → 1. Se quitó la marca «ya lo hicimos» de `7460434221430000903`, que yo había puesto antes del reinicio. Se conserva solo la entrada de video, que la documentación no permite borrar.
+- Con filtros en cero: la candidata es la primera del perfil por popularidad. Totocha: `7712867998146596117` (6310 me gusta, tiene caso en disco y se repite). Hamaca: la más popular, `7460434221430000903` (ya recreada hoy).
+- Los casos de disco y las publicaciones del módulo 3 se conservan como historial; no se aplican como filtro en esta corrida.
+- Orden de repetición de casos de disco: pendiente de respuesta de Arturo.
