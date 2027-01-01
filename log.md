@@ -7933,3 +7933,14 @@ Arturo: «corrígelo todo». Error mío: desde el 21-dic usé «contenido propio
 - Rótulos 4; portada 1 s «背中がラクに / 服の見え方まで» desde un cuadro sin rótulos.
 - Final 15.24 s, decodifica OK. Telegram `11078`.
 - ttchop3: publicación nueva `UcIZlEW1tEAIPGsGO1zE-V`, `published: false`.
+
+## [2026-12-31] ops | Correa de hombros · variación publicada en @hamaca.shop
+
+- Arturo: «Si esta bien publicalo». El celular arrancó en @hamaca.azul: NO se publicó ahí. Se cambió a @hamaca.shop desde el selector de cuentas (perfil → nombre de usuario) y se verificó el @usuario en el perfil.
+- Video: `tt_correa_v57.mp4` (15.2 s), el más reciente de la galería (22:12), miniatura de arriba a la izquierda (00:15).
+- Portada: Edit cover → último fotograma (510,1210) → arrastre para bajar el texto (y≈130→200) → Save (654,116).
+- Título: ほんとに変わった？返品するけど背中は今まで一番ラクです. Hashtags: #TikTokShopこれ買い #姿勢 #猫背 #ストラップ #返品 (escritos por el agente, sin confirmación, según la regla).
+- Verificado: Preview limpio; feed «Hamaca · 2s ago».
+- ttchop3 `UcIZlEW1tEAIPGsGO1zE-V`: published true (PATCH 200), módulo 15 con título y hashtags.
+- Incidentes: el celular abrió @hamaca.azul; el primer toque en el selector cerró el panel sin cambiar cuenta; el segundo sí. Un toque en el editor abrió la lista de hashtags (cerrada con atrás) y otro volvió al editor (Next para regresar a Preview).
+- Pendiente: archivado del caso (pack).
