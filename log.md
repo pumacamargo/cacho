@@ -7899,3 +7899,10 @@ Arturo (2026-12-31): «documéntalo, me tienes que avisar por Telegram, no hagas
 - **Hamaca Azul** (`myBVTyPzu5Z5Rg0OKyOg`, contenido propio, `background-only` + seedream-v4, 1 fondo 5 cr + composición local, 11 láminas 1080×1440, «N / 11» abajo al centro, CY 0.82). Módulos 3, 8, 12, 13, 14, 15 completos; 1, 2, 4 pendientes. Tarea `carousel-morning`: `doneToday: true` (marcada sin leer antes `lastDoneAt`; estado final correcto). Telegram: láminas 11023–11033, título 11034, descripción 11035, traducción ES 11036, sha256 11037 (ok: true en todos). Caso: `/root/desmenuzados-carrusel/hamaca-azul-hatsuhinode/`.
 - **Créditos:** 101 cr; saldo kie.ai 513,06 → 412,06.
 - **Pendiente:** publica Arturo (el bot no publica). Push de este commit bloqueado en cron si aplica: queda local.
+
+## [2026-12-31] corrección | Sin contenido propio como respaldo: aviso por Telegram
+
+Arturo: «corrígelo todo». Error mío: desde el 21-dic usé «contenido propio» como respaldo del captcha y lo seguí aplicando sin su OK.
+- Corregido en: `SOUL.md` (tiktok_jr), skill `ttchop-content-ops` (`SKILL.md`, `references/blacklist-y-candidatas.md`, `references/reglas-por-canal.md`), `operations/tiktok-captcha-regla.md`.
+- Regla vigente: captcha o sin candidata → aviso por Telegram, no cambio de formato. Contenido propio solo con OK expreso de Arturo. Si ya no quedan publicaciones de referencia nuevas → repetir las ya hechas.
+- Los carruseles de contenido propio hechos desde el 21-dic (incluidos `Ps5ZnZYmIFzmfJAPRkgD` y `DK1CHzKXp87PoPbhycen` de hoy) quedan **pendientes de decisión de Arturo**: usar, descartar o rehacer con referencia. No se publican.
