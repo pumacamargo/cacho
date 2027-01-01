@@ -7924,3 +7924,12 @@ Arturo: «corrígelo todo». Error mío: desde el 21-dic usé «contenido propio
 - Con filtros en cero: la candidata es la primera del perfil por popularidad. Totocha: `7712867998146596117` (6310 me gusta, tiene caso en disco y se repite). Hamaca: la más popular, `7460434221430000903` (ya recreada hoy).
 - Los casos de disco y las publicaciones del módulo 3 se conservan como historial; no se aplican como filtro en esta corrida.
 - Orden de repetición de casos de disco: pendiente de respuesta de Arturo.
+
+## [2026-12-31] create | Correa de hombros · variación (producto 1738069904921036492), sin publicar
+
+- Arturo: «Has variaciones de esos productos que no se hayan hecho recientemente» → se eligió la 57 (última actualización 22 dic). Guion ES aprobado con «Si dale hasta el final»; japonés y voz tomados con esa orden.
+- Voz: PumaVoice01 1.25×, 14.24 s. Sin palabras de niño.
+- Montaje: 4 líneas con tomas sin repetir (r3 hook 0–3.6; r1 2.0–5.1; r2 0.5–5.1; r5 0–2.94). Encuadre con plano completo sobre fondo desenfocado (sin zoom).
+- Rótulos 4; portada 1 s «背中がラクに / 服の見え方まで» desde un cuadro sin rótulos.
+- Final 15.24 s, decodifica OK. Telegram `11078`.
+- ttchop3: publicación nueva `UcIZlEW1tEAIPGsGO1zE-V`, `published: false`.
